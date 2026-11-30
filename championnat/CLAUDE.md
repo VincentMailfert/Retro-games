@@ -4411,6 +4411,9 @@ particulier celui choisi par le joueur dans sa partie ».
   buts), la Beaujoire (`vague` : le toit des virages monte d'une tribune à l'autre), Lescure (deux niveaux, voûtains de béton
   brut), Anfield (éclairage sur les toits), Highbury (North Bank à deux étages, la plus grande ; Clock End basse).
   **La page `docs/prototype-vrais-stades.html` est la source** : `STADES_VRAIS` se régénère depuis ses fiches.
+  **Puis comparaison à des photos d'époque (v3.39)**, vues dans le navigateur : toits sombres du Vélodrome de 1993, toits
+  vert pâle de Bollaert, toiture gris-vert de la Beaujoire, toits couvrant presque toute la tribune à Geoffroy-Guichard et
+  Bollaert, Lescure plus bas et plus clair, côté tableau d'affichage presque vide à Saint-Symphorien.
   Non vérifiable par le texte seul : couleurs exactes, pentes et formes de toit, détails de façade (il faudrait des photos).
 - Vérifié dans un vrai navigateur : écran Club de Paris, Metz, Saint-Étienne et Nantes, un premier match joué dans le jeu, et
   huit vrais stades (dont piste, tours, coins ouverts) dans la page d'essai du match. Pas de harnais dédié.
