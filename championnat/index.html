@@ -901,7 +901,7 @@ body.mode-direct.direct-fini .stDirect:not(.plein){width:min(100%, 64vh);margin:
    ~97% de vrais noms ; complétés à la marge par génération procédurale).
    ===================================================================== */
 
-const VERSION = "3.37"; // numéro de version — affiché en pied de page (accueil ET jeu)
+const VERSION = "3.38"; // numéro de version — affiché en pied de page (accueil ET jeu)
 const FMT = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");
 const MF  = n => Number.isFinite(n) ? (Math.round(n/1e5)/10).toLocaleString("fr-FR")+" M" : "-"; // repli : un montant absent s'écrit —, jamais « NaN M »
 /* ---------- LES PAYS (ANG-A, v1.80) ----------
@@ -26921,17 +26921,17 @@ const A3_BETON={coulToit:"#c2c5c6", coulCharpente:"#a9acac", coulLisere:"#e6e8e8
    Dessinées de mémoire, version années 90 : à corriger sur photos d'époque. Voir vraiStade() pour la règle d'affichage. */
 const STADES_VRAIS={
   "Parc des Princes":{cap:48000, aff:.88, virages:1, toit:1, eclairage:3, kop:1, buvette:1, boutique:1, transport:1, forme:{rangs:[13,13,13,13], arrondi:12, etages:2, couv:.86, portiques:50, ...A3_BETON, coulPortique:"#cdd0cf"}},
-  "Vélodrome":{cap:42000, aff:.9, virages:1, toit:1, eclairage:2, kop:2, buvette:1, boutique:1, transport:1, forme:{rangs:[11,12,11,11], arrondi:12, piste:1, coulPiste:"#8f9296", toits:{N:"plat", S:"aucun", E:"aucun", O:"aucun"}, couv:.8, coulToit:"#d0d3d4", coulCharpente:"#9aa0a6", coulLisere:"#2c8fd6", coulMur:"#c9c6ba"}},
-  "Geoffroy-Guichard":{cap:36000, aff:.86, virages:0, toit:1, eclairage:2, kop:1, buvette:1, boutique:1, transport:1, forme:{rangs:[11,11,10,10], etages:{N:2, S:2, E:2, O:2}, toits:{N:"incline", S:"incline", E:"incline", O:"incline"}, couv:.7, kop:1, poutres:9, coulToit:"#c9d0cd", coulCharpente:"#1f7a3d", coulLisere:"#1f7a3d", coulMur:"#2c7d47", coulBalcon:"#e9ebe6"}},
-  "Félix-Bollaert":{cap:34000, aff:.9, virages:0, toit:1, eclairage:2, buvette:1, boutique:1, transport:1, forme:{rangs:[11,11,10,10], etages:{N:2, S:2, E:2, O:2}, couv:.78, poutres:12, coulToit:"#cfd2d2", coulCharpente:"#8a8f96", coulLisere:"#e8c21a", coulMur:"#9a3b33", coulBalcon:"#e8c21a"}},
-  "La Beaujoire":{cap:38000, aff:.85, virages:1, toit:1, eclairage:3, kop:1, buvette:1, boutique:1, transport:1, forme:{rangs:[15,15,8,8], arrondi:12, etages:{N:2, S:2, E:1, O:1, C:1}, couv:.8, coulToit:"#e4e6e4", coulCharpente:"#b8bcbc", coulLisere:"#f2f2ee", coulMur:"#c4c6c2", coulBalcon:"#eceee9"}},
+  "Vélodrome":{cap:42000, aff:.9, virages:1, toit:1, eclairage:2, kop:2, buvette:1, boutique:1, transport:1, forme:{rangs:[9,13,11,11], arrondi:12, toits:{N:"plat", S:"plat", E:"aucun", O:"aucun"}, couv:.75, coulToit:"#d0d3d4", coulCharpente:"#9aa0a6", coulLisere:"#2c8fd6", coulMur:"#c9c6ba"}},
+  "Geoffroy-Guichard":{cap:36000, aff:.86, virages:0, toit:1, eclairage:2, kop:1, buvette:1, boutique:1, transport:1, forme:{rangs:[11,11,10,10], etages:{N:2, S:1, E:2, O:2}, toits:{N:"plat", S:"plat", E:"incline", O:"incline"}, couv:.7, kop:1, poutres:9, coulToit:"#c9d0cd", coulCharpente:"#1f7a3d", coulLisere:"#1f7a3d", coulMur:"#2c7d47", coulBalcon:"#e9ebe6"}},
+  "Félix-Bollaert":{cap:34000, aff:.9, virages:0, toit:1, eclairage:2, buvette:1, boutique:1, transport:1, forme:{rangs:[10,9,13,13], etages:{N:2, S:2, E:2, O:2}, couv:.8, poutres:12, coulToit:"#cfd2d2", coulCharpente:"#8a8f96", coulLisere:"#e8c21a", coulMur:"#9a3b33", coulBalcon:"#e8c21a"}},
+  "La Beaujoire":{cap:38000, aff:.85, virages:1, toit:1, eclairage:3, kop:1, buvette:1, boutique:1, transport:1, forme:{rangs:[15,15,8,8], arrondi:12, etages:{N:2, S:2, E:1, O:1, C:1}, couv:.8, vague:1, coulToit:"#e4e6e4", coulCharpente:"#b8bcbc", coulLisere:"#f2f2ee", coulMur:"#c4c6c2", coulBalcon:"#eceee9"}},
   "Gerland":{cap:35000, aff:.82, virages:1, toit:1, eclairage:2, kop:1, buvette:1, boutique:1, transport:1, forme:{rangs:[11,11,9,9], arrondi:11, toits:{N:"plat", S:"plat", E:"aucun", O:"aucun"}, couv:.8, arches:1, coulToit:"#d2d2cc", coulCharpente:"#a6a69c", coulLisere:"#c8231f", coulMur:"#cfc7b2", coulArche:"#d9d2bf"}},
   "Louis-II":{cap:18000, aff:.6, virages:1, toit:1, eclairage:3, buvette:1, boutique:1, transport:1, forme:{rangs:[8,8,3,7], arrondi:14, piste:1, toits:{N:"plat", S:"plat", E:"aucun", O:"plat"}, couv:.9, arcades:"E", coulToit:"#c98a5a", coulCharpente:"#e6dcc6", coulLisere:"#e6dcc6", coulMur:"#e6dcc6", coulArche:"#eadfc8"}},
-  "Parc Lescure":{cap:31000, aff:.8, virages:1, toit:1, eclairage:2, buvette:1, boutique:1, transport:1, forme:{rangs:[9,9,9,9], arrondi:16, piste:1, coulPiste:"#a3a59f", couv:.95, coulToit:"#e9e4d6", coulCharpente:"#cfc8b6", coulLisere:"#f4f0e4", coulMur:"#efe9da"}},
-  "Saint-Symphorien":{cap:23000, aff:.82, virages:0, toit:1, eclairage:2, buvette:1, boutique:1, transport:1, forme:{rangs:[10,8,5,5], etages:{N:2, S:1, E:1, O:1}, toits:{N:"plat", S:"plat", E:"aucun", O:"aucun"}, couv:.82, riviere:"N", coulToit:"#c8cacb", coulCharpente:"#8e93a3", coulLisere:"#8a1c2b", coulMur:"#a9a493", coulBalcon:"#f4edd8"}},
+  "Parc Lescure":{cap:31000, aff:.8, virages:1, toit:1, eclairage:2, buvette:1, boutique:1, transport:1, forme:{rangs:[9,9,9,9], arrondi:16, piste:1, coulPiste:"#a3a59f", etages:2, couv:.95, poutres:6, coulToit:"#cfc9b8", coulCharpente:"#bdb6a4", coulLisere:"#e2dccb", coulMur:"#d9d2bf", coulBalcon:"#e2dccb"}},
+  "Saint-Symphorien":{cap:23000, aff:.82, virages:0, toit:1, eclairage:2, buvette:1, boutique:1, transport:1, forme:{rangs:[11,8,5,6], etages:{N:2, S:1, E:1, O:1}, toits:{N:"plat", S:"plat", E:"aucun", O:"plat"}, couv:.82, riviere:"N", poutres:10, coulToit:"#c8cacb", coulCharpente:"#b0ada0", coulLisere:"#8a1c2b", coulMur:"#a9a493", coulBalcon:"#f4edd8"}},
   "Old Trafford":{cap:44000, aff:.97, virages:1, toit:1, eclairage:3, kop:1, buvette:1, boutique:2, transport:1, forme:{rangs:[11,11,11,11], arrondi:5, couv:.85, poutres:11, coulToit:"#cfd3d6", coulCharpente:"#e9ebec", coulLisere:"#c8231f", coulMur:"#8f3a32"}},
-  "Anfield":{cap:41000, aff:.96, virages:0, toit:1, eclairage:2, kop:1, buvette:1, boutique:2, transport:1, forme:{rangs:[9,11,8,14], etages:{N:1, S:2, E:1, O:1}, couv:.85, kop:1, coulToit:"#c6cacd", coulCharpente:"#8a8f96", coulLisere:"#c8231f", coulMur:"#8f3a32", coulBalcon:"#f4f4f2"}},
-  "Highbury":{cap:38500, aff:.96, virages:0, toit:1, eclairage:3, buvette:1, boutique:2, transport:2, forme:{rangs:[10,10,7,8], etages:{N:2, S:2, E:1, O:1}, couv:.9, coulToit:"#d9d6cc", coulCharpente:"#f1ede2", coulLisere:"#c8231f", coulMur:"#f1ede2", coulBalcon:"#f1ede2"}},
+  "Anfield":{cap:41000, aff:.96, virages:0, toit:1, eclairage:3, kop:1, buvette:1, boutique:2, transport:1, forme:{rangs:[9,11,8,14], etages:{N:1, S:2, E:1, O:1}, couv:.85, kop:1, coulToit:"#c6cacd", coulCharpente:"#8a8f96", coulLisere:"#c8231f", coulMur:"#8f3a32", coulBalcon:"#f4f4f2"}},
+  "Highbury":{cap:38500, aff:.96, virages:0, toit:1, eclairage:3, kop:1, buvette:1, boutique:2, transport:2, forme:{rangs:[10,9,6,12], etages:{N:2, S:2, E:1, O:2}, couv:.9, kop:1, coulToit:"#d9d6cc", coulCharpente:"#f1ede2", coulLisere:"#c8231f", coulMur:"#f1ede2", coulBalcon:"#f1ede2"}},
   "San Siro":{cap:80018, aff:.85, virages:1, toit:1, eclairage:3, kop:2, buvette:2, boutique:2, transport:2, forme:{rangs:[16,16,16,16], arrondi:4, etages:2, couv:.8, tours:{forme:"rond", coul:"#c9c6bc", cercle:"#9d9a90", poutre:"#b3261e"}, coulToit:"#d5d9dc", coulCharpente:"#b3261e", coulLisere:"#b3261e", coulMur:"#b9b6ac", coulBalcon:"#dcd9d0"}},
   "Delle Alpi":{cap:69000, aff:.7, virages:1, toit:1, eclairage:3, kop:1, buvette:1, boutique:1, transport:1, forme:{rangs:[15,15,15,15], arrondi:22, piste:1, etages:2, couv:.6, poutres:14, coulToit:"#e6e8e8", coulCharpente:"#8a8f96", coulLisere:"#f4f4f2", coulMur:"#b9bbb8", coulBalcon:"#e2e4e2"}},
   "Olimpico":{cap:70634, aff:.8, virages:1, toit:1, eclairage:3, kop:2, buvette:1, boutique:1, transport:1, forme:{rangs:[14,14,14,14], arrondi:23, piste:1, couv:1, coulToit:"#eceeed", coulCharpente:"#d9dcdb", coulLisere:"#f6f7f6", coulMur:"#d6d1c2"}},
@@ -32689,7 +32689,7 @@ function fabriqueMatch3D(THREE, o){
      un nombre pour tout le stade ou {N, S, E, O}), toits ({N, S, E, O} : 'plat', 'incline' ou 'aucun'), couv (part de la
      tribune couverte), poutres (l'écart en mètres entre les poutres apparentes de la charpente), les couleurs (coulToit, coulCharpente, coulLisere, coulMur, coulBalcon), kop (des drapeaux sans
      virages), et les signes distinctifs : portiques (le nombre de lames de béton qui portent le toit), riviere ('N'),
-     tours ({forme:'rond'|'carre', coul, cercle, poutre}), arches (une porte monumentale par côté), arcades ('E' ou 'O',
+     vague (le toit des virages monte d'une tribune à l'autre), tours ({forme:'rond'|'carre', coul, cercle, poutre}), arches (une porte monumentale par côté), arcades ('E' ou 'O',
      une rangée d'arches derrière un but), et piste (la piste d'athlétisme : les tribunes reculent).
      SANS FICHE, RIEN NE CHANGE : chaque réglage retombe sur la valeur d'avant. */
   /* LE DÉCOR (o.decor, facultatif ; prototype du 27/11/2026 d'après un reel de vib3coded que l'auteur a montré : « comment on
@@ -32944,11 +32944,16 @@ function fabriqueMatch3D(THREE, o){
         const n=Math.min(RANGS[sz<0?'N':'S'], RANGS[sx<0?'O':'E']), t=pan(n, 0, 'C'), rm=ARR+t.d0+t.larg/2-(F?1:0);
         const debut = sz>0 ? Math.PI/2 : -Math.PI/2, fin = sx>0 ? 0 : Math.PI;
         let da=fin-debut; if(da>Math.PI) da-=2*Math.PI; if(da<-Math.PI) da+=2*Math.PI;
-        for(let i=0;i<segs;i++){ const a=debut+da*(i+.5)/segs;
-          const m=new THREE.Mesh(new THREE.BoxGeometry(F ? Math.abs(da)*(rm+t.larg/2)/segs*1.06 : Math.abs(da)*rm/segs*1.1,.9,t.larg), matToit);
-          m.position.set(sx*(RX-ARR)+Math.cos(a)*rm, t.h, sz*(RZ-ARR)+Math.sin(a)*rm); m.rotation.y=-a+Math.PI/2; m.castShadow=true; scene.add(m);
-          if(F){ const rl=rm-t.larg/2, l=new THREE.Mesh(new THREE.BoxGeometry(Math.abs(da)*rl/segs*1.08,.5,.5), matLisere);
-            l.position.set(sx*(RX-ARR)+Math.cos(a)*rl, t.h-.6, sz*(RZ-ARR)+Math.sin(a)*rl); l.rotation.y=-a+Math.PI/2; scene.add(l); } } } }
+        /* la vague (F.vague) : le toit du virage ne reste pas à la hauteur de la plus basse des deux tribunes, il monte de l'une
+           à l'autre d'un seul mouvement, comme la toiture de la Beaujoire */
+        const cN=sz<0?'N':'S', cE=sx<0?'O':'E', tN=pan(RANGS[cN], 0, cN), tE=pan(RANGS[cE], 0, cE), vague=!!(F && F.vague);
+        for(let i=0;i<segs;i++){ const a=debut+da*(i+.5)/segs, w=Math.sin(a)*Math.sin(a);
+          const hS=vague ? tE.h+(tN.h-tE.h)*w : t.h, lgS=vague ? tE.larg+(tN.larg-tE.larg)*w : t.larg;
+          const rS=vague ? ARR+(tE.d0+tE.larg/2-1)+((tN.d0+tN.larg/2-1)-(tE.d0+tE.larg/2-1))*w : rm;
+          const m=new THREE.Mesh(new THREE.BoxGeometry(F ? Math.abs(da)*(rS+lgS/2)/segs*1.06 : Math.abs(da)*rm/segs*1.1,.9,lgS), matToit);
+          m.position.set(sx*(RX-ARR)+Math.cos(a)*rS, hS, sz*(RZ-ARR)+Math.sin(a)*rS); m.rotation.y=-a+Math.PI/2; m.castShadow=true; scene.add(m);
+          if(F){ const rl=rS-lgS/2, l=new THREE.Mesh(new THREE.BoxGeometry(Math.abs(da)*rl/segs*1.08,.5,.5), matLisere);
+            l.position.set(sx*(RX-ARR)+Math.cos(a)*rl, hS-.6, sz*(RZ-ARR)+Math.sin(a)*rl); l.rotation.y=-a+Math.PI/2; scene.add(l); } } } }
     if(ST.ecran){                                              // l'écran sous la toiture de la tribune du fond
       const t=pan(nN, RZ, 'N');
       ecranCanvas = document.createElement('canvas'); ecranCanvas.width=128; ecranCanvas.height=32;

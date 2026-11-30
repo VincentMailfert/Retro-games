@@ -188,7 +188,7 @@ function fabriqueMatch3D(THREE, o){
      un nombre pour tout le stade ou {N, S, E, O}), toits ({N, S, E, O} : 'plat', 'incline' ou 'aucun'), couv (part de la
      tribune couverte), poutres (l'écart en mètres entre les poutres apparentes de la charpente), les couleurs (coulToit, coulCharpente, coulLisere, coulMur, coulBalcon), kop (des drapeaux sans
      virages), et les signes distinctifs : portiques (le nombre de lames de béton qui portent le toit), riviere ('N'),
-     tours ({forme:'rond'|'carre', coul, cercle, poutre}), arches (une porte monumentale par côté), arcades ('E' ou 'O',
+     vague (le toit des virages monte d'une tribune à l'autre), tours ({forme:'rond'|'carre', coul, cercle, poutre}), arches (une porte monumentale par côté), arcades ('E' ou 'O',
      une rangée d'arches derrière un but), et piste (la piste d'athlétisme : les tribunes reculent).
      SANS FICHE, RIEN NE CHANGE : chaque réglage retombe sur la valeur d'avant. */
   /* LE DÉCOR (o.decor, facultatif ; prototype du 27/11/2026 d'après un reel de vib3coded que l'auteur a montré : « comment on
@@ -443,11 +443,16 @@ function fabriqueMatch3D(THREE, o){
         const n=Math.min(RANGS[sz<0?'N':'S'], RANGS[sx<0?'O':'E']), t=pan(n, 0, 'C'), rm=ARR+t.d0+t.larg/2-(F?1:0);
         const debut = sz>0 ? Math.PI/2 : -Math.PI/2, fin = sx>0 ? 0 : Math.PI;
         let da=fin-debut; if(da>Math.PI) da-=2*Math.PI; if(da<-Math.PI) da+=2*Math.PI;
-        for(let i=0;i<segs;i++){ const a=debut+da*(i+.5)/segs;
-          const m=new THREE.Mesh(new THREE.BoxGeometry(F ? Math.abs(da)*(rm+t.larg/2)/segs*1.06 : Math.abs(da)*rm/segs*1.1,.9,t.larg), matToit);
-          m.position.set(sx*(RX-ARR)+Math.cos(a)*rm, t.h, sz*(RZ-ARR)+Math.sin(a)*rm); m.rotation.y=-a+Math.PI/2; m.castShadow=true; scene.add(m);
-          if(F){ const rl=rm-t.larg/2, l=new THREE.Mesh(new THREE.BoxGeometry(Math.abs(da)*rl/segs*1.08,.5,.5), matLisere);
-            l.position.set(sx*(RX-ARR)+Math.cos(a)*rl, t.h-.6, sz*(RZ-ARR)+Math.sin(a)*rl); l.rotation.y=-a+Math.PI/2; scene.add(l); } } } }
+        /* la vague (F.vague) : le toit du virage ne reste pas à la hauteur de la plus basse des deux tribunes, il monte de l'une
+           à l'autre d'un seul mouvement, comme la toiture de la Beaujoire */
+        const cN=sz<0?'N':'S', cE=sx<0?'O':'E', tN=pan(RANGS[cN], 0, cN), tE=pan(RANGS[cE], 0, cE), vague=!!(F && F.vague);
+        for(let i=0;i<segs;i++){ const a=debut+da*(i+.5)/segs, w=Math.sin(a)*Math.sin(a);
+          const hS=vague ? tE.h+(tN.h-tE.h)*w : t.h, lgS=vague ? tE.larg+(tN.larg-tE.larg)*w : t.larg;
+          const rS=vague ? ARR+(tE.d0+tE.larg/2-1)+((tN.d0+tN.larg/2-1)-(tE.d0+tE.larg/2-1))*w : rm;
+          const m=new THREE.Mesh(new THREE.BoxGeometry(F ? Math.abs(da)*(rS+lgS/2)/segs*1.06 : Math.abs(da)*rm/segs*1.1,.9,lgS), matToit);
+          m.position.set(sx*(RX-ARR)+Math.cos(a)*rS, hS, sz*(RZ-ARR)+Math.sin(a)*rS); m.rotation.y=-a+Math.PI/2; m.castShadow=true; scene.add(m);
+          if(F){ const rl=rS-lgS/2, l=new THREE.Mesh(new THREE.BoxGeometry(Math.abs(da)*rl/segs*1.08,.5,.5), matLisere);
+            l.position.set(sx*(RX-ARR)+Math.cos(a)*rl, hS-.6, sz*(RZ-ARR)+Math.sin(a)*rl); l.rotation.y=-a+Math.PI/2; scene.add(l); } } } }
     if(ST.ecran){                                              // l'écran sous la toiture de la tribune du fond
       const t=pan(nN, RZ, 'N');
       ecranCanvas = document.createElement('canvas'); ecranCanvas.width=128; ecranCanvas.height=32;

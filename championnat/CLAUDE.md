@@ -4403,6 +4403,15 @@ particulier celui choisi par le joueur dans sa partie ».
   l'époque, à bonne image ; chez soi le sponsor maillot un panneau sur deux et l'équipementier ; même tirage toute la saison ; le
   ruban LED garde la priorité), pylônes en treillis, tunnel entre les abris, lumière qui tombe (soir à la 40e, nuit à la 70e), et
   le nom du stade au coup d'envoi (`stadeNomAnnonce`, sauf terrain neutre).
+- **Fiches corrigées sur sources (v3.38, 30/11/2026, l'auteur : « si tu fais une recherche toi-même, peux-tu corriger tout
+  seul ? »)**. Recherche en ligne (Wikipédia et miroirs, structurae, sites de clubs), sans image : huit fiches retouchées.
+  Saint-Symphorien (tribune Nord de 1987 la plus grande, Ouest couverte, Est découverte), Vélodrome d'avant 1998 (plus de piste
+  depuis les années 80, deux tribunes latérales couvertes, virages découverts), Geoffroy-Guichard (toits plats sur les côtés,
+  inclinés sur les kops, tribune officielle à un étage avant 1998), Bollaert (les deux plus grandes tribunes sont derrière les
+  buts), la Beaujoire (`vague` : le toit des virages monte d'une tribune à l'autre), Lescure (deux niveaux, voûtains de béton
+  brut), Anfield (éclairage sur les toits), Highbury (North Bank à deux étages, la plus grande ; Clock End basse).
+  **La page `docs/prototype-vrais-stades.html` est la source** : `STADES_VRAIS` se régénère depuis ses fiches.
+  Non vérifiable par le texte seul : couleurs exactes, pentes et formes de toit, détails de façade (il faudrait des photos).
 - Vérifié dans un vrai navigateur : écran Club de Paris, Metz, Saint-Étienne et Nantes, un premier match joué dans le jeu, et
   huit vrais stades (dont piste, tours, coins ouverts) dans la page d'essai du match. Pas de harnais dédié.
 
