@@ -4385,6 +4385,27 @@ bloc entre « CAMPUS3D : DÉBUT » et « CAMPUS3D : FIN », greffé juste après
   cherche la `.maquette` voisine) ; `maquetteGrandFerme` rend chaque toile à sa carte. `match3dOuvre` ferme aussi `CVIT`.
 - Les rochers sous l'île restent sous leur couche (retour de l'auteur : « normal ce bloc sous le terrain ? »).
 
+### LES VRAIS STADES ET LE DÉCOR DU MATCH (v3.37, choix de l'auteur du 30/11/2026)
+Deux chantiers prototypés les 27 et 28/11, validés d'un message : sur les seize vrais stades, « oui ils sont bien » ; sur le décor
+du match, nom du stade, pylônes, tunnel et lumière « ok », et pour les panneaux « utiliser les vrais sponsors du jeu, en
+particulier celui choisi par le joueur dans sa partie ».
+- **Les vrais stades** : `STADES_VRAIS`, une fiche par NOM de stade (`c.stade` : San Siro sert aux deux clubs de Milan, et un club
+  qui déménage quitte sa fiche). `vraiStade(R, c, s)` habille l'état montré par le jeu. **Affichage seul** : rien dans la
+  sauvegarde, l'économie du stade ne bouge pas. Pour virages, toit, éclairage et kop, la fiche remplace ce que le jeu avait déduit
+  de la capacité au départ (`inferStade`) ; ce que le joueur a bâti depuis reste. Les rangs partent de la fiche, et chaque tranche
+  de 3 500 places gagnées depuis `capBase` ajoute deux rangs à la tribune la plus basse (un partout si le stade est fermé).
+  Branché à trois endroits : `stadeVitrine` (écran Club), `stadeDirectOuvre` (le match, chez soi et chez un club qui a sa fiche),
+  `stadeDeCarriere` (l'accueil du joueur qui revient). Les stades « légende » du joueur gardent leur style.
+- **Conséquences connues** : à Geoffroy-Guichard, Anfield ou Highbury, le jeu tient les virages pour déjà bâtis (capacité de
+  départ) alors que la fiche montre les coins ouverts ; à Saint-Symphorien le toit se voit avant que le joueur l'ait payé.
+  Les fiches sont dessinées de mémoire, version années 90 (le Vélodrome d'avant 1998 vaut pour toutes les saisons).
+- **Le décor du match** (`decorDuMatch`, option `o.decor` du moteur) : panneaux (`pubsDuMatch` : sponsors du jeu, du pays et de
+  l'époque, à bonne image ; chez soi le sponsor maillot un panneau sur deux et l'équipementier ; même tirage toute la saison ; le
+  ruban LED garde la priorité), pylônes en treillis, tunnel entre les abris, lumière qui tombe (soir à la 40e, nuit à la 70e), et
+  le nom du stade au coup d'envoi (`stadeNomAnnonce`, sauf terrain neutre).
+- Vérifié dans un vrai navigateur : écran Club de Paris, Metz, Saint-Étienne et Nantes, un premier match joué dans le jeu, et
+  huit vrais stades (dont piste, tours, coins ouverts) dans la page d'essai du match. Pas de harnais dédié.
+
 ### L'ACCUEIL EN 3D (v3.36, choix de l'auteur des 27 et 28/11/2026)
 Demande : « change l'écran d'accueil pour quelque chose de beaucoup plus stylé, de beaucoup plus inspirant, à l'image du jeu, et
 qui donne vraiment envie de jouer ». Maquette `docs/prototype-accueil.html` (branche `chantier/accueil-3d`), vue sur son

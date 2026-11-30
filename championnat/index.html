@@ -395,6 +395,8 @@
   .stDirect{position:relative; aspect-ratio:2 / 1; overflow:hidden; margin:8px 0 2px; border:2px solid #1d2633; border-radius:4px; background:#070b1a;}
   .stDirect canvas{display:block; width:100%; height:100%; object-fit:cover; object-position:50% 22%; image-rendering:pixelated; image-rendering:crisp-edges;}
   .stDirect.en3d canvas:not(.st3d){display:none;}
+  .stDirect .stNom{position:absolute; left:10px; top:9px; z-index:2; pointer-events:none; max-width:70%; font-family:"Silkscreen","Courier New",monospace; font-size:15px; line-height:1.1; letter-spacing:.06em; text-transform:uppercase; color:#fff; text-shadow:0 2px 0 rgba(0,0,0,.75), 0 0 6px rgba(0,0,0,.5); opacity:0; transform:translateY(-6px); transition:opacity .7s, transform .7s;}
+  .stDirect .stNom.on{opacity:1; transform:none;}
   .stDirect.attente3d canvas:not(.st3d){visibility:hidden;}
   .stDirect.attente3d::after{content:"Les équipes entrent sur la pelouse"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:0 16px; font-family:var(--font-led); font-size:20px; color:#8a93a6; letter-spacing:.04em; animation:attente3d 1.2s ease-in-out infinite alternate;}
   @keyframes attente3d{from{opacity:.35} to{opacity:1}}
@@ -899,7 +901,7 @@ body.mode-direct.direct-fini .stDirect:not(.plein){width:min(100%, 64vh);margin:
    ~97% de vrais noms ; complétés à la marge par génération procédurale).
    ===================================================================== */
 
-const VERSION = "3.36"; // numéro de version — affiché en pied de page (accueil ET jeu)
+const VERSION = "3.37"; // numéro de version — affiché en pied de page (accueil ET jeu)
 const FMT = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");
 const MF  = n => Number.isFinite(n) ? (Math.round(n/1e5)/10).toLocaleString("fr-FR")+" M" : "-"; // repli : un montant absent s'écrit —, jamais « NaN M »
 /* ---------- LES PAYS (ANG-A, v1.80) ----------
@@ -26911,37 +26913,63 @@ function vitrineVoulue(){ return !carrieresAffichees().length && !compteLit(); }
      « Reprendre ». Nouvelle carrière, liste des carrières et trophées sont des liens discrets vers l'accueil de toujours.
    Les deux ne s'affichent qu'AU DÉMARRAGE. Sans 3D (essais, appareil sans WebGL, mouvement réduit), le nouveau joueur garde
    la vitrine en pixel art (ecranVitrinePix) et le joueur qui revient l'accueil de toujours. Rien n'entre dans la sauvegarde.
-   ACCUEIL_STADES : les fiches de vrais stades (o.stade.forme du moteur), dessinées de mémoire, version années 90. Elles ne
-   servent QU'ICI : en jeu, les clubs gardent leur stade d'avant (le branchement des vrais stades est un autre chantier). */
+   ACCUEIL_STADES : sept des vrais stades de STADES_VRAIS, chacun avec sa question. */
 const A3_BETON={coulToit:"#c2c5c6", coulCharpente:"#a9acac", coulLisere:"#e6e8e8", coulMur:"#b4b6b4", coulBalcon:"#dfe1e0"};
+/* LES VRAIS STADES (v3.37, choix de l'auteur du 30/11/2026 sur les seize du prototype : « oui ils sont bien »). Une fiche par NOM
+   de stade (le `stade` du club : deux clubs qui partagent San Siro partagent la fiche, et un club qui déménage la quitte).
+   Chaque fiche porte les mots du jeu (virages, toit, eclairage, kop) et une `forme` que le moteur 3D sait lire (o.stade.forme).
+   Dessinées de mémoire, version années 90 : à corriger sur photos d'époque. Voir vraiStade() pour la règle d'affichage. */
+const STADES_VRAIS={
+  "Parc des Princes":{cap:48000, aff:.88, virages:1, toit:1, eclairage:3, kop:1, buvette:1, boutique:1, transport:1, forme:{rangs:[13,13,13,13], arrondi:12, etages:2, couv:.86, portiques:50, ...A3_BETON, coulPortique:"#cdd0cf"}},
+  "Vélodrome":{cap:42000, aff:.9, virages:1, toit:1, eclairage:2, kop:2, buvette:1, boutique:1, transport:1, forme:{rangs:[11,12,11,11], arrondi:12, piste:1, coulPiste:"#8f9296", toits:{N:"plat", S:"aucun", E:"aucun", O:"aucun"}, couv:.8, coulToit:"#d0d3d4", coulCharpente:"#9aa0a6", coulLisere:"#2c8fd6", coulMur:"#c9c6ba"}},
+  "Geoffroy-Guichard":{cap:36000, aff:.86, virages:0, toit:1, eclairage:2, kop:1, buvette:1, boutique:1, transport:1, forme:{rangs:[11,11,10,10], etages:{N:2, S:2, E:2, O:2}, toits:{N:"incline", S:"incline", E:"incline", O:"incline"}, couv:.7, kop:1, poutres:9, coulToit:"#c9d0cd", coulCharpente:"#1f7a3d", coulLisere:"#1f7a3d", coulMur:"#2c7d47", coulBalcon:"#e9ebe6"}},
+  "Félix-Bollaert":{cap:34000, aff:.9, virages:0, toit:1, eclairage:2, buvette:1, boutique:1, transport:1, forme:{rangs:[11,11,10,10], etages:{N:2, S:2, E:2, O:2}, couv:.78, poutres:12, coulToit:"#cfd2d2", coulCharpente:"#8a8f96", coulLisere:"#e8c21a", coulMur:"#9a3b33", coulBalcon:"#e8c21a"}},
+  "La Beaujoire":{cap:38000, aff:.85, virages:1, toit:1, eclairage:3, kop:1, buvette:1, boutique:1, transport:1, forme:{rangs:[15,15,8,8], arrondi:12, etages:{N:2, S:2, E:1, O:1, C:1}, couv:.8, coulToit:"#e4e6e4", coulCharpente:"#b8bcbc", coulLisere:"#f2f2ee", coulMur:"#c4c6c2", coulBalcon:"#eceee9"}},
+  "Gerland":{cap:35000, aff:.82, virages:1, toit:1, eclairage:2, kop:1, buvette:1, boutique:1, transport:1, forme:{rangs:[11,11,9,9], arrondi:11, toits:{N:"plat", S:"plat", E:"aucun", O:"aucun"}, couv:.8, arches:1, coulToit:"#d2d2cc", coulCharpente:"#a6a69c", coulLisere:"#c8231f", coulMur:"#cfc7b2", coulArche:"#d9d2bf"}},
+  "Louis-II":{cap:18000, aff:.6, virages:1, toit:1, eclairage:3, buvette:1, boutique:1, transport:1, forme:{rangs:[8,8,3,7], arrondi:14, piste:1, toits:{N:"plat", S:"plat", E:"aucun", O:"plat"}, couv:.9, arcades:"E", coulToit:"#c98a5a", coulCharpente:"#e6dcc6", coulLisere:"#e6dcc6", coulMur:"#e6dcc6", coulArche:"#eadfc8"}},
+  "Parc Lescure":{cap:31000, aff:.8, virages:1, toit:1, eclairage:2, buvette:1, boutique:1, transport:1, forme:{rangs:[9,9,9,9], arrondi:16, piste:1, coulPiste:"#a3a59f", couv:.95, coulToit:"#e9e4d6", coulCharpente:"#cfc8b6", coulLisere:"#f4f0e4", coulMur:"#efe9da"}},
+  "Saint-Symphorien":{cap:23000, aff:.82, virages:0, toit:1, eclairage:2, buvette:1, boutique:1, transport:1, forme:{rangs:[10,8,5,5], etages:{N:2, S:1, E:1, O:1}, toits:{N:"plat", S:"plat", E:"aucun", O:"aucun"}, couv:.82, riviere:"N", coulToit:"#c8cacb", coulCharpente:"#8e93a3", coulLisere:"#8a1c2b", coulMur:"#a9a493", coulBalcon:"#f4edd8"}},
+  "Old Trafford":{cap:44000, aff:.97, virages:1, toit:1, eclairage:3, kop:1, buvette:1, boutique:2, transport:1, forme:{rangs:[11,11,11,11], arrondi:5, couv:.85, poutres:11, coulToit:"#cfd3d6", coulCharpente:"#e9ebec", coulLisere:"#c8231f", coulMur:"#8f3a32"}},
+  "Anfield":{cap:41000, aff:.96, virages:0, toit:1, eclairage:2, kop:1, buvette:1, boutique:2, transport:1, forme:{rangs:[9,11,8,14], etages:{N:1, S:2, E:1, O:1}, couv:.85, kop:1, coulToit:"#c6cacd", coulCharpente:"#8a8f96", coulLisere:"#c8231f", coulMur:"#8f3a32", coulBalcon:"#f4f4f2"}},
+  "Highbury":{cap:38500, aff:.96, virages:0, toit:1, eclairage:3, buvette:1, boutique:2, transport:2, forme:{rangs:[10,10,7,8], etages:{N:2, S:2, E:1, O:1}, couv:.9, coulToit:"#d9d6cc", coulCharpente:"#f1ede2", coulLisere:"#c8231f", coulMur:"#f1ede2", coulBalcon:"#f1ede2"}},
+  "San Siro":{cap:80018, aff:.85, virages:1, toit:1, eclairage:3, kop:2, buvette:2, boutique:2, transport:2, forme:{rangs:[16,16,16,16], arrondi:4, etages:2, couv:.8, tours:{forme:"rond", coul:"#c9c6bc", cercle:"#9d9a90", poutre:"#b3261e"}, coulToit:"#d5d9dc", coulCharpente:"#b3261e", coulLisere:"#b3261e", coulMur:"#b9b6ac", coulBalcon:"#dcd9d0"}},
+  "Delle Alpi":{cap:69000, aff:.7, virages:1, toit:1, eclairage:3, kop:1, buvette:1, boutique:1, transport:1, forme:{rangs:[15,15,15,15], arrondi:22, piste:1, etages:2, couv:.6, poutres:14, coulToit:"#e6e8e8", coulCharpente:"#8a8f96", coulLisere:"#f4f4f2", coulMur:"#b9bbb8", coulBalcon:"#e2e4e2"}},
+  "Olimpico":{cap:70634, aff:.8, virages:1, toit:1, eclairage:3, kop:2, buvette:1, boutique:1, transport:1, forme:{rangs:[14,14,14,14], arrondi:23, piste:1, couv:1, coulToit:"#eceeed", coulCharpente:"#d9dcdb", coulLisere:"#f6f7f6", coulMur:"#d6d1c2"}},
+  "Luigi Ferraris":{cap:33205, aff:.85, virages:0, toit:1, eclairage:3, kop:1, buvette:1, boutique:1, transport:1, forme:{rangs:[11,11,11,11], etages:2, couv:.85, kop:1, tours:{forme:"carre", coul:"#a8402e", cercle:"#8a3226"}, coulToit:"#c9cccd", coulCharpente:"#8a8f96", coulLisere:"#a8402e", coulMur:"#a8402e", coulBalcon:"#e6e2d8"}},
+};
+/* LA RÈGLE (décision de l'auteur du 27/11/2026 : « le vrai stade est le point de départ, on le retrouve dès la première journée »).
+   AFFICHAGE SEUL : rien n'entre dans la sauvegarde, l'économie du stade ne bouge pas. R = l'état que le jeu montrait jusqu'ici
+   (etatStade3D chez soi, stadeAutre ailleurs), c = le club, s = l'état de MON stade (G.stade) ou null pour un autre club.
+   - Pour virages, toit, éclairage et kop, la fiche remplace ce que le jeu avait DÉDUIT de la capacité au départ (inferStade) ;
+     ce que le joueur a BÂTI depuis (un niveau au-dessus de ce départ déduit) reste.
+   - Les rangs partent de ceux de la fiche ; chaque tranche de 3 500 places gagnées depuis le départ (capBase) ajoute deux rangs
+     à la tribune la plus basse, ou un rang partout si le stade est fermé.
+   - Ailleurs que chez soi : la fiche telle quelle, sans ruban LED, écran géant ni loges (années 90). */
+function ficheStade(c){ const n=c && c.stade; return (n && Object.prototype.hasOwnProperty.call(STADES_VRAIS, n)) ? STADES_VRAIS[n] : null; }
+function vraiStade(R, c, s){
+  const Fi=ficheStade(c); if(!Fi || (R && R.legende)) return R;
+  const out=Object.assign({}, R), cles=["virages","toit","eclairage","kop"];
+  let plus=0;
+  if(s){ const d=inferStade({cap:s.capBase||c.cap});
+    for(const k of cles) out[k]=Math.max(Fi[k]|0, (s[k]|0)>(d[k]|0) ? (s[k]|0) : 0);
+    plus=Math.max(0, Math.round(((R.cap||c.cap||0)-(s.capBase||c.cap||0))/3500));
+  } else { for(const k of cles) out[k]=Fi[k]|0; out.led=0; out.ecran=0; out.loges=0; }
+  const rg=Fi.forme.rangs.slice();
+  for(let n=0;n<plus;n++){ if(out.virages){ for(let j=0;j<4;j++) rg[j]=Math.min(16, rg[j]+1); }
+    else { let i=0; for(let j=1;j<4;j++) if(rg[j]<rg[i]) i=j; rg[i]=Math.min(16, rg[i]+2); } }
+  out.rangs=rg; out.forme=Fi.forme;
+  return out;
+}
+/* l'affiche de l'accueil : sept de ces stades, chacun avec sa question */
 const ACCUEIL_STADES=[
-  {stade:"Parc des Princes", id:"PSG", maillot:"#1d2f6f", short:"#c8231f", q:"Et si <em>Weah</em> n'avait jamais quitté Paris ?",
-   fiche:{cap:48000, aff:.88, virages:1, toit:1, eclairage:3, kop:1, buvette:1, boutique:1, transport:1,
-     forme:Object.assign({rangs:[13,13,13,13], arrondi:12, etages:2, couv:.86, portiques:50, coulPortique:"#cdd0cf"}, A3_BETON)}},
-  {stade:"San Siro", id:"MIL", maillot:"#c8231f", short:"#1b1b1b", q:"Et si le <em>Scudetto</em> ne quittait plus Milan ?",
-   fiche:{cap:80018, aff:.85, virages:1, toit:1, eclairage:3, kop:2, buvette:2, boutique:2, transport:2,
-     forme:{rangs:[16,16,16,16], arrondi:4, etages:2, couv:.8, tours:{forme:"rond", coul:"#c9c6bc", cercle:"#9d9a90", poutre:"#b3261e"},
-       coulToit:"#d5d9dc", coulCharpente:"#b3261e", coulLisere:"#b3261e", coulMur:"#b9b6ac", coulBalcon:"#dcd9d0"}}},
-  {stade:"Stade Saint-Symphorien", id:"MET", maillot:"#8a1c2b", short:"#f4edd8", q:"Et si <em>Metz</em> était champion en 1998 ?",
-   fiche:{cap:23000, aff:.82, virages:0, toit:1, eclairage:2, buvette:1, boutique:1, transport:1,
-     forme:{rangs:[10,8,5,5], etages:{N:2, S:1, E:1, O:1}, toits:{N:"plat", S:"plat", E:"aucun", O:"aucun"}, couv:.82, riviere:"N",
-       coulToit:"#c8cacb", coulCharpente:"#8e93a3", coulLisere:"#8a1c2b", coulMur:"#a9a493", coulBalcon:"#f4edd8"}}},
-  {stade:"Old Trafford", id:"MUN", maillot:"#c8231f", short:"#f4f4f2", q:"Et si <em>Cantona</em> était resté à Leeds ?",
-   fiche:{cap:44000, aff:.97, virages:1, toit:1, eclairage:3, kop:1, buvette:1, boutique:2, transport:1,
-     forme:{rangs:[11,11,11,11], arrondi:5, couv:.85, poutres:11, coulToit:"#cfd3d6", coulCharpente:"#e9ebec", coulLisere:"#c8231f", coulMur:"#8f3a32"}}},
-  {stade:"Stade Geoffroy-Guichard", id:"STE", maillot:"#1f8a45", short:"#f4f4f0", q:"Et si les <em>Verts</em> ne descendaient pas en 1996 ?",
-   fiche:{cap:36000, aff:.86, virages:0, toit:1, eclairage:2, kop:1, buvette:1, boutique:1, transport:1,
-     forme:{rangs:[11,11,10,10], etages:{N:2, S:2, E:2, O:2}, toits:{N:"incline", S:"incline", E:"incline", O:"incline"}, couv:.7, kop:1, poutres:9,
-       coulToit:"#c9d0cd", coulCharpente:"#1f7a3d", coulLisere:"#1f7a3d", coulMur:"#2c7d47", coulBalcon:"#e9ebe6"}}},
-  {stade:"Anfield", id:"LIV", maillot:"#c8231f", short:"#c8231f", q:"Et si <em>Liverpool</em> n'attendait pas trente ans ?",
-   fiche:{cap:41000, aff:.96, virages:0, toit:1, eclairage:2, kop:1, buvette:1, boutique:2, transport:1,
-     forme:{rangs:[9,11,8,14], etages:{N:1, S:2, E:1, O:1}, couv:.85, kop:1,
-       coulToit:"#c6cacd", coulCharpente:"#8a8f96", coulLisere:"#c8231f", coulMur:"#8f3a32", coulBalcon:"#f4f4f2"}}},
-  {stade:"Stade Félix-Bollaert", id:"LEN", maillot:"#c8231f", short:"#e8c21a", q:"Et si <em>Lens</em> gardait son titre ?",
-   fiche:{cap:34000, aff:.9, virages:0, toit:1, eclairage:2, buvette:1, boutique:1, transport:1,
-     forme:{rangs:[11,11,10,10], etages:{N:2, S:2, E:2, O:2}, couv:.78, poutres:12,
-       coulToit:"#cfd2d2", coulCharpente:"#8a8f96", coulLisere:"#e8c21a", coulMur:"#9a3b33", coulBalcon:"#e8c21a"}}},
-];
+  {stade:"Parc des Princes", id:"PSG", maillot:"#1d2f6f", short:"#c8231f", q:"Et si <em>Weah</em> n'avait jamais quitté Paris ?"},
+  {stade:"San Siro", id:"MIL", maillot:"#c8231f", short:"#1b1b1b", q:"Et si le <em>Scudetto</em> ne quittait plus Milan ?"},
+  {stade:"Saint-Symphorien", id:"MET", maillot:"#8a1c2b", short:"#f4edd8", q:"Et si <em>Metz</em> était champion en 1998 ?"},
+  {stade:"Old Trafford", id:"MUN", maillot:"#c8231f", short:"#f4f4f2", q:"Et si <em>Cantona</em> était resté à Leeds ?"},
+  {stade:"Geoffroy-Guichard", id:"STE", maillot:"#1f8a45", short:"#f4f4f0", q:"Et si les <em>Verts</em> ne descendaient pas en 1996 ?"},
+  {stade:"Anfield", id:"LIV", maillot:"#c8231f", short:"#c8231f", q:"Et si <em>Liverpool</em> n'attendait pas trente ans ?"},
+  {stade:"Félix-Bollaert", id:"LEN", maillot:"#c8231f", short:"#e8c21a", q:"Et si <em>Lens</em> gardait son titre ?"},
+].map(S=>Object.assign(S, {fiche:STADES_VRAIS[S.stade]}));
 const A3_DUREE=9000;                       // un stade reste neuf secondes
 let A3=null;                               // la scène à l'écran : {sc, cv} ; A3_T : la minuterie du défilé
 let A3_T=0;
@@ -27010,9 +27038,9 @@ function stadeDeCarriere(p){
   let st=null, cap=c0.cap;
   try{ if(p.k){ const g=JSON.parse(lsLit(p.k)||"null"); if(g){ st=g.stade||null; const c=(g.clubs||[]).find(x=>x.id===g.monClub); if(c && c.cap>0) cap=c.cap; } } }catch(e){}
   const s=st||inferStade({cap});
-  return {cap, aff:.9, virages:s.virages|0, eclairage:s.eclairage||1, toit:s.toit|0, loges:s.loges|0, ecran:s.ecran|0, chauffante:s.chauffante|0, led:s.led|0,
+  return vraiStade({cap, aff:.9, virages:s.virages|0, eclairage:s.eclairage||1, toit:s.toit|0, loges:s.loges|0, ecran:s.ecran|0, chauffante:s.chauffante|0, led:s.led|0,
     boutique:s.boutique|0, buvette:s.buvette|0, restaurant:s.restaurant|0, musee:s.musee|0, hotel:s.hotel|0, transport:s.transport|0, kop:s.kop|0,
-    retract:s.retract|0, ferme:s.ferme|0, legende:s.legende|0, style:s.style||"lumiere", chantier:0, cible:null, rangs:rangsVitrine(cap, s.virages)};
+    retract:s.retract|0, ferme:s.ferme|0, legende:s.legende|0, style:s.style||"lumiere", chantier:0, cible:null, rangs:rangsVitrine(cap, s.virages)}, c0, st ? s : null);
 }
 function ecranRetour(){
   const app=document.getElementById("app"), parties=carrieresAffichees(), p=parties[0];
@@ -32510,7 +32538,7 @@ function stadeVitrine(){
   let R; try{ R=JSON.parse(px.dataset.r); }catch(e){ return; }
   const c=clubById(G.monClub); if(!c) return;
   const B=BLASONS[c.id]||{a:"#9aa3b2",b:"#3a4252"}, mo=vitrineMoment(R);
-  const etat=Object.assign({}, R, {cible:null, chantier:0, jour:0, rangs:rangsVitrine(R.cap, R.virages)});
+  const etat=vraiStade(Object.assign({}, R, {cible:null, chantier:0, jour:0, rangs:rangsVitrine(R.cap, R.virages)}), c, G.stade||stadeDefaut());   // le vrai stade du club, s'il a sa fiche (v3.37)
   const k=JSON.stringify(etat)+"|"+c.id+"|"+mo.heure+"|"+mo.meteo;
   if(SVIT && SVIT.k===k){ if(SVIT.cv) vitrinePose(boite, SVIT.cv); return; } // la même scène, recousue dans la nouvelle carte
   stadeVitrineFerme();
@@ -32664,6 +32692,11 @@ function fabriqueMatch3D(THREE, o){
      tours ({forme:'rond'|'carre', coul, cercle, poutre}), arches (une porte monumentale par côté), arcades ('E' ou 'O',
      une rangée d'arches derrière un but), et piste (la piste d'athlétisme : les tribunes reculent).
      SANS FICHE, RIEN NE CHANGE : chaque réglage retombe sur la valeur d'avant. */
+  /* LE DÉCOR (o.decor, facultatif ; prototype du 27/11/2026 d'après un reel de vib3coded que l'auteur a montré : « comment on
+     peut s'en inspirer ? »). Rien dans les joueurs, tout autour du terrain : pubs (une liste de textes pour des panneaux
+     publicitaires lisibles), treillis (des pylônes en charpente ajourée, comme dans les années 90), tunnel (un auvent entre
+     les deux abris, là où sortent les équipes), lumiere (le jour tombe pendant le match). Sans o.decor, rien ne change. */
+  const DEC = (o.decor && typeof o.decor==='object') ? o.decor : {};
   const F = (ST.forme && typeof ST.forme==='object') ? ST.forme : null;
   const coulF = (k, d) => (F && typeof F[k]==='string' && /^#[0-9a-f]{6}$/i.test(F[k])) ? hexInt(F[k]) : d;
   const rangsDits = Array.isArray(ST.rangs) && ST.rangs.length===4 ? ST.rangs : (F && Array.isArray(F.rangs) && F.rangs.length===4 ? F.rangs : null);
@@ -32738,10 +32771,34 @@ function fabriqueMatch3D(THREE, o){
       for(const sx of [-1,1]) box(.22, .05, Lg+2*e-6, ligne, sx*(L/2+e), .22, 0, scene, false); }
   }
   /* panneaux publicitaires, ou le ruban LED du club tout autour */
+  const BUT_L_PUB = 8;                                          // pas de panneau juste derrière la cage
   const matLed = new THREE.MeshLambertMaterial({color:hexInt(o.dom&&o.dom.maillot||'#c8312f')}); matLed.emissive.setHex(hexInt(o.dom&&o.dom.maillot||'#c8312f')).multiplyScalar(.55);
   if(ST.led){
     for(const z of [-1,1]) box(L+6, 1.2, .3, matLed, 0, .6, z*(Lg/2+5), scene, false);
     for(const x of [-1,1]) box(.3, 1.2, Lg+2, matLed, x*(L/2+5), .6, 0, scene, false);
+  } else if(Array.isArray(DEC.pubs) && DEC.pubs.length){
+    /* des panneaux avec du texte : le long de la tribune d'en face et derrière le but de gauche (les deux côtés que la
+       caméra voit de face) ; devant et à droite, on n'en voit que le dos, bas et sombre */
+    const teintes=[['#c8312f','#ffffff'],['#ffd24a','#1a1300'],['#1d2b5a','#ffffff'],['#f4edd8','#1d2b5a'],['#2f6b3a','#ffffff'],['#e07b2a','#1a1300'],['#ffffff','#c8312f'],['#111418','#ffd24a']];
+    const mats=[], panneaux=[];
+    const peint=()=>{ panneaux.forEach(pn=>{ const c=pn.c, x=c.getContext('2d'); x.fillStyle=pn.t[0]; x.fillRect(0,0,c.width,c.height);
+        x.fillStyle=pn.t[1]; x.textAlign='center'; x.textBaseline='middle'; let px=13; x.font='bold '+px+'px "Silkscreen", "Courier New", monospace';
+        while(px>6 && x.measureText(pn.txt).width>c.width-6){ px--; x.font='bold '+px+'px "Silkscreen", "Courier New", monospace'; }
+        x.fillText(pn.txt, c.width/2, c.height/2+1); pn.tex.needsUpdate=true; }); };
+    const panneau=(txt,i)=>{ const c=document.createElement('canvas'); c.width=80; c.height=18;
+      const tex=new THREE.CanvasTexture(c); tex.magFilter=tex.minFilter=THREE.NearestFilter; tex.generateMipmaps=false; tex.colorSpace=THREE.SRGBColorSpace;
+      panneaux.push({c, tex, txt:String(txt).toUpperCase().slice(0,22), t:teintes[i%teintes.length]});
+      const m=new THREE.MeshLambertMaterial({map:tex}); mats.push(m); return m; };
+    const dos=M(0x2a2d33), nN=10, lgN=(L-2)/nN, nO=6, lgO=(Lg-2)/nO;
+    for(let i=0;i<nN;i++){ const x=-L/2+1+lgN*(i+.5);
+      box(lgN-.5, 2.3, .4, dos, x, 1.15, -(Lg/2+5));
+      const f=new THREE.Mesh(new THREE.PlaneGeometry(lgN-.5,2.3), panneau(DEC.pubs[i%DEC.pubs.length], i)); f.position.set(x,1.15,-(Lg/2+5)+.22); scene.add(f); }
+    for(let i=0;i<nO;i++){ const z=-Lg/2+1+lgO*(i+.5); if(Math.abs(z)<BUT_L_PUB) continue;
+      box(.4, 2.3, lgO-.5, dos, -(L/2+5), 1.15, z);
+      const f=new THREE.Mesh(new THREE.PlaneGeometry(lgO-.5,2.3), panneau(DEC.pubs[(i+3)%DEC.pubs.length], i+4)); f.rotation.y=Math.PI/2; f.position.set(-(L/2+5)+.22,1.15,z); scene.add(f); }
+    for(let i=0;i<nN;i++) box(lgN-.5, 1.1, .3, dos, -L/2+1+lgN*(i+.5), .55, (Lg/2+5), scene, false);
+    for(let i=0;i<nO;i++){ const z=-Lg/2+1+lgO*(i+.5); if(Math.abs(z)<BUT_L_PUB) continue; box(.3, 1.1, lgO-.5, dos, (L/2+5), .55, z, scene, false); }
+    peint(); if(typeof document!=='undefined' && document.fonts && document.fonts.ready) document.fonts.ready.then(peint);
   } else {
     const pubs = [0xc8312f,0xffd24a,0x1d2b5a,0xf4edd8,0x2f6b3a,0xe07b2a];
     for(let i=0;i<12;i++) box(9, 1.6, .5, M(pubs[i%pubs.length]), -L/2+4.5+i*(L-9)/11, .8, -(Lg/2+5));
@@ -32852,7 +32909,7 @@ function fabriqueMatch3D(THREE, o){
 
   /* les loges : une rangée vitrée au milieu de la tribune du fond */
   const matVitre = new THREE.MeshLambertMaterial({color:0x22395a, emissive:0x000000}); matVitre.userData.glow=0x8a7a40;
-  if(ST.loges){ const r=Math.floor((RANGS?RANGS.N:nFond)*.55), h=MARCHE*(r+1); box(bol?2*RX-6:L, 1.6, .4, matVitre, 0, h+.5, -(RZ+r*PAS+.3)); }
+  if(ST.loges){ const r=Math.floor((RANGS?RANGS.N:nFond)*.55), h=F ? hRang('N', r, RANGS?RANGS.N:nFond) : MARCHE*(r+1); box(bol?2*RX-6:L, 1.6, .4, matVitre, 0, h+.5, -(RZ+r*PAS+.3)); }
 
   /* le toit : un anneau gris clair au-dessus des rangs du haut, seulement côté fond pour ne rien cacher */
   const matToit = M(coulF('coulToit', 0xc9cdd9)), matToitDessous = M(coulF('coulCharpente', 0x8e93a3)), matLisere = M(coulF('coulLisere', 0xc8312f));
@@ -33130,6 +33187,16 @@ function fabriqueMatch3D(THREE, o){
     const hP = niveauLum===2 ? 44 : 32, ecart = niveauLum===2 ? 1.25 : 1;
     for(const sx of [-1,1]) for(const sz of [-1,1]){
       const x = sx*(RX+prof(sz<0?nFond:nAvant)*.7+10)*ecart*.92, z = sz*(RZ+prof(sz<0?nFond:nAvant)*.6+9);
+      if(DEC.treillis){                                          // la tour en charpente : quatre montants qui se resserrent, des ceintures et des croisillons
+        const mt=M(0x55585c), tour=new THREE.Group(); tour.position.set(x,0,z); scene.add(tour);
+        const etages=niveauLum===2?9:7, hE=hP/etages, b0=niveauLum===2?3.4:2.6, b1=.9, larg=y=>b0+(b1-b0)*y/hP;
+        for(let e=0;e<etages;e++){ const y0=e*hE, w0=larg(y0), w1=larg(y0+hE), wm=(w0+w1)/2;
+          for(const a of [-1,1]) for(const b of [-1,1]){ const m=box(.34, hE+.1, .34, mt, a*wm/2, y0+hE/2, b*wm/2, tour); m.rotation.z=-a*(w0-w1)/2/hE; m.rotation.x=b*(w0-w1)/2/hE; }
+          for(const b of [-1,1]){ box(w1+.3, .22, .22, mt, 0, y0+hE, b*w1/2, tour, false); box(.22, .22, w1+.3, mt, b*w1/2, y0+hE, 0, tour, false);
+            const d=Math.hypot(wm,hE), ang=Math.atan2(hE,wm)*(e%2?1:-1);
+            const c1=box(d, .16, .16, mt, 0, y0+hE/2, b*wm/2, tour, false); c1.rotation.z=ang;
+            const c2=box(.16, .16, d, mt, b*wm/2, y0+hE/2, 0, tour, false); c2.rotation.x=-ang; } }
+      } else
       box(niveauLum===2?1.6:1.1, hP, niveauLum===2?1.6:1.1, M(0x4a4a46), x, hP/2, z);
       const tete = new THREE.Group(); tete.position.set(x,hP+.5,z); scene.add(tete);
       const lw = niveauLum===2 ? 8 : 5.5;
@@ -33395,6 +33462,14 @@ function fabriqueMatch3D(THREE, o){
   const remplacants = [], entraineurs = [];
   { const g0=graine;
     const zAbri = -(Lg/2+3.4), matToit = new THREE.MeshLambertMaterial({color:0x9fd2ee, transparent:true, opacity:.55}), matAbri=M(0x2d3138), matBanc=M(0x6b4a2e);
+    if(DEC.tunnel){                                              // l'auvent du tunnel, entre les deux abris, et la bouche sombre au pied de la tribune
+      const z0=-(Lg/2+1.2), z1=-(RZ+.6), lg=z0-z1, r=2.9, coul=hexInt(EQ.dom.maillot);
+      const voute=new THREE.Mesh(new THREE.CylinderGeometry(r, r, lg, 10, 1, true, -Math.PI/2, Math.PI), new THREE.MeshLambertMaterial({color:coul, side:THREE.DoubleSide, flatShading:true}));
+      voute.rotation.x=-Math.PI/2; voute.position.set(0, 1.6, (z0+z1)/2); voute.castShadow=true; scene.add(voute);
+      for(const sx of [-1,1]) box(.3, 1.6, lg, M(0xe9e6dc), sx*r, .8, (z0+z1)/2, scene, false);
+      for(let k=0;k<=3;k++){ const a=new THREE.Mesh(new THREE.TorusGeometry(r+.06, .16, 4, 10, Math.PI), M(0xf4f1e6)); a.position.set(0, 1.6, z0-k*lg/3); scene.add(a); }
+      box(2*r+1.2, 5, .5, M(0x15171b), 0, 2.5, z1-.1, scene, false);
+    }
     for(const camp of ['dom','ext']){
       const cx = camp==='dom' ? -13 : 13, T=EQ[camp];
       box(9.4, .14, 2.8, matToit, cx, 5.6, zAbri, scene, false);
@@ -34102,6 +34177,8 @@ function fabriqueMatch3D(THREE, o){
   }
   function ligne(l){
     if(!vivant || !l) return;
+    if(DEC.lumiere && typeof l.m==='number'){                    // le jour tombe : un match de fin d'après-midi finit sous les projecteurs
+      HEURE = HEURE0==='jour' ? (l.m>=70?'nuit' : l.m>=40?'soir' : 'jour') : HEURE0==='soir' ? (l.m>=45?'nuit':'soir') : HEURE0; }
     const x=l.x||'';
     if(ACT && ACT.info.ligne===l) ACT.recue=true;                              // le tir part
     else if(ATT && ATT.info.ligne===l){ const a=ATT; ATT=null; if(etat.phase==='replacement' || (etat.phase==='avant' && etat.envoiDemande)) forceEnvoi(); lanceAction(a.info, .6); if(ACT) ACT.recue=true; }
@@ -34125,7 +34202,8 @@ function fabriqueMatch3D(THREE, o){
     soir:{fond:0xe7b98d, soleil:[0xffa060,1.6], hemi:[0xffd2a8,0x3a3048,.9], spots:1.6, pos:[-120,40,40]},
     nuit:{fond:0x121a2a, soleil:[0x8aa0d0,.35], hemi:[0x3a4a70,0x101418,.35], spots:4.2, pos:[60,110,-60]}
   };
-  const HEURE = AMB[o.heure] ? o.heure : 'jour';
+  let HEURE = AMB[o.heure] ? o.heure : 'jour';
+  const HEURE0 = HEURE;                                         // l'heure du coup d'envoi (DEC.lumiere la fait avancer)
   const CIEL = o.meteo==='boue' ? 'pluie' : (o.meteo||'sec');
   { const neige = CIEL==='neige'?.5 : CIEL==='gel'?.22 : 0, boue = o.meteo==='boue'?.55 : CIEL==='pluie'?.18 : 0;
     if(neige||boue){ matPelouse.map.dispose(); matPelouse.map=texturePelouse(neige,boue); matPelouse.needsUpdate=true; }
@@ -34632,7 +34710,7 @@ function fabriqueMatch3D(THREE, o){
     lanceAttente();
     poserJoueurs(dJeu, now);
     { const dx=B.pos.x-ballon.position.x, dz=B.pos.z-ballon.position.z; ballon.position.copy(B.pos); ballon.position.y-=.62-R_BALLON; if(!fige){ ballon.rotation.x+=dz/R_BALLON; ballon.rotation.z-=dx/R_BALLON; } } }
-    const c=ambianceCible(), k=Math.min(1,dt*2);
+    const c=ambianceCible(), k=Math.min(1,dt*(DEC.lumiere && HEURE!==HEURE0 ? .12 : 2));   // la nuit tombe doucement
     ambC.fond.lerp(c.fond,k); ambC.sCol.lerp(c.sCol,k); ambC.sI+=(c.sI-ambC.sI)*k; ambC.hCiel.lerp(c.hCiel,k); ambC.hSol.lerp(c.hSol,k);
     ambC.hI+=(c.hI-ambC.hI)*k; ambC.spots+=(c.spots-ambC.spots)*k; ambC.pos.lerp(c.pos,k);
     scene.background=ambC.fond; if(scene.fog) scene.fog.color.copy(ambC.fond);
@@ -35266,6 +35344,35 @@ function motif3D(club, coul){ // le maillot porté dans la maquette 3D (v3.28) :
    taille à l'écran. Repli si un appareil peine : {pixels:1.5, lisse:3, etiquette:12} (« Lissé »), ou l'ancien {pixels:1.5, lisse:0,
    etiquette:12}. Le campus 3D (fabriqueCampus3D) n'a pas ce lissage : il garde ses pixels de 1,5. */
 const RENDU_3D={pixels:1, lisse:2, etiquette:18};
+/* LE DÉCOR DU MATCH (v3.37, choix de l'auteur du 30/11/2026 sur le prototype docs/prototype-match-rendu.html, inspiré d'un reel de
+   vib3coded : nom du stade, pylônes, tunnel et lumière « ok », et pour les panneaux : « utiliser les vrais sponsors du jeu, en
+   particulier celui choisi par le joueur dans sa partie »).
+   - LES PANNEAUX : les sponsors du jeu, du pays et de l'époque (les « propres » et ceux du terroir qui ont bonne image). Chez
+     vous, votre sponsor maillot occupe un panneau sur deux, et votre équipementier a le sien. Le tirage est le même toute la
+     saison dans un même stade. Le ruban LED des grands stades garde la priorité (c'est le moteur qui tranche).
+   - LES PYLÔNES en treillis, LE TUNNEL entre les deux abris, LA LUMIÈRE qui tombe (jour, puis soir à la 40e, nuit à la 70e).
+   - LE NOM DU STADE s'affiche au coup d'envoi dans un coin de l'image (stadeNomAnnonce), sauf sur terrain neutre. */
+function pubsDuMatch(H){
+  let noms=[];
+  try{ const bons=l=>datedDispo(l).filter(x=>x.rep==null || x.rep>0).map(x=>x.nom);
+    noms=bons(sponsorsDe(SPONSORS_PROPRES, SPONSORS_PROPRES_ANG, SPONSORS_PROPRES_ITA)).concat(bons(sponsorsDe(SPONSORS_RINGARDS, SPONSORS_RINGARDS_ANG, SPONSORS_RINGARDS_ITA))); }catch(e){}
+  let g=0; for(const ch of String((H&&H.id)||"")+"|"+((G&&G.saison)||"")) g=(g*31+ch.charCodeAt(0))>>>0;   // une graine par stade et par saison
+  const alea=()=>{ g=(Math.imul(g,1664525)+1013904223)>>>0; return g/4294967296; };
+  noms=noms.map(n=>[alea(),n]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  const chezMoi=!!(H && G && H.id===G.monClub), mien=chezMoi && G.sponsor && G.sponsor.nom, equip=chezMoi && G.equip && G.equip.nom;
+  noms=noms.filter(n=>n!==mien && n!==equip);
+  if(equip) noms.splice(1, 0, equip);
+  const out=[]; for(let i=0, k=0; i<10; i++){ if(mien && i%2===0) out.push(mien); else if(noms.length) out.push(noms[k++%noms.length]); }
+  return out.length ? out : null;
+}
+function decorDuMatch(H, o){ const pubs=pubsDuMatch(H); return {pubs:pubs||undefined, treillis:1, tunnel:1, lumiere:1}; }
+function stadeNomAnnonce(H, o){
+  try{ const b=document.getElementById("stDirect"); if(!b || (o && o.neutre) || !H || !H.stade) return;
+    const vieux=b.querySelector(".stNom"); if(vieux) vieux.remove();
+    const el=document.createElement("div"); el.className="stNom"; el.textContent=H.stade; b.appendChild(el);
+    requestAnimationFrame(()=>el.classList.add("on")); setTimeout(()=>{ el.classList.remove("on"); setTimeout(()=>el.remove(), 900); }, 8000);
+  }catch(e){}
+}
 function match3dOuvre(H, A, o, dom, ext, R){
   match3dFerme(); stadeVitrineFerme(); campusVitrineFerme(); // une seule scène 3D à la fois : la vitrine se refera au retour sur l'écran Club
   if(!match3dPossible()) return;
@@ -35275,6 +35382,7 @@ function match3dOuvre(H, A, o, dom, ext, R){
     stade:Object.assign({}, R||{}, {cap}), // tout l'état du stade, comme la maquette de l'écran Club : chez vous le vôtre, ailleurs celui du club qui reçoit
     dom:{id:H.id, maillot:dom[0], short:dom[1], motif:motif3D(H, dom), xi:xiDuMatch(H, o && o.onzeFn)},
     ext:{id:A.id, maillot:ext[0], short:ext[1], motif:motif3D(A, ext), xi:xiDuMatch(A, o && o.onzeFn)},
+    decor:decorDuMatch(H, o),
     enPause:()=>PAUSE_DIRECT };
   match3dCharge().then(THREE=>{
     if(!M3D || M3D.jeton!==jeton) return;
@@ -35282,6 +35390,7 @@ function match3dOuvre(H, A, o, dom, ext, R){
     const cv=document.createElement("canvas"); cv.className="st3d"; cv.setAttribute("role","img"); cv.setAttribute("aria-label","Le match en maquette");
     bande.appendChild(cv);
     let sc=null; try{ sc=fabriqueMatch3D(THREE, Object.assign({canvas:cv}, reglages)); }catch(e){ cv.remove(); M3D=null; stadeDirect2D(); return; }
+    stadeNomAnnonce(H, o);
     M3D.sc=sc; M3D.cv=cv; bande.classList.add("en3d"); bande.classList.remove("attente3d"); if(STD){ STD.attente=false; if(STD.secours){ clearTimeout(STD.secours); STD.secours=null; } } stadeDirectBoutonPlein(bande);
     if(STD && STD.tic){ clearInterval(STD.tic); STD.tic=null; } // la bande 2D s'efface et ne se repeint plus
     for(const [f,a] of M3D.file){ try{ sc[f](...a); }catch(e){} }
@@ -35314,7 +35423,7 @@ function stadeDirectOuvre(H, A, o){
     const pT=document.getElementById("pTableau"); if(!pT || typeof pT.insertAdjacentHTML!=="function") return;
     const vieux=document.getElementById("stDirect"); if(vieux) vieux.remove();
     const moi=!o.neutre && H.id===G.monClub, c=moi?clubById(G.monClub):null;
-    const R=auFilDesMois(moi?etatStade3D(c, .85):stadeAutre(o.neutre?60000:H.cap));
+    const R=auFilDesMois(moi ? vraiStade(etatStade3D(c, .85), c, G.stade||stadeDefaut()) : o.neutre ? stadeAutre(60000) : vraiStade(stadeAutre(H.cap), H, null));   // chez vous le vôtre, ailleurs celui du club qui reçoit ; le vrai stade s'il a sa fiche (v3.37)
     const coul=x=>{ const B=BLASONS[x.amateur?x.court:x.id]||{a:"#9aa3b2",b:"#3a4252"}; return [B.a, B.b]; };
     let dom=coul(H), ext=coul(A);
     const proche=(u,v)=>{ const q=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)); const a=q(u), b=q(v); return Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2])<120; };
