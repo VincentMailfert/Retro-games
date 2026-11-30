@@ -73,6 +73,8 @@ if (mCle && (an + 1) % 100 !== +mCle[2]) err(`clé incohérente : ${cleDossier}`
 
 // ---------- plateau.json ----------
 const P = litJSON("plateau.json");
+// Relevé de secours sans Transfermarkt (décision de l'auteur du 30/11/2026, voir championnat/routine-consigne.md).
+const SECOURS = !!P && P.source_effectifs === "calcio-seriea.net";
 function verifieClassement(nom, rangs, taillesPermises) {
   if (!Array.isArray(rangs)) { err(`${nom} absent`); return; }
   const n = rangs.length;
@@ -124,7 +126,12 @@ if (P) {
   ecartes.forEach(e => { if (tete.includes(e.code)) err(`écarté ${e.code} alors qu'il finit dans les trois premiers de l'échelon du dessous`); });
   // Chaque club retenu doit avoir été relevé sous SON identifiant Transfermarkt.
   const tmClubs = P.tm_clubs || {};
-  tous.forEach(c => {
+  if (SECOURS) tous.forEach(c => {
+    // en secours, chaque club est relevé sous sa page calcio-seriea.net de la saison ; son identité reste prouvée
+    // plus bas par les hommes qu'il partage avec une saison voisine
+    if (!P.csn_clubs || P.csn_clubs[c] == null) err(`csn_clubs : numéro calcio-seriea.net du club ${c} manquant`);
+  });
+  else tous.forEach(c => {
     const attendu = TABLE_TM[c] && TABLE_TM[c].tm;
     if (tmClubs[c] == null) err(`tm_clubs : identifiant Transfermarkt du club ${c} manquant (attendu ${attendu})`);
     else if (+tmClubs[c] !== attendu) err(`tm_clubs : ${c} relevé sous l'identifiant ${tmClubs[c]}, or c'est ${attendu} (${TABLE_TM[c].nom_tm}) : mauvais club`);
@@ -166,9 +173,11 @@ if (J && P) {
         if (j.arrivee === 0) err(`${ou} : retenu alors qu'arrivé en cours de saison (arrivee 0)`);
         if (courts.has(j.court)) err(`${ou} : nom court en double dans le club`);
         courts.add(j.court);
-        if (j.tm != null) {
-          if (vusTM.has(j.tm)) err(`${ou} : identifiant TM ${j.tm} déjà retenu à ${vusTM.get(j.tm)} (dédoublonner au coup d'envoi)`);
-          vusTM.set(j.tm, code);
+        // relevé de secours (décision de l'auteur du 30/11/2026) : un homme sans tm est identifié par son numéro csn
+        const idj = j.tm != null ? j.tm : (SECOURS && j.csn != null ? "csn:" + j.csn : null);
+        if (idj != null) {
+          if (vusTM.has(idj)) err(`${ou} : identifiant ${idj} déjà retenu à ${vusTM.get(idj)} (dédoublonner au coup d'envoi)`);
+          vusTM.set(idj, code);
         } else if (!j.source) err(`${ou} : sans identifiant TM, la source doit être nommée`);
       }
       const mI = /^([A-ZÀ-Ý][a-zà-ÿ]*(?:-[A-ZÀ-Ý][a-zà-ÿ]*)?)\. /.exec(j.court || "");
@@ -199,8 +208,10 @@ if (J && P) {
   const avecMin = tousRetenus.filter(j => j.minutes > 0);
   const mult85 = avecMin.filter(j => j.minutes % 85 === 0).length;
   if (avecMin.length && mult85 / avecMin.length > 0.25) err(`${mult85}/${avecMin.length} minutes sont des multiples de 85 : minutes estimées, interdit (laisser null si inconnues)`);
-  const sansTM = tousRetenus.filter(j => j.tm == null).length;
-  if (sansTM > 40) err(`${sansTM} retenus sans identifiant Transfermarkt : la source principale a manqué, s'arrêter au lieu de tout prendre ailleurs`);
+  // Relevé de secours (décision de l'auteur du 30/11/2026, routine-consigne.md) : quand Transfermarkt est fermé,
+  // calcio-seriea.net devient la source de référence de la saison, et c'est son numéro de joueur qui compte.
+  const sansTM = tousRetenus.filter(j => j.tm == null && !(SECOURS && j.csn != null)).length;
+  if (sansTM > 40) err(`${sansTM} retenus sans identifiant ${SECOURS ? "(ni Transfermarkt ni calcio-seriea.net)" : "Transfermarkt"} : la source principale a manqué, s'arrêter au lieu de tout prendre ailleurs`);
   for (const div of ["d1", "d2"]) if (maigres[div] > 3) err(`${div} : ${maigres[div]} clubs à moins de dix joueurs documentés, la saison n'est pas mûre`);
   const nbRetenus = [...d1, ...d2].reduce((s, c) => s + ((J[c] || []).filter(j => j.retenu).length), 0);
   if (nbRetenus !== NB_RETENUS) err(`${nbRetenus} joueurs retenus au total, attendu ${NB_RETENUS}`);

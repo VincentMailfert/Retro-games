@@ -11,6 +11,14 @@ const SUF = yy(AN) + yy(AN + 1), CLE = `${PAYS}-${AN}-${yy(AN + 1)}`;
 const DU_PAYS = new RegExp("_" + PAYS + "\\d{4}$"); // STARS_ANG9495, STARS_D2_ITA9091…
 const P = JSON.parse(fs.readFileSync(`${R}/releves/${CLE}/plateau.json`, "utf8"));
 const J = JSON.parse(fs.readFileSync(`${R}/releves/${CLE}/joueurs.json`, "utf8"));
+// Relevé de secours sans Transfermarkt (décision de l'auteur du 30/11/2026, voir routine-consigne.md) : l'homme est
+// identifié par son numéro calcio-seriea.net (champ csn). On le range dans tm sous la forme « csn:<numéro> », pour que
+// les comparaisons d'identité ci-dessous ne prennent jamais deux hommes sans tm pour le même (null === null).
+for (const c in J) for (const j of J[c]) if (j.tm == null && j.csn != null) j.tm = "csn:" + j.csn;
+// Ordre au temps de jeu : les minutes quand la source les donne, sinon les matchs joués (la Serie B ancienne n'a pas
+// de minutes chez calcio-seriea.net ; on trie sur un chiffre documenté, jamais sur une estimation).
+const plusJoue = (a, b) => (a.minutes != null && b.minutes != null) ? b.minutes - a.minutes
+  : ((b.minutes ?? -1) - (a.minutes ?? -1)) || ((b.matchs ?? 0) - (a.matchs ?? 0));
 const AJUST_BRUT = JSON.parse(fs.readFileSync(path.join(__dirname, PAYS === "ANG" ? `ajust-${SUF}.json` : `ajust-${PAYS}-${SUF}.json`), "utf8"));
 const FORCER = AJUST_BRUT._forcer || []; const AJUST = Object.fromEntries(Object.entries(AJUST_BRUT).filter(([k]) => !k.startsWith("_")));
 const html = fs.readFileSync(`${R}/championnat/index.html`, "utf8");
@@ -135,7 +143,7 @@ for (const [div, codes, rangs] of [[1, P.d1, P.classementD1], [2, P.d2, P.classe
       .map(j => ({ j, s: plus.find(x => strip(x[0]).endsWith(strip(j.nom.split(" ").slice(-1)[0])) && Math.abs((x[2] - 1) - (AN - +j.naissance.slice(0, 4))) <= 1 && x[4] >= 84) })).filter(x => x.s).slice(0, 2);
     for (const { j, s } of candidats) {
       const cpt = k => retenus.filter(x => x.poste === k).length, MIN = { G: 2, D: 5, M: 5, A: 4 };
-      const sortant = retenus.filter(x => !x.force && x.poste !== "G" && cpt(x.poste) > MIN[x.poste]).sort((a, b) => a.minutes - b.minutes)[0];
+      const sortant = retenus.filter(x => !x.force && x.poste !== "G" && cpt(x.poste) > MIN[x.poste]).sort((a, b) => plusJoue(b, a))[0];
       if (!sortant) continue;
       retenus = retenus.filter(x => x !== sortant).concat([{ ...j, retenu: true, force: true }]);
       journal.forces.push(`${j.nom} (${c}, ${AN - +j.naissance.slice(0, 4)} ans, ${j.minutes} min ; ${s[0]} ${s[3]}/${s[4]} la saison suivante) à la place de ${sortant.nom} (${sortant.minutes} min)`);
@@ -144,12 +152,12 @@ for (const [div, codes, rangs] of [[1, P.d1, P.classementD1], [2, P.d2, P.classe
     for (const [fc, fn, raison] of FORCER.filter(x => x[0] === c)) {
       const j = J[c].find(x => x.nom === fn); if (!j || retenus.some(x => x.tm === j.tm)) continue;
       const cpt = k => retenus.filter(x => x.poste === k).length, MIN = { G: 2, D: 5, M: 5, A: 4 };
-      const sortant = retenus.filter(x => !x.force && x.poste !== "G" && cpt(x.poste) > MIN[x.poste]).sort((a, b) => a.minutes - b.minutes)[0];
+      const sortant = retenus.filter(x => !x.force && x.poste !== "G" && cpt(x.poste) > MIN[x.poste]).sort((a, b) => plusJoue(b, a))[0];
       if (!sortant) continue;
       retenus = retenus.filter(x => x !== sortant).concat([{ ...j, retenu: true, force: true }]);
       journal.forces.push(`${j.nom} (${c}, ${AN - +j.naissance.slice(0, 4)} ans, ${j.minutes} min) à la place de ${sortant.nom} (${sortant.minutes} min) : ${raison}`);
     }
-    retenus.sort((a, b) => b.minutes - a.minutes);
+    retenus.sort(plusJoue);
     const lignes = [];
     retenus.forEach((j, i) => {
       let nom = resoudre({ ...j, club: c });

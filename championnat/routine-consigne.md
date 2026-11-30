@@ -90,9 +90,55 @@ C'est la seule invention de données permise, et elle ne vaut que pour ce cas.
 d'historique de transferts (`ceapi` refusé). On ne les reprend pas maintenant. Le jour où l'historique répond pendant une nuit,
 signale-le au journal ; leur reprise sera une étape à part, décidée par l'auteur.
 
-**Sans accès au réseau, aucun relevé n'est possible.** Si Transfermarkt et Wikipédia sont injoignables
-(essaie `.com`, `.de`, `.co.uk`), ne relève rien, n'invente rien : pousse seulement une ligne de journal
-qui le dit, et la case reste vide.
+**Quand Transfermarkt est fermé : le relevé de secours italien (décision de l'auteur du 30/11/2026).**
+Après trois nuits bloquées par l'anti-robot de Transfermarkt sur ITA 2000-01, l'auteur a choisi de ne plus
+attendre. **On ne cherche jamais à passer l'anti-robot** (ni boucle de relances, ni proxy, ni faux
+navigateur, ni résolution de captcha) : un essai par domaine (`.com`, `.de`, `.co.uk`), et si les trois
+répondent la vérification humaine, la saison passe au relevé de secours ci-dessous, la même nuit. Pour
+l'Italie seulement (calcio-seriea.net ne couvre que la Serie A et la Serie B, de 1929 à 2017-18).
+
+1. **La source de référence devient calcio-seriea.net**, pour toute la saison. Deux pages par club, comme
+   chez Transfermarkt, avec l'année de début de saison dans l'adresse (`2000` pour 2000-01) :
+   - la **rosa** `http://calcio-seriea.net/rose/<AAAA>/<numéro du club>/` : nom (écrit « NOM Prénom »),
+     nationalité, **date de naissance complète**, lieu de naissance ;
+   - les **presenze** `http://calcio-seriea.net/presenze/<AAAA>/<numéro du club>/` : poste (`P` gardien,
+     `D`, `C` milieu, `A`), matchs joués, entrées en jeu, matchs passés sur le banc, buts.
+   Les numéros de club se lisent sur la rangée de blasons en tête de n'importe quelle page de la saison
+   (Serie A) et sur la page « Squadre » de la Serie B ; ils changent d'une saison à l'autre. La fiche d'un
+   joueur (`scheda_giocatore/<AAAA>/<numéro>/`) donne en plus son parcours saison par saison.
+2. **Les minutes de Serie A** viennent de FBref, en **une seule page** pour tout le championnat
+   (`https://fbref.com/en/comps/11/<AAAA>-<AAAA+1>/stats/<AAAA>-<AAAA+1>-Serie-A-Stats` : nom, poste, club,
+   année de naissance, matchs, minutes). FBref ne couvre pas la Serie B de ces années-là : en Serie B,
+   `minutes` vaut `null` et l'ordre se fait sur les **matchs joués** (`assemble.cjs` le sait). Ne jamais
+   estimer des minutes. On joint un homme de FBref à celui de calcio-seriea.net par le club, le patronyme
+   et l'année de naissance ; sans jointure sûre, ses minutes restent `null`.
+3. **Chaque homme garde le numéro calcio-seriea.net de sa fiche** dans un champ `csn`, avec `tm: null` et
+   `source: "calcio-seriea.net"`. Dans `plateau.json`, écris `"source_effectifs": "calcio-seriea.net"` et
+   `"csn_clubs"` (le numéro de chaque club retenu) ; `tm_clubs` n'est alors plus exigé. Le vérificateur et
+   l'assemblage savent lire ce mode depuis le 30/11/2026 (ce sont les seules modifications permises, déjà
+   faites et vérifiées neutres sur les relevés existants) : **tu n'as pas à les toucher.**
+4. **Le coup d'envoi.** Sans historique de transferts, un homme listé dans **deux clubs** la même saison a
+   changé de club en cours de route : il va au club du coup d'envoi si la rosa Wikipédia italienne
+   (notes `<ref>` et `{{efn}}`, déjà lues pour ITA 1999-00) ou sa fiche calcio-seriea.net le tranche,
+   sinon au club où il a le plus joué, avec `arrivee: 1` (règle « 2A » du 20/11/2026). Les autres prennent
+   `arrivee: 1` aussi, sauf preuve contraire. Écris au journal combien d'hommes sont à 1.
+5. **Les pièges connus de ce site** : les noms arrivent en capitales et dans l'ordre « NOM Prénom » (le nom
+   court se recompose à partir du prénom, et un surnom brésilien reste en mononyme : « ALDAIR Nascimento »
+   est « Aldair ») ; deux homonymes d'un même club portent un numéro de fiche différent, et c'est lui qui
+   tranche. L'appariement aux hommes déjà dans le jeu se fait comme d'habitude (nom, naissance à un an
+   près, poste compatible).
+6. **Rythme poli** : une requête toutes les deux secondes au moins chez calcio-seriea.net, une page en tout
+   chez FBref. Si `curl` ne passe pas depuis l'environnement de la tâche, passe par l'outil Firecrawl
+   (`firecrawl_scrape`). Si le site lui-même bloque ou ne répond pas, arrête-toi comme avant.
+7. **Au journal et dans la section de la saison de `CLAUDE.md`**, écris que la saison a été relevée sans
+   Transfermarkt, avec quelle source, et ce que ça change (Serie B ordonnée aux matchs, arrivées non
+   recoupées).
+
+Le reste de la méthode ne change pas : plateau sur Wikipédia, assemblage, harnais, livraison.
+
+**Sans accès au réseau, aucun relevé n'est possible.** Si Transfermarkt, calcio-seriea.net et Wikipédia sont
+injoignables, ne relève rien, n'invente rien : pousse seulement une ligne de journal qui le dit, et la case
+reste vide.
 
 ---
 

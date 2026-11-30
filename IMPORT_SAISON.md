@@ -243,6 +243,9 @@ Il n'y a **aucun harnais de jeu à lancer** pendant le relevé, puisque le jeu n
 effectif, une date de naissance ou un score.
 
 - Essaie d'abord les autres domaines (`.co.uk`, `.com`, `.de`) et les autres sources du tableau.
+- Pour l'Italie, si Transfermarkt répond par son anti-robot sur les trois domaines, passe au **relevé de
+  secours** sur calcio-seriea.net et FBref (décision de l'auteur du 30/11/2026, méthode dans
+  `championnat/routine-consigne.md`). On ne cherche jamais à passer un anti-robot.
 - Si ça ne suffit pas : écris dans `rapport.md` ce qui manque (quelle page, quelle erreur, quels clubs),
   committe et pousse **ce que tu as relevé de sûr**, et termine ton message par la mention
   **« RELEVÉ INCOMPLET »** et la liste de ce qui bloque.

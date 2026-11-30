@@ -7084,6 +7084,15 @@ contrôle-là** : sans lui, on recoupe deux sources sans savoir qu'on parle du m
 | **Soccerbase** (`team_id`, `season_id` ; 1993-94 = 123) | naissance, carrière **datée** club par club | aucune apparition avant 1996-97 |
 | `englishfootballleaguetables.co.uk` | les classements, troisième division comprise | pas d'effectifs |
 | 11v11, worldfootball | la bonne donnée, mais **défi Cloudflare** | — ne pas chercher à le contourner |
+| **calcio-seriea.net** (Italie, Serie A et B, 1929 à 2017-18) | par club et par saison : rosa avec **date de naissance complète** et nationalité, présences avec poste, entrées, banc ; fiche de joueur avec parcours saison par saison | aucune minute ; aucune date de transfert |
+| **FBref**, page « Player Stats » d'une saison de Serie A | tout le championnat en une page : poste, club, année de naissance, matchs, **minutes** | pas la Serie B de ces années-là |
+
+**Le relevé de secours italien (décision de l'auteur du 30/11/2026)** : quand Transfermarkt répond par son
+anti-robot sur les trois domaines, une saison italienne se relève sur calcio-seriea.net (source de référence
+de la saison) et FBref (minutes de Serie A), et non plus en attendant. La méthode est dans
+`routine-consigne.md` ; le vérificateur et `assemble.cjs` lisent ce mode (`source_effectifs`, champ `csn`),
+modification vérifiée neutre sur les relevés ITA 1997-98 à 1999-00 et ANG 2004-05. Le garde-fou ci-dessous
+tient toujours : on ne passe jamais un anti-robot, on change de source.
 
 **Deux pièges de source, vérifiés à leurs dépens.** (1) Sur Wikipedia, les noms de divisions changent en
 1992 : « First Division » devient le DEUXIÈME niveau et « Second Division » le troisième. Deux requêtes sur
