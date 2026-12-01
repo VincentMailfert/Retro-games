@@ -265,6 +265,19 @@ toujours « raconter quelque chose ».
   est appelée 0,8 s après le lancement. Lire les chiffres dans le tableau GoatCounter, ligne par ligne `parcours/…`.
   Gardé par **`harness-mesure.cjs`** (sections A à F) ; vérifié dans un vrai navigateur (Chromium, page servie en
   https://multiplex.club/ avec un faux compteur) : première visite, partie lancée, et rien de renvoyé au rechargement.
+- **LE MIROIR DANS LA BASE ET LA REVUE DU LUNDI (v3.41, 01/12/2026, plan tiré de l'article de Felix Rieseberg)** :
+  GoatCounter ne se lit qu'avec un mot de passe, donc Claude ne pouvait pas suivre le parcours seul. Chaque étape part
+  AUSSI dans la table Supabase **`parcours`** (`mesureNuage`) : numéro de navigateur tiré au hasard (`o.id`), étape,
+  date de première visite (`o.premier`, pour suivre chaque semaine d'arrivée), provenance (`mesureSource`, PUR :
+  utm_source, sinon le domaine d'où l'on vient, sinon « direct ») et version. **Insertion seule** avec la clé publique :
+  le jeu ne peut rien relire (pas de droit SELECT ; donc PAS de `on_conflict`, qui l'exigerait : un doublon revient en
+  409 et compte comme déjà fait). Registre à part `o.nv` : un échec réseau ne bloque pas GoatCounter, et au démarrage
+  les étapes déjà dans `o.vus` sont rattrapées (les joueurs d'avant la v3.41 arrivent avec leur vraie date).
+  Deux étapes neuves : **`cinq-matchs`** (`mesureMatch`, appelée par `finirJournee` : le carnet compte `o.matchs`) et
+  **`invitation-partagee`** (bouton « Partager mon lien » de `cableParrainage`). Côté serveur : la vue
+  `parcours_semaines` (réservée au serveur) résume chaque semaine d'arrivée ; la tâche planifiée « Revue du lundi
+  Multiplex » la lit avec les comptes, les parrainages et les carrières. Page de confidentialité mise à jour.
+  Gardé par **`harness-mesure.cjs`** section G.
 
 ## Conventions de code
 - **Éditions chirurgicales** : modifier le strict nécessaire, préserver l'art ASCII, les blasons SVG,

@@ -901,7 +901,7 @@ body.mode-direct.direct-fini .stDirect:not(.plein){width:min(100%, 64vh);margin:
    ~97% de vrais noms ; complétés à la marge par génération procédurale).
    ===================================================================== */
 
-const VERSION = "3.40"; // numéro de version — affiché en pied de page (accueil ET jeu)
+const VERSION = "3.41"; // numéro de version — affiché en pied de page (accueil ET jeu)
 const FMT = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");
 const MF  = n => Number.isFinite(n) ? (Math.round(n/1e5)/10).toLocaleString("fr-FR")+" M" : "-"; // repli : un montant absent s'écrit —, jamais « NaN M »
 /* ---------- LES PAYS (ANG-A, v1.80) ----------
@@ -14096,9 +14096,16 @@ function construitDivision(listeClubs, starsMap){
    Mêmes garde-fous que le compteur : rien en local (file://, localhost), rien au harnais (EN_TEST), et si
    GoatCounter n'est pas encore chargé, l'événement attend (dix secondes au plus) puis repart à la
    prochaine occasion, puisqu'il n'est noté qu'une fois envoyé. Lu dans GoatCounter sous les chemins
-   « parcours/… ». Gardé par harness-mesure.cjs. */
+   « parcours/… ». Gardé par harness-mesure.cjs.
+   LE MIROIR DANS LA BASE (v3.41, revue du lundi) : GoatCounter ne se lit qu'avec un mot de passe. Chaque étape
+   part donc AUSSI dans la table Supabase `parcours` (insertion seule avec la clé publique, personne ne peut la
+   relire depuis le jeu), sous un numéro de navigateur tiré au hasard (`o.id`), avec la date de première visite
+   (pour suivre chaque semaine d'arrivée) et la provenance (utm_source, sinon le site d'où l'on vient, sinon
+   « direct »). Le miroir a son propre registre (`o.nv`) : un échec réseau ne bloque pas GoatCounter, et les
+   étapes déjà comptées chez GoatCounter avant la v3.41 sont rattrapées au démarrage suivant. Deux étapes
+   nouvelles : `cinq-matchs` (le carnet compte les matchs joués, `o.matchs`) et `invitation-partagee`. */
 const MESURE_KEY="d1manager_mesure_v1";
-const MESURE_EVTS=["premiere-visite","partie-lancee","premier-match","saison-finie","compte-cree","retour-j1","retour-j7","retour-j30"];
+const MESURE_EVTS=["premiere-visite","partie-lancee","premier-match","cinq-matchs","saison-finie","compte-cree","retour-j1","retour-j7","retour-j30","invitation-partagee"];
 function mesurePublic(){ return typeof location!=="undefined" && location.protocol==="https:" &&
   !/^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/.test(location.hostname||""); }
 function mesureLit(){ try{ const o=JSON.parse(localStorage.getItem(MESURE_KEY)||"{}"); return (o&&typeof o==="object")?o:{}; }catch(e){ return {}; } }
@@ -14112,8 +14119,41 @@ function mesureRetoursDus(o, aujourdhui){
   for(const [n,e] of [[1,"retour-j1"],[7,"retour-j7"],[30,"retour-j30"]]) if(j>=n && !(o.vus&&o.vus[e])) dus.push(e);
   return dus;
 }
+/* La provenance d'un nouveau venu : PUR (testable au harnais). */
+function mesureSource(recherche, referent){
+  try{ const u=new URLSearchParams(recherche||"").get("utm_source"); if(u) return String(u).toLowerCase().replace(/[^a-z0-9._-]/g,"").slice(0,60)||"direct"; }catch(e){}
+  try{ const h=new URL(referent).hostname.replace(/^(www|m|l|lm)\./,""); if(h && !/(^|\.)multiplex\.club$/.test(h)) return h.slice(0,60); }catch(e){}
+  return "direct";
+}
+function mesureId(){
+  try{ if(typeof crypto!=="undefined" && crypto.randomUUID) return crypto.randomUUID(); }catch(e){}
+  const h=()=>Math.floor(Math.random()*65536).toString(16).padStart(4,"0");
+  return h()+h()+"-"+h()+"-4"+h().slice(1)+"-"+(8+Math.floor(Math.random()*4)).toString(16)+h().slice(1)+"-"+h()+h()+h();
+}
+let MESURE_NUAGE_EN_COURS={};
+function mesureNuage(evt){ // le miroir dans la base : une fois par étape, retenté au prochain passage s'il échoue
+  if(!MESURE_EVTS.includes(evt) || EN_TEST() || !mesurePublic() || !NUAGE.url || typeof fetch!=="function") return false;
+  const o=mesureLit(); if((o.nv && o.nv[evt]) || MESURE_NUAGE_EN_COURS[evt]) return false;
+  if(!o.premier) o.premier=mesureJour();
+  if(!o.id){ o.id=mesureId(); }
+  mesureEcrit(o); MESURE_NUAGE_EN_COURS[evt]=1;
+  const corps={visiteur:o.id, evt, premier:o.premier, source:o.source||"direct", version:String(VERSION).slice(0,20)};
+  fetch(NUAGE.url+"/rest/v1/parcours", {method:"POST", keepalive:true, // un doublon revient en 409 : déjà fait
+    headers:{apikey:NUAGE.cle, "Content-Type":"application/json", Prefer:"return=minimal"},
+    body:JSON.stringify(corps)})
+    .then(r=>{ if(r.ok || r.status===409){ const p=mesureLit(); p.nv=p.nv||{}; p.nv[evt]=1; mesureEcrit(p); } })
+    .catch(()=>{}).finally(()=>{ delete MESURE_NUAGE_EN_COURS[evt]; });
+  return true;
+}
+function mesureMatch(){ // chaque match joué : le carnet compte, et la cinquième fois c'est une étape
+  if(EN_TEST() || !mesurePublic()) return;
+  const o=mesureLit(); o.matchs=(+o.matchs||0)+1; mesureEcrit(o);
+  mesure("premier-match");
+  if(o.matchs>=5) mesure("cinq-matchs");
+}
 function mesure(evt, essai){
   if(!MESURE_EVTS.includes(evt) || EN_TEST() || !mesurePublic()) return false;
+  if(!essai) mesureNuage(evt);
   const o=mesureLit(); if(o.vus && o.vus[evt]) return false;
   const gc=typeof window!=="undefined" && window.goatcounter;
   if(!gc || typeof gc.count!=="function"){ if((essai||0)<10) setTimeout(()=>mesure(evt,(essai||0)+1), 1000); return false; }
@@ -14123,9 +14163,10 @@ function mesure(evt, essai){
 function mesureDemarrage(){
   if(EN_TEST() || !mesurePublic()) return;
   const o=mesureLit();
-  if(!o.premier){ o.premier=mesureJour(); mesureEcrit(o); }
+  if(!o.premier){ o.premier=mesureJour(); o.source=mesureSource(location.search, typeof document!=="undefined"?document.referrer:""); mesureEcrit(o); }
   mesure("premiere-visite");
   for(const e of mesureRetoursDus(o, mesureJour())) mesure(e);
+  for(const e of Object.keys(o.vus||{})) if(MESURE_EVTS.includes(e)) mesureNuage(e); // le rattrapage des étapes d'avant la v3.41
 }
 
 function nouvellePartie(clubId, saisonKey, entr, suite){ // entr : l'offre signée d'une carrière d'entraîneur (sinon, le mode de toujours) ; suite : l'été d'une carrière d'entraîneur (cf. basculeSaison)
@@ -17074,7 +17115,7 @@ function autoMoment(mo){ // résolution sans intervention (tests, abandon de ban
 /* phase B : application du résultat de mon match et toute la vie du championnat */
 function finirJournee(delta){
   const P=G._pend; if(!P) return; G._pend=null;
-  mesure("premier-match");
+  mesureMatch(); // premier match, puis cinq matchs (cf. LA MESURE DU PARCOURS)
   CHANGEMENTS={}; // le coup de sifflet est acté : la coupe et l'Europe qui suivent composent avec onze(), comme avant
   const {res,pend}=P;
   if(pend){
@@ -25531,6 +25572,7 @@ function cableParrainage(redessine){
   const bp=$("bParrainPartage"), ch=$("parrainLien");
   if(bp && ch) bp.onclick=async()=>{
     const l=ch.value, t="Prends un club des années 90 et réécris l'histoire. Viens jouer à Multiplex avec moi, c'est gratuit :";
+    mesure("invitation-partagee");
     try{ if(navigator.share) return await navigator.share({text:t, url:l}); }catch(e){ if(e && e.name==="AbortError") return; }
     try{ await navigator.clipboard.writeText(l); bp.textContent="Lien copié ✓"; }
     catch(e){ if(ch.select) ch.select(); }
