@@ -278,6 +278,32 @@ toujours « raconter quelque chose ».
   `parcours_semaines` (réservée au serveur) résume chaque semaine d'arrivée ; la tâche planifiée « Revue du lundi
   Multiplex » la lit avec les comptes, les parrainages et les carrières. Page de confidentialité mise à jour.
   Gardé par **`harness-mesure.cjs`** section G.
+- **LE JOUEUR FANTÔME (01/12/2026, deuxième chantier du plan tiré de l'article de Felix Rieseberg)** : deux outils
+  d'atelier (hors du site : `*.cjs` et `*.py` sont exclus de la publication) qui jouent à la place d'un humain, la nuit.
+  (1) **`fantome.cjs`** (Node, sans navigateur, le décor des harnais) : tire au hasard une saison parmi TOUTES celles de
+  `SAISONS` (ouvertes ou non), un club, un mode (classique ou carrière d'entraîneur, `offresDebut` puis `preparerEte`/
+  `basculeSaison` l'été), et enchaîne plusieurs saisons en joueur pressé (offres acceptées ou refusées au hasard,
+  sponsor, écrans ouverts au hasard). Il signale plantages, chiffres qui ne sont plus des nombres, effectif sous onze ou
+  joueur dans deux clubs, saison qui ne finit pas ou clubs à nombre de matchs inégal, moyenne de buts hors de [1,6 ; 3,6],
+  écran qui plante ou qui affiche « undefined », « NaN » ou « [object Object] », sauvegarde qui ne se relit pas à
+  l'identique. Tout part d'une **graine** (`Math.random` remplacé, une graine par carrière) : chaque anomalie donne sa
+  commande pour la rejouer. `--toutes` fait une carrière par saison. Ordre de grandeur : **une saison complète en 0,3 s**,
+  120 carrières de cinq saisons en 3 min 30. Premier passage (01/12/2026, graines 20261201, 777 et 4242) : **1 113 saisons,
+  417 000 matchs, aucune anomalie du jeu**. Deux fausses alertes corrigées dans le fantôme lui-même, et elles sont
+  instructives : un entraîneur RENVOYÉ en cours de saison (J34) n'a évidemment pas joué ses 38 matchs ; et le décor doit
+  rendre un élément, pas `null`, quand le jeu cherche le bouton qu'il vient d'écrire (`ouvreDebrief` n'a pas de garde
+  `EN_TEST`, ce qui est juste : il ne tourne jamais au harnais d'habitude).
+  (2) **`fantome-navigateur.py`** (Playwright, Chromium, téléphone 390 px, page ouverte depuis le disque, aucune requête
+  extérieure ; three.js servi depuis `/tmp/fonts`) : un INCONNU découvre le jeu. Deux profils, le pressé (« Laisser la
+  magie opérer ») et le passionné (« Choisir mon club », un pays et un club au hasard, il s'égare parfois dans un onglet).
+  Il clique ce qui saute aux yeux jusqu'à cinq matchs et note les erreurs de la page, les écrans où il reste coincé (rien
+  à cliquer huit secondes, ou le même geste six fois), les clics et secondes avant le premier coup d'envoi, les mots à
+  lire par écran, et le **nombre de fenêtres à fermer avant le cinquième match**. Environ quatre minutes et demie par
+  parcours (le direct en 3D sans carte graphique). Premier passage : premier match en **5 à 7 clics, 10 secondes**, cinq
+  matchs sans erreur, mais **une vingtaine de fenêtres à fermer en cinq matchs** (recrue du jour à signer et confirmer,
+  débrief, défi, incident, caisse…), soit quatre par match : signalé à l'auteur, rien changé (c'est un choix de design).
+  Les deux tournent chaque nuit dans la tâche planifiée « Multiplex : joueur fantôme de nuit », qui corrige ce qui est
+  sûr, rejoue pour vérifier, publie, et tient le journal `claude/fantome-de-nuit.md` du projet Claude Multiplex.
 
 ## Conventions de code
 - **Éditions chirurgicales** : modifier le strict nécessaire, préserver l'art ASCII, les blasons SVG,

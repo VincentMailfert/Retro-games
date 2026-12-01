@@ -30,7 +30,7 @@ jobs:
         run: |
           mkdir _site
           # Le jeu et ses images ; pas les outils d'atelier (harnais, notes, prototypes, audits, réglages).
-          rsync -a --exclude='.*' --exclude='*.cjs' --exclude='*.md' --exclude='*.json' \
+          rsync -a --exclude='.*' --exclude='*.cjs' --exclude='*.py' --exclude='*.md' --exclude='*.json' \
                 --exclude='audit/' --exclude='docs/' championnat/ _site/
           echo "multiplex.club" > _site/CNAME
           # L'ancienne adresse /championnat/ renvoie vers la racine (liens déjà partagés).
