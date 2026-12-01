@@ -7051,6 +7051,44 @@ la graine** (`Math.random` remplacé par un générateur à graine dans une copi
 identique au caractère près sur quatre graines, rouge comprise.
 Validation dédiée : **`harness-ita9900.cjs`**.
 
+### ITA 2000-01 — LA LOUVE DE BATISTUTA (v3.40)
+Onzième saison italienne, relevée et assemblée la même nuit par la tâche planifiée le 01/12/2026 (`secours/2026-12-01`), et **la première
+relevée sans Transfermarkt** : son anti-robot répondait 405 sur les trois domaines (un essai par domaine, comme le veut la consigne), et
+**FBref répondait par le sien** (Cloudflare, 403) à l'unique requête permise. Relevé de secours (décision de l'auteur du 30/11/2026) :
+**calcio-seriea.net** pour tout (rosa avec dates de naissance complètes, présences, postes) ; **aucune minute**, les effectifs
+s'ordonnent aux matchs joués, puis aux titularisations, puis aux feuilles de match sur le banc. La Serie A commence le **30 septembre 2000**
+(Jeux de Sydney), la Serie B le 3. La Roma de Capello, avec Batistuta arrivé de la Fiorentina, prend son troisième scudetto le 17 juin
+2001 (3-1 contre Parma), deux points devant la Juventus ; **Crespo meilleur buteur pour sa première saison à la Lazio (vingt-six buts,
+85/89)**, Shevchenko troisième du Ballon d'or 2000 (89), Nesta cinquième (83), Totti capitaine du titre (82/92), Chiesa (80), Toldo (79),
+Hübner (74), Roberto Sosa (74) ; en Serie B, **Caccia meilleur buteur (vingt-trois buts, 73)**, Grabbi (71), Flachi (70).
+Sièges = `SIEGES_ITA[2000]`.
+**Le plateau** : dix-huit plus vingt, aucun repêché ni écarté, aucune pénalité. Lecce sauvé à la classifica avulsa, Verona au barrage contre
+la Reggina. **La page anglaise de la Serie B donne à Piacenza 51 buts pour, 34 contre** : la division ne s'équilibre plus (940 pour, 945
+contre) ; la page italienne et le total de calcio-seriea.net donnent 48-26, retenu. Crotone, Siena et Cittadella, montés de C1, n'ont pas
+d'identifiant Transfermarkt (`releves/clubs-tm.json`) : le relevé de secours n'en a pas besoin (`csn_clubs`).
+**Notes** : 463 héritées de 1999-00 vieillies d'un an, 85 de plus loin, 1 du recruteur de l'été, 171 calculées ; élite 69.9 / 69, dessous
+66.1 / 66. Onze ajustements (`ajust-ITA-0001.json`).
+**Le coup d'envoi sans historique de transferts.** (1) Les **notes des rosas et les tableaux de calciomercato** des 38 pages Wikipédia
+italiennes de saison des clubs (« acquistato nella sessione invernale », « a ottobre », « a stagione in corso ») : arrivée tardive,
+`arrivee` 0 (Kaladze et Pablo García au Milan, Dalmat et Pacheco à l'Inter, Poborský et Castromán à la Lazio, Edmundo et Amauri à Napoli,
+Athirson à la Juventus ; au Torino, De Ascentis, Castellini, Venturin, Peralta). Une arrivée « en septembre » n'est tardive qu'en Serie B.
+Beaucoup de ces notes sont des appels `<ref name=A_inv />` dont le texte est posé ailleurs dans la page : **résoudre les noms de `ref`
+sur toute la page**, espaces de fin compris (`<ref name=A_inv />`). (2) **La fiche calcio-seriea.net** (`scheda_giocatore/2000/<n>/`) range
+les clubs d'une saison **dans l'ordre chronologique** (vérifié sur Pirlo, Lombardo, Ferrante, Sensini) : les 95 hommes listés dans deux
+clubs vont au premier, à `arrivee` 0 au second. **Exception, le mercato d'été fermait fin septembre** : un homme cédé « durante la
+sessione estiva » par un club de Serie B, qui avait donc joué en Serie B en septembre, était au club de Serie A au coup d'envoi du 30
+(Gillet à Bari, Baccin et Tedesco à Napoli, Tatti à Perugia) ; Gilardino va à Verona, son transfert étant annoncé par La Gazzetta dello
+Sport du 28 septembre (cité par la page Piacenza 2000-2001). Les 720 retenus sont à `arrivee` 1 (règle « 2A »).
+**Les pièges.** (1) **Emerson** (Roma) innommable (« Emerson » est à un autre homme du jeu) : retiré, Rinaldi ajouté. (2) **Pirlo forcé à
+l'Inter** (quatre matchs avant son prêt à Brescia en janvier). (3) **Le relevé de secours ne donne qu'un prénom** : Valtolina (« F. N. »)
+et Aurellio (« C. D. ») auraient pris un nom neuf ; `_graphie` leur rend leur nom de 1999-00, `controle-graphies.cjs` les a signalés.
+Gattuso par `_graphie` comme en 1999-00. (4) calcio-seriea.net écrit « NOM Prénom » en capitales : la graphie vient de la rosa Wikipédia
+italienne quand l'homme y figure (accents, mononymes : Cafu, Aldair, Adaílton), sinon elle se recompose ; « ZAGO Carlos » est Antônio
+Carlos Zago, le jeu le garde en « A. Zago ». (5) Mezzano (Chievo puis Reggina, deux notes contraires) et Matzuzzi ne sont retenus nulle
+part. (6) **`harness-formations.cjs` rougit au hasard** (Saint-Étienne et le 5-3-2 : trois fois sur dix sur la branche, deux sur dix sur
+`main`) : sortie identique au caractère près entre `main` et la branche sur sept graines fixées, rouge comprise.
+Validation dédiée : **`harness-ita0001.cjs`**.
+
 ### DIVERSIFIER LES SOURCES (consigne de l'auteur, 20/10/2026)
 
 **Transfermarkt reste la source de référence, mais elle n'est plus la seule, et une saison ne doit plus
