@@ -43,8 +43,9 @@
   club : passé en `A`, écrit dans sa remarque.
 - **Rosa Wikipédia** : 716 des 720 retenus y sont retrouvés ; les quatre autres y sont sous une autre graphie (Kaladze
   « Kakhaber », Shevchenko « Ševčenko », Jørgensen, Dunđerski).
-- **Non-régression** : la Roma et la Juventus 2000-01 du jeu reprises par le même appariement (graphie de la rosa Wikipédia,
-  mononymes brésiliens Cafu, Aldair, Emerson).
+- **Identité des clubs** : le vérificateur retrouve au moins trois hommes communs avec la saison 2000-01 du jeu pour les 34 clubs
+  qui en ont une ; aucun test de non-régression sur une saison déjà livrée n'a été refait (les pages 2000-01 n'ont pas été
+  relues cette nuit).
 
 ## Doutes
 
