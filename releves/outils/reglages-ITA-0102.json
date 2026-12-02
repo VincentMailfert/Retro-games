@@ -5,12 +5,21 @@
  "version_apres": "3.42",
  "nom": "Les larmes du 5 mai",
  "sous": "La Serie A commence le 26 août 2001. La Juventus rappelle Marcello Lippi, vend Zinédine Zidane au Real Madrid et achète Gianluigi Buffon, Lilian Thuram et Pavel Nedvěd. L'Inter d'Héctor Cúper mène presque toute la saison, et le Chievo, promu pour la première fois, partage la tête après deux journées. Le 5 mai 2002, dernier jour, l'Inter perd 4-2 contre la Lazio à l'Olimpico pendant que la Juventus gagne 2-0 à Udine : vingt-sixième scudetto, un point devant la Roma, deux devant l'Inter. David Trezeguet et Dario Hübner finissent meilleurs buteurs avec vingt-quatre buts. Le Chievo est cinquième et jouera la Coupe UEFA. Verona, Lecce, Fiorentina et Venezia descendent ; la Fiorentina, en faillite, repart en Serie C2. En Serie B, Como est champion, devant Modena, la Reggina et Empoli.",
- "euroC1": ["ROM", "JUV", "LAZ", "PAR"],
+ "euroC1": [
+  "ROM",
+  "JUV",
+  "LAZ",
+  "PAR"
+ ],
  "euroC2": [],
- "euroC3": ["FIO", "INT", "MIL"],
+ "euroC3": [
+  "FIO",
+  "INT",
+  "MIL"
+ ],
  "reel": {
   "d1": "JUV ROM INT MIL CHI LAZ BGN PRG ATA PAR TOR PIA BRS UDI HEL LEC FIO VEN",
   "d2": "COM MOD RGC EMP NAP BAI SAL ANC VIC PAL SAM SIE CAG GEN COS MES TER CIT PST CRO"
  },
- "entete": "ITA 2001-02 (v3.42) : « Les larmes du 5 mai ». La douzième saison italienne, assemblée par la tâche planifiée le 02/12/2026 à partir du relevé releves/ITA-2001-02, LE DEUXIÈME RELEVÉ DE SECOURS SANS TRANSFERMARKT (anti-robot sur .de et .co.uk, requête suivante sur .com refusée par l'environnement ; décision de l'auteur du 30/11/2026) : effectifs, naissances, postes et matchs joués de calcio-seriea.net, aucune minute (FBref fermé lui aussi), présence au coup d'envoi (26 août 2001 dans les deux divisions) tranchée par la fiche calcio-seriea.net des hommes listés dans plusieurs clubs et par les pages Wikipédia italiennes de saison des clubs ; Wikipédia anglaise et italienne pour les classements et les buteurs. La Serie A à dix-huit clubs, la Serie B à vingt : 360 + 360 vrais joueurs. 486 notes héritées de 2000-01 vieillies d'un an, 93 de plus loin, 1 du recruteur de l'été, 140 calculées, dix ajustées à la main (releves/outils/ajust-ITA-0102.json)."
+ "entete": "ITA 2001-02 (v3.42) : « Les larmes du 5 mai ». La douzième saison italienne, assemblée par la tâche planifiée le 02/12/2026 à partir du relevé releves/ITA-2001-02, LE DEUXIÈME RELEVÉ DE SECOURS SANS TRANSFERMARKT (anti-robot sur .de et .co.uk, requête suivante sur .com refusée par l'environnement ; décision de l'auteur du 30/11/2026) : effectifs, naissances, postes et matchs joués de calcio-seriea.net, aucune minute (FBref fermé lui aussi), présence au coup d'envoi (26 août 2001 dans les deux divisions) tranchée par la fiche calcio-seriea.net des hommes listés dans plusieurs clubs et par les pages Wikipédia italiennes de saison des clubs ; Wikipédia anglaise et italienne pour les classements et les buteurs. La Serie A à dix-huit clubs, la Serie B à vingt : 360 + 360 vrais joueurs. 486 notes héritées de 2000-01 vieillies d'un an, 93 de plus loin, 1 du recruteur de l'été, 140 calculées, onze ajustées à la main (releves/outils/ajust-ITA-0102.json)."
 }
