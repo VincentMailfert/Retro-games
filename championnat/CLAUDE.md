@@ -7128,6 +7128,47 @@ part. (6) **`harness-formations.cjs` rougit au hasard** (Saint-Étienne et le 5-
 `main`) : sortie identique au caractère près entre `main` et la branche sur sept graines fixées, rouge comprise.
 Validation dédiée : **`harness-ita0001.cjs`**.
 
+### ITA 2001-02 — LES LARMES DU 5 MAI (v3.42)
+Douzième saison italienne, relevée et assemblée la même nuit par la tâche planifiée le 02/12/2026 (`secours/2026-12-02`), et **la deuxième
+relevée sans Transfermarkt** : un essai par domaine à 01:02 UTC, 405 (vérification humaine) sur `.de` et `.co.uk` ; `.com` a répondu une
+fois, mais **l'environnement de la tâche a refusé la requête suivante** comme un contournement de l'anti-robot ; **FBref répondait 403**.
+Relevé de secours (décision de l'auteur du 30/11/2026) : **calcio-seriea.net** pour tout ; **aucune minute**, les effectifs s'ordonnent
+aux matchs joués, puis aux titularisations, puis au banc. Les deux divisions commencent le **26 août 2001** (un anticipo le samedi 25 en
+Serie A) ; le mercato d'été ferme le 31. La Juventus de Lippi, qui a vendu Zidane et acheté Buffon, Thuram et Nedvěd, prend son
+vingt-sixième scudetto le **5 mai 2002** à Udine pendant que l'Inter de Cúper, en tête presque toute la saison, perd 4-2 contre la Lazio :
+Roma deuxième à un point, Inter troisième. **Trezeguet (85/89) et Hübner (trente-quatre ans, 75) meilleurs buteurs avec vingt-quatre buts** ;
+Totti cinquième du Ballon d'or 2001 (84), Di Vaio (78), Maniero (72), Doni (73) ; en Serie B, **Luís Oliveira meilleur buteur (vingt-trois
+buts, 73)**, Vignaroli (70), Ghirardello (69), Di Natale (69/78). Le Chievo, promu pour la première fois, cinquième. Sièges = `SIEGES_ITA[2001]`.
+**Le plateau** : dix-huit plus vingt, aucun repêché ni écarté, aucune pénalité ; Brescia devant l'Udinese à la différence de buts
+particulière. La Fiorentina, dix-septième et en faillite, repart en C2 (la Ternana, reléguée, est repêchée à sa place : rien à faire dans
+une saison de départ). Como, Modena, Palermo et Messina, montés de C1, sont nouveaux au relevé.
+**Notes** : 486 héritées de 2000-01 vieillies d'un an, 93 de plus loin, 1 du recruteur de l'été, 140 calculées ; élite 69.8 / 69, dessous
+66.0 / 66. Onze ajustements (`ajust-ITA-0102.json`), dont **Jaap Stam** : arrivé de Manchester United, il n'avait aucune note italienne à
+hériter et tombait à 70 ; il reprend sa note anglaise de 2000-01 (85/87). **Le contrôle à faire à chaque saison** : chercher les retenus
+dont la note calculée est très en dessous de leur note dans les tables d'un autre pays la même année (seuls Stam et Dabo sont sortis, Dabo
+gardant sa lignée italienne).
+**Le coup d'envoi sans historique de transferts.** Même méthode qu'en 2000-01 : (1) les notes des rosas des 38 pages Wikipédia italiennes,
+`ref` nommées résolues sur toute la page ; **cette année les notes sont DANS le champ `nome=`** du modèle `Calciatore in rosa`, avant
+`|ruolo` : lire la ligne entière. Une note « acquistato nella sessione estiva, a stagione in corso » vaut arrivée tardive (le mercato
+fermait le 31 août, après le coup d'envoi) ; « acquistato nella sessione estiva » sans « in corso » non ; une note d'achat sans indication
+de date (« Acquisto rientrante nella cessione di Pelizzoli ») non plus. (2) Les notes du tableau de calciomercato d'été (Cufré, « acquistato
+a settembre 2001 ») ; **attention aux `ref` de source** dans ces tableaux (un article daté « settembre 2010 » sur Hübner n'est pas une
+arrivée). (3) La fiche calcio-seriea.net des **57 hommes listés dans plusieurs clubs** : le premier club de la ligne de saison est celui du
+coup d'envoi (Liverani à Perugia et non à la Lazio, Bazzani à Venezia, Adriano à l'Inter et non à la Fiorentina, Şükür à l'Inter et non à
+Parma, O'Neill à la Juventus, Pinga au Torino) ; une note `[1]` dans la ligne (Córdova) se lit à la main ; **quand la fiche et les rosas se
+contredisent, les rosas gagnent** (Sussi : fiche Brescia puis Genoa, rosas « ceduto a stagione in corso » au Genoa et « acquistato nel
+calciomercato autunnale » à Brescia). 137 lignes à `arrivee` 0 ; les 720 retenus à `arrivee` 1 (règle « 2A »).
+**Les pièges.** (1) **Emerson** (Roma) toujours innommable : retiré, **Siviglia** ajouté. (2) **Gattuso** par `_graphie` comme les deux saisons
+d'avant ; **Vidigal** (Napoli) aussi : `controle-graphies.cjs` a rapproché « J. Vidigal » du « J. L. Vidigal » de `STARS_EUROPE_C2`, même
+homme (José Luís, milieu né en 1973). (3) **La Genoa n'a que trois attaquants au coup d'envoi** (Mhadhebi et Mihalcea arrivés après) :
+**Laurent Sanda**, milieu chez calcio-seriea.net, est attaquant (`ruolo=A`) dans la rosa Wikipédia italienne du club, passé en `A`.
+(4) **Ahn Jung-hwan** s'écrit « Jung Hwan Ahn » dans le relevé, pour que l'assemblage retrouve « J. H. Ahn ». (5) Un nom de Wikipédia égal
+au nom en capitales de calcio-seriea.net est un nom d'usage (Rui Costa, Roque Júnior, José Mari, Sérgio Conceição) : il passe entier, et
+l'assemblage retrouve la graphie du jeu (« R. Júnior », « S. Conceição », « J. Moreno »). (6) **Ne jamais commiter `index.html` inséré sur la
+branche avant la dernière insertion** : `inserer.cjs` exige `index.html` à l'état de `main`, pas de la branche (`git checkout main --
+championnat/index.html`).
+Validation dédiée : **`harness-ita0102.cjs`**.
+
 ### DIVERSIFIER LES SOURCES (consigne de l'auteur, 20/10/2026)
 
 **Transfermarkt reste la source de référence, mais elle n'est plus la seule, et une saison ne doit plus
