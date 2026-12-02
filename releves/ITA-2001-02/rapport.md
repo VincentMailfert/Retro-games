@@ -35,7 +35,7 @@
   des 57 hommes listés dans plusieurs clubs**, qui range les clubs dans l'ordre chronologique : l'homme va au premier, à `arrivee` 0
   aux suivants (Liverani à Perugia et non à la Lazio, Bazzani à Venezia, Adriano à l'Inter et non à la Fiorentina, Şükür à l'Inter
   et non à Parma, O'Neill à la Juventus, Pinga au Torino). Une fiche a une note `[1]` dans la ligne de saison (Córdova, Perugia puis
-  Crotone), lue à la main. **136 lignes à `arrivee` 0**, dont Cufré (« acquistato a settembre ») à la Roma, Cauet au Torino,
+  Crotone), lue à la main. **137 lignes à `arrivee` 0**, dont Cufré (« acquistato a settembre », tableau de calciomercato) à la Roma, Cauet au Torino,
   Dainelli à Verona, Córdoba et O'Neill à Perugia, Montezine, Bonomi et Rastelli à Napoli, Margiotta à Vicenza, Kamara à Modena.
   **Les 720 retenus sont à `arrivee` 1** (règle « 2A ») : l'historique de transferts n'a pas pu être lu.
 - **Genoa** : trois attaquants seulement au coup d'envoi (Carparelli, Francioso, Bracaletti ; Mhadhebi et Mihalcea arrivés
