@@ -901,7 +901,7 @@ body.mode-direct.direct-fini .stDirect:not(.plein){width:min(100%, 64vh);margin:
    ~97% de vrais noms ; complétés à la marge par génération procédurale).
    ===================================================================== */
 
-const VERSION = "3.42"; // numéro de version — affiché en pied de page (accueil ET jeu)
+const VERSION = "3.43"; // numéro de version — affiché en pied de page (accueil ET jeu)
 const FMT = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");
 const MF  = n => Number.isFinite(n) ? (Math.round(n/1e5)/10).toLocaleString("fr-FR")+" M" : "-"; // repli : un montant absent s'écrit —, jamais « NaN M »
 /* ---------- LES PAYS (ANG-A, v1.80) ----------
@@ -14362,8 +14362,47 @@ function mesureDemarrage(){
   for(const e of Object.keys(o.vus||{})) if(MESURE_EVTS.includes(e)) mesureNuage(e); // le rattrapage des étapes d'avant la v3.41
 }
 
+/* ---------- L'ACCUEIL EN DOUCEUR (v3.43, choix de l'auteur du 02/12/2026) ----------
+   Le joueur fantôme a compté onze fenêtres (une vingtaine de clics) avant le cinquième match d'un nouveau venu :
+   chacune est bonne, c'est leur arrivée en même temps qui écrase. Pendant les ACCUEIL_J premières journées de la
+   PREMIÈRE carrière d'un navigateur, le débrief reste après chaque match et une seule nouveauté s'y ajoute par soir,
+   dans l'ordre d'ACCUEIL_SLOT : rien le premier soir, la vie du club (incident ou conférence de presse), le marché,
+   la caisse (ou le maillot nu), puis de nouveau la vie du club. Ce qui ne s'affiche pas n'arrive pas : un incident ou
+   une conférence ne sont pas tirés hors de leur soir, aucun arc ne s'arme ; le coup de tonnerre chez les autres reste
+   dans les dépêches ; un défi réussi devient une ligne du débrief ; la proposition de compte attend la sixième
+   journée, et la promo « tribunes scolaires » se tait (tarif normal). Les arrêts du coach pendant le direct ne
+   changent pas. Jamais au harnais (EN_TEST), jamais pour qui a déjà
+   une carrière, un compte, ou a déjà lancé une partie sur ce navigateur. Gardé par harness-accueil.cjs. */
+const ACCUEIL_J=5;
+const ACCUEIL_SLOT={1:null, 2:"club", 3:"marche", 4:"caisse", 5:"club"};
+function accueilPremiere(){ // appelée au tout début de nouvellePartie, avant que la mesure note la partie lancée
+  if(EN_TEST()) return false;
+  try{
+    if(typeof compteLit==="function" && compteLit()) return false;
+    if(partiesListe().length) return false;
+    const o=mesureLit(); if(o.vus && o.vus["partie-lancee"]) return false;
+  }catch(e){ return false; }
+  return true;
+}
+function enAccueil(){ return !!(G && G.accueil && (G.saisonIdx||1)===1 && (G.journee||0)>=1 && G.journee<=ACCUEIL_J); }
+function accueilSlot(){ return enAccueil() ? (ACCUEIL_SLOT[G.journee]||null) : "tout"; }
+function accueilFiltre(){ // juste avant la chaîne des fenêtres de la semaine : on éteint ce qui n'est pas la nouveauté du soir
+  if(!enAccueil()) return;
+  const s=accueilSlot();
+  G.tonnerre=null; // l'affaire a eu lieu, la dépêche la raconte : seule la fenêtre se tait
+  if(s!=="marche") G._marcheVu=G.journee;
+  if(s!=="caisse"){ G._maillotVu=G.journee; G._caisseVu=G.journee; }
+  else if(maillotASignaler()) G._caisseVu=G.journee; // une seule nouveauté : le maillot nu passe avant la caisse
+}
+function accueilDefisAuDebrief(){ // pendant l'accueil, un défi réussi est une ligne du débrief, pas une fenêtre
+  const ids=(G.defisNeufs||[]).filter(id=>DEFI_DE[id]); G.defisNeufs=[];
+  G.notifs=G.notifs||[];
+  G.notifs.unshift(...ids.map(id=>`🎯 Défi réussi : ${DEFI_DE[id].nom} · +${FMT(Math.round(DEFI_DE[id].pts*multParrain()))} pts`));
+}
+
 function nouvellePartie(clubId, saisonKey, entr, suite){ // entr : l'offre signée d'une carrière d'entraîneur (sinon, le mode de toujours) ; suite : l'été d'une carrière d'entraîneur (cf. basculeSaison)
   const S=SAISONS[saisonKey]||SAISONS[SAISON_DEFAUT]; // saison de départ choisie (vrais effectifs d'époque)
+  const accueil=!suite && accueilPremiere(); // cf. L'ACCUEIL EN DOUCEUR : à lire AVANT que la mesure note la partie
   if(!suite) mesure("partie-lancee"); // une fois par navigateur (cf. LA MESURE DU PARCOURS) ; l'été d'une carrière n'est pas un lancement
   voitPays(S.pays||"FR", S.an, true); // le pays de la carrière : libellés de divisions, coupe, monnaie d'affichage
   MERCF={posF:"*", txtF:"", ageF:99, favSeul:false, triCle:"note", triDir:-1, divF:"*", page:1, sel:null}; // filtres mercato à neuf
@@ -14413,6 +14452,7 @@ function nouvellePartie(clubId, saisonKey, entr, suite){ // entr : l'offre sign�
   // `construitDivision` de l'Europe, il ignorait les remplaçants générés des clubs européens, et l'on
   // voyait un joueur de village porter le nom d'un homme de la Juventus (attrapé par harness-coupes, section I).
   coupeInit();       // tirage de la Coupe de France de la saison, et des effectifs de village
+  if(accueil) G.accueil=true;
   if(suite) return;  // carrière d'entraîneur, été suivant : `basculeSaison` reprend la main (même carrière, pas d'écran)
   PARTIE=partieNeuve(); G.pid=PARTIE.id; // une carrière DE PLUS : celles déjà ouvertes sont conservées
   majTitre(); montre("calendrier");
@@ -17610,19 +17650,20 @@ function finirJournee(delta){
   clubById(G.monClub).joueurs.forEach(j=>{ delete j._reposIncident; });
   // l'historique récent expire au fil des journées (fraîcheur sur ~8 journées)
   G.incidentsRecents=(G.incidentsRecents||[]).filter(r=>G.journee-r.j<8);
-  if(!arcDu && G.journee<38 && Math.random()<0.34){
+  const clubCeSoir=!enAccueil() || accueilSlot()==="club"; // cf. L'ACCUEIL EN DOUCEUR
+  if(!arcDu && clubCeSoir && G.journee<38 && Math.random()<0.34){
     G.incident=tireIncident();
     if(G.incident) G.incidentsRecents.push({id:G.incident.inc.id, j:G.journee});
   }
   // conférence de presse interactive — seulement s'il y a un fait saillant, jamais le même week-end qu'un incident (pas de fatigue de modale)
   G.confPresse=null;
   G.confRecents=(G.confRecents||[]).filter(r=>G.journee-r.j<6);
-  if(!arcDu && G.journee<38 && !G.incident && Math.random()<0.5){
+  if(!arcDu && clubCeSoir && G.journee<38 && !G.incident && Math.random()<0.5){
     const cp=tireConfPresse();
     if(cp){ G.confPresse=cp; G.confRecents.push({id:cp.id, j:G.journee}); }
   }
   // pas de nouvel arc le même week-end qu'un incident/conf (une seule modale) ; armeArc gère test/unicité/fenêtre
-  if(!G.incident && !G.confPresse) armeArc();
+  if(!G.incident && !G.confPresse && !enAccueil()) armeArc();
   coupeTick(); // tour de Coupe de France en semaine, s'il est à l'heure
   euroTick();  // tour de Ligue des Champions en semaine, s'il est à l'heure
   if(G.journee>=38) finDeSaison();
@@ -25988,6 +26029,7 @@ function defisSoir(h, a, sh, sa, neutre){
    après un match (les défis de fin de saison) s'ouvre au retour au calendrier, avant le debrief. */
 function ouvreDefis(suite){
   suite=suite||(()=>{});
+  if(G && enAccueil()){ accueilDefisAuDebrief(); return suite(); } // cf. L'ACCUEIL EN DOUCEUR
   const ids=(G && G.defisNeufs||[]).filter(id=>DEFI_DE[id]); if(G) G.defisNeufs=[];
   if(!ids.length || EN_TEST()) return suite();
   const fiche=document.getElementById("fiche"); if(!fiche) return suite();
@@ -27821,6 +27863,7 @@ function propEcrit(o){ try{ localStorage.setItem(PROPKEY, JSON.stringify(o)); }c
 const propSaison=()=>(G&&G.pid||"")+"/"+(G&&G.saisonIdx||1); // la saison de CETTE carrière dont l'almanach est ouvert
 function propAMontrer(quand){
   const o=propLit(); if(!(NUAGE.url && !compteLit() && !o.non && G && (G.journee||0)>=1)) return false;
+  if(quand!=="saison" && enAccueil()) return false; // cf. L'ACCUEIL EN DOUCEUR : le compte attend la sixième journée
   if(quand==="saison") return (o.saisons||0)<3 || o.vueSaison===propSaison(); // déjà comptée : elle reste au redessin
   return (o.vues||0)<3;
 }
@@ -28084,7 +28127,7 @@ function ecranCalendrier(){
   // pour remplir les tribunes (ambiance + perf du 12e homme via la ferveur), au prix d'une recette bradée.
   const ouvrePromo=(suite)=>{
     suite=suite||(()=>{});
-    if(EN_TEST() || !dom || G.promoBillets || G._promoVue===G.journee){ return suite(); }
+    if(EN_TEST() || !dom || G.promoBillets || G._promoVue===G.journee || enAccueil()){ return suite(); } // l'accueil en douceur : le tarif normal, sans fenêtre
     const projAff=affluence(h,a,true), projFill=projAff/Math.max(1,h.cap);
     if(projFill>=0.60){ return suite(); }
     G._promoVue=G.journee;
@@ -28119,6 +28162,7 @@ function ecranCalendrier(){
   // à la place du match du samedi (panneauRdv), et la semaine passe d'abord — on compose son équipe de coupe en
   // sachant qui est blessé. Seule la promo billets attend : elle concerne le samedi, pas le mercredi.
   // Chaque étape se consume (G.incident, G.confPresse, G.notifs… remis à zéro) : revenir sur l'écran ne rejoue rien.
+  accueilFiltre(); // cf. L'ACCUEIL EN DOUCEUR : une seule nouveauté par soir pendant les premières journées
   const finChaine=()=>ouvreArc(()=>ouvreConf(()=>ouvreDefis(()=>ouvreDebrief(()=>ouvreTonnerre(()=>ouvreMarche(()=>ouvreMaillot(()=>ouvreCaisse(()=>ouvreInvitation(rdv?null:ouvrePromo)))))))));
   ouvreLivraison(()=>ouvreLivraisonCentre(()=>{
     if(G.incident){ ouvreEre(()=>ouvreIncident(finChaine)); }

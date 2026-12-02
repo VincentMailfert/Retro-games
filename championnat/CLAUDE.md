@@ -303,7 +303,25 @@ toujours « raconter quelque chose ».
   matchs sans erreur, mais **une vingtaine de fenêtres à fermer en cinq matchs** (recrue du jour à signer et confirmer,
   débrief, défi, incident, caisse…), soit quatre par match : signalé à l'auteur, rien changé (c'est un choix de design).
   Les deux tournent chaque nuit dans la tâche planifiée « Multiplex : joueur fantôme de nuit », qui corrige ce qui est
-  sûr, rejoue pour vérifier, publie, et tient le journal `claude/fantome-de-nuit.md` du projet Claude Multiplex.
+  sûr et le vérifie, mais **ne publie qu'après le « publie » de l'auteur** (choix du 01/12/2026 : elle pousse sur une
+  branche `fantome/AAAA-MM-JJ` et attend), et tient le journal `claude/fantome-de-nuit.md` du projet Claude Multiplex.
+  Précision sur le premier passage : une vingtaine de CLICS, mais **onze fenêtres** sur les quatre premières journées
+  (certaines en demandent deux : signer puis confirmer, choisir puis lire le résultat).
+- **L'ACCUEIL EN DOUCEUR (v3.43, choix de l'auteur du 02/12/2026, « A pour chaque » sur la page « Accueil en douceur »)** :
+  réponse aux onze fenêtres comptées par le fantôme. Pendant les **`ACCUEIL_J` = 5 premières journées de la PREMIÈRE
+  carrière d'un navigateur** (`G.accueil`, posé par `nouvellePartie` d'après `accueilPremiere()` : jamais au harnais,
+  jamais avec une carrière dans l'index, un compte connecté, ou `partie-lancee` déjà dans le carnet de la mesure ; lu
+  AVANT que `mesure("partie-lancee")` l'y écrive), le débrief reste après chaque match et **une seule nouveauté** s'y
+  ajoute par soir (`ACCUEIL_SLOT`) : rien le soir 1, la vie du club le 2, le marché le 3, la caisse (ou le maillot nu,
+  qui passe avant) le 4, la vie du club le 5. **Ce qui ne s'affiche pas n'arrive pas** : dans `finirJournee`, incident
+  et conférence ne sont tirés que les soirs « club » (`clubCeSoir`) et aucun arc ne s'arme (`armeArc`) ; `accueilFiltre()`,
+  appelé juste avant `finChaine`, éteint le coup de tonnerre (il reste dans les dépêches) et pose `_marcheVu`,
+  `_maillotVu`, `_caisseVu` hors de leur soir. Un défi réussi devient la première ligne du débrief
+  (`accueilDefisAuDebrief`, branché en tête d'`ouvreDefis`) ; la proposition de compte du débrief attend la sixième
+  journée (`propAMontrer`), et la promo « tribunes scolaires » se tait (`ouvrePromo`, tarif normal ; trouvée par le
+  fantôme au premier essai de l'accueil, elle n'était pas dans l'inventaire). Les arrêts du coach pendant le direct ne changent pas. À partir de la J6, et dès la
+  deuxième saison, tout est comme avant ; sans `G.accueil`, le tirage est rigoureusement le même qu'avant (section F).
+  Gardé par **`harness-accueil.cjs`** (sections A à F).
 
 ## Conventions de code
 - **Éditions chirurgicales** : modifier le strict nécessaire, préserver l'art ASCII, les blasons SVG,
