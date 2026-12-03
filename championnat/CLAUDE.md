@@ -7187,6 +7187,50 @@ branche avant la dernière insertion** : `inserer.cjs` exige `index.html` à l'�
 championnat/index.html`).
 Validation dédiée : **`harness-ita0102.cjs`**.
 
+### ITA 2002-03 — LE PENALTY DE SHEVCHENKO (v3.44)
+Treizième saison italienne, relevée et assemblée la même nuit par la tâche planifiée le 03/12/2026 (`secours/2026-12-03`), et **de nouveau
+relevée sur Transfermarkt** : à 01:03 UTC, un essai par domaine, `.com` et `.co.uk` répondent, `.de` 405. Passage poli (une requête toutes
+les huit secondes, **aucune relance**) sur `.com`, puis **un seul** passage sur `.co.uk` et **un seul** sur `.de` pour les pages refusées :
+**64 pages sur 76**. Les douze pages refusées partout sont comblées par **calcio-seriea.net** : naissances de Bari, Cosenza, Messina et
+Modena (page d'effectif refusée ; l'identifiant Transfermarkt vient alors de la page de temps de jeu), matchs joués d'Ancona, Cagliari,
+Catania, Hellas Verona, Piacenza, Ternana, Torino et Vicenza (page de temps de jeu refusée ; `minutes` à `null`, ordre aux matchs, comme
+la Serie B de 2000-01 et 2001-02). **`ceapi/transferHistory` répond 405, FBref 403.** Les deux divisions commencent le **14 septembre 2002**,
+deux semaines en retard (conflit des droits de télévision) ; le mercato d'été fermait le 31 août. La Juventus de Lippi garde son titre
+(72 points) devant l'Inter et le Milan ; le Milan bat la Juventus en finale de la Ligue des champions à Old Trafford, aux tirs au but
+(Shevchenko marque le dernier). **Vieri meilleur buteur (vingt-quatre buts, 87)**, Mutu (dix-huit, 78/84), Inzaghi (84), Adriano (vingt ans,
+78/90), Claudio López (77), Di Natale (73) ; **Nedvěd 86/88, Ballon d'or 2003 pour la saison du titre** ; en Serie B, **Protti meilleur
+buteur (vingt-trois buts à trente-cinq ans, 72)**, Fava (74), Chevantón (72/79). Sièges = `SIEGES_ITA[2002]`.
+**Le plateau** : dix-huit plus vingt, aucun repêché ni écarté, aucune pénalité. La Reggina devant l'Atalanta au barrage (0-0, 2-1) ; le
+« caso Catania » (Catania, Genoa et Salernitana repêchés, Serie B 2003-04 à vingt-quatre) et la faillite de Cosenza ne touchent pas une
+saison de départ. **Siena (1387), Livorno (1210) et Catania (1627)** ajoutés à `releves/clubs-tm.json`.
+**Notes** : 475 héritées de 2001-02 vieillies d'un an, 96 de plus loin, 2 du recruteur de l'été, 147 calculées ; élite 69.7 / 69, dessous
+66.1 / 67. Dix ajustements (`ajust-ITA-0203.json`).
+**Le coup d'envoi sans historique de transferts, mais avec « Joined ».** La colonne « Joined » de la page d'effectif est la **dernière**
+arrivée de l'homme au club : avant le coup d'envoi = au club (`arrivee` 2) ; pendant la saison = arrivé en cours de route (0), sauf montée
+de l'équipe de jeunes du même club (Rosina, « Parma Primavera ») ; postérieure à la saison ou vide = rien de prouvé : 2 si l'homme était au
+club dans le relevé 2001-02, sinon 1 (règle « 2A »). Pour les quatre clubs sans page d'effectif, les notes de leur rosa Wikipédia italienne
+(Godeas et von Schwedler à Bari, Vignaroli, Moretti et Marasco à Modena « acquistati durante la sessione invernale »). **Les 88 hommes
+listés dans deux clubs du plateau** vont au club qui n'a pas de date d'arrivée dans la saison ; à égalité, à la date d'arrivée la plus
+récente avant le coup d'envoi (Matuzalém à Brescia et non à Parma, Rastelli à la Reggina et non à Napoli) ; une cession d'hiver notée
+dans la rosa Wikipédia l'emporte (Taldo à Modena et non à Catania). « Not in squad during this season » écarte (Ventola, Serena) ; un
+homme absent de la page de temps de jeu servie de son club n'y était pas (Di Vaio et Matuzalém à Parma, Cafu au Milan). **652 retenus à 2,
+68 à 1**, 119 lignes à 0.
+**Les pièges.** (1) **Palermo et Venezia font rougir le vérificateur de relevé** (deux et un hommes en commun avec 2001-02) : c'est l'été où
+Zamparini, propriétaire de Venezia, rachète Palermo et y emmène Maniero, Marasco, Conteh, Napoli. Contrôle fait : identifiants pris sur la
+page de championnat Transfermarkt de la saison, et les 18 retenus de chacun tous dans la rosa calcio-seriea.net de leur club. **Un rouge
+du vérificateur sur l'identité d'un club se lève par une rosa d'une autre source, jamais en changeant de club.** (2) **Emerson** (Roma)
+toujours innommable : retiré, **Cufré** ajouté (le suivant au temps de jeu). (3) **Adriano** était innommable : « Adriano » est au
+défenseur de Monaco des saisons françaises, né la même année. Le jeu l'a pourtant déjà sous ce nom dans le recruteur de l'été 2002
+(« Adriano », A, vingt ans, Inter) : `_graphie` le lui rend. (4) **Oscar Brevi** (Como) prenait « O. Brevi » et une note calculée de 58 ;
+`controle-graphies.cjs` l'a rapproché du « O. A. Brevi » de 2001-02, même homme (né le 15 décembre 1967) : `_graphie`, il reprend 66/68.
+**Toujours lire `controle-graphies.cjs` avant d'écrire le harnais.** (5) **La page d'effectif de l'Inter est venue du domaine `.de`** :
+dates « jj.mm.aaaa » et postes en allemand (« Innenverteidiger », « Mittelstürmer », « Rechtsaußen ») ; le parseur doit lire les deux.
+(6) Parma et la Reggina n'avaient que trois attaquants : **Mutu** et **Rastelli**, ailiers chez Transfermarkt, `ruolo=A` dans la rosa
+Wikipédia italienne de leur club, passés en `A`. (7) 33 lignes sans date de naissance (zéro match, absentes de la rosa calcio-seriea.net)
+retirées du relevé ; Giovanni Lorusso (Hellas, « né en 1995 ») aussi. Bachini (Brescia), absent de la page d'effectif comme les saisons
+d'avant, reprend la naissance du relevé 2001-02.
+Validation dédiée : **`harness-ita0203.cjs`**.
+
 ### DIVERSIFIER LES SOURCES (consigne de l'auteur, 20/10/2026)
 
 **Transfermarkt reste la source de référence, mais elle n'est plus la seule, et une saison ne doit plus
