@@ -28,7 +28,7 @@
 - **Coup d'envoi** (Wikipédia italienne) : **le 14 septembre 2002 dans les deux divisions**, après deux semaines perdues au
   conflit des droits de télévision ; le mercato d'été fermait le 31 août.
 - **Pépites** : aucune forcée au relevé.
-- **Noms proposés** : « La finale d'Old Trafford », « Trois Italiennes en demie ».
+- **Noms proposés** : « Le penalty de Shevchenko » (le 28 mai 2003 à Old Trafford, il marque le dernier tir au but de la première finale de Ligue des champions entre deux clubs italiens), « La finale des Italiens ».
 
 ## Vérifié
 
