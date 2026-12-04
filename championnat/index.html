@@ -34846,9 +34846,11 @@ function fabriqueMatch3D(THREE, o){
       key(porteur,.12,clamp(ax0+5,-30,24),z0); pied(0,.22,porteur);
       vol(.22,.38,28,-side*9,.62,.6); key(M2,.38,28,-side*9);
       pied(.38,.5,M2); key(M2,.5,32,-side*7);
-      vol(.5,.66,40,az,.62,.6); key(A,.4,35,az+side*4); key(A,.66,40,az);
-      pied(.66,.8,A); key(A,.8,40.5,az*.7);               // v3.12 : au point de penalty, plus dans les six mètres
-      depart={ax:41.5,z:az*.7,y:.62};
+      vol(.5,.66,39,az,.62,.6); key(A,.4,33,az+side*4); key(A,.66,39,az);
+      /* chantier des buts (04/12/2026) : il arrive lancé sur la passe, pousse le ballon d'une touche et frappe dans la foulée (il restait un
+         demi-mètre balle au pied, presque à l'arrêt, avant de tirer : c'était le piétinement) */
+      pied(.66,.78,A); key(A,.78,42.5,az*.7);
+      depart={ax:43.5,z:az*.7,y:.62}; uTir=.78;
     }
 
     /* LA RÈGLE DU HORS-JEU : à chaque instant de l'action, la défense recule pour garder au moins un défenseur entre
@@ -34929,12 +34931,15 @@ function fabriqueMatch3D(THREE, o){
   function montrerNom(j, duree){ if(!j) return; if(!j.lab) j.lab=etiquette(String(j.nom).toUpperCase()); j.labT=duree; }
 
   /* l'action avance avec le temps, mais garde le tir en suspens tant que la ligne n'est pas tombée */
-  const SUSPENS=.94;
+  const SUSPENS=.94, T_ACTION=3.4, GRACE_TIR=.3;
   function avanceAction(dt){
     const a=ACT;
     /* v3.12 : un tir (uTir < 1) ne part plus en avance pour ramper jusqu'à 94 % de sa course en attendant la ligne : on
        arrive au pied du tireur pile quand elle tombe (hold), puis le ballon file en durTir secondes. */
     const tir = a.uTir<1 && a.durTir, hold = tir ? a.uTir : SUSPENS;
+    /* chantier des buts (04/12/2026) : arrivé au pied du tireur, on n'attend plus la ligne en piétinant : après GRACE_TIR secondes, la frappe part.
+       L'image ne guette plus le suspense du commentaire, c'est le texte qui la rattrape. */
+    if(!a.recue && tir && a.u>=hold-1e-6){ a.grace=(a.grace||0)+dt; if(a.grace>=GRACE_TIR) a.recue=true; }
     let vitesse;
     if(!a.recue) vitesse = tir ? hold/a.T : 1/a.T;
     else if(tir && a.u>=hold) vitesse = (1-hold)/a.durTir;
@@ -35007,7 +35012,8 @@ function fabriqueMatch3D(THREE, o){
     }
     if(g==='but'){ B.filet={s, t:0, a:B.pos.clone()}; debutFete(a.A); montrerNom(a.A, 4);
       if(a.scoreFilet){ etat.sc=a.scoreFilet; dessinerEcran(); }                       // v3.13 : le score change quand c'est au fond
-      banniere('BUT !', (info.ligne.g&&info.ligne.g.but)||(a.A&&a.A.nom)||'', 2600); return; }
+      if(a.texte) banniere('BUT !', (info.ligne.g&&info.ligne.g.but)||(a.A&&a.A.nom)||'', 2600);   // sinon, la ligne l'affichera en tombant
+      return; }
     if(g==='arret'){
       const x=info.ligne.x||'', force = typeof window!=='undefined' && window.__geste==='claquette';
       const claque = force || /claqu|détourn|repouss|bout des doigts|en corner|boxe|des poings|parade|horizontal/i.test(x) || (!/capt|bloqu|s'empare|cueill|gants|sûr|dans ses bras/i.test(x) && Math.random()<(a.loin?.65:.4));   // v3.12 : de loin, il repousse plus souvent
@@ -35038,6 +35044,10 @@ function fabriqueMatch3D(THREE, o){
       if(ATT.quand-horloge<3.2) forceEnvoi(); else return;
     }
     if(etat.phase!=='jeu') return;
+    /* chantier des buts, 04/12/2026 (retour de l'auteur : « le joueur est dans la surface et c'est comme s'il piétinait ») : une action
+       ne s'étire plus sur toute l'attente annoncée (jusqu'à six secondes en vitesse lente, joueurs au ralenti). Elle dure
+       au plus T_ACTION secondes, à vitesse de vrai football : en attendant, le jeu continue de tourner normalement. */
+    if(ATT.quand-horloge>T_ACTION) return;
     const reste=ATT.quand-horloge, info=ATT.info; ATT=null;
     lanceAction(info, Math.max(.6, reste));
   }
@@ -35046,8 +35056,8 @@ function fabriqueMatch3D(THREE, o){
     if(DEC.lumiere && typeof l.m==='number'){                    // le jour tombe : un match de fin d'après-midi finit sous les projecteurs
       HEURE = HEURE0==='jour' ? (l.m>=70?'nuit' : l.m>=40?'soir' : 'jour') : HEURE0==='soir' ? (l.m>=45?'nuit':'soir') : HEURE0; }
     const x=l.x||'';
-    if(ACT && ACT.info.ligne===l) ACT.recue=true;                              // le tir part
-    else if(ATT && ATT.info.ligne===l){ const a=ATT; ATT=null; if(etat.phase==='replacement' || (etat.phase==='avant' && etat.envoiDemande)) forceEnvoi(); lanceAction(a.info, .6); if(ACT) ACT.recue=true; }
+    if(ACT && ACT.info.ligne===l){ ACT.recue=true; ACT.texte=true; }                              // le tir part
+    else if(ATT && ATT.info.ligne===l){ const a=ATT; ATT=null; if(etat.phase==='replacement' || (etat.phase==='avant' && etat.envoiDemande)) forceEnvoi(); lanceAction(a.info, .6); if(ACT){ ACT.recue=true; ACT.texte=true; } }
     /* v3.13 (retour de l'auteur : « un joueur a marqué mais je n'ai même pas eu le temps de voir la balle rentrer ») : quand
        le tir est en l'air, le score et la bannière attendent qu'il soit au fond (issue) ; delaiFilet() dit au jeu combien. */
     if(l.g && ACT && ACT.info.ligne===l && ACT.but) ACT.scoreFilet=[l.g.sh,l.g.sa];
@@ -35620,6 +35630,10 @@ function fabriqueMatch3D(THREE, o){
 
   return {
     annonce, ligne,
+    /* le banc d'essai des buts (docs/banc-buts.cjs) lit l'état de la scène image par image : qui a le ballon, où, à quelle vitesse */
+    sonde(){ const p=B.porteur; return {t:horloge, L, phase:etat.phase, att:!!ATT,
+      act:ACT?{u:ACT.u, uTir:ACT.uTir, recue:!!ACT.recue, genre:ACT.info.genre, voie:ACT.info.voie, T:ACT.T}:null,
+      ballon:[B.pos.x,B.pos.y,B.pos.z], porteur:p?{nom:p.nom, camp:p.camp, x:p.pos.x, z:p.pos.z, v:p.vel.length()}:null}; },
     /* v3.13 : dans combien de millisecondes le tir de but en cours sera au fond (0 s'il n'y en a pas) */
     delaiFilet(){ const a=ACT; if(!a || !a.but || !a.durTir || a.uTir>1) return 0;
       const s = a.u<a.uTir ? .25+a.durTir : (1-a.u)/Math.max(1e-3,1-a.uTir)*a.durTir;
