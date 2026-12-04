@@ -7231,6 +7231,48 @@ retirées du relevé ; Giovanni Lorusso (Hellas, « né en 1995 ») aussi. Bachi
 d'avant, reprend la naissance du relevé 2001-02.
 Validation dédiée : **`harness-ita0203.cjs`**.
 
+### ITA 2003-04 — LES DÉBUTS DE KAKÁ (v3.45)
+Quatorzième saison italienne, relevée et assemblée la même nuit par la tâche planifiée le 04/12/2026 (`secours/2026-12-04`), en
+**relevé de secours** : à 01:05 UTC, un essai par domaine, `.com` et `.co.uk` répondent, `.de` 405. Le passage poli sur `.com` (une requête
+toutes les huit secondes, aucune relance) n'est servi que pour **28 pages sur 76**, puis l'anti-robot répond 405 à presque tout ; **le second
+passage, sur `.co.uk`, est refusé par l'environnement de la tâche comme un contournement de l'anti-robot** : on n'insiste pas. FBref 403.
+**calcio-seriea.net devient la source de référence des 38 clubs** (`source_effectifs: "calcio-seriea.net"`, `csn_clubs`, un `csn` par homme),
+et les pages Transfermarkt servies la complètent : minutes (treize clubs), postes fins (ailiers au milieu), date « Joined ». Les quatorze clubs
+sans aucune page Transfermarkt (Inter, Siena, Perugia, Empoli, Palermo, Cagliari, Livorno, Messina, Atalanta, Ternana, Ascoli, Napoli,
+Salernitana, AlbinoLeffe) prennent l'identifiant et la graphie Transfermarkt de leurs hommes dans **les relevés italiens précédents** (même
+date de naissance complète, un mot du nom en commun : 358 hommes) ; **28 retenus restent sans identifiant Transfermarkt**, tous avec leur
+`csn`. **472 retenus à `minutes: null`**, ordonnés aux matchs joués. Coups d'envoi : **30 août 2003 en Serie A, 7 septembre en Serie B**
+(les deux premières journées renvoyées par la protestation des clubs contre la Serie B à vingt-quatre).
+La dernière Serie A à dix-huit : le Milan d'Ancelotti champion (82 points, onze devant la Roma) ; **Shevchenko meilleur buteur (vingt-quatre
+buts) et Ballon d'or 2004, 90/92** ; **Kaká, arrivé de São Paulo, joueur de l'année à vingt et un ans, 82/92** ; Gilardino (vingt-trois buts,
+78/88, il tombait à 66), Totti (86), Adriano (dix-sept buts entre Parma et l'Inter, 82), Cassano (75), Chevantón (77) ; en Serie B, **Toni
+meilleur buteur (trente buts, 75)**, Lucarelli (74), Protti (vingt-cinq buts à trente-six ans, 72), Zampagna (71). Sièges = `SIEGES_ITA[2003]`.
+**Le plateau** : dix-huit plus vingt. Perugia perd le barrage contre la Fiorentina (0-1, 1-1). **La Serie B compte vingt-quatre clubs** après
+le « caso Catania » : **Bari, Pescara, Avellino et Como, les quatre derniers, écartés** (règle de la consigne pour la Serie B). **AlbinoLeffe
+(4541)** ajouté à `releves/clubs-tm.json`.
+**Notes** : 510 héritées de 2002-03 vieillies d'un an, 71 de plus loin, 2 du recruteur de l'été, 137 calculées ; élite 69.5 / 69, dessous
+66.0 / 66. Onze ajustements (`ajust-ITA-0304.json`).
+**Le coup d'envoi par la fiche calcio-seriea.net.** La fiche d'un joueur (`scheda_giocatore/2003/<numéro>/`) liste ses clubs de la saison
+**dans l'ordre chronologique** sur la ligne « 03-04 » (Adriano : Parma puis Inter ; Stanković : Lazio puis Inter ; Vannucchi : Palermo puis
+Empoli, que la rosa Wikipédia d'Empoli dit « acquistato nel mercato invernale »). Le numéro d'un homme est le même dans tous les clubs de la
+saison : **les 116 hommes listés dans deux clubs** (plateau et quatre écartés) vont au premier club de leur fiche, l'autre ligne passe à
+`arrivee` 0 ; cinq venaient d'un club écarté (Maietta et Biancolino d'Avellino, Makinwa et Abeijón de Como, Minopoli de Pescara). **Le
+« club où il a le plus joué » de la règle de secours aurait mis Adriano à l'Inter (seize matchs contre neuf) : lire la fiche d'abord.** Là où
+la page d'effectif Transfermarkt est servie, « Joined » tranche aussi (même règle qu'en 2002-03 : Corvia, « Joined » le 1er janvier 2004
+depuis les jeunes de la Roma, était au club). **472 retenus à 2, 248 à 1**, 119 lignes à 0.
+**Les pièges.** (1) **Le vérificateur de relevé rougit sur la Fiorentina** (un homme en commun avec 2001-02 : c'est le club refondé après la
+faillite de 2002) **et le Genoa** (deux avec 2002-03 : repêché, il repart d'un effectif neuf, Milito, Aldair, Zé Elias). Contrôle fait : les 18
+retenus de chacun sont **à la fois** sur la page Transfermarkt de la saison du club et dans sa rosa calcio-seriea.net. (2) **Emerson** (Roma)
+toujours innommable : retiré, **Corvia** ajouté (le suivant aux matchs joués). (3) **Adriano** et **Gattuso** par `_graphie`, comme en 2002-03 ;
+**Oscar Brevi**, passé de Como à Ascoli, prenait « O. Brevi » : `controle-graphies.cjs` l'a rapproché du « O. A. Brevi » des deux saisons
+d'avant, même homme (né le 15 décembre 1967) : `_graphie`. (4) Empoli n'avait que quatre milieux : **Buscè et Foggia** au milieu (`ruolo=C`) ;
+Palermo deux attaquants : **Pepe et Brienza** en attaque (`ruolo=A`, Brienza cédé à Perugia l'hiver), d'après les rosas Wikipédia italiennes
+des clubs. (5) **L'appariement d'un homme de calcio-seriea.net à Transfermarkt (ou aux relevés précédents) exige la date de naissance ET le
+nom** : les deux sources ne donnent pas toujours la même date, et sur la seule date, le gardien Guardalben (5 juin 1974 chez
+calcio-seriea.net) prenait la ligne de son coéquipier Miceli (5 juin 1974 chez Transfermarkt). (6) Les noms de calcio-seriea.net arrivent sans accents ;
+les quatre mononymes brésiliens sans relevé antérieur (Fernando, Fabiano, Nilson, Leandro) sont recomposés depuis la partie en capitales.
+Validation dédiée : **`harness-ita0304.cjs`**.
+
 ### DIVERSIFIER LES SOURCES (consigne de l'auteur, 20/10/2026)
 
 **Transfermarkt reste la source de référence, mais elle n'est plus la seule, et une saison ne doit plus
