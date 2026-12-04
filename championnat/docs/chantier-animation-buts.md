@@ -48,12 +48,25 @@ ce qui permet l'avant-après. Si on le relance, garder une copie des anciens mat
 **Le stock d'images** : les vidéos et planches avant-après sont rangées dans le Drive Multiplex, dossier
 « Banc des buts (avant-après) », un sous-dossier par date.
 
-## Mesures
+## Mesures (04/12/2026, quatre buts de référence : PSG-NAN l6, STE-LYO l8, LEN-LIL l3 et l25)
 
-| Version | Piétinement total (onze buts, vitesse normale) | Buts qui ne finissent pas en 22 s |
-| --- | --- | --- |
-| Avant (v3.45) | voir `bilan.json` du 04/12/2026 | 3 sur 7 mesurés |
-| Après (04/12/2026) | 0,04 à 0,6 s par but | aucun |
+| Vitesse du direct | Version | Durée de l'action avant le tir | Piétinement total sur les quatre buts |
+| --- | --- | --- | --- |
+| Normale (2,3 s) | Avant (v3.45) | 4,6 s | 1,6 s |
+| Normale (2,3 s) | Après | 3,4 s | 0,7 s |
+| Lente (3 s) | Avant (v3.45) | 6 s | 1,4 s sur trois buts |
+| Lente (3 s) | Après | 3,4 s | 0,3 s sur trois buts |
+
+Le ballon va aussi plus vite pendant l'action (15 à 30 m/s au lieu de 9 à 20). Le piétinement le plus visible
+avant la correction : le buteur reste 0,7 s balle au pied, presque à l'arrêt, avant de frapper (but de Despeyroux).
+
+**Piège du banc, corrigé le jour même** : le premier pilote du prototype annonçait la ligne suivante dès qu'un but
+tombait, et l'action suivante volait la place du but avant qu'il soit marqué. Les toutes premières mesures (« six buts
+sur dix jamais marqués ») venaient de là, pas du jeu : au jeu, le direct attend le ballon au fond avant d'annoncer la
+suite. Le pilote fait désormais pareil. Toujours vérifier qu'un défaut vu au banc existe aussi au jeu.
+
+**Limite du Drive** : le connecteur refuse un fichier de plus de 7,5 Mo environ. Comprimer les vidéos avant de
+les déposer (ffmpeg -crf 30, ou une largeur de 540 pixels).
 
 ## La suite (boucle hebdomadaire)
 
