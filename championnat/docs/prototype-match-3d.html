@@ -2327,7 +2327,7 @@ function chargeMatch(idx){
     dom:{id:md.dom.id, maillot:T.dom[0], short:T.dom[1], xi:md.dom.xi}, ext:{id:md.ext.id, maillot:T.ext[0], short:T.ext[1], xi:md.ext.xi},
     enPause:()=>R.delai===0, banniere,
     erreur:e=>{ elAlerte.hidden=false; elAlerte.textContent='Erreur dans la maquette : '+(e&&e.message||e); } });
-  FIL.md=md; FIL.i=-1; FIL.horloge=0; FIL.prochain=600;
+  FIL.md=md; FIL.i=-1; FIL.horloge=0; FIL.prochain=600; FIL.differe=null;
   document.getElementById('cDom').textContent=md.dom.id; document.getElementById('cExt').textContent=md.ext.id;
   document.getElementById('pDom').style.background=T.dom[0]; document.getElementById('pExt').style.background=T.ext[0];
   elScore.textContent='0 - 0'; elMin.textContent="00'"; elFil.textContent='';
@@ -2346,7 +2346,9 @@ function tourFil(now){
   requestAnimationFrame(tourFil);
   const dt=Math.min(.05,(now-avantFil)/1000)*(window.__vit||1); avantFil=now;
   if(R.delai===0 || !FIL.md) return;
-  FIL.horloge+=dt*1000; if(FIL.horloge<FIL.prochain) return;
+  FIL.horloge+=dt*1000;
+  if(FIL.differe && FIL.horloge>=FIL.differe.at){ SC.annonce(FIL.differe.l, FIL.differe.ms); FIL.differe=null; }
+  if(FIL.horloge<FIL.prochain) return;
   /* comme au jeu (tic du direct) : un but ou une grosse occasion est précédé de deux battements de montée de tension,
      et la maquette reçoit l'annonce au premier, pour une action qui finit avec la ligne */
   const n0=FIL.md.ev[FIL.i+1], monte=n0 && (n0.g || (n0.q && n0.q.bu));
@@ -2359,7 +2361,10 @@ function tourFil(now){
   afficheLigne(l); SC.ligne(l);
   const attente = R.delai + (l.t==='but' ? 5300 : 0);          // au jeu, le flash du but reste cinq secondes à l'écran
   FIL.prochain=FIL.horloge+attente;
-  const n=FIL.md.ev[FIL.i+1]; if(n && !(n.g || (n.q && n.q.bu))) SC.annonce(n, attente);
+  const n=FIL.md.ev[FIL.i+1];
+  /* comme au jeu : après un but, le direct attend le ballon au fond (delaiFilet) puis le flash, et n'annonce la ligne
+     suivante qu'ensuite ; sans cela l'action suivante volait la place du but avant qu'il soit marqué */
+  if(n && !(n.g || (n.q && n.q.bu))){ if(l.t==='but') FIL.differe={l:n, at:FIL.horloge+attente-R.delai, ms:R.delai}; else SC.annonce(n, attente); }
 }
 
 const gM=document.getElementById('gMatch');
