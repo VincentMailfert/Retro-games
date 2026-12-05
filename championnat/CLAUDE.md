@@ -7273,6 +7273,48 @@ calcio-seriea.net) prenait la ligne de son coéquipier Miceli (5 juin 1974 chez 
 les quatre mononymes brésiliens sans relevé antérieur (Fernando, Fabiano, Nilson, Leandro) sont recomposés depuis la partie en capitales.
 Validation dédiée : **`harness-ita0304.cjs`**.
 
+### ITA 2004-05 — LE TITRE EFFACÉ DE TURIN (v3.47)
+Quinzième saison italienne et **première Serie A à vingt clubs**, relevée et assemblée la même nuit par la tâche planifiée le 05/12/2026
+(`secours/2026-12-05`), en **relevé de secours** : à 01:02 UTC, un essai par domaine, `.com` 200, `.de` et `.co.uk` 405. Un seul passage
+poli sur `.com` (une requête toutes les huit secondes, aucune relance) : **43 pages sur 84** servies, la page de championnat Serie B refusée.
+**calcio-seriea.net est la source de référence des 42 clubs** (`source_effectifs`, `csn_clubs`, un `csn` pour 754 des 760 retenus) ; les pages
+Transfermarkt servies la complètent : treize clubs ont effectif et temps de jeu, sept l'effectif seul (matchs de calcio-seriea.net,
+`minutes: null`), neuf le temps de jeu seul (naissance reprise du relevé précédent **par l'identifiant Transfermarkt**, sinon de
+calcio-seriea.net), dix rien du tout (Lazio, Siena, Parma, Torino, Perugia, Hellas Verona, Bari, AlbinoLeffe, Arezzo, Pescara).
+169 retenus de ces derniers retrouvent identifiant et graphie dans les relevés italiens précédents ; **35 restent sans identifiant
+Transfermarkt**. **338 retenus à `minutes: null`.** Coups d'envoi : **11 septembre 2004 en Serie A, 10 septembre en Serie B**.
+La Juventus de Capello (venu de la Roma avec Emerson et Zebina, puis Cannavaro et Ibrahimović fin août) première avec 86 points, sept devant
+le Milan ; **titre retiré en 2006 par le Calciopoli et jamais réattribué**. **Lucarelli meilleur buteur (vingt-quatre buts, 80/80)**,
+**Gilardino joueur de l'année (vingt-trois buts, 83/90)**, Montella (81), Toni (80, Palermo sixième pour son retour), Vučinić (dix-neuf buts à
+vingt et un ans, 74/84) ; Ballon d'or 2005 : Shevchenko cinquième (90), **Maldini sixième (84, il tombait à 77)**, Adriano septième (86),
+Ibrahimović huitième (84), Kaká neuvième (85). Cannavaro (82, il restait à 69, note héritée trop basse depuis 2002-03) et Pirlo (80) relevés.
+En Serie B, **Spinesi meilleur buteur (vingt-deux buts, 74)**, Milito (74), Tavano (71), Stellone et Bogdani (70). Sièges = `SIEGES_ITA[2004]`.
+**Le plateau** : vingt plus vingt. Parma bat Bologna au barrage. **La Serie B compte vingt-deux clubs, et son classement final officiel n'est
+pas un classement aux points** : le Genoa, premier sur le terrain (76), est placé dernier par la FIGC pour le match arrangé contre Venezia
+(« caso Genoa »), ce que `verifie-releve.cjs` refuse (un club à 76 points sous un club à 26). **On garde le classement du terrain**, comme pour
+la Juventus en Serie A : le Genoa premier, **Venezia et Catanzaro, les deux derniers, écartés**. (Avec le classement officiel, le Genoa
+sortait à la place de Venezia : c'est écrit au journal, l'auteur peut trancher autrement.) **La ligne d'Empoli de la Wikipédia anglaise
+porte les buts du Genoa (72-44)** : ceux d'Empoli (58-36) viennent de la Wikipédia italienne, et la division retombe d'accord (1 098 buts).
+**Arezzo (4255) et Crotone (4083)** ajoutés à `releves/clubs-tm.json` par Wikidata (P7223), Crotone confirmé par sa page servie.
+**Notes** : 511 héritées de 2003-04 vieillies d'un an, 91 de plus loin, 2 du recruteur de l'été, 156 calculées ; élite 69.3 / 69, dessous
+65.6 / 66. Seize ajustements (`ajust-ITA-0405.json`).
+**Le coup d'envoi.** 129 hommes listés dans deux clubs : 62 tranchés par « Joined » (un seul club sans arrivée en cours de saison), 64 par
+**l'ordre des clubs de leur fiche calcio-seriea.net** (91 fiches : Pazzini Atalanta puis Fiorentina, Bozhinov Lecce puis Fiorentina, Gautieri
+Atalanta puis Piacenza ; Makinwa, arrivé à l'Atalanta en janvier, l'est par « Joined »), trois sans place nulle part. **529 retenus à 2, 231 à 1** (règle « 2A »), 125 lignes à 0.
+**Les pièges.** (1) **Le vérificateur de relevé rougit sur Catania** (un homme en commun avec 2003-04) : Pulvirenti rachète le club à Gaucci
+à l'été 2004 et Lo Monaco refait l'effectif ; quinze des dix-huit retenus ont un « Joined » de l'été 2004 et dix-sept sont dans la rosa
+calcio-seriea.net du club, le dix-huitième (Salvatore Miceli) y est sous une autre date de naissance (5 mars contre 5 juin 1974). (2) **Les
+jumeaux Filippini** (Lazio, même naissance) prenaient la même ligne d'un relevé antérieur : l'appariement d'un homme de calcio-seriea.net à un
+relevé précédent exige **le nom ET le prénom** (ou un mononyme). (3) **Emerson** (passé à la Juventus) toujours innommable : retiré, **Kapo**
+ajouté ; **Francesco Rossi** (Crotone, défenseur né en 1974) sans nom libre (« F. Rossi » est Fabio Rossi, « Francesco Rossi » le gardien de
+Siena) : retiré, **Cevoli** ajouté. (4) **Adriano** et **Gattuso** par `_graphie` ; **Oscar Brevi** (Ascoli) prenait encore « O. Brevi » :
+`controle-graphies.cjs` l'a signalé, `_graphie` « O. A. Brevi ». (5) Deux noms d'usage, **Ferreira Pinto** (Perugia) et **Papa Waigo**
+(Hellas), devenaient « F. Pinto » et « P. Waigo » avec un prénom vide : `_graphie` leur rend leur nom d'usage. (6) Brescia n'avait que trois
+attaquants : **Sculli** en attaque (A chez calcio-seriea.net, `ruolo=A` dans la rosa Wikipédia italienne). (7) Sept hommes sans relevé
+antérieur écrits selon la Wikipédia anglaise (calcio-seriea.net écrit sans accents, et « OSCAR LOPEZ Hernandez » est Óscar López).
+(8) `harness-formations.cjs` a encore rougi au hasard (Saint-Étienne et le 5-3-2), aussi souvent sur `main` sans la saison : vert à la relance.
+Validation dédiée : **`harness-ita0405.cjs`**.
+
 ### DIVERSIFIER LES SOURCES (consigne de l'auteur, 20/10/2026)
 
 **Transfermarkt reste la source de référence, mais elle n'est plus la seule, et une saison ne doit plus
