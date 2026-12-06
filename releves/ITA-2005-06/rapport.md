@@ -36,7 +36,7 @@ sont à `minutes: null` et ordonnés aux matchs joués.
 - Champion, promus et relégués conformes à la Wikipédia anglaise (Juventus première sur le terrain ; Treviso, Lecce et
   Messina derniers ; Atalanta, Catania et Torino promus).
 - Non-régression : les clubs de 2004-05 restés dans la même division retrouvent leurs hommes par le numéro calcio-seriea.net
-  (Milan 15 des 20 retenus déjà au Milan en 2004-05, Juventus 16).
+  (Milan 16 des 20 retenus déjà au Milan en 2004-05, Juventus 14, Inter 15, Roma 13).
 
 ## Doutes
 
