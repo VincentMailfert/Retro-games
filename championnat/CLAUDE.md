@@ -7315,6 +7315,47 @@ antérieur écrits selon la Wikipédia anglaise (calcio-seriea.net écrit sans a
 (8) `harness-formations.cjs` a encore rougi au hasard (Saint-Étienne et le 5-3-2), aussi souvent sur `main` sans la saison : vert à la relance.
 Validation dédiée : **`harness-ita0405.cjs`**.
 
+### ITA 2005-06 — L'ORAGE DU CALCIOPOLI (v3.48)
+Seizième saison italienne, relevée et assemblée la même nuit par la tâche planifiée le 06/12/2026 (`secours/2026-12-06`), en **relevé de
+secours sans Transfermarkt** : à 01:04 UTC, un essai par domaine sur la page d'effectif de la Roma, `.com` et `.de` « Human Verification »
+(2 331 octets, aucune ligne de joueur), `.co.uk` 405 ; **FBref** (la seule page permise, statistiques de la Serie A) **403** « Just a
+moment… ». **calcio-seriea.net est la seule source d'effectifs des 42 clubs** (rosas et présences, 84 pages, une requête toutes les deux
+secondes au moins) : **aucune minute**, les 760 retenus sont à `minutes: null` et ordonnés aux matchs joués. 1 118 lignes sur 1 406
+retrouvent leur homme dans les relevés italiens précédents **par le numéro calcio-seriea.net** (stable d'une saison à l'autre : graphie,
+prénom et identifiant Transfermarkt repris) ; **657 retenus ont un identifiant Transfermarkt**, 103 seulement leur `csn`. Les graphies des
+nouveaux étrangers viennent de la Wikipédia anglaise (calcio-seriea.net écrit sans accents) : Lobonț, Luís Figo, Kovač, Andújar, Cristián
+Zapata, Nicolás Bremec, Damián Giménez, Sébastien Piocelle, Ildefons Lima ; noms d'usage **Doni** et **César Prates**.
+**Le plateau** : la Serie A **au classement du terrain**, avant les sanctions de l'été 2006 (Juventus 91, Milan 88, Inter 76, Fiorentina 74,
+Roma 69, Lazio 62 ; le classement officiel, Juventus dernière et reléguée, titre donné à l'Inter, trente points de moins au Milan, à la
+Fiorentina et à la Lazio, n'est pas un classement aux points, comme la Serie B 2004-05) ; à égalité de points, l'ordre de la page
+(Parma devant Empoli, Ascoli devant Udinese, Sampdoria devant Reggina, Cagliari devant Siena). **La Serie B à vingt-deux ramenée à vingt :
+Cremonese et Catanzaro écartés** (les deux derniers). Mantova, Rimini et Avellino, montés de Serie C1, sans saison voisine connue.
+Coups d'envoi : **28 août 2005 en Serie A, 27 août en Serie B**. Sièges = `SIEGES_ITA[2005]`.
+**Notes** : 538 héritées de 2004-05 vieillies d'un an, 80 de plus loin, 2 du recruteur de l'été, 140 calculées ; élite 69.3 / 69, dessous
+65.7 / 66. Dix-sept ajustements (`ajust-ITA-0506.json`) : **Toni, trente et un buts pour la Fiorentina (85/86)**, le plus haut total depuis
+1958-59 ; **Cannavaro, joueur de l'année et Ballon d'or 2006 (88/88)** ; **Buffon, deuxième du Ballon d'or (88/92)** ; Pirlo (82), Zambrotta
+(80) et Gattuso (78), classés au Ballon d'or ; Suazo (vingt-deux buts, 79, il restait à 65), Tavano (76), Rocchi (75), Cruz (75) ;
+Camoranesi (76) et Barzagli (73), titulaires relevés. En Serie B, **Bucchi meilleur buteur (vingt-neuf buts, 76)**, Bellucci (75),
+Spinesi (75), Cacia (69/76) et Danilevičius (68).
+**Le coup d'envoi.** 120 hommes listés dans deux clubs, chacun tranché par **l'ordre des clubs de sa fiche calcio-seriea.net** sur la ligne
+05-06 (120 fiches ; une note `[1]` dans la ligne de Galeoto cachait Treviso, l'analyseur l'écarte maintenant). **404 retenus à `arrivee` 2**
+(au même club dans le relevé ITA-2004-05, ou arrivée prouvée), **356 à 1** (règle « 2A »), 120 lignes à 0.
+**Les pièges.** (1) **Le Torino refondé.** Le Torino Calcio n'est pas inscrit (10 août 2005), la Società Civile Campo Torino reprend le titre
+par le lodo Petrucci (16 août), Urbano Cairo rachète le 1er septembre, et **le Torino joue son premier match le 10 septembre**, ses trois
+premières journées reportées (calcio-seriea.net, `partite/2005/3013`). Taibi, Balestri, Rosina, Fantini, Muzzi et Edusei, zéro ou un match
+dans leur ancien club avant de partir, sont rangés par la Wikipédia italienne (« Torino Football Club 2005-2006 ») dans la **sessione
+estiva** : ils vont au Torino, à `arrivee` 2, **comme un homme arrivé entre les coups d'envoi des deux divisions anglaises était là**. Les
+arrivées d'hiver (Abbruscato, Vryzas, Melara, Gallo, Ferrarese, Lazetić) restent à leur club du coup d'envoi. Sans cela, le Torino n'avait
+que trois attaquants. (2) **Le vérificateur de relevé rougit sur trois clubs** : le Torino (aucun homme en commun avec le Torino Calcio de
+2004-05), **Arezzo et Pescara** (deux retenus en commun avec 2004-05, refaits à l'été ; cinq et quatre hommes de 2004-05 encore dans leur
+rosa). Les clubs sont bien les leurs (numéros calcio-seriea.net 3013, 2996 et 3009). (3) Six innommables, chacun remplacé : **Emerson**
+(Pessotto), **Júlio César** (Orlandoni, gardien pour gardien), **Ballotta**, quarante et un ans (Sereni), **l'Adriano de l'Atalanta**
+(défenseur né en 1982, le nom est à l'attaquant de l'Inter et au défenseur de Monaco : Capelli), **César de Catania** (le nom est au César
+de la Lazio : Nardini), **Francesco Rossi** de Crotone, comme en 2004-05 (Alioui). (4) **Gattuso, Adriano, Brevi** (« O. A. Brevi », au
+Torino) par `_graphie`, **Ferreira Pinto et Papa Waigo** (à Cesena) et **César Prates** sous leur nom d'usage. (5) La Wikipédia anglaise
+limite les requêtes de recherche (429) : les titres se vérifient une page à la fois, quelques secondes d'écart.
+Validation dédiée : **`harness-ita0506.cjs`**.
+
 ### DIVERSIFIER LES SOURCES (consigne de l'auteur, 20/10/2026)
 
 **Transfermarkt reste la source de référence, mais elle n'est plus la seule, et une saison ne doit plus
