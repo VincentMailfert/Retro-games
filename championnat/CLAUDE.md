@@ -7356,6 +7356,45 @@ Torino) par `_graphie`, **Ferreira Pinto et Papa Waigo** (à Cesena) et **César
 limite les requêtes de recherche (429) : les titres se vérifient une page à la fois, quelques secondes d'écart.
 Validation dédiée : **`harness-ita0506.cjs`**.
 
+### ITA 2006-07 — MANCINI FILE SEUL EN TÊTE (v3.49)
+Dix-septième saison italienne, relevée et assemblée la même nuit par la tâche planifiée le 07/12/2026 (`secours/2026-12-07`), en
+**relevé de secours sans Transfermarkt** : un essai par domaine sur la page d'effectif de l'Inter, `.com` « Human Verification »
+(2 331 octets, aucune ligne de joueur), `.de` et `.co.uk` 405 ; **FBref 403**. **calcio-seriea.net est la seule source d'effectifs des
+42 clubs** (rosas et présences, 84 pages, plus 97 fiches, une requête toutes les deux secondes au moins ; numéros des clubs lus sur les
+pages « Squadre » `info/2006/1295` et `info/2006/3017`) : **aucune minute**, les 760 retenus sont à `minutes: null` et ordonnés aux matchs
+joués. 1 070 lignes sur 1 375 retrouvent leur homme dans les relevés italiens précédents **par le numéro calcio-seriea.net**, 19 par le
+nom entier et la date de naissance ; **611 retenus ont un identifiant Transfermarkt**, 149 seulement leur `csn`. Les graphies des nouveaux
+étrangers retenus viennent de la Wikipédia anglaise : Zápotočný, Knežević, Ríos, Petráš, Višković, Simón, Amodio, J. M. Vargas,
+Boumsong ; noms d'usage **Maicon**, **Maxwell** et **Rubinho** (calcio-seriea.net écrit « MAICON Sisenando » : le nom d'usage en
+capitales devant le patronyme).
+**Le plateau** : la Serie A **au classement officiel, pénalités du Calciopoli comprises** (champ `penalite` : Fiorentina −15, Reggina −11,
+Milan −8, Lazio −3, Siena −1) ; c'est un vrai classement aux points, contrairement à celui de 2005-06. L'Inter 97 points, la Roma 75, la
+Lazio 62, le Milan 61 ; la Reggina sauvée à 40 malgré ses onze points ; Chievo, Ascoli et Messina relégués. **La Serie B à vingt-deux
+ramenée à vingt : Crotone et Pescara écartés** (les deux derniers) ; la Juventus première malgré ses neuf points de pénalité, Napoli et
+le Genoa promus avec elle. Napoli, Frosinone et Spezia, montés de Serie C1, sans saison voisine connue. Coup d'envoi : **9 septembre 2006
+dans les deux divisions**. Sièges = `SIEGES_ITA[2006]`.
+**Notes** : 556 héritées de 2005-06 vieillies d'un an, 84 de plus loin, 2 du recruteur de l'été, 118 calculées ; élite 68.8 / 69, dessous
+66.2 / 66. Onze ajustements (`ajust-ITA-0607.json`) : **Kaká, Ballon d'or 2007 et joueur de l'année (90/92)** ; **Totti, vingt-six buts
+et Soulier d'or européen (88/92)** ; Pirlo (84) et Ibrahimović (86), classés au Ballon d'or ; Lucarelli (vingt buts, 80), Riganò (dix-neuf,
+75), Bianchi (dix-huit à vingt-trois ans, 75/80) et Amoruso (74), les buteurs ; Materazzi (76, il restait à 67), titulaire de l'Inter
+championne. En Serie B, Del Piero meilleur buteur (vingt buts) reste à 85 ; Bellucci (76) et Papa Waigo (71).
+**Le coup d'envoi.** 97 hommes listés dans deux clubs, chacun tranché par **l'ordre des clubs de sa fiche calcio-seriea.net** sur la ligne
+06-07 (Storari à Messina avant le Milan, Galloppa à Ascoli avant Siena). **408 retenus à `arrivee` 2** (au même club dans le relevé
+ITA-2005-06), **352 à 1** (règle « 2A »), 97 lignes à 0.
+**Les pièges.** (1) **Les fiches des gardiens ont deux colonnes de plus** (buts encaissés) : l'analyseur de fiche ne compte plus les
+cellules, il cherche la ligne suivante qui commence par une case vide, un nom de club en capitales et une division (`A` ou `B`). Sans
+cela, six gardiens (Storari, Paoletti, Benussi, Pavarini, Spadavecchia, Polito) n'avaient qu'un club sur leur fiche. (2) **Ballotta a
+quarante-deux ans** (né le 3 avril 1964) : `verifie-releve.cjs` refuse toute ligne au-delà de quarante et un ans, il est retiré du relevé
+(écrit au rapport) ; Peruzzi et Berni gardent la Lazio. (3) **Le vérificateur de relevé rougit sur le Genoa** (un seul retenu en commun
+avec 2004-05) : le club passé par la Serie C1 en 2005-06 revient refait ; c'est bien le sien (numéro 3025, Di Vaio, Criscito, Milanetto).
+(4) Quatre innommables, chacun remplacé : **Júlio César** (Carini, gardien pour gardien), **l'Adriano de l'Atalanta** (Vieri, le suivant
+au temps de jeu), **Santos** de l'AlbinoLeffe (Peluso) et **Giovanni Rossi** de Spezia (Addona) ; « G. Rossi » est Giuseppe Rossi, à Parma.
+(5) **Nesta** (quatorze matchs) forcé au Milan à la place de Favalli. (6) **Gattuso, Adriano, Brevi** par `_graphie`, **Papa Waigo** (à
+Cesena) et **Ferreira Pinto** (à l'Atalanta) sous leur nom d'usage. (7) La Wikipédia anglaise limite encore les requêtes de recherche
+(429) : les titres se vérifient une page à la fois, plusieurs secondes d'écart.
+(8) Le premier nom, « Les dix-sept victoires de l'Inter », a été refusé par `harness-noms.cjs` (« sept » est déjà à 2001-02).
+Validation dédiée : **`harness-ita0607.cjs`**.
+
 ### DIVERSIFIER LES SOURCES (consigne de l'auteur, 20/10/2026)
 
 **Transfermarkt reste la source de référence, mais elle n'est plus la seule, et une saison ne doit plus
