@@ -7392,6 +7392,7 @@ au temps de jeu), **Santos** de l'AlbinoLeffe (Peluso) et **Giovanni Rossi** de 
 (5) **Nesta** (quatorze matchs) forcé au Milan à la place de Favalli. (6) **Gattuso, Adriano, Brevi** par `_graphie`, **Papa Waigo** (à
 Cesena) et **Ferreira Pinto** (à l'Atalanta) sous leur nom d'usage. (7) La Wikipédia anglaise limite encore les requêtes de recherche
 (429) : les titres se vérifient une page à la fois, plusieurs secondes d'écart.
+(8) Le premier nom, « Les dix-sept victoires de l'Inter », a été refusé par `harness-noms.cjs` (« sept » est déjà à 2001-02).
 Validation dédiée : **`harness-ita0607.cjs`**.
 
 ### DIVERSIFIER LES SOURCES (consigne de l'auteur, 20/10/2026)
