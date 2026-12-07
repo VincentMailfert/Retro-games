@@ -63,7 +63,7 @@ const note = n => (PAR_NOM.get(n) || { t: [0, 0, 0, 0, 0] }).t;
 console.log("1) Le plateau réel de 2006-07");
 {
   dit(!!S && S.pays === "ITA" && S.an === 2006 && S.titre === "2006-07", "au registre : ITA, 2006, « 2006-07 »");
-  dit(S.nom === "Les dix-sept victoires de l'Inter", "son nom : « " + S.nom + " »");
+  dit(S.nom === "Mancini file seul en tête", "son nom : « " + S.nom + " »");
   dit(S.d1.length === 20 && api.tailleD1("ITA", 2006) === 20 && S.d2.length === 20, "la Serie A à vingt clubs, la Serie B à vingt");
   dit(JSON.stringify(S.d1.slice(0, 6)) === JSON.stringify(["INT", "ROM", "LAZ", "MIL", "PAL", "FIO"]), "au classement officiel, pénalités comprises : l'Inter, la Roma, la Lazio, le Milan, Palermo et la Fiorentina");
   dit(JSON.stringify(S.d1.slice(13)) === JSON.stringify(["RGC", "SIE", "TOR", "CAG", "CHI", "ASC", "MES"]), "la Reggina sauvée malgré ses onze points de pénalité ; Chievo, Ascoli et Messina relégués");

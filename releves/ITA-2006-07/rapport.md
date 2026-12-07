@@ -24,7 +24,7 @@ sont à `minutes: null` et ordonnés aux matchs joués.
   nom d'usage brésilien en capitales devant le patronyme) : Zápotočný, Knežević, Ríos, Petráš, Višković, Simón, Amodio,
   Juan Manuel Vargas, Jean-Alain Boumsong, Nicki Bille Nielsen, José Ignacio Castillo, Juliano Vicentini, William Barbosa ;
   noms d'usage **Maicon**, **Maxwell** et **Rubinho**.
-- Noms proposés : « La Juventus en purgatoire », « L'Inter des dix-sept victoires ».
+- Noms proposés : « Mancini file seul en tête » (retenu : « Les dix-sept victoires de l'Inter » reprenait le mot « sept » de 2001-02, refusé par `harness-noms.cjs`), « La Juventus en purgatoire », « L'Inter des dix-sept victoires ».
 
 ## Vérifié
 

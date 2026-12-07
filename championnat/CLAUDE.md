@@ -7356,7 +7356,7 @@ Torino) par `_graphie`, **Ferreira Pinto et Papa Waigo** (à Cesena) et **César
 limite les requêtes de recherche (429) : les titres se vérifient une page à la fois, quelques secondes d'écart.
 Validation dédiée : **`harness-ita0506.cjs`**.
 
-### ITA 2006-07 — LES DIX-SEPT VICTOIRES DE L'INTER (v3.49)
+### ITA 2006-07 — MANCINI FILE SEUL EN TÊTE (v3.49)
 Dix-septième saison italienne, relevée et assemblée la même nuit par la tâche planifiée le 07/12/2026 (`secours/2026-12-07`), en
 **relevé de secours sans Transfermarkt** : un essai par domaine sur la page d'effectif de l'Inter, `.com` « Human Verification »
 (2 331 octets, aucune ligne de joueur), `.de` et `.co.uk` 405 ; **FBref 403**. **calcio-seriea.net est la seule source d'effectifs des
