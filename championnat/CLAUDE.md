@@ -7395,6 +7395,54 @@ Cesena) et **Ferreira Pinto** (à l'Atalanta) sous leur nom d'usage. (7) La Wiki
 (8) Le premier nom, « Les dix-sept victoires de l'Inter », a été refusé par `harness-noms.cjs` (« sept » est déjà à 2001-02).
 Validation dédiée : **`harness-ita0607.cjs`**.
 
+### ITA 2007-08 — IBRAHIMOVIĆ SURGIT AU TARDINI (v3.50)
+Dix-huitième saison italienne, relevée et assemblée la même nuit par la tâche planifiée le 08/12/2026 (`secours/2026-12-08`), en
+**relevé de secours sans Transfermarkt** : un essai par domaine sur la page d'effectif de l'Inter, `.com`, `.de` et `.co.uk` 405
+(2 331 octets, la vérification humaine) ; **FBref 403**. **calcio-seriea.net est la seule source d'effectifs des 42 clubs** (rosas et
+présences, 84 pages, plus 99 fiches, une requête toutes les deux secondes au moins ; numéros des clubs lus sur les pages « Squadre »
+`info/2007/1327` et `info/2007/3039`) : **aucune minute**, les 760 retenus sont à `minutes: null` et ordonnés aux matchs joués (à
+égalité, le moins souvent entré en jeu d'abord). 1 068 lignes sur 1 368 retrouvent leur homme dans les relevés italiens précédents
+**par le numéro calcio-seriea.net**, 8 par le nom entier et la date de naissance ; **549 retenus ont un identifiant Transfermarkt**,
+211 seulement leur `csn`. Les graphies des nouveaux étrangers retenus viennent de la Wikipédia anglaise (une page à la fois, l'API de
+recherche répond 429) : Grygera, Salihamidžić, Inler, Janković, Jarolím, Larrivey, Martínez, Álvarez, Barreto, Hallfreðsson, Tristán,
+Mariga, Feczesin, Vass, Handanović, Bognár, Kenesei ; noms d'usage **Juan**, **Cicinho**, **Tiago**, **Danilo** et **Pelé**.
+**Le plateau** : la Serie A au classement final, sans pénalité (celle de trois points de Cagliari a été annulée) ; l'Inter 85 points,
+la Roma 82, la Juventus revenue de Serie B 72 ; l'Atalanta devant le Genoa et le Torino devant la Reggina à la confrontation directe
+(ordre de la page) ; Empoli, Parma et Livorno relégués. **La Serie B à vingt-deux ramenée à vingt : Spezia et Cesena écartés** (les
+deux derniers). Pisa, Grosseto et Ravenna, montés de Serie C1, sans saison voisine connue. Coup d'envoi : **25 août 2007 dans les deux
+divisions** (« Serie A 2007-2008 » et « Serie B 2007-2008 » de la Wikipédia italienne). Sièges = `SIEGES_ITA[2007]`.
+**Notes** : 533 héritées de 2006-07 vieillies d'un an, 78 de plus loin, 149 calculées ; élite 69.0 / 69, dessous 65.8 / 66. Quinze
+ajustements (`ajust-ITA-0708.json`) : **Ibrahimović, joueur de l'année, huitième du Ballon d'or 2008 et buteur des deux buts du titre à
+Parme le dernier jour (88/91)** ; **Del Piero, meilleur buteur avec vingt et un buts à trente-trois ans (86)**, Trezeguet (vingt, 85),
+Borriello (dix-neuf, 79), Di Natale et Mutu (dix-sept, 79 et 81), **Amauri (quinze, 79, il restait à 65)** ; Zanetti, capitaine de
+l'Inter (80, il restait à 73) ; Hamšík, vingt ans (72/86). En Serie B, **Godeas meilleur buteur (vingt-huit buts, 74)**, Granoche (73),
+Pellissier (73), Marazzina (72), Cellini (71) et Lodi (72).
+**Le coup d'envoi.** 99 hommes listés dans deux clubs, chacun tranché par **l'ordre des clubs de sa fiche calcio-seriea.net** sur la
+ligne 07-08. **Nouveau cette saison : les rosas des 42 pages Wikipédia italiennes de saison des clubs** (« <club> 2007-2008 », titres
+pris dans les pages « Serie A 2007-2008 » et « Serie B 2007-2008 »). Les notes posées après le modèle `Calciatore in rosa` (en
+`<ref name=…>`, dont le texte est défini une seule fois par page, sous des noms qui changent d'une page à l'autre : « Acquisto
+inverno », « acqgen », « Ainv », « dagennaio »…) disent qui est **« acquistato durante la sessione invernale »** : 53 hommes listés dans
+un seul club passent à `arrivee` 0 (Pato, Sissoko, Maniche, Bianchi, Dabo, Radu et Rozehnal à la Lazio, Storari et Cossu à Cagliari) ;
+Jeda (Cagliari), Criscito et Vanden Borre (Genoa), listés dans deux clubs, sont rangés par leur fiche. Les notes « acquistato durante la sessione estiva, a stagione in corso » **ne sont pas une
+preuve** : la saison de ces clubs s'ouvre mi-août par la Coupe d'Italie, et le mercato ferme le 31 août, après le coup d'envoi du
+25 ; ces hommes restent à `arrivee` 1. **418 retenus à `arrivee` 2** (au même club dans le relevé ITA-2006-07), **342 à 1** (règle
+« 2A »), 153 lignes à 0.
+**Les pièges.** (1) **Cagliari à trois attaquants** (Acquafresca, Larrivey, Matri) : Jeda et Cossu sont arrivés en janvier, Ragatzu
+n'est pas dans la rosa calcio-seriea.net, et aucun milieu n'est noté attaquant (`ruolo=A`) par une source. Le club reste à trois
+attaquants, **le vérificateur de relevé rouge sur ce seul minimum**, comme la Pistoiese de 1999-00. (2) **Le vérificateur rougit aussi
+sur Avellino** (aucun retenu en commun avec 2005-06) : en Serie C1 en 2006-07, le club revient refait ; c'est bien le sien (numéro 3041,
+Pellicori, Kenesei, Di Cecco). (3) **Ballotta a quarante-trois ans** (vingt-neuf matchs) : retiré du relevé comme en 2006-07 ; Muslera et
+Berni gardent la Lazio. (4) **Six innommables**, chacun remplacé : **Júlio César** (Orlandoni, gardien pour gardien), **Pelé** (Vítor
+Pelé, le nom est pris : Dacourt), **Emerson** au Milan (Serginho), **Santos** du Genoa (Masiello ; Criscito et Vanden Borre sont arrivés
+en janvier), **le Marco Rossi de Parma** (défenseur né en 1987 ; le milieu du Genoa, né en 1978, garde « Marco Rossi » et « M. Rossi »
+est à un autre homme : Tombesi), **le César de Chievo** (le nom est au César de l'Inter : Marchese). (5) **Pato**, signé en août mais
+qualifié seulement en janvier (dix-huit ans), est rangé par la rosa Wikipédia italienne dans le mercato d'hiver : il n'est pas au Milan.
+(6) **Gattuso** par `_graphie`. (7) Deux paires de `controle-graphies.cjs` touchent la saison, deux fois deux hommes : Riccardo Taddei
+(Serie B) et Rodrigo Taddei (« R. Taddei », Roma) ; Mohamed Fofana, attaquant de Ravenna, et « M. Fofana », défenseur de Toulouse.
+(8) Les premiers noms proposés reprenaient des mots déjà pris (« Parme », « pluie », « doublé ») : la saison s'appelle « Ibrahimović surgit
+au Tardini ».
+Validation dédiée : **`harness-ita0708.cjs`**.
+
 ### DIVERSIFIER LES SOURCES (consigne de l'auteur, 20/10/2026)
 
 **Transfermarkt reste la source de référence, mais elle n'est plus la seule, et une saison ne doit plus
