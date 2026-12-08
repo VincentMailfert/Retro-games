@@ -44,7 +44,7 @@ global.getComputedStyle = () => makeStub();
 global.requestAnimationFrame = (cb) => setTimeout(cb, 0); global.cancelAnimationFrame = (id) => clearTimeout(id);
 
 const epilogue = "\n;return {nouvellePartie,jouerJournee,intersaison,clubById,SAISONS,prog,progVide,progNette,progFusionne," +
-  "soldePoints,depensePoints,achete,achatPossible,boutiqueHTML,LEGENDES_BOUT,LEG_DE,achatLegPossible,acheteLegende,legPerm,prixAchat," +
+  "soldePoints,depensePoints,achete,achatPossible,boutiqueHTML,LEGENDES_BOUT,LEG_DE,achatLegPossible,acheteLegende,legPerm,prixArticle,prixAchat,valeur," +
   "refusDepart,genOffreExt,eff,ficheLegende,ecranTrophees,DEFIS,DEFIS_CLUB," +
   "getG:function(){return G;},setG:function(x){G=x;}};";
 function appareil(ls) { global.localStorage = ls; global.window.localStorage = ls; return new Function(script + epilogue)(); }
@@ -56,11 +56,16 @@ const finirSaison = (api) => { const G = api.getG(); while (!G.finie) api.jouerJ
 
 console.log("A) Prix et format des achats");
 {
+  { // v3.51 : la boutique avait repris le nom prixAchat et écrasé le prix du mercato (tous les joueurs à 0)
+    const a2 = appareil(nouveauLS()); a2.nouvellePartie(a2.SAISONS["1995-96"].d1[0], "1995-96"); const G2 = a2.getG();
+    const js = G2 ? G2.clubs.flatMap(c => c.joueurs) : [];
+    ok(js.length > 0 && js.every(j => a2.prixAchat(j) > 0 && a2.prixAchat(j) >= a2.valeur(j)), "le mercato a un vrai prix pour chaque joueur (" + js.length + " joueurs, jamais 0)");
+  }
   const api = appareil(nouveauLS()), p = api.prog(), L = api.LEG_DE.cruyff;
   ok(api.LEGENDES_BOUT.length === 8 && api.LEGENDES_BOUT.every(l => l.top.note > 90 && l.jeune.pot > 90 && l.jeune.age <= 19), "huit légendes, toutes au-dessus de 90, un gamin de 19 ans au plus");
   ok(api.LEGENDES_BOUT.every(l => /^[a-y]+$/.test(l.id) && l.prix[0] < l.prix[1] && l.prix[1] < l.prix[2]), "identifiants propres, prix croissants avec la durée");
   ok(!api.LEGENDES_BOUT.some(l => /—/.test(l.nom + l.poste)), "pas de tiret long");
-  ok(api.prixAchat("legcruyffzjeunezun") === L.prix[0] && api.prixAchat("legcruyffztopztoujours") === L.prix[2] && api.prixAchat("legzorroztopzun") === 0, "le prix se lit dans l'article");
+  ok(api.prixArticle("legcruyffzjeunezun") === L.prix[0] && api.prixArticle("legcruyffztopztoujours") === L.prix[2] && api.prixArticle("legzorroztopzun") === 0, "le prix se lit dans l'article");
   riche(api);
   const s0 = api.soldePoints();
   ok(api.achatLegPossible(L, "top", "un") === "partie", "une location exige une carrière ouverte");

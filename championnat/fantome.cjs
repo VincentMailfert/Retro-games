@@ -67,7 +67,10 @@ const ECRANS = ["ecranCalendrier", "ecranClassement", "ecranCoupe", "ecranEurope
   "ecranFinances", "ecranClub", "ecranBoutique", "ecranTrophees"];
 const epilogue = "\n;return {nouvellePartie,jouerJournee,intersaison,offresDebut,preparerEte,basculeSaison,classement,clubById," +
   "sauvegardeLocale,chargeLocale,partiesListe,SAISONS,choisirSponsor,accepterOffreExt,refuserOffreExt,accepterOffrePret,refuserOffrePret," +
-  "ecranBilan,ecranEte," + ECRANS.join(",") + ",getG:function(){return G;},getPARTIE:function(){return PARTIE;}};";
+  "ecranBilan,ecranEte,fenetreOuverte,prixAchat,valeur,finaliseAchat,venteEclair,listerVente,empruntJoueur,preteJoueur,rappelPret,refusEmprunt,refusDepart," +
+  "tarifPret,dureesPret,titulariser,mettreAuRepos,nommerCapitaine,ouvreRecrutement,embaucherCoach,remercierCoach,genCandidatsCoach,STAFF_POSTES," +
+  "lanceProjet,STADE_PROJETS,lanceCentre,motifCentre,coutCentre,CENTRE3D,monteeCentre,transvaser,signeJoker,saisirFlash,choisirEquip," +
+  "prog,DEFIS,DEFIS_CLUB,BOUTIQUE,achete,achatPossible,soldePoints,prixArticle,LEGENDES_BOUT,acheteLegende,achatLegPossible,byUid," + ECRANS.join(",") + ",getG:function(){return G;},getPARTIE:function(){return PARTIE;}};";
 let api;
 function appareil() { const ls = nouveauLS(); global.localStorage = ls; global.window.localStorage = ls; return new Function(script + epilogue)(); }
 
@@ -120,6 +123,7 @@ function rendEcrans(liste) {
     catch (err) { note("écran", `${e} plante : ${err.message}`, { pile: (err.stack || "").split("\n").slice(0, 6).join("\n") }); continue; }
     for (const [nom, n] of [["app", APP], ["fiche", FICHE]]) {
       const m = n._h.match(SALE);
+      const z = n._h.match(PRIX_NUL); if (z) note("argent", `${e} affiche un prix à zéro : …${n._h.slice(Math.max(0, z.index - 80), z.index + 40).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ")}…`);
       if (m) { const i = n._h.indexOf(m[0]); note("affichage", `${e} affiche « ${m[0]} » : …${n._h.slice(Math.max(0, i - 90), i + 40).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ")}…`); }
     }
   }
@@ -144,7 +148,150 @@ function gestesDeLaSemaine() {
   if (G.offreExt) (R() < 0.3 ? api.accepterOffreExt : api.refuserOffreExt)();
   if (G.offrePret) (R() < 0.3 ? api.accepterOffrePret : api.refuserOffrePret)();
   G.intro = null;
+  gestesComplets();
 }
+/* ---- LES GESTES DU JOUEUR COMPLET (v3.51) ----
+   Jusqu'en v3.50, le fantôme ne touchait ni au mercato, ni aux prêts, ni au staff, ni aux travaux, ni à la
+   boutique : le bug « tous les joueurs à 0 » (v3.27) a vécu 14 jours sous son nez. Désormais il fait tout ce
+   qu'un vrai joueur peut faire, et il vérifie l'ARGENT de chaque geste : ce qu'on achète coûte plus que zéro,
+   ce qu'on vend rapporte plus que zéro, et la somme qui bouge est bien celle qui était annoncée.
+   COUVERTURE compte combien de fois chaque geste a vraiment eu lieu : un geste jamais fait sur une longue nuit
+   est signalé, pour qu'un nouveau trou ne passe plus inaperçu. */
+const COUVERTURE = {};
+const fait = (g) => { COUVERTURE[g] = (COUVERTURE[g] || 0) + 1; };
+const moiC = () => api.clubById(api.getG().monClub);
+const autresJoueurs = () => { const G = api.getG(); return G.clubs.filter(c => c.id !== G.monClub).flatMap(c => c.joueurs).filter(j => !j.pretIn && !j.pretOut && !j.legende); };
+const argent = () => { const G = api.getG(); return { b: G.budget, t: G.tresorerie }; };
+function prixSain(quoi, prix, detail) { if (!(prix > 0) || !nombre(prix)) { note("argent", `${quoi} à un prix impossible : ${prix} (${detail})`); return false; } return true; }
+function bouge(quoi, avant, attenduB, attenduT) { // l'écart réel de budget et de trésorerie, contre l'écart annoncé
+  const a = argent(), dB = Math.round(a.b - avant.b), dT = Math.round(a.t - avant.t);
+  if (attenduB != null && dB !== Math.round(attenduB)) note("argent", `${quoi} : le budget transferts bouge de ${dB} au lieu de ${Math.round(attenduB)}`);
+  if (attenduT != null && dT !== Math.round(attenduT)) note("argent", `${quoi} : la trésorerie bouge de ${dT} au lieu de ${Math.round(attenduT)}`);
+}
+const GESTES = {
+  // le mercato : on lit TOUS les prix (c'est ce que voit le joueur), puis on signe parfois, avec ou sans prime
+  acheter() {
+    const G = api.getG(); if (!api.fenetreOuverte()) return;
+    const autres = autresJoueurs();
+    const faux = autres.filter(j => !(api.prixAchat(j) > 0) || api.prixAchat(j) < api.valeur(j));
+    if (faux.length) note("argent", `mercato : des joueurs affichés à un prix impossible (ex. ${api.prixAchat(faux[0])})\n${faux.length} sur ${autres.length}, dont ${faux[0].nom}`);
+    const j = PICK(autres); if (!j) return;
+    const prix = api.prixAchat(j); if (!(prix > 0) || prix > G.budget) return;
+    const prime = R() < 0.4 && G.tresorerie > 2e6 ? Math.round(prix * 0.05 / 1e5) * 1e5 : 0;
+    const av = argent(); api.finaliseAchat(j, prix, prime);
+    if (j.club !== G.monClub) return note("mercato", `${j.nom} acheté ${prix} mais toujours hors de mon club`);
+    bouge(`achat de ${j.nom}`, av, -prix, prime ? -prime : null); fait("acheter");
+  },
+  // la vente éclair : on brade, l'argent doit rentrer
+  vendre() {
+    const moi = moiC(); if (moi.joueurs.length <= 18) return;
+    const j = PICK(moi.joueurs.filter(x => !x.pretIn && !x.legende)); if (!j || api.refusDepart(moi, j)) return;
+    const prix = Math.round(api.valeur(j) * 0.6 / 1e5) * 1e5; if (!prixSain("vente éclair de " + j.nom, prix, "60 % de sa valeur")) return;
+    const av = argent(); api.venteEclair(j);
+    if (moi.joueurs.includes(j)) return note("mercato", `vente éclair de ${j.nom} confirmée, mais il est toujours dans l'effectif`);
+    if (!(argent().b > av.b) && !(argent().t > av.t)) note("argent", `vente éclair de ${j.nom} (${prix}) : pas un centime n'est rentré`);
+    fait("vendre");
+  },
+  listerVente() { const j = PICK(moiC().joueurs.filter(x => !x.pretIn && !x.legende)); if (!j) return; api.listerVente(j); fait("listerVente"); },
+  // les prêts : le tarif est payé ou encaissé, et le joueur rentre chez lui à la fin (vérifié dans verifiePrets)
+  emprunter() {
+    const G = api.getG(); const d = api.dureesPret(); if (!d.length) return;
+    const j = PICK(autresJoueurs().filter(x => !api.refusEmprunt(x))); if (!j) return;
+    const tarif = api.tarifPret(j); if (!prixSain("emprunt de " + j.nom, tarif, "tarif par journée")) return;
+    api.empruntJoueur(j, PICK(d).d, tarif); if (j.club === G.monClub) fait("emprunter");
+  },
+  preter() {
+    const G = api.getG(), moi = moiC(); const d = api.dureesPret(); if (!d.length || moi.joueurs.length <= 18) return;
+    const j = PICK(moi.joueurs.filter(x => !x.pretIn && !x.pretOut && !x.legende && !api.refusDepart(moi, x))); if (!j) return;
+    const tarif = api.tarifPret(j); if (!prixSain("prêt de " + j.nom, tarif, "tarif par journée")) return;
+    api.preteJoueur(j, PICK(d).d, tarif); if (j.club !== G.monClub) fait("preter");
+  },
+  rappeler() { const p = (api.getG().prets || []).find(x => x.sens === "out"); if (!p) return; api.rappelPret(p.uid); fait("rappeler"); },
+  // l'effectif
+  titulariser() { const j = PICK(moiC().joueurs); if (j) { api.titulariser(j); fait("titulariser"); } },
+  repos() { const j = PICK(moiC().joueurs); if (j) { api.mettreAuRepos(j); if (R() < 0.7) api.mettreAuRepos(j); fait("repos"); } },
+  capitaine() { const j = PICK(moiC().joueurs); if (j) { api.nommerCapitaine(j); fait("capitaine"); } },
+  // le staff : l'indemnité d'embauche sort bien de la caisse
+  embaucher() {
+    const G = api.getG(), poste = PICK(api.STAFF_POSTES); api.ouvreRecrutement(poste.id);
+    const idx = Math.floor(R() * 3), av = argent(), avant = G.staff ? G.staff[poste.id] : null;
+    api.embaucherCoach(idx);
+    const apres = G.staff ? G.staff[poste.id] : null;
+    if (apres && apres !== avant) { // un coach a vraiment signé : son indemnité doit être sortie de la caisse
+      if (Math.round(av.t - G.tresorerie) > 0) fait("embaucher");
+      else note("argent", `coach embauché au poste ${poste.id} sans rien payer`);
+    }
+    if (R() < 0.2) { api.remercierCoach(poste.id); fait("remercier"); }
+  },
+  // les travaux du stade et du centre : le coût annoncé sort de la trésorerie, pas un centime de plus ni de moins
+  stade() {
+    const G = api.getG(), c = moiC(); if (G.chantier) return;
+    const p = PICK(api.STADE_PROJETS.filter(x => x.dispo(c))); if (!p) return;
+    const cout = p.cout(c, p.niv(c)); if (!prixSain("chantier " + p.id, cout, "stade") || cout > G.tresorerie) return;
+    const av = argent(); api.lanceProjet(p.id); if (!G.chantier) return;
+    bouge("chantier " + p.id, av, 0, -cout); fait("stade");
+  },
+  centre() {
+    const G = api.getG(), fams = Object.keys(api.CENTRE3D.FAM).concat(["chateau"]), fam = PICK(fams);
+    if (api.motifCentre(fam)) return;
+    const cout = api.coutCentre(fam); if (!prixSain("centre " + fam, cout, "travaux du centre") || cout > G.tresorerie) return;
+    const av = argent(); api.lanceCentre(fam); if (!(G.campus && G.campus.chantier)) return;
+    bouge("centre " + fam, av, 0, -cout); fait("centre");
+  },
+  monteeCentre() { const n = moiC().joueurs.length; api.monteeCentre(PICK(["G", "D", "M", "A"])); if (moiC().joueurs.length > n) fait("monteeCentre"); },
+  // les finances : un transvasement ne crée ni ne détruit d'argent, à part les frais annoncés
+  transvaser() {
+    const G = api.getG(), sens = R() < 0.5 ? "caisse" : "mercato", src = sens === "caisse" ? G.budget : G.tresorerie;
+    if (!(src > 1e6)) return; const m = Math.round(src * (0.1 + 0.3 * R()) / 1e5) * 1e5, av = argent();
+    api.transvaser(sens, m);
+    const perte = Math.round((av.b + av.t) - (G.budget + G.tresorerie));
+    if (perte < 0 || perte > m * 0.5) note("argent", `transvasement de ${m} (${sens}) : ${perte} perdus en route`);
+    fait("transvaser");
+  },
+  // les occasions de la semaine : recrue joker, affaire flash, équipementier
+  joker() {
+    const G = api.getG(); if (!G.rapport || !G.rapport.length) return; const k = Math.floor(R() * G.rapport.length), o = G.rapport[k];
+    if (!o || !prixSain("joker " + (o.j && o.j.nom), o.prix, "rapport du recruteur") || o.prix > G.budget) return;
+    const av = argent(); api.signeJoker(k, true); if (G.budget === av.b) return;
+    bouge("joker " + o.j.nom, av, -o.prix, null); fait("joker");
+  },
+  flash() { const G = api.getG(); if (!G.flash) return; if (G.flash.prix != null && G.flash.kind !== "libre") prixSain("affaire flash", G.flash.prix, G.flash.kind); api.saisirFlash(true); fait("flash"); },
+  equip() { const G = api.getG(); if (!G.offresEquip || !G.offresEquip.length) return; api.choisirEquip(Math.floor(R() * G.offresEquip.length), () => {}); fait("equip"); },
+  // la boutique de points : chaque article et chaque légende coûte plus que zéro, et le solde baisse d'autant
+  boutique() {
+    for (const A of api.BOUTIQUE) prixSain("article " + A.art, api.prixArticle(A.art), "boutique");
+    const A = PICK(api.BOUTIQUE.filter(a => !api.achatPossible(a.art))); if (!A) return;
+    const s0 = api.soldePoints(); if (api.achete(A.art)) { if (api.soldePoints() !== s0 - api.prixArticle(A.art)) note("argent", `article ${A.art} : le solde passe de ${s0} à ${api.soldePoints()}`); fait("boutique"); }
+  },
+  legende() {
+    const L = PICK(api.LEGENDES_BOUT), ver = R() < 0.5 ? "top" : "jeune", dur = PICK(["un", "trois", "toujours"]);
+    if (api.achatLegPossible(L, ver, dur)) return; if (api.acheteLegende(L, ver, dur)) fait("legende");
+  },
+};
+const POIDS = { acheter: 0.25, vendre: 0.04, listerVente: 0.05, emprunter: 0.05, preter: 0.04, rappeler: 0.03, titulariser: 0.15, repos: 0.08,
+  capitaine: 0.02, embaucher: 0.03, stade: 0.04, centre: 0.04, monteeCentre: 0.03, transvaser: 0.04, joker: 0.3, flash: 0.3, equip: 1, boutique: 0.05, legende: 0.03 };
+function gestesComplets() {
+  for (const [g, p] of Object.entries(POIDS)) {
+    if (R() > p) continue;
+    try { GESTES[g](); }
+    catch (err) { note("plantage", `geste ${g} : ${err.message}`, { pile: (err.stack || "").split("\n").slice(0, 6).join("\n") }); }
+  }
+  const G = api.getG(); if (FICHE) FICHE._h = ""; G.intro = null;
+}
+// un prêt ne fait pas disparaître de joueur : chaque prêt pointe vers un joueur qui existe, chez le bon club
+function verifiePrets(moment) {
+  const G = api.getG();
+  for (const p of G.prets || []) {
+    const j = api.byUid(p.uid);
+    if (!j) { note("prêt", `un prêt (${p.sens}) pointe vers un joueur disparu (${moment})`); continue; }
+    if (p.sens === "in" && j.club !== G.monClub) note("prêt", `${j.nom}, emprunté, n'est plus chez moi alors que le prêt court (${moment})`);
+    if (p.sens === "out" && j.club === G.monClub) note("prêt", `${j.nom}, prêté, est revenu alors que le prêt court (${moment})`);
+    if (!(p.tarif > 0)) note("argent", `prêt de ${j.nom} à un tarif de ${p.tarif} (${moment})`);
+  }
+}
+// ce que le joueur VOIT au mercato : jamais un prix à zéro
+const PRIX_NUL = /(ACHETER : |mPrix[^>]*>|Prix demandé : <b[^>]*>)0,0\b/;
+
 function joueSaison() {
   const G0 = api.getG(), max = (G0.calendrier ? G0.calendrier.length : 38) + 6;
   for (let k = 0; k < max && !api.getG().finie && !api.getG().vire; k++) {
@@ -154,7 +301,7 @@ function joueSaison() {
     api.jouerJournee();
     if (api.getG().journee === avant && !api.getG().finie && !api.getG().vire) { note("calendrier", `la journée ${avant + 1} ne passe pas`); return false; }
     if (R() < 0.12) rendEcrans([PICK(ECRANS)]);
-    if (k % 6 === 5) verifieEtat("journée " + ctx.journee);
+    if (k % 6 === 5) { verifieEtat("journée " + ctx.journee); verifiePrets("journée " + ctx.journee); }
   }
   const G = api.getG();
   if (!G.finie && !G.vire) { note("calendrier", `saison toujours pas finie après ${max} journées (journée ${G.journee})`); return false; }
@@ -176,6 +323,7 @@ function carriere(n) {
     const id = PICK(R() < 0.6 ? S.d1 : (S.d2 && S.d2.length ? S.d2 : S.d1)); ctx.club = id;
     api.nouvellePartie(id, k);
   }
+  if (R() < 0.35) api.prog().defis = api.DEFIS.concat(api.DEFIS_CLUB).map((d, t) => ({ id: d.id, t })); // un joueur qui a déjà réussi ses défis : il a des points à dépenser
   verifieEtat("départ");
   rendEcrans(ECRANS);
   for (let s = 1; s <= NB_SAISONS; s++) {
@@ -222,6 +370,10 @@ const rapport = { graine: GRAINE, carrieres: NB_CARRIERES, saisons: NB_SAISONS, 
   stats: STATS, parcours, anomalies: anomalies.map(({ cle, ...a }) => a) };
 if (SORTIE_JSON) fs.writeFileSync(SORTIE_JSON, JSON.stringify(rapport, null, 1));
 console.log(`\n${STATS.saisons} saisons jouées, ${STATS.matchs} matchs, ${(STATS.buts / Math.max(1, STATS.matchs)).toFixed(2)} but par match, en ${rapport.duree_s} s`);
+console.log("couverture des gestes : " + Object.keys(POIDS).map(g => `${g} ${COUVERTURE[g] || 0}`).join(" · "));
+rapport.couverture = COUVERTURE;
+if (nb >= 40) for (const g of Object.keys(POIDS)) if (!COUVERTURE[g]) note("couverture", `le geste « ${g} » n'a jamais eu lieu en ${nb} carrières : le fantôme ne le teste plus`);
+if (SORTIE_JSON) fs.writeFileSync(SORTIE_JSON, JSON.stringify(Object.assign(rapport, { anomalies: anomalies.map(({ cle, ...a }) => a) }), null, 1));
 if (!anomalies.length) console.log("TOUT EST VERT");
 else {
   console.log(`\n✗ ${anomalies.length} ANOMALIE(S)`);

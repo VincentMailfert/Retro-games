@@ -901,7 +901,7 @@ body.mode-direct.direct-fini .stDirect:not(.plein){width:min(100%, 64vh);margin:
    ~97% de vrais noms ; complétés à la marge par génération procédurale).
    ===================================================================== */
 
-const VERSION = "3.50"; // numéro de version — affiché en pied de page (accueil ET jeu)
+const VERSION = "3.51"; // numéro de version — affiché en pied de page (accueil ET jeu)
 const FMT = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");
 const MF  = n => Number.isFinite(n) ? (Math.round(n/1e5)/10).toLocaleString("fr-FR")+" M" : "-"; // repli : un montant absent s'écrit —, jamais « NaN M »
 /* ---------- LES PAYS (ANG-A, v1.80) ----------
@@ -27313,7 +27313,7 @@ const BOUTIQUE=[
   {art:"rallonge",   ray:"coup", ico:"💼", nom:"La rallonge du président",     sous:"+5 M au budget transferts",                    prix:250},
 ];
 const ART_DE=Object.fromEntries(BOUTIQUE.map(a=>[a.art,a]));
-function depensePoints(){ return prog().achats.reduce((n,a)=>n+prixAchat(a.art), 0); } // prixAchat : articles ET légendes (v3.27)
+function depensePoints(){ return prog().achats.reduce((n,a)=>n+prixArticle(a.art), 0); } // prixArticle : articles ET légendes (v3.27)
 function soldePoints(){ return Math.max(0, pointsGagnes()-depensePoints()); } // défis + parrainage (v3.03)
 function acquis(art){ return prog().achats.some(a=>a.art===art && a.id===art); }
 function idAchat(art){ const A=ART_DE[art]; if(!A) return null;
@@ -27414,7 +27414,7 @@ const LEG_DUREE={un:0,trois:1,toujours:2};
    [A-Za-z0-9_-]) : article `leg<id>z<version>z<durée>` (« legcruyffzjeunezun »), identifiant égal à l'article
    suivi de la carrière et de la saison pour une location, `leg-<id>-toujours` pour toujours. */
 const artLeg=(L,ver,dur)=>"leg"+L.id+"z"+ver+"z"+dur;
-function prixAchat(art){ // le prix d'un achat de la progression : article de la boutique, ou signature d'une légende
+function prixArticle(art){ // (v3.51 : s'appelait prixAchat et écrasait le prix du mercato, tous les joueurs à 0) le prix d'un achat de la progression : article de la boutique, ou signature d'une légende
   const A=ART_DE[art]; if(A) return A.prix||0;
   const m=/^leg([a-y]+)z(top|jeune)z(un|trois|toujours)$/.exec(art||""); if(!m || !LEG_DE[m[1]]) return 0;
   return LEG_DE[m[1]].prix[LEG_DUREE[m[3]]];
@@ -27439,7 +27439,7 @@ function achatLegPossible(L, ver, dur){ // null si on peut signer, sinon la rais
     if(legSurTerrain(L)) return "terrain";
     const suf=sufLeg(); if(prog().achats.some(a=>a.id.indexOf("leg"+L.id+"z")===0 && a.id.endsWith(suf))) return "saison";
   }
-  if(soldePoints()<prixAchat(artLeg(L,ver,dur))) return "points";
+  if(soldePoints()<prixArticle(artLeg(L,ver,dur))) return "points";
   return null;
 }
 function joueurLegende(L, ver){
