@@ -123,6 +123,11 @@ Dans le bloc MATCH3D :
   une poche à l'endroit exact où il entre. La poche monte à 2,4 m, puis la toile revient en ondulant pendant plus
   d'une seconde (`filetPoche`) et blanchit sous le choc. Le ballon s'enfonce avec elle puis retombe le long de la
   toile, au lieu de tomber tout de suite au sol. `FILET_T` (0,3 s) est le temps du ballon entre la ligne et le fond.
+- **Le gardien ne glisse plus vers le rond central** (retour de l'auteur le jour même : « le gardien glisse au sol en
+  position allongée vers le rond central après avoir plongé »). Défaut ancien, rendu plus visible par le plongeon plus
+  long : pendant la fête, le gardien battu visait sa place de formation, vingt-cinq mètres devant son but, et s'y
+  rendait encore couché. Désormais il reste dans ses buts pendant la fête, et un gardien allongé ne se déplace plus :
+  il finit sa glissade, se relève, puis bouge.
 - **Le banc** cache la bannière « BUT ! » du prototype : elle couvrait le but au moment même où le filet tremble. Le jeu
   ne la passe pas à la scène (son flash attend `delaiFilet`), donc les vidéos montrent maintenant ce que voit le joueur.
 

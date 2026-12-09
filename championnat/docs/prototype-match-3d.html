@@ -1805,6 +1805,9 @@ function fabriqueMatch3D(THREE, o){
           else if(f==='berceau' && etat.compagnons.includes(j)){ const k=etat.compagnons.indexOf(j)?1:-1, ref=etat.arret||b.pos; j.cible.set(ref.x+k*2.3, 0, ref.z-k*.4); }
           else if(f==='pile' && j.camp===b.camp && !j.gardien) j.cible.copy(b.pos).add(new THREE.Vector3(Math.cos(j.num)*.8,0,Math.sin(j.num)*.8));
           else if(j.camp===b.camp && !j.gardien) j.cible.copy(b.pos).add(new THREE.Vector3(Math.cos(j.num)*3.5,0,Math.sin(j.num)*3.5));
+          /* 09/12/2026 (retour de l'auteur : « le gardien glisse au sol en position allongée vers le rond central ») : sa place
+             de formation, vingt-cinq mètres devant son but, l'emmenait vers le milieu pendant la fête. Il reste dans ses buts. */
+          else if(j.gardien) j.cible.set(-s*(L/2-2.5),0,clamp(j.pos.z,-4,4));
           else j.cible.set(j.base.x*30*s,0,j.base.z*28*s);
           continue;
         }
@@ -1830,6 +1833,8 @@ function fabriqueMatch3D(THREE, o){
       if(j.dehors || (ACT && ACT.K.has(j))) continue;
       if(j.tombe>0){ j.tombe-=dt; j.vel.multiplyScalar(.85); continue; }
       if(j.tacle>0){ j.vel.multiplyScalar(Math.pow(.18,dt)); j.pos.addScaledVector(j.vel,dt); continue; }
+      /* un gardien allongé après son plongeon ne se déplace pas : il finit sa glissade (frottement), puis il se relève avant de bouger */
+      if(j.gardien && j.plongeF){ j.vel.multiplyScalar(Math.pow(.02,dt)); j.pos.addScaledVector(j.vel,dt); continue; }
       if(etat.phase==='but' && j===etat.buteur && etat.fete==='genoux' && etat.celebration>1.1){ j.vel.multiplyScalar(Math.pow(.3,dt)); j.pos.addScaledVector(j.vel,dt); continue; }
       if(etat.phase==='but' && etat.fete==='pile' && j.camp===etat.buteur.camp && j.couche){ j.vel.set(0,0,0); continue; }
       const d=j.cible.clone().sub(j.pos); d.y=0; const dist=d.length();
