@@ -68,14 +68,58 @@ suite. Le pilote fait désormais pareil. Toujours vérifier qu'un défaut vu au 
 **Limite du Drive** : le connecteur refuse un fichier de plus de 7,5 Mo environ. Comprimer les vidéos avant de
 les déposer (ffmpeg -crf 30, ou une largeur de 540 pixels).
 
+## Semaine du 09/12/2026 : la banque d'actions, et un premier essai mis de côté
+
+**La banque existe.** `docs/banque-buts/extrait_metrica.py` lit les trois matchs des données ouvertes de Metrica Sports
+(github.com/metrica-sports/sample-data : les 22 joueurs et le ballon, 25 images par seconde), repère les dix buts, et
+range chacun dans `docs/banque-buts.json` : neuf secondes de positions avant la frappe, une image toutes les 0,2 s, au
+terrain du jeu (105 x 68, attaque vers +x, t = 0 à la frappe), pour le buteur (A), les passeurs (P1, P2…), deux appels
+(R1, R2), les quatre défenseurs les plus proches (D1 à D4) et le gardien (G), plus les touches de balle, la durée du tir
+et l'endroit où il entre. Huit buts sont utilisables (les deux autres sont des reprises sans possession avant) :
+trois centres (dont deux têtes), une combinaison, trois une-deux, une frappe de loin (23 m).
+`node docs/construit-banque-buts.cjs` en tire une version compacte de 36 Ko (`docs/banque-buts/banque-compacte.json`,
+ou directement dans le prototype dès que le moteur porte les marqueurs `BANQUE_BUTS`).
+
+Pour refaire : `git clone --depth 1 https://github.com/metrica-sports/sample-data` puis
+`python3 docs/banque-buts/extrait_metrica.py sample-data/data docs/banque-buts.json`.
+
+**L'essai dans le moteur, non retenu.** Le patch `docs/banque-buts/essai-moteur-2026-12-09.patch` (bloc MATCH3D) rejoue
+une vraie action à la place de la chorégraphie écrite à la main, pour les buts dans le jeu (combinaison, face-à-face,
+frappe, centre, aile) : les joueurs prennent les rôles, le buteur nommé garde le tir, le ballon suit les vraies passes,
+la frappe part du vrai point et entre au vrai endroit. Mesures sur six buts (le banc enrichi, `docs/mesure-buts.cjs`) :
+
+| Mesure, 4 s avant le but | Avant (v3.52) | Essai |
+| --- | --- | --- |
+| Joueurs au-dessus de 10 m/s (cumul) | 8 à 16 s | 5 à 7 s |
+| Pointe de vitesse d'un joueur | 27 à 35 m/s | 14 à 29 m/s |
+| Ballon qui saute (plus de 45 m/s au sol) | 2 à 19 images | 0 à 2 images |
+| Piétinement | 0,04 à 0,36 s | 0 à 0,16 s |
+
+Les chiffres sont meilleurs, mais **à l'oeil ce n'est pas clairement mieux**, donc rien n'est proposé. Deux raisons :
+
+1. **La compacité du vrai football devient une mêlée.** Les figurines sont bien plus grandes que nature (ECHELLE 2,75) :
+   un bloc défensif réel à deux mètres de l'attaquant donne à l'écran un paquet de huit joueurs collés autour du ballon.
+   Les écarter (4 m des porteurs, 3 m entre eux) ne suffit pas : les défenseurs libres du jeu, et la ligne du hors-jeu,
+   convergent aussi. L'ancienne chorégraphie, moins vraie, se lit mieux (le buteur dans l'espace).
+2. **Le ballon du jeu n'est presque jamais là où la vraie action commence.** Avec huit actions, il faut souvent une
+   longue passe d'approche (jusqu'à 2,4 s) avant une seconde de vrai match : on voit surtout la passe d'approche.
+
+Outils ajoutés : la sonde de la scène donne la position des joueurs (`joueurs`), `docs/mesure-buts.cjs DOSSIER` mesure
+vitesses, chevauchements et sauts du ballon. **Piège du banc** : ne mesurer que pendant l'action (`act` posé) ; la remise
+en place au coup d'envoi téléporte tout le monde et fausse la pointe de vitesse.
+
+**Le stock** : Drive « Banc des buts (avant-après) », sous-dossier 2026-12-09 : les six vidéos de référence de la v3.52
+(buts 0:6, 1:3, 1:21, 2:8, 0:4, 2:3, graine 7, vitesse normale), deux avant-après de l'essai et deux planches.
+
 ## La suite (boucle hebdomadaire)
 
-1. La banque d'actions : extraire des données ouvertes de vrais matchs (Metrica Sports sample-data, positions des 22
-   joueurs et du ballon à 25 images/s ; SkillCorner opendata ; StatsBomb open-data pour les événements) les actions
-   qui finissent en but, les classer par type (combinaison, centre, contre, frappe de loin, une-deux, débordement)
-   et les ramener à quelques images clés par joueur, à l'échelle du terrain du jeu.
-2. Brancher ces scénarios dans `lanceAction` à la place des chorégraphies écrites à la main, avec des variations.
-3. Ce qui fait un beau but à l'écran : deux ou trois passes rapides avant, un vrai geste qui déclenche, une frappe
+1. **Lisibilité d'abord** : avant de rebrancher la banque, garder la vraie action pour le ballon, le buteur et le dernier
+   passeur seulement, et laisser les défenseurs en ligne avec un écart à l'échelle des figurines (ou étirer toute l'action
+   d'un facteur 1,5 autour du ballon). Rejouer le patch du 09/12 avec ça et regarder le but 2:3, qui sert de test.
+2. **Plus d'actions** : SkillCorner opendata (neuf matchs suivis, 10 images/s) pour monter vers trente buts, et choisir
+   celle dont le départ tombe près du ballon du jeu (la passe d'approche disparaît). StatsBomb open-data pour classer.
+3. Brancher la banque dans `lanceAction` quand elle se lit bien (le patch du 09/12 en est la base).
+4. Ce qui fait un beau but à l'écran : deux ou trois passes rapides avant, un vrai geste qui déclenche, une frappe
    sèche, le gardien qui plonge, les filets qui tremblent, un ralenti très court.
-4. Chaque semaine : une amélioration ciblée sur une branche, le banc rejoué avant et après, la vidéo comparée
-   déposée dans le Drive le vendredi.
+5. Chaque semaine : une amélioration ciblée sur une branche, le banc rejoué avant et après, la vidéo comparée
+   déposée dans le Drive.

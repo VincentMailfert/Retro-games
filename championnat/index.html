@@ -36652,7 +36652,7 @@ function fabriqueMatch3D(THREE, o){
     /* le banc d'essai des buts (docs/banc-buts.cjs) lit l'état de la scène image par image : qui a le ballon, où, à quelle vitesse */
     sonde(){ const p=B.porteur; return {t:horloge, L, phase:etat.phase, att:!!ATT,
       act:ACT?{u:ACT.u, uTir:ACT.uTir, recue:!!ACT.recue, genre:ACT.info.genre, voie:ACT.info.voie, T:ACT.T}:null,
-      ballon:[B.pos.x,B.pos.y,B.pos.z], porteur:p?{nom:p.nom, camp:p.camp, x:p.pos.x, z:p.pos.z, v:p.vel.length()}:null}; },
+      ballon:[B.pos.x,B.pos.y,B.pos.z], joueurs:joueurs.map(j=>j.dehors?null:[+j.pos.x.toFixed(2),+j.pos.z.toFixed(2)]), porteur:p?{nom:p.nom, camp:p.camp, x:p.pos.x, z:p.pos.z, v:p.vel.length()}:null}; },
     /* v3.13 : dans combien de millisecondes le tir de but en cours sera au fond (0 s'il n'y en a pas) */
     delaiFilet(){ const a=ACT; if(!a || !a.but || !a.durTir || a.uTir>1) return 0;
       const s = a.u<a.uTir ? .25+a.durTir : (1-a.u)/Math.max(1e-3,1-a.uTir)*a.durTir;
