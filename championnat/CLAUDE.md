@@ -307,6 +307,25 @@ toujours « raconter quelque chose ».
   branche `fantome/AAAA-MM-JJ` et attend), et tient le journal `claude/fantome-de-nuit.md` du projet Claude Multiplex.
   Précision sur le premier passage : une vingtaine de CLICS, mais **onze fenêtres** sur les quatre premières journées
   (certaines en demandent deux : signer puis confirmer, choisir puis lire le résultat).
+  **LE FANTÔME JOUE TOUT LE JEU (v3.51, 08/12/2026)**. Jusqu'en v3.50, `fantome.cjs` jouait les matchs, choisissait un
+  sponsor et répondait aux offres, rien d'autre. Résultat : du 24/11 au 08/12/2026, **tous les joueurs du mercato
+  coûtaient 0** (la boutique de la v3.27 avait repris le nom `prixAchat`, et la seconde déclaration écrasait la
+  première), et le fantôme a déclaré « tout est vert » quatorze nuits de suite. C'est un testeur qui l'a vu. Deux
+  leçons : un test qui ne touche pas une partie du jeu ne la protège pas ; et 0 est un nombre valable, donc chercher
+  « NaN » ne suffit pas. Depuis, `gestesComplets()` fait **19 gestes** tirés au hasard chaque semaine de jeu (acheter avec
+  ou sans prime, vendre, lister, emprunter, prêter, rappeler, titulariser, repos, capitaine, embaucher et remercier un
+  coach, chantier du stade, chantier du centre, montée d'un jeune, transvaser, joker, affaire flash, équipementier,
+  boutique, légende), et **vérifie l'argent de chacun** : un achat coûte plus que zéro, une vente rapporte, la somme
+  qui bouge est celle annoncée (`bouge()`), un transvasement ne perd que ses frais. Il lit aussi tous les prix du
+  mercato, sonne sur un prix à zéro affiché à l'écran (`PRIX_NUL`) et vérifie que chaque prêt pointe vers un joueur au
+  bon endroit (`verifiePrets`). Une carrière sur trois démarre avec les défis réussis, pour avoir des points à dépenser
+  à la boutique. En fin de nuit, il affiche la **couverture** (combien de fois chaque geste a eu lieu) et lève une
+  anomalie « couverture » si un geste n'a jamais eu lieu sur 40 carrières ou plus : c'est un défaut du fantôme, à
+  réparer dans `fantome.cjs`, jamais dans le jeu. Deux fausses alertes corrigées en chemin : un joueur LIBRE coûte 0 à
+  l'achat (affaire flash `libre`, voulu), et un coach refusé faute d'argent n'est pas un coach gratuit (on compare le
+  poste avant et après). Garde-fou aussi dans `harness-legendes.cjs` : chaque joueur d'une partie a un prix > 0.
+  **Règle qui en découle** : quand un joueur humain signale un bug que le fantôme n'a pas vu, on corrige le jeu ET on
+  ajoute au fantôme le geste ou la vérification qui l'aurait attrapé, avec la preuve qu'il sonne sur l'ancienne version.
 - **L'ACCUEIL EN DOUCEUR (v3.43, choix de l'auteur du 02/12/2026, « A pour chaque » sur la page « Accueil en douceur »)** :
   réponse aux onze fenêtres comptées par le fantôme. Pendant les **`ACCUEIL_J` = 5 premières journées de la PREMIÈRE
   carrière d'un navigateur** (`G.accueil`, posé par `nouvellePartie` d'après `accueilPremiere()` : jamais au harnais,
