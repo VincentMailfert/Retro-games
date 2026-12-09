@@ -7443,6 +7443,50 @@ qualifié seulement en janvier (dix-huit ans), est rangé par la rosa Wikipédia
 au Tardini ».
 Validation dédiée : **`harness-ita0708.cjs`**.
 
+### ITA 2008-09 — LES ADIEUX DE MALDINI (v3.52)
+Dix-neuvième saison italienne, relevée et assemblée la même nuit par la tâche planifiée le 09/12/2026 (`secours/2026-12-09`), en
+**relevé de secours sans Transfermarkt** : un essai par domaine sur la page d'effectif de l'Inter, `.com` et `.de` 405 (la
+vérification humaine) ; `.co.uk` a servi l'effectif et la page des statistiques, puis la vérification humaine dès la troisième page
+(l'historique de transferts) : on ne l'a pas forcé. **FBref 403.** **calcio-seriea.net est la seule source d'effectifs des 40 clubs**
+(rosas et présences, 80 pages, plus les rosas d'Avellino et de Treviso et 76 fiches, une requête toutes les deux secondes au moins ;
+numéros des clubs lus sur les pages « Squadre » `info/2008/1330` et `info/2008/3061`) : **aucune minute**, les 760 retenus sont à
+`minutes: null` et ordonnés aux matchs joués. 1 005 lignes sur 1 297 retrouvent leur homme dans les relevés italiens précédents **par le
+numéro calcio-seriea.net**, 10 par le nom entier et la date de naissance ; **495 retenus ont un identifiant Transfermarkt**, 265
+seulement leur `csn`. Graphies des nouveaux étrangers retenus sur la Wikipédia anglaise (une requête groupée de l'API) : Jovetić,
+Ménez, Sánchez, Kjær, Zárate, Denis, Zúñiga, Brandão, Košický, Džemaili, Säumel, Rakić, Cardaccio ; le jeu garde ses graphies
+« J. Riise », « T. Motta », « J. Baptista » et « F. Melo ».
+**Le plateau** : la Serie A au classement final, sans pénalité ; l'Inter 84 points, la Juventus et le Milan 74 (la Juventus devant à la
+confrontation directe), la Fiorentina devant le Genoa (68) et Napoli devant la Sampdoria (46) de la même façon ; Torino, Reggina et Lecce
+relégués. **La Serie B à vingt-deux ramenée à vingt : Avellino et Treviso écartés** (les deux derniers, avec leurs pénalités de deux et
+un points) ; Ascoli garde la sienne (un point, 51, seizième). Sassuolo, Salernitana, Cittadella et Ancona, montés de Serie C1, sans
+saison voisine connue. Coup d'envoi : **30 août 2008 dans les deux divisions**. Sièges = `SIEGES_ITA[2008]`.
+**Notes** : 504 héritées de 2007-08 vieillies d'un an, 80 de plus loin, 3 du vivier, 173 calculées ; élite 69.5 / 69, dessous 66 / 66.
+Quatorze ajustements (`ajust-ITA-0809.json`) : **Ibrahimović, joueur de l'année et meilleur buteur avec vingt-cinq buts (90/91)** ;
+**Milito et Di Vaio, vingt-quatre buts (82 et 78)** ; **Pato, meilleur jeune de la saison, quinze buts à dix-neuf ans (80/90)** ;
+Cavani et Miccoli (quatorze buts pour Palermo, 74 et 75), **Acquafresca (quatorze buts, 72, il restait à 61)**. En Serie B, **Tavano
+meilleur buteur (vingt-quatre buts, 77)**, Barreto (vingt-trois, 74, Bari champion), Bruno et Meggiorini (dix-huit, 71),
+Mastronunzio et Vantaggiato (dix-sept, 70), Noselli (seize, 69).
+**Le coup d'envoi.** 76 hommes listés dans deux clubs (quatre avec Avellino ou Treviso), chacun tranché par l'ordre des clubs de sa
+fiche calcio-seriea.net sur la ligne 08-09 (Janković joue un match pour Palermo avant de partir au Genoa, Aronica un pour la Reggina
+avant Napoli, Bonucci est à Treviso au coup d'envoi). Les 40 pages Wikipédia italiennes de saison des clubs donnent les arrivées de
+janvier par **deux voies** : les notes de la rosa (comme en 2007-08) et, **nouveau cette saison, le tableau « Acquisti » de la section
+« Sessione invernale »** du mercato, que certaines pages remplissent sans rien noter dans la rosa (la Juventus et Chimenti, l'Udinese
+et Zimling). 47 hommes listés dans un seul club passent ainsi à `arrivee` 0 (Beckham, Larrivey, Colucci, Krajčík, Edinho, Berni) ;
+aucun conflit avec l'ordre des fiches. **Piège de la lecture des pages** : le nom du fichier « Football Club Internazionale Milano »
+contient « Milan » ; la table des clubs doit chercher « Internazionale » d'abord, sinon les achats de l'Inter tombent au Milan. Les
+notes « sessione estiva, a stagione in corso » ne sont toujours pas une preuve (le mercato ferme le 1er septembre) : Quaresma reste à
+`arrivee` 1. **438 retenus à `arrivee` 2**, **322 à 1** (règle « 2A »), 119 lignes à 0.
+**Les pièges.** (1) **Le Genoa à trois attaquants** avec les seuls postes de calcio-seriea.net : Sculli et Palladino, notés milieux par
+la source cette saison, sont notés attaquants (`ruolo=A`) par la rosa Wikipédia italienne du club et l'étaient dans les relevés
+précédents ; ils passent attaquants, et le relevé est vert. (2) **Alberto Fontana a quarante et un ans** : le vérificateur le laisse
+passer, l'assemblage le retire ; Ujkani le remplace à Palermo. (3) **Cinq innommables**, chacun remplacé : **Júlio César** (Orlandoni),
+**Emerson** au Milan (Cardaccio ; Beckham est arrivé en janvier), **le Santos de la Reggina** (Pablo Álvarez), **Fabiano** à Lecce
+(Budyanskiy), **le Marco Rossi de Parma** (Falcone ; le milieu du Genoa garde « Marco Rossi »). (4) **Gattuso** par `_graphie`, comme
+en 2007-08. (5) Deux paires de `controle-graphies.cjs` touchent la saison, deux fois deux hommes déjà jugés : Stefano Sorrentino et le
+« S. Sorrentino » de la Serie B 1996-97 ; Riccardo et Rodrigo Taddei. (6) **L'analyse des tableaux Wikipédia** : le module des
+résultats répète la liste des clubs (`team1=…`) après le classement ; ne lire que le premier bloc.
+Validation dédiée : **`harness-ita0809.cjs`**.
+
 ### DIVERSIFIER LES SOURCES (consigne de l'auteur, 20/10/2026)
 
 **Transfermarkt reste la source de référence, mais elle n'est plus la seule, et une saison ne doit plus
