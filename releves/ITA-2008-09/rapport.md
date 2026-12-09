@@ -39,7 +39,7 @@ matchs joués (à égalité, le moins souvent entré en jeu d'abord).
   Palladino sont notés attaquants (`ruolo=A`) par la rosa Wikipédia italienne du club**, comme dans les relevés précédents ;
   ils passent attaquants.
 - Graphies des nouveaux étrangers retenus prises sur la Wikipédia anglaise (calcio-seriea.net écrit sans accents) : Jovetić,
-  Ménez, Sánchez, Kjær, Carrizo, Zárate, Denis, Zúñiga, Brandão, Košický, Džemaili, Säumel, Rakić, Riise, Coelho, Oliveira,
+  Ménez, Sánchez, Kjær, Carrizo, Zárate, Denis, Zúñiga, Brandão, Košický, Džemaili, Säumel, Rakić (translittéré « Djordje Rakić » : le jeu ne lit pas « Đ » comme une initiale), Riise, Coelho, Oliveira,
   da Costa, Cardaccio (« CARDACIO » chez calcio-seriea.net) ; noms d'usage **Thiago Motta**, **Júlio Baptista**, **Felipe Melo**
   et **Ronaldinho**.
 - Noms proposés : « Les adieux de Maldini » (retenu), « Milito et Motta à Marassi », « Le premier titre de Mourinho ».

@@ -7483,7 +7483,7 @@ passer, l'assemblage le retire ; Ujkani le remplace à Palermo. (3) **Cinq innom
 **Emerson** au Milan (Cardaccio ; Beckham est arrivé en janvier), **le Santos de la Reggina** (Pablo Álvarez), **Fabiano** à Lecce
 (Budyanskiy), **le Marco Rossi de Parma** (Falcone ; le milieu du Genoa garde « Marco Rossi »). (4) **Gattuso** par `_graphie`, comme
 en 2007-08. (5) Deux paires de `controle-graphies.cjs` touchent la saison, deux fois deux hommes déjà jugés : Stefano Sorrentino et le
-« S. Sorrentino » de la Serie B 1996-97 ; Riccardo et Rodrigo Taddei. (6) **L'analyse des tableaux Wikipédia** : le module des
+« S. Sorrentino » de la Serie B 1996-97 ; Riccardo et Rodrigo Taddei. (6) **« Đorđe Rakić » s'écrit « D. Rakić »** (prénom « Djordje », la translittération de Transfermarkt) : le jeu ne lit pas « Đ » comme une initiale, et `harness-prenoms.cjs` puis `harness-italie.cjs` ont rougi sur « Đ. Rakić ». (7) **L'analyse des tableaux Wikipédia** : le module des
 résultats répète la liste des clubs (`team1=…`) après le classement ; ne lire que le premier bloc.
 Validation dédiée : **`harness-ita0809.cjs`**.
 
