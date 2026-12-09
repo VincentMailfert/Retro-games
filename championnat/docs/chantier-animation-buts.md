@@ -111,6 +111,25 @@ en place au coup d'envoi téléporte tout le monde et fausse la pointe de vitess
 **Le stock** : Drive « Banc des buts (avant-après) », sous-dossier 2026-12-09 : les six vidéos de référence de la v3.52
 (buts 0:6, 1:3, 1:21, 2:8, 0:4, 2:3, graine 7, vitesse normale), deux avant-après de l'essai et deux planches.
 
+## Le gardien qui plonge et le filet qui tremble (09/12/2026, suite demandée par l'auteur)
+
+Dans le bloc MATCH3D :
+
+- **Le plongeon** part plus tôt (au cinquième du trajet du tir au lieu du tiers), monte plus haut (1,35 m au lieu de
+  0,9) et couche le corps plus franchement. Sur un but, le gardien plonge à 1,4 à 2,8 m du ballon (3 à 6 m avant) :
+  on le voit manquer de peu. Battu, il reste allongé 1,7 s, les deux bras tendus (`j.etire`), au lieu de se relever
+  aussitôt.
+- **Le filet** : le fond du but ne glisse plus d'un bloc. C'est une toile maillée (`panFiletSouple`) où le ballon creuse
+  une poche à l'endroit exact où il entre. La poche monte à 2,4 m, puis la toile revient en ondulant pendant plus
+  d'une seconde (`filetPoche`) et blanchit sous le choc. Le ballon s'enfonce avec elle puis retombe le long de la
+  toile, au lieu de tomber tout de suite au sol. `FILET_T` (0,3 s) est le temps du ballon entre la ligne et le fond.
+- **Le banc** cache la bannière « BUT ! » du prototype : elle couvrait le but au moment même où le filet tremble. Le jeu
+  ne la passe pas à la scène (son flash attend `delaiFilet`), donc les vidéos montrent maintenant ce que voit le joueur.
+
+**Piège de comparaison** : changer le plongeon change aussi les arrêts d'avant le but, donc le tirage des secondes
+suivantes. Sur certains buts, l'action d'avant n'est plus tout à fait la même. Le but 2:3 (Abou) reste le plus
+comparable. Vidéos : Drive, sous-dossier 2026-12-09, fichiers « gardien-filet-avant-apres ».
+
 ## La suite (boucle hebdomadaire)
 
 1. **Lisibilité d'abord** : avant de rebrancher la banque, garder la vraie action pour le ballon, le buteur et le dernier
@@ -120,6 +139,6 @@ en place au coup d'envoi téléporte tout le monde et fausse la pointe de vitess
    celle dont le départ tombe près du ballon du jeu (la passe d'approche disparaît). StatsBomb open-data pour classer.
 3. Brancher la banque dans `lanceAction` quand elle se lit bien (le patch du 09/12 en est la base).
 4. Ce qui fait un beau but à l'écran : deux ou trois passes rapides avant, un vrai geste qui déclenche, une frappe
-   sèche, le gardien qui plonge, les filets qui tremblent, un ralenti très court.
+   sèche, un ralenti très court (le plongeon et le filet sont faits, 09/12/2026).
 5. Chaque semaine : une amélioration ciblée sur une branche, le banc rejoué avant et après, la vidéo comparée
    déposée dans le Drive.

@@ -38,7 +38,9 @@ const DELAI = +arg("delai", 2300);   // la vitesse du direct : 3000 (lente), 230
     const page = await ctx.newPage();
     page.on("pageerror", e => console.error("  ! page :", e.message));
     await page.goto("file://" + PAGE + "?match=" + match);
-    await page.addStyleTag({ content: "#alerte,.groupe{display:none!important}" });
+    /* la bannière « BUT ! » du prototype couvre le but au moment où le filet tremble ; le jeu, lui, ne la passe pas à la
+       scène (son propre flash attend delaiFilet) : on la cache pour filmer ce que le joueur voit (09/12/2026) */
+    await page.addStyleTag({ content: "#alerte,.groupe,#banniere{display:none!important}" });
     await page.waitForFunction(() => window.__banc && window.__pas, null, { timeout: 30000 }); return page; };
   let page = await ouvre();
   const matchs = await page.evaluate(() => window.__banc.matchs());
