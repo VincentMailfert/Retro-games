@@ -2,15 +2,24 @@
  "pays": "ITA",
  "an": 2009,
  "version_avant": "3.53",
- "version_apres": "3.54",
+ "version_apres": "3.55",
  "nom": "Le triplé de Mourinho",
  "sous": "L'Inter de José Mourinho gagne un cinquième titre de suite, deux points devant la Roma, puis la Coupe d'Italie et la Ligue des champions à Madrid, où Diego Milito, élu joueur de l'année, marque les deux buts de la finale. Antonio Di Natale est le meilleur buteur avec vingt-neuf buts pour l'Udinese. Atalanta, Siena et Livorno descendent. En Serie B, Lecce remonte en champion, avec Cesena et Brescia.",
- "euroC1": ["INT", "JUV", "MIL", "FIO"],
+ "euroC1": [
+  "INT",
+  "JUV",
+  "MIL",
+  "FIO"
+ ],
  "euroC2": [],
- "euroC3": ["LAZ", "GEN", "ROM"],
+ "euroC3": [
+  "LAZ",
+  "GEN",
+  "ROM"
+ ],
  "reel": {
   "d1": "INT ROM MIL SAM PAL NAP JUV PAR GEN BAI FIO LAZ CTN CHI UDI CAG BGN ATA SIE LVR",
   "d2": "LEC CES BRS SAS TOR CIT GRO CRO ASC EMP ALB MOD RGC VIC PIA FRO ANC TRI PAD MAN"
  },
- "entete": "ITA 2009-10 (v3.54) : « Le triplé de Mourinho ». La vingtième et dernière saison italienne du plan, relevée et assemblée par la tâche planifiée le 10/12/2026 à partir du relevé releves/ITA-2009-10, RELEVÉ SUR TRANSFERMARKT : les pages d'effectif et de temps de jeu des 40 clubs retenus et de Salernitana (82 pages, neuf refusées au premier passage et servies à la reprise unique dix minutes plus tard), l'historique de transferts pour les arrivées incertaines et les hommes listés dans deux clubs ; coups d'envoi du 22 août 2009 en Serie A et du 21 août en Serie B ; Wikipédia anglaise pour les classements, les buteurs et les distinctions, italienne pour les dates. La Serie A au classement final, la Serie B ramenée de vingt-deux à vingt (Gallipoli et Salernitana écartés) : 400 + 360 vrais joueurs."
+ "entete": "ITA 2009-10 (v3.54, Sneijder ajouté en v3.55) : « Le triplé de Mourinho ». La vingtième et dernière saison italienne du plan, relevée et assemblée par la tâche planifiée le 10/12/2026 à partir du relevé releves/ITA-2009-10, RELEVÉ SUR TRANSFERMARKT : les pages d'effectif et de temps de jeu des 40 clubs retenus et de Salernitana (82 pages, neuf refusées au premier passage et servies à la reprise unique dix minutes plus tard), l'historique de transferts pour les arrivées incertaines et les hommes listés dans deux clubs ; coups d'envoi du 22 août 2009 en Serie A et du 21 août en Serie B ; Wikipédia anglaise pour les classements, les buteurs et les distinctions, italienne pour les dates. La Serie A au classement final, la Serie B ramenée de vingt-deux à vingt (Gallipoli et Salernitana écartés) : 400 + 360 vrais joueurs. Sneijder, arrivé à l'Inter une semaine après la première journée, est gardé par décision de l'auteur (10/12/2026), à la place de Quaresma."
 }

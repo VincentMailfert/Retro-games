@@ -7506,7 +7506,7 @@ en 2007-08. (5) Deux paires de `controle-graphies.cjs` touchent la saison, deux 
 résultats répète la liste des clubs (`team1=…`) après le classement ; ne lire que le premier bloc.
 Validation dédiée : **`harness-ita0809.cjs`**.
 
-### ITA 2009-10 — LE TRIPLÉ DE MOURINHO (v3.54)
+### ITA 2009-10 — LE TRIPLÉ DE MOURINHO (v3.54, Sneijder en v3.55)
 Vingtième et dernière saison italienne du plan, relevée et assemblée la même nuit par la tâche planifiée le 10/12/2026
 (`secours/2026-12-10`), **de nouveau sur Transfermarkt** : un essai par domaine sur la page d'effectif de la Roma, les trois l'ont
 servie ; le relevé de secours calcio-seriea.net n'a pas servi. **82 pages** (effectif détaillé et temps de jeu des 40 clubs retenus
@@ -7532,8 +7532,11 @@ il répondait. Un homme listé dans deux clubs va au club de sa **dernière arri
 Crespo, Suazo et Floccari au club qu'ils quittent en janvier), sinon au seul club possible, sinon au temps de jeu. **Piège : le temps
 de jeu ment pour un homme parti en janvier vers un club où il joue beaucoup** : Felipe (211 minutes à l'Udinese, 1 568 à la
 Fiorentina) est rendu à l'Udinese par le tableau « Sessione invernale » de la page Wikipédia italienne du club. **721 retenus à
-`arrivee` 2, 39 à 1** (règle « 2A »), 211 lignes à 0. **Sneijder n'est pas dans le jeu** : son « Joined » est le 29 août 2009, une
-semaine après la première journée ; la règle du coup d'envoi l'écarte comme Pandev, Toni et Beckham, arrivés en janvier.
+`arrivee` 2, 39 à 1** (règle « 2A »), 211 lignes à 0. **Sneijder** : son « Joined » est le 29 août 2009, une semaine après la
+première journée, et la règle du coup d'envoi l'écartait comme Pandev, Toni et Beckham, arrivés en janvier. **L'auteur l'a fait
+ajouter le 10/12/2026 (v3.55)** : il entre à l'Inter à la place de Quaresma (le moins utilisé des milieux, 430 minutes), noté
+88/89 (quatrième du Ballon d'or FIFA 2010, dans l'équipe FIFA/FIFPro de l'année ; la note calculée donnait 84), par `_ajouter` et
+`_retirer` dans `ajust-ITA-0910.json`. Le relevé, lui, garde son `arrivee` 0 : c'est une exception de l'auteur, pas une règle.
 **Les pièges.** (1) **L'icône de blessure** de Transfermarkt (un `<span>` dans le lien du nom) faisait disparaître trois hommes de la
 page d'effectif, dont Jovetić : l'analyse doit la tolérer. Deux hommes restent absents de la page d'effectif de leur club et présents
 sur celle du temps de jeu : **Marilungo** (Lecce, né le 9 août 1989) et **Schiattarella** (Ancona, né le 30 mai 1987), naissances de

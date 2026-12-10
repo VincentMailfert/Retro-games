@@ -901,7 +901,7 @@ body.mode-direct.direct-fini .stDirect:not(.plein){width:min(100%, 64vh);margin:
    ~97% de vrais noms ; complétés à la marge par génération procédurale).
    ===================================================================== */
 
-const VERSION = "3.54"; // numéro de version — affiché en pied de page (accueil ET jeu)
+const VERSION = "3.55"; // numéro de version — affiché en pied de page (accueil ET jeu)
 const FMT = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");
 const MF  = n => Number.isFinite(n) ? (Math.round(n/1e5)/10).toLocaleString("fr-FR")+" M" : "-"; // repli : un montant absent s'écrit —, jamais « NaN M »
 /* ---------- LES PAYS (ANG-A, v1.80) ----------
@@ -1495,7 +1495,7 @@ const ANECDOTES=["On dit qu'il n'a jamais manqué un entraînement.","Sa grand-m
    (choix de l'auteur, plutôt qu'un faux prénom sur un vrai joueur). Joueur généré (nom de NOMS) : un prénom
    d'époque de son origine, qui commence par son initiale, toujours le même pour un même nom (tirage haché). */
 const PRENOMS_VRAIS={
- /* ITA 2009-10 (v3.54) : 130 prénoms neufs, aucun vide */
+ /* ITA 2009-10 (v3.55) : 129 prénoms neufs, aucun vide */
  "A. Baclet":"Alain", "A. Barusso":"Ahmed", "A. Bovo":"Andrea", "A. Cano":"Andrea",
  "A. Daud":"Ayub", "A. Ekdal":"Albin", "A. Frison":"Alberto", "A. Gigli":"Abel",
  "A. Hernández":"Abel", "A. Lambrughi":"Alessandro", "A. Marino":"Antonio",
@@ -1526,11 +1526,10 @@ const PRENOMS_VRAIS={
  "M. Vigorito":"Mauro", "N. Bertolo":"Nicolás", "N. Gulan":"Nikola", "N. Petrilli":"Nicola",
  "N. Rigoni":"Nicola", "N. Spolli":"Nicolás", "N. Tomović":"Nenad", "O. Torri":"Omar",
  "P. Baccolo":"Pietro", "P. De Giorgio":"Pietro", "P. Marino":"Pietro", "R. Arma":"Rachid",
- "R. Brosco":"Riccardo", "R. Durandi":"Riccardo", "R. Palacio":"Rodrigo", "R. Quaresma":"Ricardo",
- "S. Basso":"Simone", "S. De Maio":"Sebastien", "S. Guerra":"Simone", "S. Layeni":"Stefano",
- "S. Malatesta":"Simone", "S. Salviato":"Simone", "S. Villanova":"Simone", "S. Viotti":"Sergio",
- "T. Bellazzini":"Tommaso", "T. Silva":"Thiago", "V. Fiorillo":"Vincenzo", "V. Koman":"Vladimir",
- "W. Jidayi":"William",
+ "R. Brosco":"Riccardo", "R. Durandi":"Riccardo", "R. Palacio":"Rodrigo", "S. Basso":"Simone",
+ "S. De Maio":"Sebastien", "S. Guerra":"Simone", "S. Layeni":"Stefano", "S. Malatesta":"Simone",
+ "S. Salviato":"Simone", "S. Villanova":"Simone", "S. Viotti":"Sergio", "T. Bellazzini":"Tommaso",
+ "T. Silva":"Thiago", "V. Fiorillo":"Vincenzo", "V. Koman":"Vladimir", "W. Jidayi":"William",
  /* ITA 2008-09 (v3.52) : 151 prénoms neufs, 2 vides */
  "A. Bonvissuto":"Antonino", "A. Caparco":"Alessandro", "A. Catellani":"Andrea",
  "A. da Costa":"Angelo", "A. De Falco":"Andrea", "A. Ghezzal":"Abdelkader", "A. Kokoszka":"Adam",
@@ -15511,11 +15510,11 @@ const STARS_D2_ITA0809={
 };
 const D1_ITA0809=["INT","JUV","MIL","FIO","GEN","ROM","UDI","PAL","CAG","LAZ","ATA","NAP","SAM","SIE","CTN","CHI","BGN","TOR","RGC","LEC"];
 const D2_ITA0809=["BAI","PAR","LVR","BRS","EMP","GRO","SAS","TRI","ALB","PIA","FRO","VIC","MAN","SAL","MOD","ASC","CIT","RIM","ANC","PIS"];
-/* ITA 2009-10 (v3.54) : « Le triplé de Mourinho ». La vingtième et dernière saison italienne du plan, relevée et assemblée par la tâche planifiée le 10/12/2026 à partir du relevé releves/ITA-2009-10, RELEVÉ SUR TRANSFERMARKT : les pages d'effectif et de temps de jeu des 40 clubs retenus et de Salernitana (82 pages, neuf refusées au premier passage et servies à la reprise unique dix minutes plus tard), l'historique de transferts pour les arrivées incertaines et les hommes listés dans deux clubs ; coups d'envoi du 22 août 2009 en Serie A et du 21 août en Serie B ; Wikipédia anglaise pour les classements, les buteurs et les distinctions, italienne pour les dates. La Serie A au classement final, la Serie B ramenée de vingt-deux à vingt (Gallipoli et Salernitana écartés) : 400 + 360 vrais joueurs. */
+/* ITA 2009-10 (v3.54, Sneijder ajouté en v3.55) : « Le triplé de Mourinho ». La vingtième et dernière saison italienne du plan, relevée et assemblée par la tâche planifiée le 10/12/2026 à partir du relevé releves/ITA-2009-10, RELEVÉ SUR TRANSFERMARKT : les pages d'effectif et de temps de jeu des 40 clubs retenus et de Salernitana (82 pages, neuf refusées au premier passage et servies à la reprise unique dix minutes plus tard), l'historique de transferts pour les arrivées incertaines et les hommes listés dans deux clubs ; coups d'envoi du 22 août 2009 en Serie A et du 21 août en Serie B ; Wikipédia anglaise pour les classements, les buteurs et les distinctions, italienne pour les dates. La Serie A au classement final, la Serie B ramenée de vingt-deux à vingt (Gallipoli et Salernitana écartés) : 400 + 360 vrais joueurs. Sneijder, arrivé à l'Inter une semaine après la première journée, est gardé par décision de l'auteur (10/12/2026), à la place de Quaresma. */
 const STARS_ITA0910={
  INT:[["F. Toldo","G",38,64,82],["P. Orlandoni","G",37,59,68],
    ["Maicon","D",28,84,85],["Lúcio","D",31,82,82],["J. Zanetti","D",36,76,80],["C. Chivu","D",29,76,79],["W. Samuel","D",31,75,83],["I. Córdoba","D",33,69,77],["M. Materazzi","D",36,69,76],["D. Santon","D",18,66,80],
-   ["P. Vieira","M",33,80,86],["E. Cambiasso","M",29,78,81],["S. Muntari","M",25,76,79],["D. Stanković","M",31,75,85],["T. Motta","M",27,74,75],["R. Quaresma","M",26,73,74],
+   ["W. Sneijder","M",25,88,89],["P. Vieira","M",33,80,86],["E. Cambiasso","M",29,78,81],["S. Muntari","M",25,76,79],["D. Stanković","M",31,75,85],["T. Motta","M",27,74,75],
    ["D. Milito","A",30,88,88],["S. Eto'o","A",28,85,86],["D. Suazo","A",30,75,81],["M. Balotelli","A",19,72,84]],
  ROM:[["Júlio Sérgio","G",31,76,76],["Doni","G",30,76,78],
    ["J. Riise","D",29,78,78],["P. Mexès","D",27,74,77],["Juan","D",30,72,73],["M. Motta","D",23,68,73],["M. Andreolli","D",23,65,69],["M. Cassetti","D",32,61,67],

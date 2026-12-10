@@ -9,7 +9,8 @@
    2) les sièges de 2009,
    3) les hommes : Milito, joueur de l'année ; Di Natale, meilleur buteur ; Pastore, meilleur jeune ; Maicon et Lúcio, dans
       l'équipe FIFA/FIFPro de l'année ; Miccoli et Pazzini ; Éder, Bianchi et Pinilla en Serie B,
-   4) les arbitrages du relevé : Sneijder, Pandev, Toni et Beckham, arrivés après le coup d'envoi, hors des effectifs ; Felipe à
+   4) les arbitrages du relevé : Sneijder gardé à l'Inter (décision de l'auteur, v3.55) ; Pandev, Toni et Beckham, arrivés
+      en janvier, hors des effectifs ; Felipe à
       l'Udinese ; Júlio César, le Marco Rossi de la Sampdoria, Nenê et César sans nom libre, chacun remplacé ; Gattuso,
       Castillo et Defendi sous leur graphie du jeu ; les attaquants de la rosa italienne ; Tomović et Jokić accentués,
    5) l'âge suivi d'une saison italienne à l'autre, 6) une carrière de trois saisons
@@ -105,7 +106,8 @@ console.log("\n3) Les hommes de la saison");
 }
 console.log("\n4) Les arbitrages du relevé");
 {
-  dit(!PAR_NOM.has("W. Sneijder") && !au("G. Pandev", "INT") && !au("L. Toni", "ROM") && !PAR_NOM.has("D. Beckham"), "Sneijder (29 août), Pandev, Toni et Beckham, arrivés après le coup d'envoi, hors des effectifs");
+  dit(!au("G. Pandev", "INT") && !au("L. Toni", "ROM") && !PAR_NOM.has("D. Beckham"), "Pandev, Toni et Beckham, arrivés en janvier, hors des effectifs");
+  dit(au("W. Sneijder", "INT") && note("W. Sneijder")[3] === 88 && !PAR_NOM.has("R. Quaresma"), "Sneijder, arrivé une semaine après la première journée, gardé à l'Inter par décision de l'auteur (88), à la place de Quaresma");
   dit(au("Felipe", "UDI"), "Felipe à l'Udinese, cédé à la Fiorentina en janvier");
   dit(au("H. Crespo", "GEN") && au("D. Suazo", "INT") && au("S. Floccari", "GEN"), "Crespo et Floccari au Genoa, Suazo à l'Inter : partis en janvier, au club du coup d'envoi");
   dit(!PAR_NOM.has("Júlio César") && au("P. Orlandoni", "INT") && au("F. Toldo", "INT"), "Júlio César, sans nom libre, remplacé à l'Inter par Orlandoni, gardien pour gardien");
