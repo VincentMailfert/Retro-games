@@ -7506,6 +7506,50 @@ en 2007-08. (5) Deux paires de `controle-graphies.cjs` touchent la saison, deux 
 résultats répète la liste des clubs (`team1=…`) après le classement ; ne lire que le premier bloc.
 Validation dédiée : **`harness-ita0809.cjs`**.
 
+### ITA 2009-10 — LE TRIPLÉ DE MOURINHO (v3.54)
+Vingtième et dernière saison italienne du plan, relevée et assemblée la même nuit par la tâche planifiée le 10/12/2026
+(`secours/2026-12-10`), **de nouveau sur Transfermarkt** : un essai par domaine sur la page d'effectif de la Roma, les trois l'ont
+servie ; le relevé de secours calcio-seriea.net n'a pas servi. **82 pages** (effectif détaillé et temps de jeu des 40 clubs retenus
+et de Salernitana), une toutes les cinq secondes, `curl` simple : **neuf ont reçu la vérification humaine au premier passage**
+(temps de jeu de Cagliari et Mantova, Bologna entier, effectifs de Lecce, Grosseto, AlbinoLeffe, Piacenza et Ancona), **toutes
+servies à la reprise unique dix minutes plus tard** (la règle d'`IMPORT_SAISON.md`). **L'historique de transferts** a répondu seize
+fois, puis la vérification humaine : on ne l'a pas forcé. FBref 403, sans conséquence : **toutes les minutes viennent de
+Transfermarkt**. **Cinq clubs ajoutés à `releves/clubs-tm.json`** (Sassuolo 6574, Cittadella 4084, Grosseto 4333, Frosinone 8970,
+Mantova 2581), lus sur la page Transfermarkt « Serie B 2009/2010 » et confirmés par le titre de leur page d'effectif. Coups d'envoi
+lus sur la Wikipédia italienne : **22 août 2009 en Serie A, 21 août en Serie B**.
+**Le plateau** : la Serie A au classement final, sans pénalité (l'Inter 82, la Roma 80, le Milan 70 ; Atalanta, Siena et Livorno
+relégués). **La Serie B à vingt-deux ramenée à vingt : Gallipoli et Salernitana écartés** (les deux derniers ; Crotone et Ancona
+gardent leurs deux points de pénalité). Cesena, Crotone et Padova, montés de Lega Pro, sans saison voisine relevée (alertes du
+vérificateur). Sièges = `SIEGES_ITA[2009]`.
+**Notes** : 523 héritées de 2008-09 vieillies d'un an, 86 de plus loin, 3 du vivier, 148 calculées ; élite 69.5 / 69, dessous
+65.6 / 66. Quatorze ajustements (`ajust-ITA-0910.json`) : **Milito, joueur de l'année, vingt-deux buts et les deux buts de la finale
+de Madrid (88)** ; **Di Natale, meilleur buteur avec vingt-neuf buts (85)** ; **Pastore, meilleur jeune (76/88)** ; **Maicon (84) et
+Lúcio (82)**, dans l'équipe FIFA/FIFPro de l'année 2010 ; Miccoli et Pazzini, dix-neuf buts (78). En Serie B, **Éder, meilleur buteur
+avec vingt-six buts (75)**, Bianchi (75), Antenucci (73), Pinilla (73), Caracciolo (72), Mastronunzio (71), Ardemagni (70).
+**Le coup d'envoi.** « Joined » avant le coup d'envoi → 2, pendant la saison → 0, après la saison ou absent → recoupé par le relevé
+ITA-2008-09 (même club, par l'identifiant Transfermarkt, ou le nom entier et la naissance), puis par l'historique de transferts quand
+il répondait. Un homme listé dans deux clubs va au club de sa **dernière arrivée datée avant le coup d'envoi** (Pandev à la Lazio,
+Crespo, Suazo et Floccari au club qu'ils quittent en janvier), sinon au seul club possible, sinon au temps de jeu. **Piège : le temps
+de jeu ment pour un homme parti en janvier vers un club où il joue beaucoup** : Felipe (211 minutes à l'Udinese, 1 568 à la
+Fiorentina) est rendu à l'Udinese par le tableau « Sessione invernale » de la page Wikipédia italienne du club. **721 retenus à
+`arrivee` 2, 39 à 1** (règle « 2A »), 211 lignes à 0. **Sneijder n'est pas dans le jeu** : son « Joined » est le 29 août 2009, une
+semaine après la première journée ; la règle du coup d'envoi l'écarte comme Pandev, Toni et Beckham, arrivés en janvier.
+**Les pièges.** (1) **L'icône de blessure** de Transfermarkt (un `<span>` dans le lien du nom) faisait disparaître trois hommes de la
+page d'effectif, dont Jovetić : l'analyse doit la tolérer. Deux hommes restent absents de la page d'effectif de leur club et présents
+sur celle du temps de jeu : **Marilungo** (Lecce, né le 9 août 1989) et **Schiattarella** (Ancona, né le 30 mai 1987), naissances de
+la Wikipédia italienne ; six lignes sans naissance, non retenues, retirées. (2) **Cinq clubs à court d'attaquants** : Biabiany
+(Parma), Diego Oliveira (Cittadella), Brienza (Reggina), Volpe et Šedivec (Triestina), Bergougnoux (Lecce) passent attaquants, chacun
+noté `ruolo=A` dans la rosa de la page Wikipédia italienne de son club. (3) **Quatre innommables**, chacun remplacé : **Júlio César**
+(Orlandoni), **le Marco Rossi de la Sampdoria**, défenseur né en 1987 (Franceschini), **Nenê** à Cagliari (Lupatelli), **César** à
+Padova (Giovannini). (4) **Gattuso** et **Júlio Sérgio** par `_graphie` (le gardien de la Roma devenait « J. Sérgio »). (5)
+**`controle-graphies.cjs` a trouvé deux hommes sous deux noms** : José Ignacio Castillo (Transfermarkt et calcio-seriea.net inversent
+jour et mois de sa naissance) et Marino Defendi (même identifiant Transfermarkt ; noté défenseur cette saison, attaquant en 2006-07),
+rendus à « J. I. Castillo » et « M. Defendi ». Les paires Sorrentino et Taddei restent deux hommes, déjà jugés. (6) **Graphies des
+nouveaux étrangers** sur la Wikipédia anglaise : Tomović et Jokić accentués (Transfermarkt perd le diacritique), et **le prénom
+d'Alain Baclet** (Transfermarkt écrit « Allan »). (7) Les noms lusophones à deux mots (Thiago Silva, Diogo Tavares, Caetano Calil,
+Marcus Diniz) prennent leur prénom : le jeu les écrit à l'initiale.
+Validation dédiée : **`harness-ita0910.cjs`**.
+
 ### DIVERSIFIER LES SOURCES (consigne de l'auteur, 20/10/2026)
 
 **Transfermarkt reste la source de référence, mais elle n'est plus la seule, et une saison ne doit plus
