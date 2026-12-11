@@ -7605,7 +7605,19 @@ blanquiazules, txuri-urdin, albicelestes), ramenés à la palette maison **sans 
 Valence, le Pays basque, la Galice, les Asturies, l'Aragon, les Canaries, le sud de Madrid, la région de Murcie, le Vallès,
 la province d'Alicante, celle de Cadix, La Plana, l'Andalousie méditerranéenne, le Douro, les Ancares. **Le Clásico n'est
 pas un derby pour la source** (rangé parmi les « clásicos ») : `RIVAL` étant un pour un, le Real prend le derby de Madrid
-et le Barça celui de Barcelone. Si l'auteur préfère le Clásico, l'Atlético et l'Espanyol perdent leur derby.
+et le Barça celui de Barcelone. **Choix validé par l'auteur le 11/12/2026 (« ok »).**
+
+**Les sponsors et équipementiers espagnols, INVENTÉS à la demande de l'auteur (11/12/2026, « invente »)**, au gabarit
+des listes italiennes : `SPONSORS_RINGARDS_ESP` (Chupa Chups, Cola Cao, Cinco Jotas, El Almendro, Horchata Chufi,
+Aceitunas La Española), `SPONSORS_PROPRES_ESP` (Telefónica, Iberia, Renfe, El Corte Inglés, Galerías Preciados jusqu'en
+1995, Repsol, Pescanova, Canal+ España, Airtel, Movistar, Amena, Terra, et le pastiche La Ibérica de Todo),
+`SPONSORS_SULFUREUX_ESP` (Promociones Costa Dorada, 906 Caliente, Ducados, Anís del Mono, Gescartera, Afinsa, Ladrillo
+Express, et la nouvelle ère des paris en ligne en 2007, Apuestas Olé) et `EQUIPEMENTIERS_ESP` (Meyba, Rasan, Luanvi avant
+2000 ; Kelme, John Smith, Hilaturas Navarro après ; Joma dans les deux ; Bordados Doña Remedios en atelier local).
+`sponsorsDe` prend un quatrième argument (`esp`, lu quand `G.pays` vaut `"ESP"`), `cachetEquip` lit la liste espagnole,
+et `familleSponsor` range le « 906 » avec le Minitel rose. Gardé par la section F de `harness-sponsors.cjs`, qui fait
+passer une carrière française en Espagne année par année, faute de saison espagnole. **Liste arrêtée par l'auteur :
+n'y rien ajouter sans lui.**
 
 **Pourquoi l'étape attend l'auteur.** `harness-clubs-ita.cjs` (section B) vérifie `metaClub("BAR") === undefined`
 (« BAR reste hors du championnat ») : c'était vrai tant qu'aucune table ne portait le Barça, et ce ne l'est plus dès que
