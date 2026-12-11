@@ -147,3 +147,56 @@ comparable. Vidéos : Drive, sous-dossier 2026-12-09, fichiers « gardien-filet-
    sèche, un ralenti très court (le plongeon et le filet sont faits, 09/12/2026).
 5. Chaque semaine : une amélioration ciblée sur une branche, le banc rejoué avant et après, la vidéo comparée
    déposée dans le Drive.
+
+## Semaine du 11/12/2026 : le tempo, la lisibilité, et une banque cinq fois plus grosse
+
+Travail mené seul, à la demande de l'auteur (« avance en autonomie sur l'animation des joueurs »), sur la branche
+`chantier/animation-lisible`. Rien sur `main`, rien de greffé dans le jeu : tout est dans le prototype.
+
+**Le constat du banc, mesuré sur les six buts de référence (graine 7, vitesse normale).** Avant, le ballon filait au ras
+du sol à plus de 45 m/s pendant 15 à 18 images sur quatre buts sur six, et un joueur courait jusqu'à 30 à 37 m/s. La
+cause : la chorégraphie écrite à la main tenait dans T secondes quoi qu'il arrive, même quand la première passe allait
+chercher un coéquipier à cinquante mètres.
+
+**1. Le tempo des buts.** On déforme le temps de l'action avant la frappe : chaque passe reçoit au moins le temps d'un
+ballon appuyé (27 m/s au sol, 22 en l'air, 30 pour une transversale de plus de trente mètres), chaque course celui d'un
+homme qui sprinte (9,5 m/s). L'action dure ce qu'il faut, 1,8 fois le temps prévu au plus (`ACT.tempo`). Pendant ce
+temps, l'action ne se précipite plus quand la ligne du commentaire tombe (`avanceAction` : sans ça, tout le retard se
+rattrapait en un quart de seconde, passes à 70 m/s comprises). La bannière « BUT ! » attendait déjà le ballon au fond.
+
+**2. La lisibilité autour du buteur.** Les figurines sont 2,75 fois plus grandes que nature : une ligne de défense
+collée au buteur faisait un paquet de maillots. Sur un but : la ligne s'écarte de son couloir (4,5 m de côté, 3,5 m entre
+défenseurs), elle est battue après la dernière passe (elle ne recule plus), elle ne court jamais plus vite qu'un homme ;
+celui qui presse court trois mètres et demi derrière le porteur au lieu de viser le ballon ; un joueur qui suit l'action
+écarte les autres, à une allure d'homme.
+
+**3. La banque : de 8 à 42 vrais buts.** `docs/banque-buts/extrait_skillcorner.py` lit les vingt matchs ouverts de
+SkillCorner (A-League 2024-25, 10 images/s, fichiers de suivi en LFS : les prendre sur media.githubusercontent.com, le
+proxy refuse `git lfs`). Les deux sources sont fusionnées dans `docs/banque-buts.json` ; `construit-banque-buts.cjs` ne
+garde que les six dernières secondes (146 Ko dans le prototype). Écartés : les tirs dont le ballon n'entre pas dans les
+2,5 s, ceux qui mettent plus de 1,6 s à entrer (parade, rebond), les coups de pied arrêtés, et le second tir d'un même
+but. Pour refaire : `python3 docs/banque-buts/extrait_skillcorner.py DOSSIER/opendata/data/matches docs/banque-buts.json docs/banque-buts.json`.
+
+**4. La vraie action, seulement quand elle colle.** Le patch du 09/12 est rebranché, avec quatre garde-fous : on ne
+garde du vrai match que le ballon, le buteur et ceux qui touchent le ballon (les défenseurs et les appels reprennent le
+jeu) ; on peut décaler l'action (4 m vers l'arrière ou 12 m vers le but, 8 m en large) ; on ne la prend jamais au
+milieu d'une passe ; elle se joue à vitesse réelle (T = durée réelle). Et surtout, **si elle demande une passe
+d'approche de plus de 1,2 s ou qu'un joueur sprinte au-delà de 9 m/s pour être à sa place, on la refuse** et la
+chorégraphie reprend la main. Sur les six buts de référence, deux sont joués en vraie action (Abou, Collot), quatre en
+chorégraphie retravaillée.
+
+| Mesure, 4 s avant le but | Avant (v3.53) | Après |
+| --- | --- | --- |
+| Pointe de vitesse d'un joueur | 19 à 37 m/s | 12 à 27 m/s (14 au plus hors vraie action) |
+| Joueurs au-dessus de 10 m/s (cumul) | 8 à 16 s | 1,6 à 9 s |
+| Ballon qui saute (plus de 45 m/s au sol) | 2 à 18 images | 1 à 4 images |
+| Chevauchements | 0 à 0,6 s | 0 |
+
+L'action d'un but dure plus longtemps (jusqu'à 2,5 s de plus quand le ballon part de loin) : c'est le prix d'un ballon
+qui ne téléporte plus. **À regarder par l'auteur** avant toute greffe : trois avant-après (Meyrieu, Despeyroux, Abou).
+
+**Pièges de cette semaine.** (1) Étirer T sans toucher à la course de rattrapage aggrave tout (passes à 70 m/s) :
+l'action rattrapait son retard dès que la ligne tombait. (2) Étirer T uniformément ne suffit pas : la longue ouverture
+du début réclame onze secondes à elle seule ; il faut déformer le temps passe par passe. (3) Avec une banque plus grosse,
+le moteur choisissait des centres en plein vol (le centreur nommé n'était jamais vu centrer). (4) Le banc tourne deux
+fois plus lentement si on lance deux bancs à la fois sur deux cœurs : un seul à la fois, cinq minutes pour six buts.

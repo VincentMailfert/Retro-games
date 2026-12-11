@@ -1332,11 +1332,11 @@ function fabriqueMatch3D(THREE, o){
         const tp=a.to.find(t=>t[0]>=-D), br=banqueButeur(a,v), pb=banquePt(a,br,-D); if(!pb) continue;
         const h = tp && tp[1]!==br ? banquePt(a,tp[1],-D) : null, trA=Math.min(0, banqueTouche(a,br,D));
         for(const m of [1,-1]){
-          /* 11/12/2026 : on peut DÉCALER toute la vraie action (8 m en long, 6 m en large au plus) pour qu'elle parte du
+          /* 11/12/2026 : on peut DÉCALER toute la vraie action (4 m vers l'arrière ou 12 m vers le but en long, 8 m en large au plus) pour qu'elle parte du
              ballon du jeu, tant que la frappe reste à moins de 34 m du but (et pas sur la ligne) et dans un couloir de 22 m de part et d'autre.
              Sans ça, il fallait souvent une longue passe d'approche (jusqu'à 2,4 s) avant la vraie action. */
           const tx=a.ti[0]/10, tz=a.ti[1]/10*m;
-          const oxLo=Math.max(-8, L/2-34-tx), oxHi=Math.min(8, L/2-3-tx), ozLo=Math.max(-6,-22-tz), ozHi=Math.min(6,22-tz);
+          const oxLo=Math.max(-4, L/2-34-tx), oxHi=Math.min(12, L/2-3-tx), ozLo=Math.max(-8,-22-tz), ozHi=Math.min(8,22-tz);
           const ox = oxHi<oxLo ? 0 : clamp(bx-b[0], oxLo, oxHi), oz = ozHi<ozLo ? 0 : clamp(bz-b[1]*m, ozLo, ozHi);
           const dB=Math.hypot(b[0]+ox-bx, b[1]*m+oz-bz), dA=Math.hypot(pb[0]+ox-ax, pb[1]*m+oz-az);
           const dH = h ? Math.min(...champ.filter(j=>j!==A).map(j=>Math.hypot(j.pos.x*s-h[0]-ox, j.pos.z*s-h[1]*m-oz))) : (tp && tp[1]===br ? dA : 0);
@@ -1348,12 +1348,21 @@ function fabriqueMatch3D(THREE, o){
              dureraient plus d'un quart de plus que le temps donné par le commentaire */
           if(D+prel > T*1.25) continue;
           /* on vise : le ballon pas trop loin, le buteur pas trop loin de sa course, et la durée juste (vitesse réelle) */
-          /* 11/12/2026 : au-delà de 2,4 s de passe d'approche, quelqu'un devrait sprinter à plus de 9 m/s pour être à sa place */
-          const sc=dB*.5 + dA*.6 + Math.abs(D+prel-T)*8 + prel*3 + Math.max(0,besoin-2.4)*15 + (banqueVus.includes(a.id)?20:0) + alea(0,10);
-          if(!best || sc<best.sc) best={a, D, m, sc, prel, ox, oz};
+          /* 11/12/2026 : chaque joueur qui touche le ballon pendant l'action doit pouvoir rejoindre sa course à une allure
+             d'homme (9 m/s) avant sa touche ; sinon on le voyait traverser le terrain à 30 m/s */
+          let sprint=0;
+          const vus=new Set();
+          for(const tc of a.to){ if(tc[0] < -D-1e-6 || vus.has(tc[1])) continue; vus.add(tc[1]); const q=banquePt(a,tc[1],-D); if(!q) continue;
+            const dq = tc[1]===br ? Math.hypot(ax-q[0]-ox, az-q[1]*m-oz) : Math.min(...champ.filter(j=>j!==A).map(j=>Math.hypot(j.pos.x*s-q[0]-ox, j.pos.z*s-q[1]*m-oz)));
+            sprint+=Math.max(0, dq/Math.max(.3, tc[0]+D+prel)-9); }
+          const sc=sprint*10 + dB*.5 + dA*.6 + Math.abs(D+prel-T)*8 + prel*3 + Math.max(0,besoin-2.4)*15 + (banqueVus.includes(a.id)?20:0) + alea(0,10);
+          if(!best || sc<best.sc) best={a, D, m, sc, prel, ox, oz, sprint};
         }
       }
     }
+    /* 11/12/2026 : on ne rejoue une vraie action que si elle colle au jeu (pas de longue passe d'approche, personne qui
+       doive sprinter au-delà d'une allure d'homme). Sinon, la chorégraphie écrite à la main, plus lisible, reprend la main. */
+    if(best && (best.prel>1.2 || best.sprint>1)) best=null;
     if(best){ banqueVus.push(best.a.id); if(banqueVus.length>3) banqueVus.shift(); }
     return best;
   }
@@ -1745,6 +1754,35 @@ function fabriqueMatch3D(THREE, o){
         key(I, p, bx+2, bz); key(porteur, p, px, pz); }
     }
     for(const [j,ks] of K){ ks.sort((a,b)=>a.u-b.u); ks.unshift({u:0,x:j.pos.x,z:j.pos.z}); j.tombe=0; }
+    /* LE TEMPO DES BUTS (11/12/2026). La chorégraphie écrite à la main tenait dans T secondes quoi qu'il arrive : une
+       longue ouverture de quarante mètres partait en un dixième de l'action (56 m/s au ras du sol), et les joueurs
+       couraient à 20 ou 30 m/s pour suivre. Le banc le mesurait sur presque chaque but. On déforme donc le temps de
+       l'action avant la frappe : chaque passe reçoit au moins le temps qu'il faut à un ballon appuyé (27 m/s au sol,
+       22 en l'air, 30 pour une transversale de plus de trente mètres), chaque course celui d'un homme qui sprinte
+       (9,5 m/s). L'action dure ce qu'il faut, 1,8 fois le temps prévu au plus ; le commentaire attend (depuis le 04/12, la bannière attend le ballon au fond). */
+    if(ACT && !SCN && info.genre==='but' && ACT.uTir>0 && ACT.uTir<=1){
+      const uT=ACT.uTir, sec=ACT.T/uT;                       // avant la frappe, une unité d'action dure sec secondes
+      const bornes=[...new Set([0, uT, ...S.flatMap(g=>[g.u0,g.u1]), ...[...K.values()].flatMap(ks=>ks.map(k=>k.u))].filter(u=>u>=0&&u<=uT))].sort((a,b)=>a-b);
+      const n=bornes.length-1, f=new Array(n).fill(1);
+      const exige=(u0,u1,fac)=>{ if(fac<=1) return; for(let k=0;k<n;k++) if(bornes[k]>=u0-1e-9 && bornes[k+1]<=u1+1e-9) f[k]=Math.max(f[k],fac); };
+      for(const [j,ks] of K){ if(j.gardien) continue; for(let k=1;k<ks.length;k++){ const p=ks[k-1], q=ks[k]; if(q.u>uT+1e-9 || q.u-p.u<1e-4) continue;
+        exige(p.u, q.u, Math.hypot(q.x-p.x, q.z-p.z)/((q.u-p.u)*sec*9.5)); } }
+      let de=B.pos.clone();
+      for(const g of S.slice().sort((p,q)=>p.u0-q.u0)){ if(g.u1>uT+1e-9) break;
+        if(g.a){ const d=Math.hypot(g.a.x-de.x, g.a.z-de.z); exige(g.u0, g.u1, d/(Math.max(1e-4,g.u1-g.u0)*sec*(d>30?30:(g.haut||0)>1.5?22:27))); de=g.a.clone(); }
+        else if(g.j){ const ks=K.get(g.j); const e=ks && ks.filter(k=>k.u<=g.u1+1e-9).pop(); if(e) de=new THREE.Vector3(e.x,0,e.z); } }
+      const nat=bornes.slice(1).map((b,k)=>(b-bornes[k])*sec), w=nat.map((x,k)=>x*f[k]);
+      const T0=ACT.T, Tmax=T0*1.8; let W=w.reduce((a,b)=>a+b,0);
+      if(W>Tmax){ const sur=W-T0; for(let k=0;k<n;k++) w[k]=nat[k]+(w[k]-nat[k])*(Tmax-T0)/sur; W=Tmax; }
+      if(W>T0+.05){
+        const cum=[0]; for(let k=0;k<n;k++) cum.push(cum[k]+w[k]);
+        const neu=u=>{ if(u>=uT) return u; let k=0; while(k<n-1 && bornes[k+1]<u) k++;
+          const a=bornes[k], b=bornes[k+1], t=b>a?(u-a)/(b-a):0; return uT*(cum[k]+(cum[k+1]-cum[k])*t)/W; };
+        for(const ks of K.values()) for(const k of ks) k.u=neu(k.u);
+        for(const g of S){ g.u0=neu(g.u0); g.u1=neu(g.u1); }
+        ACT.T=ACT.tempo=+W.toFixed(2);
+      }
+    }
     if(SCN && ACT) ACT.reel={id:SCN.a.id, type:SCN.a.ty, D:+SCN.D.toFixed(2), prel:+SCN.prel.toFixed(2), m:SCN.m, ox:+(SCN.ox||0).toFixed(1), oz:+(SCN.oz||0).toFixed(1)};
     B.porteur=null; B.vol=null; B.filet=null; B.libre=null;
     if(ACT.A && info.genre!=='carton') montrerNom(ACT.A, ACT.T+1.6);
@@ -1768,6 +1806,10 @@ function fabriqueMatch3D(THREE, o){
     let vitesse;
     if(!a.recue) vitesse = tir ? hold/a.T : 1/a.T;
     else if(tir && a.u>=hold) vitesse = (1-hold)/a.durTir;
+    /* 11/12/2026 : une action de but au tempo étiré (a.tempo) ne se précipite pas quand la ligne tombe : elle garde son
+       allure jusqu'à la frappe, et la bannière attend le ballon au fond. Sinon tout le retard se rattrapait en un quart
+       de seconde, passes à 70 m/s comprises. */
+    else if(a.tempo && tir && a.u<hold) vitesse = hold/a.T;
     else vitesse = tir ? Math.max(1/a.T, (hold-a.u)/.25) : Math.max(1/a.T, (1-a.u)/.22);
     a.u=Math.min(a.recue?1:hold, a.u + dt*vitesse);
     for(const [j,ks] of a.K){
@@ -2055,8 +2097,9 @@ function fabriqueMatch3D(THREE, o){
       if(kA && kB) continue;
       const dx=A.pos.x-Bj.pos.x, dz=A.pos.z-Bj.pos.z, d2=dx*dx+dz*dz;
       /* 11/12/2026 : un joueur qui suit l'action écrite ne se laisse pas pousser, mais il écarte les autres (avant, on
-         ignorait la paire, et un défenseur libre pouvait se coller au buteur, figurine dans figurine) */
-      if(kA||kB){ if(d2<5.3 && d2>1e-4){ const d=Math.sqrt(d2), k=(2.3-d)/d; if(kA){ Bj.pos.x-=dx*k; Bj.pos.z-=dz*k; } else { A.pos.x+=dx*k; A.pos.z+=dz*k; } } continue; }
+         ignorait la paire, et un défenseur libre pouvait se coller au buteur, figurine dans figurine). Il les écarte à une
+         allure d'homme (9 m/s), pas d'un coup : d'un coup, toute une ligne sautait de deux mètres en une image. */
+      if(kA||kB){ if(d2<5.3 && d2>1e-4){ const d=Math.sqrt(d2), k=Math.min(2.3-d, 9*dt)/d; if(kA){ Bj.pos.x-=dx*k; Bj.pos.z-=dz*k; } else { A.pos.x+=dx*k; A.pos.z+=dz*k; } } continue; }
       if(d2<4 && d2>1e-4){ const d=Math.sqrt(d2), k=(2-d)*.5/d; A.pos.x+=dx*k; A.pos.z+=dz*k; Bj.pos.x-=dx*k; Bj.pos.z-=dz*k; }
     }
     if(etat.phase==='jeu' && !ACT && B.porteur){
