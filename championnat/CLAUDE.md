@@ -3004,6 +3004,12 @@ toujours « raconter quelque chose ».
   direct (`.stFil`), tenues à jour par `stadeDirectBarre` depuis `stadeDirectScore` et `stadeDirectLigne` (`STD.ids`,
   `STD.der`). On entre déjà rapproché (zoom 0,55 en portrait, 0,8 en paysage) ; Échap, le bouton ou quitter le direct
   (`stadeDirectFerme`, après `match3dFerme`) en sortent.
+- **LES VRAIS BUTS REJOUÉS (v3.56, chantier de l'animation des buts, 11/12/2026, notes `docs/chantier-animation-buts.md`)**,
+  dans le bloc MATCH3D. `BANQUE_BUTS` (écrite par `docs/construit-banque-buts.cjs` depuis `docs/banque-buts.json`) : huit
+  buts de vrais matchs (Metrica Sports). `scenarioReel` en choisit un pour un but dans le jeu ; seuls le buteur et ceux qui
+  touchent le ballon prennent la vraie course, la défense garde la ligne du hors-jeu (écartée, 8 m/s au plus). Le temps
+  réel tient dans le temps de l'action (jamais en accéléré) ; un vrai but peut partir à `T_REEL` (4,6 s) au lieu de
+  `T_ACTION` (3,4 s), sinon l'action écrite à la main part comme avant. Banc : `docs/banc-buts.cjs`, `docs/mesure-buts.cjs`.
 - **LES JOUEURS ATHLÉTIQUES ET LES SIÈGES AUX COULEURS DU CLUB (v3.10, choix de l'auteur du 18/11/2026 « 1A 2A mais pas
   charpente et façade », prototype `docs/prototype-joueurs.html`)**, dans le bloc MATCH3D. `figurine()` est réécrite :
   7,5 têtes, buste en V, membres en cylindres à sept pans, tête en icosaèdre, coiffures `COIFFES2` (court, mulet, raie,

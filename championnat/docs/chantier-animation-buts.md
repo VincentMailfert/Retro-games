@@ -135,15 +135,55 @@ Dans le bloc MATCH3D :
 suivantes. Sur certains buts, l'action d'avant n'est plus tout à fait la même. Le but 2:3 (Abou) reste le plus
 comparable. Vidéos : Drive, sous-dossier 2026-12-09, fichiers « gardien-filet-avant-apres ».
 
+## Semaine du 11/12/2026 : la banque branchée, lisible et à vitesse réelle (v3.56, branche `chantier/animation-buts-2026-12-11`)
+
+Le patch du 09/12 est rebranché dans le bloc MATCH3D, avec quatre changements :
+
+1. **Seuls ceux qui touchent le ballon prennent la vraie course** (le buteur, le ou les derniers passeurs). Les appels,
+   les défenseurs et le gardien du vrai match ne sont plus recopiés : à l'échelle des figurines, ils faisaient la mêlée.
+   Les défenseurs gardent la ligne du hors-jeu du jeu, mais sur un vrai but elle se tient 3 m devant l'attaquant le plus
+   avancé (1,4 avant), avec 6 m entre deux défenseurs et 3,5 m d'écart avec les porteurs de l'action, et aucun défenseur
+   ne court à plus de 8 m/s (sinon il glissait en travers du but pour rester devant).
+2. **Le piège caché de l'essai du 09/12 : le vrai match passait en accéléré.** Passe d'approche plus vrai match duraient
+   jusqu'à 5 s, ramenées dans les 2,7 s de l'action avant le tir : les joueurs couraient à deux fois leur vitesse.
+   Désormais le temps réel tient dans 0,8 T à 10 % près, sinon l'action n'est pas retenue.
+3. **Un vrai but peut partir plus tôt** : jusqu'à `T_REEL` (4,6 s, soit les deux battements de la montée de tension en
+   vitesse normale) au lieu de `T_ACTION` (3,4 s), puisqu'il se joue à vitesse réelle. `lanceAttente` essaie une fois
+   (`lanceAction(info, r, true)`) ; s'il n'y a pas de vrai but qui tienne, rien n'est engagé et l'action écrite à la
+   main part à 3,4 s comme avant. En vitesse rapide (1,9 s d'annonce), c'est presque toujours l'action écrite.
+4. **La passe d'approche raccourcie** : 1,2 s au plus pour laisser aux joueurs le temps d'arriver (2,4 avant), jamais un
+   ballon à plus de 28 m/s, et le vrai match glisse vers le ballon du jeu (`GLISSE`, 3 m/s au plus) pour rejoindre sa
+   vraie géométrie aux deux tiers de la fenêtre. Le choix pèse plus lourd la distance du buteur à sa course (`dA*1.2`).
+
+**Mesures** (graine 7, vitesse normale, 4 s avant le ballon au fond ; `docs/mesure-buts.cjs`, plus la foule autour du
+ballon : joueurs à moins de 5 m, moyenne sur les 3 dernières secondes) :
+
+| But | Pointe de vitesse (v3.55 → v3.56) | Cumul au-dessus de 10 m/s | Ballon qui saute | Foule à 5 m | Vrai match rejoué |
+| --- | --- | --- | --- | --- | --- |
+| 0:6 | 32 → 20 m/s | 13,1 → 5,8 s | 17 → 1 | 0,97 → 0,97 | centre, 1,6 s |
+| 1:3 | 34 → 25 m/s | 16,2 → 5,6 s | 18 → 1 | 1,15 → 1,13 | centre, 2,4 s |
+| 1:21 | 24 → 20 m/s | 10,2 → 1,8 s | 2 → 0 | 1,55 → 2,09 | combinaison, 2,8 s |
+| 2:8 | 38 → 24 m/s | 8,7 → 2,4 s | 15 → 1 | 1,75 → 1,13 | combinaison, 2,2 s |
+| 2:3 | 19 → 8 m/s | 8,1 → 0 s | 4 → 1 | 2,01 → 2,45 | une-deux, 3,0 s |
+
+À l'oeil : l'action monte du milieu vers le but au lieu de traverser le terrain en deux secondes, plus de sprint à
+trente mètres par seconde, plus de ballon qui saute. Restent : un petit paquet près du but sur 1:21 et 2:3 (défenseurs
+de la ligne, attaquants libres du jeu), et le piétinement remonte un peu (0,04 à 0,56 s contre 0,04 à 0,28) parce que
+les vrais buteurs contrôlent parfois avant de frapper.
+
+**Le stock** : Drive « Banc des buts (avant-après) », sous-dossier 2026-12-11 : cinq avant-après côte à côte, les planches
+(avant en haut, après en bas), et les vidéos de référence de la v3.55 et de la v3.56 pour la semaine suivante.
+
+**Piège du banc** : pour lancer la version de `main`, la copier hors de `docs/` après coup ou ne pas la committer
+(`git show origin/main:championnat/docs/prototype-match-3d.html > …`).
+
 ## La suite (boucle hebdomadaire)
 
-1. **Lisibilité d'abord** : avant de rebrancher la banque, garder la vraie action pour le ballon, le buteur et le dernier
-   passeur seulement, et laisser les défenseurs en ligne avec un écart à l'échelle des figurines (ou étirer toute l'action
-   d'un facteur 1,5 autour du ballon). Rejouer le patch du 09/12 avec ça et regarder le but 2:3, qui sert de test.
-2. **Plus d'actions** : SkillCorner opendata (neuf matchs suivis, 10 images/s) pour monter vers trente buts, et choisir
-   celle dont le départ tombe près du ballon du jeu (la passe d'approche disparaît). StatsBomb open-data pour classer.
-3. Brancher la banque dans `lanceAction` quand elle se lit bien (le patch du 09/12 en est la base).
-4. Ce qui fait un beau but à l'écran : deux ou trois passes rapides avant, un vrai geste qui déclenche, une frappe
-   sèche, un ralenti très court (le plongeon et le filet sont faits, 09/12/2026).
-5. Chaque semaine : une amélioration ciblée sur une branche, le banc rejoué avant et après, la vidéo comparée
+1. **Plus d'actions** : c'est maintenant le vrai frein. Avec huit buts, deux sur cinq tombent souvent sur l'action écrite
+   (aucun vrai but ne tient dans le temps), et les autres rejouent toujours les trois mêmes. SkillCorner opendata (cloné
+   sans peine le 11/12 : neuf matchs, 10 images/s, `data/matches`) pour monter vers trente buts, choisis pour que le
+   buteur et le ballon de départ tombent près de ceux du jeu. StatsBomb open-data pour classer.
+2. La foule près du but : les attaquants libres du jeu (ceux qui n'ont pas de rôle) convergent encore vers la surface.
+3. Ce qui fait un beau but à l'écran : un vrai geste qui déclenche, une frappe sèche, un ralenti très court.
+4. Chaque semaine : une amélioration ciblée sur une branche, le banc rejoué avant et après, la vidéo comparée
    déposée dans le Drive.
