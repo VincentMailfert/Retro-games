@@ -222,3 +222,8 @@ attaquant lancé) et la ligne « battue » trop tôt (0,22 avant la frappe, au l
 
 Mesure sur les six buts de référence : **aucun hors-jeu** (avant le garde-fou : 133 images en hors-jeu sur trois buts,
 jusqu'à 5,8 m).
+
+**Greffé dans le jeu le 12/12/2026 (v3.57, branche `chantier/animation-lisible`)**, sur le « 1a 2a » de l'auteur : la
+version au hors-jeu tenu va dans le jeu, sur la branche seulement, et les buts un peu plus longs lui conviennent.
+`harness-match3d.cjs` vert ; `fantome-navigateur.py` (un parcours, cinq matchs en 3D) : zéro erreur. En attente de son
+« publie » pour `main`.
