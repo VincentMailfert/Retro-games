@@ -200,3 +200,25 @@ l'action rattrapait son retard dès que la ligne tombait. (2) Étirer T uniform�
 du début réclame onze secondes à elle seule ; il faut déformer le temps passe par passe. (3) Avec une banque plus grosse,
 le moteur choisissait des centres en plein vol (le centreur nommé n'était jamais vu centrer). (4) Le banc tourne deux
 fois plus lentement si on lance deux bancs à la fois sur deux cœurs : un seul à la fois, cinq minutes pour six buts.
+
+## 12/12/2026 : la règle du hors-jeu, toujours
+
+Retour de l'auteur sur les avant-après du 11/12 : « respecte toujours la règle du hors-jeu ». Deux de mes changements
+de la veille pouvaient la casser : l'allure plafonnée de la ligne (elle ne remontait plus assez vite derrière un
+attaquant lancé) et la ligne « battue » trop tôt (0,22 avant la frappe, au lieu du départ de la dernière passe).
+
+- La ligne n'est battue qu'au départ de la DERNIÈRE passe (`uPasse`, le début du dernier vol du ballon avant la
+  frappe). Jusque-là, la règle passe avant l'allure et les écarts : un défenseur au moins reste devant l'attaquant le
+  plus avancé.
+- Les attaquants qui ne suivent pas l'action écrite restent en deçà de l'avant-dernier adversaire (`ligneHJ`).
+- Garde-fou de dernier recours, à chaque image : tant que la dernière passe n'est pas partie, deux adversaires au moins
+  (gardien compris) sont au niveau ou en deçà de l'attaquant le plus avancé dans la moitié adverse ; sinon le défenseur
+  le plus proche recule d'office. C'est lui qui a tout réglé : les clés de la ligne seules laissaient encore la défense
+  2 à 5 m derrière l'attaquant sur trois buts, sans que j'aie trouvé pourquoi (à creuser : le garde-fou fait parfois
+  reculer un défenseur d'un coup, ce qui remonte la pointe de vitesse à 23 m/s sur le but de Despeyroux).
+- Nouveau banc : `node docs/mesure-hors-jeu.cjs DOSSIER` vérifie chaque image jusqu'à la dernière passe, avec 0,3 m de
+  tolérance. La sonde donne désormais, pour chaque joueur, son camp et s'il est gardien, et l'instant de la dernière
+  passe.
+
+Mesure sur les six buts de référence : **aucun hors-jeu** (avant le garde-fou : 133 images en hors-jeu sur trois buts,
+jusqu'à 5,8 m).

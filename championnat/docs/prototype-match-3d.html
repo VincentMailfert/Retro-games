@@ -1677,7 +1677,12 @@ function fabriqueMatch3D(THREE, o){
       const zDe=(j,u)=>{ const ks=[{u:0,x:j.pos.x,z:j.pos.z},...(K.get(j)||[]).slice().sort((p,q)=>p.u-q.u)];
         let k=0; while(k<ks.length-2 && ks[k+1].u<u) k++; const p=ks[k], q=ks[Math.min(k+1,ks.length-1)];
         const f=q.u>p.u?clamp((u-p.u)/(q.u-p.u),0,1):1; return (p.z+(q.z-p.z)*f)*s; };
-      const surBut = info.genre==='but' && !fini, uBattue = surBut ? Math.max(.3, (uTir||.8)-.22) : 9;
+      /* 12/12/2026 (consigne de l'auteur : « respecte toujours la règle du hors-jeu ») : la ligne n'est battue qu'au
+         départ de la DERNIÈRE passe (uPasse), jamais avant. Jusque-là, aucune allure, aucun écart ne passe avant la
+         règle : un défenseur au moins reste entre l'attaquant le plus avancé et son but. */
+      const passes = S.filter(g=>g.a && g.u0 < (uTir||.8)-1e-6).map(g=>g.u0);
+      const uPasse = passes.length ? Math.max(...passes) : Math.max(.3, (uTir||.8)-.22);
+      const surBut = info.genre==='but' && !fini, uBattue = surBut ? uPasse : 9;
       const figee=new Map(), dern=new Map();
       const vLigne = 8.5 * T / Math.max(.3, uTir||.8);   // mètres par unité d'action : une allure d'homme, pas plus
       for(const u of instants){
@@ -1695,6 +1700,7 @@ function fabriqueMatch3D(THREE, o){
             /* une allure d'homme : 8,5 m/s au plus (la ligne rattrapait d'un coup une vraie action jouée plus haut) */
             const pr=dern.get(d)||{u:0, x:d.pos.x*s, z:d.pos.z*s}, mx=vLigne*(u-pr.u), dd=Math.hypot(ax-pr.x, z-pr.z);
             if(dd>mx && dd>1e-6){ ax=pr.x+(ax-pr.x)*mx/dd; z=pr.z+(z-pr.z)*mx/dd; }
+            if(u<=uPasse+1e-6) ax=Math.min(Math.max(ax, tete+.6), L/2-.5);   // la règle d'abord : jamais de hors-jeu avant la passe
             dern.set(d,{u, x:ax, z});
           }
           key(d, u, ax, z);
@@ -2009,6 +2015,13 @@ function fabriqueMatch3D(THREE, o){
         if(eng && second) passe(eng, second); etat.decision=alea(.8,1.4); } }
 
     const bx=B.pos.x, bz=B.pos.z;
+    /* la ligne du hors-jeu de l'action de but en cours, jusqu'au départ de la dernière passe (null sinon) */
+    let ligneHJ=null;
+    if(ACT && ACT.but && etat.phase==='jeu'){
+      if(ACT._uPasse==null){ const ps=ACT.S.filter(g=>g.a && g.u0<ACT.uTir-1e-6).map(g=>g.u0); ACT._uPasse = ps.length ? Math.max(...ps) : ACT.uTir-.22; }
+      if(ACT.u < ACT._uPasse){ const adv=joueurs.filter(j=>!j.dehors && j.camp!==ACT.info.att).map(j=>j.pos.x*ACT.s).sort((p,q)=>q-p);
+        if(adv.length>1) ligneHJ=adv[1]; }
+    }
     const campBallon = ACT ? ACT.info.att : (B.porteur?.camp ?? B.vol?.recepteur?.camp ?? null);
     for(const c of ['dom','ext']){
       const eq=equipe(c);
@@ -2050,7 +2063,10 @@ function fabriqueMatch3D(THREE, o){
         if(j===presseur){ if(ACT && ACT.info.genre==='but'){ const sb=ACT.s||1; j.cible.set(bx-sb*3.5,0,bz+(j.pos.z>=bz?2.5:-2.5)); }
           else j.cible.set(bx,0,bz); continue; }
         const attaque = campBallon===c ? 1 : 0;
-        const x=j.base.x*48*.72*s + bx*.42 + s*attaque*9, z=j.base.z*30*.9*s + bz*.28;
+        let x=j.base.x*48*.72*s + bx*.42 + s*attaque*9; const z=j.base.z*30*.9*s + bz*.28;
+        /* 12/12/2026, la règle du hors-jeu pour ceux qui ne suivent pas l'action écrite : tant que la dernière passe du but
+           n'est pas partie, un attaquant libre reste en deçà de l'avant-dernier adversaire (gardien compris) */
+        if(ligneHJ!=null && c===ACT.info.att){ const sa=ACT.s; if(x*sa > ligneHJ-1) x=(ligneHJ-1)*sa; }
         j.cible.set(clamp(x,-L/2+3,L/2-3),0,clamp(z,-Lg/2+2,Lg/2-2));
       }
     }
@@ -2101,6 +2117,18 @@ function fabriqueMatch3D(THREE, o){
          allure d'homme (9 m/s), pas d'un coup : d'un coup, toute une ligne sautait de deux mètres en une image. */
       if(kA||kB){ if(d2<5.3 && d2>1e-4){ const d=Math.sqrt(d2), k=Math.min(2.3-d, 9*dt)/d; if(kA){ Bj.pos.x-=dx*k; Bj.pos.z-=dz*k; } else { A.pos.x+=dx*k; A.pos.z+=dz*k; } } continue; }
       if(d2<4 && d2>1e-4){ const d=Math.sqrt(d2), k=(2-d)*.5/d; A.pos.x+=dx*k; A.pos.z+=dz*k; Bj.pos.x-=dx*k; Bj.pos.z-=dz*k; }
+    }
+    /* 12/12/2026, LA RÈGLE DU HORS-JEU, EN DERNIER RECOURS (consigne de l'auteur : « respecte toujours la règle du
+       hors-jeu ») : quoi qu'aient décidé l'action écrite, la vraie action rejouée, les allures et les écarts, tant que
+       la dernière passe du but n'est pas partie, deux adversaires au moins (gardien compris) restent au niveau ou en
+       deçà de l'attaquant le plus avancé dans la moitié adverse. Sinon, le défenseur le plus proche recule d'office. */
+    if(ACT && ACT.but && etat.phase==='jeu' && ACT._uPasse!=null && ACT.u<ACT._uPasse){
+      const sa=ACT.s, att=ACT.info.att;
+      const tete=Math.max(0, ...joueurs.filter(j=>!j.dehors && j.camp===att && !j.gardien).map(j=>j.pos.x*sa));
+      const adv=joueurs.filter(j=>!j.dehors && j.camp!==att).sort((p,q)=>q.pos.x*sa-p.pos.x*sa);
+      let devant=adv.filter(j=>j.pos.x*sa>=tete+.3).length;
+      for(const d of adv){ if(devant>=2) break; if(d.pos.x*sa>=tete+.3 || d.gardien) continue;
+        d.pos.x=(tete+.3)*sa; devant++; }
     }
     if(etat.phase==='jeu' && !ACT && B.porteur){
       const p=B.porteur; etat.decision-=dt;
@@ -2524,8 +2552,8 @@ function fabriqueMatch3D(THREE, o){
     annonce, ligne,
     /* le banc d'essai des buts (docs/banc-buts.cjs) lit l'état de la scène image par image : qui a le ballon, où, à quelle vitesse */
     sonde(){ const p=B.porteur; return {t:horloge, L, phase:etat.phase, att:!!ATT,
-      act:ACT?{u:ACT.u, uTir:ACT.uTir, recue:!!ACT.recue, genre:ACT.info.genre, voie:ACT.info.voie, T:ACT.T, reel:ACT.reel||null}:null,
-      ballon:[B.pos.x,B.pos.y,B.pos.z], joueurs:joueurs.map(j=>j.dehors?null:[+j.pos.x.toFixed(2),+j.pos.z.toFixed(2)]), porteur:p?{nom:p.nom, camp:p.camp, x:p.pos.x, z:p.pos.z, v:p.vel.length()}:null}; },
+      act:ACT?{u:ACT.u, uTir:ACT.uTir, recue:!!ACT.recue, genre:ACT.info.genre, voie:ACT.info.voie, T:ACT.T, reel:ACT.reel||null, att:ACT.info.att, s:ACT.s, uPasse:ACT._uPasse??null}:null,
+      ballon:[B.pos.x,B.pos.y,B.pos.z], joueurs:joueurs.map(j=>j.dehors?null:[+j.pos.x.toFixed(2),+j.pos.z.toFixed(2),j.camp==='dom'?0:1,j.gardien?1:0]), porteur:p?{nom:p.nom, camp:p.camp, x:p.pos.x, z:p.pos.z, v:p.vel.length()}:null}; },
     /* v3.13 : dans combien de millisecondes le tir de but en cours sera au fond (0 s'il n'y en a pas) */
     delaiFilet(){ const a=ACT; if(!a || !a.but || !a.durTir || a.uTir>1) return 0;
       const s = a.u<a.uTir ? .25+a.durTir : (1-a.u)/Math.max(1e-3,1-a.uTir)*a.durTir;
