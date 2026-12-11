@@ -603,16 +603,16 @@ const ok = (c, m) => { if (c) console.log("  ✓ " + m); else fail(m); };
   const gk = (d) => (d.gagnees || []).map((g) => g.k).sort().join(",");
   const P1 = appareil("salon des clés"); let k1 = sur(P1); allume(k1);
   const av0 = SRV.appels;
-  k1.progGagne("1995-96", "pA"); k1.progGagne("ANG-1995-96", "pB"); k1.ouvreSaison("1993-94");
+  k1.progGagne("1995-96", "pA"); k1.progGagne("ANG-1995-96", "pB"); k1.ouvreSaison("1991-92");
   await k1.nuageSynchronise(); await k1.progSynchronise();
   ok(SRV.appels === av0 && k1.clesDispo("FR") === 0 && k1.clesDispo("ANG") === 1, "invité : deux saisons gagnées, une ouverte, et pas une requête");
   await k1.compteInscription("cles@exemple.fr", "motdepasse"); await k1.nuageSynchronise();
   const uidK = SRV.parEmail["cles@exemple.fr"];
-  ok(SRV.prog[uidK] && gk(SRV.prog[uidK].donnees) === "1995-96,ANG-1995-96" && SRV.prog[uidK].donnees.ouvertes.includes("1993-94"),
+  ok(SRV.prog[uidK] && gk(SRV.prog[uidK].donnees) === "1995-96,ANG-1995-96" && SRV.prog[uidK].donnees.ouvertes.includes("1991-92"),
     "le premier compte qui se connecte hérite de la progression de l'invité, et elle part en ligne");
   const P2 = appareil("portable des clés"); let k2 = sur(P2); allume(k2);
   await k2.compteConnexion("cles@exemple.fr", "motdepasse"); await k2.nuageRafraichitListe();
-  ok(k2.clesDispo("ANG") === 1 && k2.saisonOuverte("1993-94"), "un nouvel appareil retrouve ses clés et ses saisons ouvertes");
+  ok(k2.clesDispo("ANG") === 1 && k2.saisonOuverte("1991-92"), "un nouvel appareil retrouve ses clés et ses saisons ouvertes");
   SRV.panne = true; // chacun avance de son côté, sans réseau
   k2.ouvreSaison("ANG-1997-98"); k2.progGagne("2005-06", "pC"); await k2.nuageSynchronise();
   k1 = sur(P1); k1.progGagne("1990-91", "pD"); await k1.nuageSynchronise();
@@ -620,7 +620,7 @@ const ok = (c, m) => { if (c) console.log("  ✓ " + m); else fail(m); };
   SRV.panne = false;
   await k1.nuageSynchronise(); k2 = sur(P2); await k2.nuageSynchronise(); k1 = sur(P1); await k1.nuageRafraichitListe();
   const ser = SRV.prog[uidK].donnees;
-  ok(gk(ser) === "1990-91,1995-96,2005-06,ANG-1995-96" && ser.ouvertes.slice().sort().join(",") === "1993-94,ANG-1997-98",
+  ok(gk(ser) === "1990-91,1995-96,2005-06,ANG-1995-96" && ser.ouvertes.slice().sort().join(",") === "1991-92,ANG-1997-98",
     "au retour du réseau, la ligne en ligne garde le meilleur des deux appareils");
   ok(k1.clesDispo("FR") === 2 && k1.clesDispo("ANG") === 0 && sur(P2).clesDispo("FR") === 2 && k1.saisonOuverte("ANG-1997-98"), "et les deux appareils comptent pareil : deux clés en France, zéro en Angleterre");
   k1 = sur(P1);

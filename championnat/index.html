@@ -6,13 +6,13 @@
 <title>MULTIPLEX · le foot des années 90</title>
 <!-- APERÇU DU LIEN (chantier accueil, 25/09/2026) : sans ces balises, un lien envoyé par messagerie ne montrait
      qu'un titre nu. L'image vit dans le dépôt (img/partage.png) ; les réseaux exigent une adresse ABSOLUE. -->
-<meta name="description" content="Revivez le foot des années 90, de Bollaert à Anfield, en entraîneur et président de votre club. Jeu de gestion de football rétro : de vrais clubs, plus de 10 saisons et des effectifs aussi fidèles que possible.">
+<meta name="description" content="Revivez le foot des années 90 et 2000, de Bollaert à Anfield, en entraîneur et président de votre club. Jeu de gestion de football rétro : 60 saisons de 1990 à 2010, plus de 200 vrais clubs et plus de 11 000 joueurs aux effectifs d’époque.">
 <meta name="theme-color" content="#0b1626">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Multiplex">
 <meta property="og:title" content="MULTIPLEX · le foot des années 90, en direct">
-<meta property="og:description" content="Revivez le foot des années 90, de Bollaert à Anfield, en entraîneur et président de votre club. de vrais clubs, plus de 10 saisons et des effectifs aussi fidèles que possible.">
+<meta property="og:description" content="Revivez le foot des années 90 et 2000, de Bollaert à Anfield, en entraîneur et président de votre club. Jeu de gestion de football rétro : 60 saisons de 1990 à 2010, plus de 200 vrais clubs et plus de 11 000 joueurs aux effectifs d’époque.">
 <meta property="og:url" content="https://multiplex.club/">
 <meta property="og:image" content="https://multiplex.club/img/partage.png">
 <meta property="og:image:width" content="1200">
@@ -901,7 +901,7 @@ body.mode-direct.direct-fini .stDirect:not(.plein){width:min(100%, 64vh);margin:
    ~97% de vrais noms ; complétés à la marge par génération procédurale).
    ===================================================================== */
 
-const VERSION = "3.55"; // numéro de version — affiché en pied de page (accueil ET jeu)
+const VERSION = "3.56"; // numéro de version — affiché en pied de page (accueil ET jeu)
 const FMT = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");
 const MF  = n => Number.isFinite(n) ? (Math.round(n/1e5)/10).toLocaleString("fr-FR")+" M" : "-"; // repli : un montant absent s'écrit —, jamais « NaN M »
 /* ---------- LES PAYS (ANG-A, v1.80) ----------
@@ -27139,7 +27139,7 @@ async function nuageReveil(){
    un autre. Au premier compte qui s'y connecte, la progression de l'invité devient la sienne. Elle porte
    aussi les RÉSULTATS de chaque fin de saison (pour un futur classement entre joueurs), que rien
    n'affiche encore. Connecté, elle part en ligne (table `progression`, fonction pousse_progression). */
-const SAISONS_OUVERTES=["1990-91","1995-96","2000-01","2005-06","ANG-1990-91","ANG-1995-96","ANG-2000-01"]; // ouvertes d'office : une par époque et par championnat (France 2000-01 ajoutée en v3.20, promise à un joueur)
+const SAISONS_OUVERTES=["1990-91","1993-94","1995-96","1996-97","1999-00","2000-01","2002-03","2005-06","2008-09","ANG-1990-91","ANG-1993-94","ANG-1995-96","ANG-1996-97","ANG-1999-00","ANG-2000-01","ANG-2002-03","ANG-2005-06","ANG-2008-09","ITA-1990-91","ITA-1993-94","ITA-1996-97","ITA-1999-00","ITA-2002-03","ITA-2005-06","ITA-2008-09"]; // ouvertes d'office : une saison sur trois dans chaque championnat (1990-91, 93-94, 96-97… 2008-09), décision de l'auteur du 11/12/2026 ; 1995-96 et 2000-01 restent ouvertes en France et en Angleterre (ouvertes avant, promises à des joueurs). L'Italie n'en avait aucune : personne ne pouvait y jouer.
 const PROGKEY="d1manager_progression_v1"; // {der, ratt, par:{"" ou uid:{gagnees:[{k,pid,t,an}], ouvertes:[k], resultats:[…], maj, envoye}}}
 const PROG_RES_MAX=400;                   // résultats de fin de saison gardés au plus (~40 Ko)
 let PROG_MAG=null, PROG_TIRE=false, PROG_EN_COURS=null;

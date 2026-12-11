@@ -75,10 +75,10 @@ let LS = nouveauLS(), api = appareil(LS);
 {
   const S = api.SAISONS, cles = Object.keys(S);
   const ouv = cles.filter(k => api.saisonOuverte(k));
-  ok(ouv.length === 7 && ["1990-91", "1995-96", "2000-01", "2005-06", "ANG-1990-91", "ANG-1995-96", "ANG-2000-01"].every(k => ouv.includes(k)),
-    "sept saisons ouvertes, quatre en France et trois en Angleterre : " + ouv.join(", "));
-  ok(api.SAISONS_OUVERTES.every(k => S[k]), "les sept saisons de la constante existent toutes dans SAISONS");
-  ok(api.SAISONS_OUVERTES.filter(k => api.chDeSaison(k) === "FR").length === 4 && api.SAISONS_OUVERTES.filter(k => api.chDeSaison(k) === "ANG").length === 3, "quatre en France (2000-01 ajoutée en v3.20), trois en Angleterre");
+  ok(ouv.length === 25 && ["1990-91", "1995-96", "2000-01", "2005-06", "ANG-1990-91", "ANG-1995-96", "ANG-2000-01", "ITA-1990-91", "ITA-2008-09"].every(k => ouv.includes(k)),
+    "vingt-cinq saisons ouvertes (une sur trois par championnat, v3.56) : " + ouv.join(", "));
+  ok(api.SAISONS_OUVERTES.every(k => S[k]), "les saisons de la constante existent toutes dans SAISONS");
+  ok(api.SAISONS_OUVERTES.filter(k => api.chDeSaison(k) === "FR").length === 9 && api.SAISONS_OUVERTES.filter(k => api.chDeSaison(k) === "ANG").length === 9 && api.SAISONS_OUVERTES.filter(k => api.chDeSaison(k) === "ITA").length === 7, "une saison sur trois par championnat (v3.56) : neuf en France et en Angleterre, sept en Italie");
   ok(cles.length - ouv.length >= 20, (cles.length - ouv.length) + " saisons fermées sur " + cles.length);
   ok(api.clesDispo("FR") === 0 && api.clesDispo("ANG") === 0, "zéro clé dans chaque championnat");
   ok(Object.keys(LS._m).length === 0, "rien n'est écrit dans le navigateur au simple fait de regarder");
@@ -135,13 +135,13 @@ console.log("\nC) Regagner la même saison ne crédite pas une deuxième clé");
 /* ===== D) une clé, une saison ===== */
 console.log("\nD) Une clé ouvre une saison, et une seule");
 {
-  ok(!api.saisonOuverte("1993-94"), "1993-94 est fermée");
+  ok(!api.saisonOuverte("1991-92"), "1991-92 est fermée");
   ok(!api.ouvreSaison("1995-96") && api.clesDispo("FR") === 1, "une saison déjà ouverte ne consomme pas la clé");
-  ok(!api.ouvreSaison("ANG-1993-94") && api.clesDispo("FR") === 1, "une clé française n'ouvre pas une saison anglaise");
-  ok(api.ouvreSaison("1993-94"), "la clé ouvre 1993-94");
-  ok(api.saisonOuverte("1993-94") && api.clesDispo("FR") === 0, "1993-94 est ouverte, il ne reste aucune clé");
+  ok(!api.ouvreSaison("ANG-1991-92") && api.clesDispo("FR") === 1, "une clé française n'ouvre pas une saison anglaise");
+  ok(api.ouvreSaison("1991-92"), "la clé ouvre 1991-92");
+  ok(api.saisonOuverte("1991-92") && api.clesDispo("FR") === 0, "1991-92 est ouverte, il ne reste aucune clé");
   ok(!api.ouvreSaison("1994-95") && !api.saisonOuverte("1994-95"), "sans clé, 1994-95 reste fermée");
-  ok(!api.ouvreSaison("1993-94") && api.prog().ouvertes.length === 1, "rouvrir 1993-94 ne fait rien");
+  ok(!api.ouvreSaison("1991-92") && api.prog().ouvertes.length === 1, "rouvrir 1991-92 ne fait rien");
   ok(!api.ouvreSaison("1888-89"), "une saison inconnue ne s'ouvre pas");
   api.progGagne("ANG-1995-96", "pANG");
   ok(api.clesDispo("ANG") === 1 && api.clesDispo("FR") === 0, "une victoire anglaise donne une clé anglaise");
@@ -214,23 +214,23 @@ console.log("\nF) Le rattrapage crédite les titres déjà gagnés");
 console.log("\nG) La fusion entre deux appareils garde le meilleur des deux");
 {
   const a = appareil(nouveauLS());
-  const salon = a.progNette({ gagnees: [{ k: "1995-96", pid: "p1", t: 100 }, { k: "ANG-1995-96", pid: "p2", t: 300 }], ouvertes: ["1993-94"],
+  const salon = a.progNette({ gagnees: [{ k: "1995-96", pid: "p1", t: 100 }, { k: "ANG-1995-96", pid: "p2", t: 300 }], ouvertes: ["1991-92"],
     resultats: [{ pid: "p1", an: 1, rang: 1 }, { pid: "p1", an: 2, rang: 4 }] });
   const portable = a.progNette({ gagnees: [{ k: "1995-96", pid: "p9", t: 50 }, { k: "1990-91", pid: "p8", t: 200 }], ouvertes: ["1997-98", "ANG-1997-98"],
     resultats: [{ pid: "p8", an: 1, rang: 1 }, { pid: "p1", an: 1, rang: 1 }] });
   const f = a.progFusionne(salon, portable);
   ok(f.gagnees.map(g => g.k).sort().join(",") === "1990-91,1995-96,ANG-1995-96", "la réunion des saisons gagnées");
   ok(f.gagnees.find(g => g.k === "1995-96").pid === "p9", "pour une saison gagnée des deux côtés, la plus ancienne victoire fait foi");
-  ok(f.ouvertes.sort().join(",") === "1993-94,1997-98,ANG-1997-98", "la réunion des saisons ouvertes");
+  ok(f.ouvertes.sort().join(",") === "1991-92,1997-98,ANG-1997-98", "la réunion des saisons ouvertes");
   ok(f.resultats.length === 3, "la réunion des résultats, sans doublon (" + f.resultats.length + ")");
   ok(a.progEmpreinte(a.progFusionne(f, salon)) === a.progEmpreinte(f) && a.progEmpreinte(a.progFusionne(portable, salon)) === a.progEmpreinte(f), "fusionner encore ne change rien, et l'ordre n'importe pas");
   ok(a.progEmpreinte(a.progFusionne(salon, null)) === a.progEmpreinte(salon), "fusionner avec rien rend la même chose");
   const M = a.progMag(); M.par[""] = f;
   ok(a.clesDispo("FR") === 0 && a.clesDispo("ANG") === 0, "deux saisons gagnées, deux ouvertes en France : zéro clé ; une et une en Angleterre : zéro");
   // une même victoire dépensée sur les deux appareils, pour deux saisons différentes : on garde les deux
-  M.par[""] = a.progFusionne(a.progNette({ gagnees: [{ k: "1995-96", t: 1 }], ouvertes: ["1993-94"] }), a.progNette({ gagnees: [{ k: "1995-96", t: 1 }], ouvertes: ["1994-95"] }));
-  ok(a.saisonOuverte("1993-94") && a.saisonOuverte("1994-95") && a.clesDispo("FR") === 0, "la même clé dépensée deux fois sur deux appareils : les deux saisons restent ouvertes, et le compte ne passe jamais sous zéro");
-  const sale = a.progNette({ gagnees: [{ k: "<img onerror=x>" }, { k: "1995-96" }], ouvertes: ["1993-94", 42, "<b>"], resultats: [1, null, { pid: "p" }] });
+  M.par[""] = a.progFusionne(a.progNette({ gagnees: [{ k: "1995-96", t: 1 }], ouvertes: ["1991-92"] }), a.progNette({ gagnees: [{ k: "1995-96", t: 1 }], ouvertes: ["1994-95"] }));
+  ok(a.saisonOuverte("1991-92") && a.saisonOuverte("1994-95") && a.clesDispo("FR") === 0, "la même clé dépensée deux fois sur deux appareils : les deux saisons restent ouvertes, et le compte ne passe jamais sous zéro");
+  const sale = a.progNette({ gagnees: [{ k: "<img onerror=x>" }, { k: "1995-96" }], ouvertes: ["1991-92", 42, "<b>"], resultats: [1, null, { pid: "p" }] });
   ok(sale.gagnees.length === 1 && sale.ouvertes.length === 1 && sale.resultats.length === 1, "ce qui n'a pas la forme attendue est écarté");
 }
 
@@ -241,7 +241,7 @@ console.log("\nH) À l'écran");
   const option = (h, k) => (h.match(new RegExp('<option value="' + k + '"[^>]*>([^<]*)</option>')) || [])[1] || "";
   a.setAccueil("1995-96"); a.ecranAccueil();
   let h = APP.innerHTML;
-  ok(/^🔒 /.test(option(h, "1993-94")) && /^✅ /.test(option(h, "1995-96")) && /^✅ /.test(option(h, "1990-91")) && !/🔒/.test(option(h, "1995-96")),
+  ok(/^🔒 /.test(option(h, "1991-92")) && /^✅ /.test(option(h, "1995-96")) && /^✅ /.test(option(h, "1990-91")) && !/🔒/.test(option(h, "1995-96")),
     "dans le sélecteur, un cadenas devant les saisons fermées et une coche devant les saisons jouables");
   ok([...h.matchAll(/<option value="[^"]+"[^>]*>([^<]*)</g)].every(m => /^(✅|🔒) /.test(m[1])), "chaque saison porte l'un ou l'autre, tout à gauche");
   ok(!/semaine/.test(h.match(/<select id="selSaison"[^]*?<\/select>/)[0]), "aucune saison de la semaine dans le sélecteur");
@@ -253,27 +253,27 @@ console.log("\nH) À l'écran");
   a.setAccueil("1995-96"); a.ecranAccueil(); h = APP.innerHTML;
   ok(/id="accCles"[^>]*>🔑 0</.test(h), "le nombre de clés s'affiche près du sélecteur");
   ok(!/id="accFerme"/.test(h), "sur une saison ouverte, pas de ligne de cadenas");
-  a.setAccueil("1993-94"); a.ecranAccueil(); h = APP.innerHTML;
+  a.setAccueil("1991-92"); a.ecranAccueil(); h = APP.innerHTML;
   const ligne = (h.match(/<p id="accFerme"[^]*?<\/p>/) || [""])[0];
   ok(/Aucune clé en poche\. Gagnez un titre de champion en première division pour en gagner une\./.test(ligne) && !/bOuvreSaison/.test(ligne), "sur une saison fermée sans clé : une seule ligne, qui dit les clés, sans bouton");
   ok((h.match(/class="startclub"/g) || []).length >= 36, "les clubs de la saison fermée restent visibles");
-  a.ficheClubAccueil(a.SAISONS["1993-94"].d1[0]);
+  a.ficheClubAccueil(a.SAISONS["1991-92"].d1[0]);
   ok(/🔒 <b>Saison fermée\.<\/b>/.test(FICHE.innerHTML) && !/Prendre les rênes/.test(FICHE.innerHTML) && !/id="bLance"/.test(FICHE.innerHTML), "la fiche d'un club d'une saison fermée ne laisse pas lancer la carrière");
   // v3.20 : la fiche fermée n'est plus une impasse (retour d'un joueur, Le Havre 2000-01)
   ok(/Soyez champion de première division en partant d'une saison ✅ ouverte : chaque titre donne une clé, qui ouvre la saison de votre choix\./.test(FICHE.innerHTML), "sans clé, la fiche dit comment ouvrir la saison");
-  { const id = "LEH", T = a.SAISONS["1993-94"], dans = T.d1.includes(id) || T.d2.includes(id);
+  { const id = "LEH", T = a.SAISONS["1991-92"], dans = T.d1.includes(id) || T.d2.includes(id);
     if (dans) { a.ficheClubAccueil(id);
       const m = FICHE.innerHTML.match(/id="bAutreSaison" data-k="([^"]+)"[^>]*>([^<]*)</);
       ok(m && a.saisonOuverte(m[1]) && (a.SAISONS[m[1]].d1.includes(id) || a.SAISONS[m[1]].d2.includes(id)) && /Le Havre/.test(m[2]),
-        "le Havre en 1993-94 renvoie au Havre dans la saison ouverte la plus proche : " + (m && m[1] + " · " + m[2])); } }
+        "le Havre en 1991-92 renvoie au Havre dans la saison ouverte la plus proche : " + (m && m[1] + " · " + m[2])); } }
   { const sk = Object.keys(a.SAISONS).filter(k => !a.saisonOuverte(k) && (a.SAISONS[k].pays || "FR") === "FR");
     let manque = 0; for (const k of sk) for (const id of a.SAISONS[k].d1.concat(a.SAISONS[k].d2)) { const p = a.saisonOuverteProche(k, id); if (!p || !a.saisonOuverte(p.k)) manque++; }
     ok(manque === 0, "chaque club de chaque saison fermée a une sortie vers une saison ouverte de son pays"); }
   a.progGagne("1995-96", "p1"); a.ecranAccueil(); h = APP.innerHTML;
   ok(/1 clé en poche/.test(h) && /id="bOuvreSaison"/.test(h) && /🔑 1</.test(h), "avec une clé : la ligne le dit, et un bouton propose d'ouvrir");
-  a.ficheClubAccueil(a.SAISONS["1993-94"].d1[0]);
-  ok(/id="bCleFiche"[^>]*>🔑 Ouvrir 1993-94</.test(FICHE.innerHTML) && /1 clé en poche/.test(FICHE.innerHTML) && !/bAutreSaison/.test(FICHE.innerHTML), "avec une clé, la fiche du club propose d'ouvrir la saison sur place");
-  a.setAccueil("ANG-1993-94"); a.ecranAccueil();
+  a.ficheClubAccueil(a.SAISONS["1991-92"].d1[0]);
+  ok(/id="bCleFiche"[^>]*>🔑 Ouvrir 1991-92</.test(FICHE.innerHTML) && /1 clé en poche/.test(FICHE.innerHTML) && !/bAutreSaison/.test(FICHE.innerHTML), "avec une clé, la fiche du club propose d'ouvrir la saison sur place");
+  a.setAccueil("ANG-1991-92"); a.ecranAccueil();
   ok(/🔑 0</.test(APP.innerHTML) && /Aucune clé/.test(APP.innerHTML), "le compte est par championnat : la clé française ne se voit pas en Angleterre");
   a.setAccueil("1995-96"); a.ficheClubAccueil(a.SAISONS["1995-96"].d1[0]);
   ok(/Prendre les rênes/.test(FICHE.innerHTML), "sur une saison ouverte, le bouton de lancement est là");
