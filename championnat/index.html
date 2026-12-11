@@ -901,7 +901,7 @@ body.mode-direct.direct-fini .stDirect:not(.plein){width:min(100%, 64vh);margin:
    ~97% de vrais noms ; complétés à la marge par génération procédurale).
    ===================================================================== */
 
-const VERSION = "3.55"; // numéro de version — affiché en pied de page (accueil ET jeu)
+const VERSION = "3.56"; // numéro de version — affiché en pied de page (accueil ET jeu)
 const FMT = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");
 const MF  = n => Number.isFinite(n) ? (Math.round(n/1e5)/10).toLocaleString("fr-FR")+" M" : "-"; // repli : un montant absent s'écrit —, jamais « NaN M »
 /* ---------- LES PAYS (ANG-A, v1.80) ----------
@@ -4709,7 +4709,9 @@ const RIVAL={PSG:"OM",OM:"PSG",LEN:"LIL",LIL:"LEN",LYO:"STE",STE:"LYO",NAN:"BOR"
  /* Angleterre (ANG-B) */
  MUN:"MCI",MCI:"MUN", LIV:"EVE",EVE:"LIV", ARS:"TOT",TOT:"ARS", CHE:"QPR",QPR:"CHE", NEW:"SUN",SUN:"NEW", AVL:"BIR",BIR:"AVL", WBA:"WOL",WOL:"WBA", SHU:"SHW",SHW:"SHU", LEE:"BRD",BRD:"LEE", NOR:"IPS",IPS:"NOR", STK:"PTV",PTV:"STK", DER:"FOR",FOR:"DER", BLB:"BUR",BUR:"BLB", BOL:"WIG",WIG:"BOL", POR:"SOU",SOU:"POR", CAR:"SWA",SWA:"CAR", BSC:"BSR",BSR:"BSC", CPL:"BHA",BHA:"CPL", WHU:"MIW",MIW:"WHU", LEI:"COV",COV:"LEI", FUL:"BTF",BTF:"FUL", PNE:"BLP",BLP:"PNE", WAT:"LUT",LUT:"WAT", RDG:"OXF",OXF:"RDG", GRI:"SCU",SCU:"GRI", DON:"ROT",ROT:"DON", COL:"SND",SND:"COL", CAM:"PET",PET:"CAM",
  /* Italie (ITA-A) */
- INT:"MIL",MIL:"INT", ROM:"LAZ",LAZ:"ROM", JUV:"TOR",TOR:"JUV", GEN:"SAM",SAM:"GEN", HEL:"CHI",CHI:"HEL", PAL:"CTN",CTN:"PAL", BAI:"LEC",LEC:"BAI", ATA:"BRS",BRS:"ATA", CTZ:"COS",COS:"CTZ", PRG:"TER",TER:"PRG", MOD:"REG",REG:"MOD", PAR:"PIA",PIA:"PAR", MES:"RGC",RGC:"MES", FIO:"BGN",BGN:"FIO", LVR:"PIS",PIS:"LVR", CES:"RIM",RIM:"CES", PAD:"CIT",CIT:"PAD", UDI:"TRI",TRI:"UDI", VEN:"TRV",TRV:"VEN", CRM:"MAN",MAN:"CRM", AVE:"SAL",SAL:"AVE", NAP:"FOG",FOG:"NAP", GRO:"SIE",SIE:"GRO", ANC:"PES",PES:"ANC", COM:"MZA",MZA:"COM"};
+ INT:"MIL",MIL:"INT", ROM:"LAZ",LAZ:"ROM", JUV:"TOR",TOR:"JUV", GEN:"SAM",SAM:"GEN", HEL:"CHI",CHI:"HEL", PAL:"CTN",CTN:"PAL", BAI:"LEC",LEC:"BAI", ATA:"BRS",BRS:"ATA", CTZ:"COS",COS:"CTZ", PRG:"TER",TER:"PRG", MOD:"REG",REG:"MOD", PAR:"PIA",PIA:"PAR", MES:"RGC",RGC:"MES", FIO:"BGN",BGN:"FIO", LVR:"PIS",PIS:"LVR", CES:"RIM",RIM:"CES", PAD:"CIT",CIT:"PAD", UDI:"TRI",TRI:"UDI", VEN:"TRV",TRV:"VEN", CRM:"MAN",MAN:"CRM", AVE:"SAL",SAL:"AVE", NAP:"FOG",FOG:"NAP", GRO:"SIE",SIE:"GRO", ANC:"PES",PES:"ANC", COM:"MZA",MZA:"COM",
+ /* Espagne (ESP-A) */
+ RMA:"ATM",ATM:"RMA", BAR:"ESY",ESY:"BAR", SEV:"BET",BET:"SEV", VCF:"LEV",LEV:"VCF", ATH:"RSO",RSO:"ATH", DEP:"CLT",CLT:"DEP", OVI:"SPG",SPG:"OVI", ZAR:"HUE",HUE:"ZAR", LPA:"TEN",TEN:"LPA", GET:"LGN",LGN:"GET", MUR:"CTG",CTG:"MUR", SAB:"TRR",TRR:"SAB", HER:"ELC",ELC:"HER", CAD:"XER",XER:"CAD", VIL:"CST",CST:"VIL", MLG:"ALM",ALM:"MLG", VLL:"NUM",NUM:"VLL", LUG:"PNF",PNF:"LUG"};
 const NOMS_RIVALITES={"PSG-OM":"Le Classique","LEN-LIL":"Le derby du Nord","LYO-STE":"Le derby du Rhône",
  "NAN-BOR":"Le derby de l'Atlantique","NIC-MON":"Le derby de la Côte d'Azur","GUI-REN":"Le derby breton",
  "MET-NCY":"Le derby lorrain","CAE-LEH":"Le derby normand","ACA-BAS":"Le derby corse",
@@ -4768,7 +4770,28 @@ const NOMS_RIVALITES={"PSG-OM":"Le Classique","LEN-LIL":"Le derby du Nord","LYO-
  "NAP-FOG":"Le derby bourbon",
  "GRO-SIE":"Le derby des Salines",
  "ANC-PES":"Le derby de la côte adriatique",
- "COM-MZA":"Le derby Côme-Monza"};
+ "COM-MZA":"Le derby Côme-Monza",
+ /* Espagne (ESP-A) : noms relevés sur « Spanish football rivalries » (Wikipédia anglaise), traduits. Le
+    Clásico n'y est pas rangé parmi les derbys mais parmi les « clásicos » : RIVAL étant un pour un, le Real
+    prend le derby de Madrid et le Barça celui de Barcelone. */
+ "RMA-ATM":"Le derby de Madrid",
+ "BAR-ESY":"Le derby barcelonais",
+ "SEV-BET":"Le derby de Séville",
+ "VCF-LEV":"Le derby de Valence",
+ "ATH-RSO":"Le derby basque",
+ "DEP-CLT":"Le derby galicien",
+ "OVI-SPG":"Le derby asturien",
+ "ZAR-HUE":"Le derby aragonais",
+ "LPA-TEN":"Le derby canarien",
+ "GET-LGN":"Le derby du sud de Madrid",
+ "MUR-CTG":"Le derby de la région de Murcie",
+ "SAB-TRR":"Le derby du Vallès",
+ "HER-ELC":"Le derby de la province d'Alicante",
+ "CAD-XER":"Le derby de la province de Cadix",
+ "VIL-CST":"Le derby de La Plana",
+ "MLG-ALM":"Le derby de l'Andalousie méditerranéenne",
+ "VLL-NUM":"Le derby du Douro",
+ "LUG-PNF":"Le derby des Ancares"};
 function nomRivalite(a,b){ return NOMS_RIVALITES[a+"-"+b]||NOMS_RIVALITES[b+"-"+a]||"Le derby"; }
 const JAMAIS_CHAMPION=new Set(["AJA","LEN","MET","MTP","REN","BAS","GUI","LEH","CAN","MAR","GUE","TOU","CAE","NCY","LYO"]);
 // premier titre réel (année de début de la saison du sacre) : une carrière lancée après ne le vit plus comme une malédiction
@@ -5391,6 +5414,97 @@ const BLASONS={
  UDI :{a:"#ffffff",b:"#111111",st:"ray"},  // Udinese
  VEN :{a:"#111111",b:"#ff7b00",st:"uni"},  // Venezia
  VIC :{a:"#ffffff",b:"#d40026",st:"ray"},  // Vicenza
+
+ /* --- Espagne (ESP-A) : couleurs relevées club par club (couleurs du maillot de l'infobox et phrase des
+    couleurs de la Wikipédia anglaise, surnoms rojiblancos, blanquiazules, txuri-urdin…), ramenées à la palette
+    maison, sans aucune exception. Le Rayo porte sa bande en écharpe (franjirrojos), Sabadell (arlequinats) et
+    Huesca (azulgranas) sont coupés en deux. --- */
+ ABC :{a:"#ffffff",b:"#111111",st:"uni"},  // Albacete
+ ALG :{a:"#d40026",b:"#ffffff",st:"ray"},  // Algeciras
+ ALI :{a:"#37a6dc",b:"#ffffff",st:"uni"},  // Alicante
+ ALM :{a:"#d40026",b:"#ffffff",st:"ray"},  // Almería
+ ALV :{a:"#2a6bd4",b:"#ffffff",st:"ray"},  // Alavés
+ AML :{a:"#37a6dc",b:"#ffffff",st:"uni"},  // Atlético Malagueño
+ ATB :{a:"#d40026",b:"#ffffff",st:"ray"},  // Atlético Madrid B
+ ATH :{a:"#d40026",b:"#ffffff",st:"ray"},  // Athletic Bilbao
+ ATM :{a:"#d40026",b:"#ffffff",st:"ray"},  // Atlético Madrid
+ AVS :{a:"#ffffff",b:"#1c4fa0",st:"uni"},  // Real Avilés
+ BAD :{a:"#ffffff",b:"#111111",st:"uni"},  // Badajoz
+ BAR :{a:"#1c4fa0",b:"#7a1f3d",st:"ray"},  // FC Barcelone
+ BAT :{a:"#d40026",b:"#ffffff",st:"ray"},  // Bilbao Athletic
+ BET :{a:"#1c7c3a",b:"#ffffff",st:"ray"},  // Real Betis
+ BGS :{a:"#ffffff",b:"#111111",st:"uni"},  // Burgos CF
+ BRB :{a:"#1c4fa0",b:"#7a1f3d",st:"ray"},  // FC Barcelone B
+ CAD :{a:"#f7d917",b:"#1c4fa0",st:"uni"},  // Cádiz
+ CDM :{a:"#37a6dc",b:"#1c4fa0",st:"uni"},  // CD Málaga
+ CLT :{a:"#37a6dc",b:"#ffffff",st:"uni"},  // Celta Vigo
+ CMP :{a:"#37a6dc",b:"#ffffff",st:"uni"},  // Compostela
+ CMU :{a:"#d40026",b:"#111111",st:"uni"},  // Ciudad de Murcia
+ CRD :{a:"#1c7c3a",b:"#ffffff",st:"ray"},  // Córdoba
+ CST :{a:"#ffffff",b:"#111111",st:"ray"},  // Castellón
+ CTG :{a:"#ffffff",b:"#111111",st:"uni"},  // Cartagena
+ DEP :{a:"#1d6bb5",b:"#ffffff",st:"ray"},  // Deportivo La Corogne
+ ECI :{a:"#1c4fa0",b:"#ffffff",st:"uni"},  // Écija
+ EIB :{a:"#7a1f3d",b:"#0a2a6b",st:"ray"},  // Eibar
+ EJI :{a:"#37a6dc",b:"#ffffff",st:"uni"},  // Polideportivo Ejido
+ ELC :{a:"#ffffff",b:"#1c7c3a",st:"uni"},  // Elche
+ ESY :{a:"#2a6bd4",b:"#ffffff",st:"ray"},  // Espanyol
+ EXT :{a:"#b8001f",b:"#ffffff",st:"uni"},  // Extremadura
+ FIG :{a:"#1c4fa0",b:"#ffffff",st:"uni"},  // Figueres
+ GET :{a:"#0a3580",b:"#ffffff",st:"uni"},  // Getafe
+ GIM :{a:"#b8001f",b:"#ffffff",st:"uni"},  // Gimnàstic
+ GIR :{a:"#d40026",b:"#ffffff",st:"ray"},  // Girona
+ GRN :{a:"#d40026",b:"#ffffff",st:"uni"},  // Granada 74
+ HER :{a:"#1c4fa0",b:"#ffffff",st:"ray"},  // Hércules
+ HUE :{a:"#1c4fa0",b:"#b8001f",st:"v"},  // Huesca
+ JAE :{a:"#ffffff",b:"#111111",st:"uni"},  // Real Jaén
+ LEV :{a:"#0a2a6b",b:"#7a1f3d",st:"ray"},  // Levante
+ LGN :{a:"#1c4fa0",b:"#ffffff",st:"ray"},  // Leganés
+ LLE :{a:"#1c4fa0",b:"#ffffff",st:"uni"},  // Lleida
+ LOG :{a:"#ffffff",b:"#111111",st:"uni"},  // Logroñés
+ LPA :{a:"#f7d917",b:"#1c4fa0",st:"uni"},  // Las Palmas
+ LRC :{a:"#1d6bb5",b:"#ffffff",st:"uni"},  // Lorca Deportiva
+ LUG :{a:"#d40026",b:"#ffffff",st:"uni"},  // Lugo
+ MAB :{a:"#d40026",b:"#111111",st:"uni"},  // Majorque B
+ MBL :{a:"#ffffff",b:"#0a2a6b",st:"uni"},  // Marbella
+ MER :{a:"#ffffff",b:"#111111",st:"uni"},  // Mérida
+ MLG :{a:"#37a6dc",b:"#ffffff",st:"ray"},  // Málaga
+ MLL :{a:"#d40026",b:"#111111",st:"uni"},  // Majorque
+ MUR :{a:"#d40026",b:"#ffffff",st:"uni"},  // Real Murcia
+ NUM :{a:"#d40026",b:"#1c4fa0",st:"uni"},  // Numancia
+ ORI :{a:"#f7d917",b:"#1c4fa0",st:"uni"},  // Orihuela
+ OSA :{a:"#d40026",b:"#0a2a6b",st:"uni"},  // Osasuna
+ OUR :{a:"#d40026",b:"#1c4fa0",st:"uni"},  // Ourense
+ OVI :{a:"#1c4fa0",b:"#ffffff",st:"uni"},  // Real Oviedo
+ PLM :{a:"#f7d917",b:"#1c4fa0",st:"uni"},  // Palamós
+ PNF :{a:"#0a3580",b:"#ffffff",st:"ray"},  // Ponferradina
+ PON :{a:"#7a1f3d",b:"#1c4fa0",st:"uni"},  // Pontevedra
+ RAC :{a:"#ffffff",b:"#1c7c3a",st:"uni"},  // Racing Santander
+ RAY :{a:"#ffffff",b:"#d40026",st:"diag"},  // Rayo Vallecano
+ RBU :{a:"#d40026",b:"#ffffff",st:"uni"},  // Real Burgos
+ REC :{a:"#1c4fa0",b:"#ffffff",st:"ray"},  // Recreativo Huelva
+ RFE :{a:"#1c7c3a",b:"#ffffff",st:"uni"},  // Racing Ferrol
+ RMA :{a:"#ffffff",b:"#5b2d8e",st:"uni"},  // Real Madrid
+ RMC :{a:"#ffffff",b:"#0a2a6b",st:"uni"},  // Real Madrid Castilla
+ RSO :{a:"#1c4fa0",b:"#ffffff",st:"ray"},  // Real Sociedad
+ RUN :{a:"#111111",b:"#ffffff",st:"uni"},  // Real Unión
+ SAB :{a:"#1c4fa0",b:"#ffffff",st:"v"},  // Sabadell
+ SES :{a:"#1c7c3a",b:"#111111",st:"ray"},  // Sestao
+ SEV :{a:"#ffffff",b:"#d40026",st:"uni"},  // Séville FC
+ SLM :{a:"#ffffff",b:"#111111",st:"ray"},  // Salamanca
+ SPG :{a:"#d40026",b:"#ffffff",st:"ray"},  // Sporting Gijón
+ SVB :{a:"#ffffff",b:"#b8001f",st:"uni"},  // Sevilla Atlético
+ TEN :{a:"#ffffff",b:"#1d6bb5",st:"uni"},  // Tenerife
+ TOL :{a:"#1c7c3a",b:"#ffffff",st:"uni"},  // Toledo
+ TRR :{a:"#d40026",b:"#ffffff",st:"uni"},  // Terrassa
+ ULP :{a:"#0a2a6b",b:"#f7d917",st:"uni"},  // Universidad Las Palmas
+ VCF :{a:"#ffffff",b:"#111111",st:"uni"},  // Valence CF
+ VEC :{a:"#ffffff",b:"#111111",st:"ray"},  // Vecindario
+ VIL :{a:"#f7d917",b:"#1c4fa0",st:"uni"},  // Villarreal
+ VLB :{a:"#e8b800",b:"#1c4fa0",st:"uni"},  // Villarreal B
+ VLL :{a:"#5b2d8e",b:"#ffffff",st:"ray"},  // Real Valladolid
+ XER :{a:"#1c4fa0",b:"#ffffff",st:"uni"},  // Xerez
+ ZAR :{a:"#ffffff",b:"#1c4fa0",st:"uni"},  // Real Saragosse
 };
 let _blN=0;
 /* L'encre du code court dans l'écu : la couleur du club si elle se lit (écu uni), sinon bleu nuit ou blanc cassé,
@@ -5747,7 +5861,113 @@ const CLUBS_ITA=[
  {id:"VEN", nom:"Venezia",          stade:"Pierluigi Penzo",         cap:12048, pres:2, budget:8e6},
  {id:"VIC", nom:"Vicenza",          stade:"Romeo Menti",             cap:12000, pres:2, budget:8e6},
 ];
-function metaClub(id){ return CLUBS.find(c=>c.id===id)||CLUBS_D2.find(c=>c.id===id)||CLUBS_EXTRA.find(c=>c.id===id)||CLUBS_ANG.find(c=>c.id===id)||CLUBS_ITA.find(c=>c.id===id); }
+/* ---------- LES CLUBS ESPAGNOLS (ESP-A, v3.56) ----------
+   Les 86 clubs qui ont traversé la Primera et la Segunda entre 1990-91 et 2009-10, relevés sur les
+   quarante classements finaux de la Wikipédia anglaise (« 1990–91 La Liga » … « 2009–10 Segunda División »),
+   l'union faisant la liste ; un club qui change de nom reste un club (l'Español devenu Espanyol, le Barça
+   Atlètic devenu Barça B, Castilla). Les équipes réserves en font partie, puisqu'elles jouaient la Segunda
+   (Castilla, Barça B, Bilbao Athletic, Atlético B, Majorque B, Sevilla Atlético, Villarreal B, Atlético
+   Malagueño). Même règle que pour l'Angleterre et l'Italie : le stade et la capacité sont ceux du DÉBUT de la
+   fenêtre (1990), ou de la première saison du club dans la fenêtre, STADE_EPOQUE porte les déménagements ;
+   capacités de l'infobox du stade (Wikipédia anglaise, l'espagnole quand l'anglaise manque, relevées le
+   11/12/2026), sauf le Camp Nou (la fiche ne donne que la jauge des travaux en cours : on garde les 98 000 du
+   vivier d'Europe), Santa Isabel de Compostela (les 8 000 du match de montée de 1991, « a capacity crowd »)
+   et Las Gaunas de Logroñés (le seul chiffre de la source est celui du stade de 2002). Budgets au barème
+   FRANÇAIS du moteur. Six identifiants sont ceux que le vivier d'Europe porte DÉJÀ (RMA, BAR, SEV, BET,
+   DEP, ZAR). Codes de contournement : ABC (Albacete, ALB est AlbinoLeffe), BGS (Burgos CF, BUR est Burnley),
+   CLT (Celta, CEL est le Celtic), CST (Castellón, CAS est Casertana), ESY (Espanyol), LGN (Leganés, LEG est le
+   Legia), LRC (Lorca, LOR est Lorient), MBL (Marbella), PLM (Palamós, PAL est Palerme), RFE (Racing Ferrol,
+   FER est Ferencváros), SLM (Salamanca, SAL est la Salernitana), TRR (Terrassa, TER est Ternana), VCF
+   (Valence, VAL est Valence en Drôme). Voir « LES CLUBS ESPAGNOLS » dans CLAUDE.md. */
+const CLUBS_ESP=[
+ {id:"ABC", nom:"Albacete",               stade:"Carlos Belmonte",              cap:17524, pres:1, budget:6e6},
+ {id:"ALG", nom:"Algeciras",              stade:"Nuevo Mirador",                cap:7200,  pres:1, budget:6e6},
+ {id:"ALI", nom:"Alicante",               stade:"José Rico Pérez",              cap:24704, pres:1, budget:6e6},
+ {id:"ALM", nom:"Almería",                stade:"Juan Rojas",                   cap:13468, pres:1, budget:6e6},
+ {id:"ALV", nom:"Alavés",                 stade:"Mendizorrotza",                cap:19840, pres:2, budget:8e6},
+ {id:"AML", nom:"Atlético Malagueño",     stade:"Federación Malagueña",         cap:2000,  pres:1, budget:6e6},
+ {id:"ATB", nom:"Atlético Madrid B",      stade:"Cerro del Espino",             cap:3865,  pres:1, budget:6e6},
+ {id:"ATH", nom:"Athletic Bilbao",        stade:"San Mamés",                    cap:39750, pres:5, budget:26e6},
+ {id:"ATM", nom:"Atlético Madrid",        stade:"Vicente Calderón",             cap:54907, pres:6, budget:36e6},
+ {id:"AVS", nom:"Real Avilés",            stade:"Román Suárez Puerta",          cap:5352,  pres:1, budget:6e6},
+ {id:"BAD", nom:"Badajoz",                stade:"El Vivero",                    cap:5000,  pres:1, budget:6e6},
+ {id:"BAR", nom:"FC Barcelone",           stade:"Camp Nou",                     cap:98000, pres:9, budget:75e6},
+ {id:"BAT", nom:"Bilbao Athletic",        stade:"Lezama",                       cap:3250,  pres:1, budget:6e6},
+ {id:"BET", nom:"Real Betis",             stade:"Benito Villamarín",            cap:60721, pres:4, budget:18e6},
+ {id:"BGS", nom:"Burgos CF",              stade:"El Plantío",                   cap:12194, pres:1, budget:6e6},
+ {id:"BRB", nom:"FC Barcelone B",         stade:"Mini Estadi",                  cap:15276, pres:1, budget:6e6},
+ {id:"CAD", nom:"Cádiz",                  stade:"Ramón de Carranza",            cap:20724, pres:2, budget:8e6},
+ {id:"CDM", nom:"CD Málaga",              stade:"La Rosaleda",                  cap:30778, pres:2, budget:8e6},
+ {id:"CLT", nom:"Celta Vigo",             stade:"Balaídos",                     cap:24870, pres:3, budget:13e6},
+ {id:"CMP", nom:"Compostela",             stade:"Santa Isabel",                 cap:8000,  pres:1, budget:6e6},
+ {id:"CMU", nom:"Ciudad de Murcia",       stade:"La Condomina",                 cap:16500, pres:1, budget:6e6},
+ {id:"CRD", nom:"Córdoba",                stade:"Nuevo Arcángel",               cap:20989, pres:2, budget:8e6},
+ {id:"CST", nom:"Castellón",              stade:"Castalia",                     cap:15500, pres:2, budget:8e6},
+ {id:"CTG", nom:"Cartagena",              stade:"Cartagonova",                  cap:15105, pres:1, budget:6e6},
+ {id:"DEP", nom:"Deportivo La Corogne",   stade:"Riazor",                       cap:32490, pres:3, budget:13e6},
+ {id:"ECI", nom:"Écija",                  stade:"San Pablo",                    cap:6000,  pres:1, budget:6e6},
+ {id:"EIB", nom:"Eibar",                  stade:"Ipurua",                       cap:8164,  pres:1, budget:6e6},
+ {id:"EJI", nom:"Polideportivo Ejido",    stade:"Santo Domingo",                cap:7870,  pres:1, budget:6e6},
+ {id:"ELC", nom:"Elche",                  stade:"Martínez Valero",              cap:31388, pres:2, budget:8e6},
+ {id:"ESY", nom:"Espanyol",               stade:"Sarrià",                       cap:44000, pres:4, budget:18e6},
+ {id:"EXT", nom:"Extremadura",            stade:"Francisco de la Hera",         cap:11580, pres:1, budget:6e6},
+ {id:"FIG", nom:"Figueres",               stade:"Vilatenim",                    cap:9472,  pres:1, budget:6e6},
+ {id:"GET", nom:"Getafe",                 stade:"Las Margaritas",               cap:3000,  pres:1, budget:6e6},
+ {id:"GIM", nom:"Gimnàstic",              stade:"Nou Estadi de Tarragona",      cap:14591, pres:1, budget:6e6},
+ {id:"GIR", nom:"Girona",                 stade:"Montilivi",                    cap:14624, pres:1, budget:6e6},
+ {id:"GRN", nom:"Granada 74",             stade:"La Victoria de Pinos Puente",  cap:4400,  pres:1, budget:6e6},
+ {id:"HER", nom:"Hércules",               stade:"José Rico Pérez",              cap:24704, pres:2, budget:8e6},
+ {id:"HUE", nom:"Huesca",                 stade:"El Alcoraz",                   cap:9100,  pres:1, budget:6e6},
+ {id:"JAE", nom:"Real Jaén",              stade:"La Victoria",                  cap:11500, pres:1, budget:6e6},
+ {id:"LEV", nom:"Levante",                stade:"Nou Estadi del Llevant",       cap:26354, pres:2, budget:8e6},
+ {id:"LGN", nom:"Leganés",                stade:"Luis Rodríguez de Miguel",     cap:5000,  pres:1, budget:6e6},
+ {id:"LLE", nom:"Lleida",                 stade:"Camp d'Esports",               cap:13500, pres:2, budget:8e6},
+ {id:"LOG", nom:"Logroñés",               stade:"Las Gaunas",                   cap:15947, pres:2, budget:8e6},
+ {id:"LPA", nom:"Las Palmas",             stade:"Insular",                      cap:21000, pres:3, budget:13e6},
+ {id:"LRC", nom:"Lorca Deportiva",        stade:"Francisco Artés Carrasco",     cap:8120,  pres:1, budget:6e6},
+ {id:"LUG", nom:"Lugo",                   stade:"Anxo Carro",                   cap:7114,  pres:1, budget:6e6},
+ {id:"MAB", nom:"Majorque B",             stade:"Son Bibiloni",                 cap:1500,  pres:1, budget:6e6},
+ {id:"MBL", nom:"Marbella",               stade:"Municipal de Marbella",        cap:7300,  pres:1, budget:6e6},
+ {id:"MER", nom:"Mérida",                 stade:"Romano",                       cap:14600, pres:1, budget:6e6},
+ {id:"MLG", nom:"Málaga",                 stade:"La Rosaleda",                  cap:30778, pres:3, budget:13e6},
+ {id:"MLL", nom:"Majorque",               stade:"Lluís Sitjar",                 cap:18000, pres:3, budget:13e6},
+ {id:"MUR", nom:"Real Murcia",            stade:"La Condomina",                 cap:16500, pres:2, budget:8e6},
+ {id:"NUM", nom:"Numancia",               stade:"Los Pajaritos",                cap:8261,  pres:1, budget:6e6},
+ {id:"ORI", nom:"Orihuela",               stade:"Los Arcos",                    cap:7000,  pres:1, budget:6e6},
+ {id:"OSA", nom:"Osasuna",                stade:"El Sadar",                     cap:23576, pres:4, budget:18e6},
+ {id:"OUR", nom:"Ourense",                stade:"O Couto",                      cap:5659,  pres:1, budget:6e6},
+ {id:"OVI", nom:"Real Oviedo",            stade:"Carlos Tartiere",              cap:23500, pres:3, budget:13e6},
+ {id:"PLM", nom:"Palamós",                stade:"Nou Estadi de Palamós",        cap:3724,  pres:1, budget:6e6},
+ {id:"PNF", nom:"Ponferradina",           stade:"El Toralín",                   cap:8400,  pres:1, budget:6e6},
+ {id:"PON", nom:"Pontevedra",             stade:"Pasarón",                      cap:12000, pres:1, budget:6e6},
+ {id:"RAC", nom:"Racing Santander",       stade:"El Sardinero",                 cap:22934, pres:3, budget:13e6},
+ {id:"RAY", nom:"Rayo Vallecano",         stade:"Vallecas",                     cap:14708, pres:2, budget:8e6},
+ {id:"RBU", nom:"Real Burgos",            stade:"El Plantío",                   cap:12194, pres:2, budget:8e6},
+ {id:"REC", nom:"Recreativo Huelva",      stade:"Colombino",                    cap:13000, pres:2, budget:8e6},
+ {id:"RFE", nom:"Racing Ferrol",          stade:"A Malata",                     cap:11669, pres:1, budget:6e6},
+ {id:"RMA", nom:"Real Madrid",            stade:"Santiago Bernabéu",            cap:83186, pres:10, budget:95e6},
+ {id:"RMC", nom:"Real Madrid Castilla",   stade:"Ciudad Deportiva",             cap:6000,  pres:1, budget:6e6},
+ {id:"RSO", nom:"Real Sociedad",          stade:"Atotxa",                       cap:27000, pres:5, budget:26e6},
+ {id:"RUN", nom:"Real Unión",             stade:"Stadium Gal",                  cap:5500,  pres:1, budget:6e6},
+ {id:"SAB", nom:"Sabadell",               stade:"Nova Creu Alta",               cap:11908, pres:2, budget:8e6},
+ {id:"SES", nom:"Sestao",                 stade:"Las Llanas",                   cap:4367,  pres:1, budget:6e6},
+ {id:"SEV", nom:"Séville FC",             stade:"Ramón Sánchez Pizjuán",        cap:43751, pres:5, budget:26e6},
+ {id:"SLM", nom:"Salamanca",              stade:"Helmántico",                   cap:17341, pres:2, budget:8e6},
+ {id:"SPG", nom:"Sporting Gijón",         stade:"El Molinón",                   cap:29371, pres:4, budget:18e6},
+ {id:"SVB", nom:"Sevilla Atlético",       stade:"José Ramón Cisneros Palacios", cap:8000,  pres:1, budget:6e6},
+ {id:"TEN", nom:"Tenerife",               stade:"Heliodoro Rodríguez López",    cap:22824, pres:3, budget:13e6},
+ {id:"TOL", nom:"Toledo",                 stade:"Salto del Caballo",            cap:5500,  pres:1, budget:6e6},
+ {id:"TRR", nom:"Terrassa",               stade:"Olímpic de Terrassa",          cap:7500,  pres:1, budget:6e6},
+ {id:"ULP", nom:"Universidad Las Palmas", stade:"Pepe Gonçálvez",               cap:3000,  pres:1, budget:6e6},
+ {id:"VCF", nom:"Valence CF",             stade:"Luis Casanova",                cap:49430, pres:6, budget:36e6},
+ {id:"VEC", nom:"Vecindario",             stade:"Municipal de Vecindario",      cap:4500,  pres:1, budget:6e6},
+ {id:"VIL", nom:"Villarreal",             stade:"El Madrigal",                  cap:24000, pres:1, budget:6e6},
+ {id:"VLB", nom:"Villarreal B",           stade:"El Madrigal",                  cap:24000, pres:1, budget:6e6},
+ {id:"VLL", nom:"Real Valladolid",        stade:"José Zorrilla",                cap:27618, pres:4, budget:18e6},
+ {id:"XER", nom:"Xerez",                  stade:"Chapín",                       cap:20523, pres:1, budget:6e6},
+ {id:"ZAR", nom:"Real Saragosse",         stade:"La Romareda",                  cap:33608, pres:4, budget:18e6},
+];
+function metaClub(id){ return CLUBS.find(c=>c.id===id)||CLUBS_D2.find(c=>c.id===id)||CLUBS_EXTRA.find(c=>c.id===id)||CLUBS_ANG.find(c=>c.id===id)||CLUBS_ITA.find(c=>c.id===id)||CLUBS_ESP.find(c=>c.id===id); }
 /* Le prestige des fiches est celui de 1995 : une carrière lancée à une autre saison prend celui de son époque
    ([à partir de, prestige] ; null rend la valeur de la fiche). Le budget suit dans la même proportion. */
 const PRES_EPOQUE={
@@ -5838,6 +6058,33 @@ const PRES_EPOQUE={
  CTN:[[2006,4]],
  SIE:[[2003,3]],
  LVR:[[2004,4]],
+ /* --- Espagne (ESP-A) : le Barça de Cruyff au sommet de 1991 à 1996 puis de nouveau avec Rijkaard (2005), le
+    SuperDepor de Lendoiro de la montée de 1991 au titre de 2000, Valence de Cúper et Benítez, l'Atlético du
+    doublé (1996) puis de la Segunda (2000-2002), la montée de Villarreal, Majorque et le Celta, Séville
+    relancé en 2005 ; Oviedo, le Sporting, Logroñés et Compostela redescendent. Des jugements, un cran par
+    vraie marche, comme pour l'Italie. --- */
+ BAR:[[1991,10],[2000,9],[2005,10]],
+ DEP:[[1992,6],[1994,7],[1999,8],[2004,6],[2008,5]],
+ VCF:[[1999,7],[2001,8],[2005,7]],
+ ATM:[[1995,7],[2000,5],[2002,6]],
+ VIL:[[1998,2],[2000,3],[2003,5],[2005,6]],
+ MLL:[[1998,5],[2005,4]],
+ CLT:[[1997,5],[2007,3]],
+ BET:[[1997,5]],
+ SEV:[[1996,4],[2005,6],[2006,7]],
+ ZAR:[[1994,5],[2008,4]],
+ OVI:[[2001,2]],
+ SPG:[[1998,2]],
+ LOG:[[1997,1]],
+ RSO:[[2007,4]],
+ ALV:[[1998,3],[2000,4],[2003,3]],
+ GET:[[2004,3]],
+ MLG:[[2002,4],[2006,3]],
+ ALM:[[2007,3]],
+ CMP:[[1994,2],[1998,1]],
+ TEN:[[1992,4],[1999,3]],
+ RAY:[[1999,3],[2003,2]],
+ RAC:[[2007,4]],
 };
 // le stade aussi : [à partir de, nom, places] ; null rend celui de la fiche (sources : Wikipédia, vérifié le 30/09/2026)
 const STADE_EPOQUE={
@@ -5905,6 +6152,33 @@ const STADE_EPOQUE={
  CIT:[[2000,"Euganeo",32420],[2002,null]],
  PAL:[[2002,"Renzo Barbera",36365]],
  CTN:[[2002,"Angelo Massimino",23266]],
+ /* --- Espagne (ESP-A) : déménagements et changements de nom de 1990 à 2010, datés sur l'ouverture du stade
+    ou le nom relevés à la source (infobox de la Wikipédia anglaise, l'espagnole quand l'anglaise manque,
+    11/12/2026). Anoeta ouvre en 1993, Montjuïc reçoit l'Espanyol en 1997 et Cornellà-El Prat le 2 août 2009,
+    Son Moix en juin 1999, le nouveau Carlos Tartiere le 20 septembre 2000, le Gran Canaria le 8 mai 2003,
+    le Nuevo Colombino en 2001, le Coliseum de Getafe et Butarque en 1998, la Nueva Condomina le 11 octobre
+    2006, le stade des Jeux méditerranéens en 2004, le Nuevo Vivero en 1999, San Lázaro le 24 juin 1993, le
+    nouveau La Victoria de Jaén le 29 août 2001, l'Alfredo Di Stéfano le 9 mai 2006. Le Luis Casanova
+    reprend le nom de Mestalla en 1994, le Villamarín s'appelle Manuel Ruiz de Lopera de 1997 à 2010, El
+    Sadar Reyno de Navarra dès 2005, le Nou Estadi del Llevant Ciutat de València dès 1999. --- */
+ RSO:[[1993,"Anoeta",42247]],
+ ESY:[[1997,"Montjuïc",55926],[2009,"Cornellà-El Prat",40500]],
+ MLL:[[1999,"Son Moix",25736]],
+ OVI:[[2000,"Carlos Tartiere",30500]],
+ LPA:[[2003,"Gran Canaria",32392]],
+ REC:[[2001,"Nuevo Colombino",21670]],
+ GET:[[1998,"Coliseum Alfonso Pérez",16500]],
+ LGN:[[1998,"Butarque",14500]],
+ MUR:[[2006,"Nueva Condomina",32024]],
+ ALM:[[2004,"Juegos Mediterráneos",17400]],
+ BAD:[[1999,"Nuevo Vivero",14898]],
+ CMP:[[1993,"San Lázaro",16666]],
+ JAE:[[2001,"Nuevo La Victoria",12569]],
+ RMC:[[2006,"Alfredo Di Stéfano",5797]],
+ VCF:[[1994,"Mestalla",49430]],
+ BET:[[1997,"Manuel Ruiz de Lopera",60721],[2010,null]],
+ OSA:[[2005,"Reyno de Navarra",23576]],
+ LEV:[[1999,"Ciutat de València",26354]],
 };
 function metaSaison(id, an){
   const c=metaClub(id); if(!c) return c;
