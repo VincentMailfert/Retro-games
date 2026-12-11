@@ -9,6 +9,11 @@ const PAS = banque.pas, dm = v => Math.round(v * 10);
 const sortie = [];
 for (const a of banque.actions) {
   if (!a.utilisable) continue;
+  /* 11/12/2026 : avec SkillCorner la banque passe de 8 à 44 actions ; on ne garde que les six dernières secondes avant la
+     frappe (le moteur n'en rejoue jamais plus de quatre), pour ne pas alourdir le jeu */
+  const coupe = arr => arr.filter(e => e[0] >= -6.01);
+  a.ballon = coupe(a.ballon); for (const r of Object.keys(a.joueurs)) { a.joueurs[r] = coupe(a.joueurs[r]); if (!a.joueurs[r].length) delete a.joueurs[r]; }
+  a.touches = a.touches.filter(t => t.t1 >= -6.01);
   const toutes = [a.ballon, ...Object.values(a.joueurs)];
   const t0 = Math.min(...toutes.map(x => x[0][0])), t1 = Math.max(...toutes.map(x => x[x.length - 1][0]));
   const n = Math.round((t1 - t0) / PAS) + 1;
