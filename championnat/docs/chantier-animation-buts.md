@@ -227,3 +227,18 @@ jusqu'à 5,8 m).
 version au hors-jeu tenu va dans le jeu, sur la branche seulement, et les buts un peu plus longs lui conviennent.
 `harness-match3d.cjs` vert ; `fantome-navigateur.py` (un parcours, cinq matchs en 3D) : zéro erreur. En attente de son
 « publie » pour `main`.
+
+## 12/12/2026, suite autonome du matin
+
+- **Le défenseur qui reculait d'un coup** : le garde-fou du hors-jeu anticipe d'une demi-seconde la course de
+  l'attaquant et fait reculer le défenseur à 11 m/s au plus ; le recul d'office ne sert plus qu'en secours. Reste un
+  pic isolé d'une image à 21-23 m/s sur certains buts (contre un recul de plusieurs mètres d'un coup avant).
+- **Plus de vraies actions** : le décalage d'une vraie action peut aller jusqu'à 15 m vers l'arrière et 10 m en largeur,
+  tant que la frappe reste à la distance que la ligne raconte (10 m « à bout portant », 24 m pour un but ordinaire,
+  34 m pour une frappe de loin). Sur les onze buts du banc : **4 en vraie action** (Sibierski, Collot, Abou, plus un),
+  7 en chorégraphie retravaillée. Une vraie action n'est plus rejouée deux fois dans les quatre derniers buts d'un match
+  (au banc, chaque but recharge la page : deux buts de suite peuvent donc y montrer la même).
+- **Hors-jeu** : aucun sur les onze buts.
+- **Pas fait, et c'est voulu** : le tempo à allure humaine pour les actions sans but (arrêts, tirs ratés, hors-jeu
+  sifflés). Pour un but, la bannière attend le ballon au fond ; pour un arrêt, rien n'attend l'image, qui prendrait
+  du retard sur le commentaire. Question posée à l'auteur.

@@ -35930,6 +35930,9 @@ function fabriqueMatch3D(THREE, o){
     for(const a of cands){
       const dMax=Math.min(T*1.15, a.po+.3, -a.t0-.05);
       for(let D=Math.min(.8,dMax); D<=dMax+1e-6; D+=.2){
+        /* 12/12/2026 : jamais deux fois la même vraie action dans les quatre derniers buts (deux buts de suite rejouaient
+           la même : avec 42 actions en banque, on peut se le permettre) */
+        if(banqueVus.includes(a.id)) continue;
         const b=banquePt(a,'B',-D); if(!b) continue;
         /* 11/12/2026 : on ne prend jamais une action au milieu d'une passe (le ballon en l'air, celui qui l'a donnée déjà
            loin derrière) : à -D, le ballon est au pied de quelqu'un. Sinon le centreur nommé n'était jamais vu centrer. */
@@ -35941,7 +35944,12 @@ function fabriqueMatch3D(THREE, o){
              ballon du jeu, tant que la frappe reste à moins de 34 m du but (et pas sur la ligne) et dans un couloir de 22 m de part et d'autre.
              Sans ça, il fallait souvent une longue passe d'approche (jusqu'à 2,4 s) avant la vraie action. */
           const tx=a.ti[0]/10, tz=a.ti[1]/10*m;
-          const oxLo=Math.max(-4, L/2-34-tx), oxHi=Math.min(12, L/2-3-tx), ozLo=Math.max(-8,-22-tz), ozHi=Math.min(8,22-tz);
+          /* 12/12/2026 : le décalage vers l'arrière va jusqu'à 15 m tant que la frappe reste à la distance que la ligne
+             raconte (10 m au plus « à bout portant », 24 m au plus pour un but ordinaire, 34 m pour une frappe de loin),
+             et le décalage en largeur jusqu'à 10 m. La vraie action n'était retenue que sur un but sur trois. */
+          const dmax = pres ? 10 : loin ? 34 : 24;
+          const recul = Math.max(0, Math.sqrt(Math.max(0, dmax*dmax - tz*tz)) - (L/2-tx));
+          const oxLo=Math.max(-15, -recul, L/2-34-tx), oxHi=Math.min(12, L/2-3-tx), ozLo=Math.max(-10,-22-tz), ozHi=Math.min(10,22-tz);
           const ox = oxHi<oxLo ? 0 : clamp(bx-b[0], oxLo, oxHi), oz = ozHi<ozLo ? 0 : clamp(bz-b[1]*m, ozLo, ozHi);
           const dB=Math.hypot(b[0]+ox-bx, b[1]*m+oz-bz), dA=Math.hypot(pb[0]+ox-ax, pb[1]*m+oz-az);
           const dH = h ? Math.min(...champ.filter(j=>j!==A).map(j=>Math.hypot(j.pos.x*s-h[0]-ox, j.pos.z*s-h[1]*m-oz))) : (tp && tp[1]===br ? dA : 0);
@@ -35968,7 +35976,7 @@ function fabriqueMatch3D(THREE, o){
     /* 11/12/2026 : on ne rejoue une vraie action que si elle colle au jeu (pas de longue passe d'approche, personne qui
        doive sprinter au-delà d'une allure d'homme). Sinon, la chorégraphie écrite à la main, plus lisible, reprend la main. */
     if(best && (best.prel>1.2 || best.sprint>1)) best=null;
-    if(best){ banqueVus.push(best.a.id); if(banqueVus.length>3) banqueVus.shift(); }
+    if(best){ banqueVus.push(best.a.id); if(banqueVus.length>4) banqueVus.shift(); }
     return best;
   }
 
@@ -36728,10 +36736,16 @@ function fabriqueMatch3D(THREE, o){
        la dernière passe du but n'est pas partie, deux adversaires au moins (gardien compris) restent au niveau ou en
        deçà de l'attaquant le plus avancé dans la moitié adverse. Sinon, le défenseur le plus proche recule d'office. */
     if(ACT && ACT.but && etat.phase==='jeu' && ACT._uPasse!=null && ACT.u<ACT._uPasse){
-      const sa=ACT.s, att=ACT.info.att;
-      const tete=Math.max(0, ...joueurs.filter(j=>!j.dehors && j.camp===att && !j.gardien).map(j=>j.pos.x*sa));
+      const sa=ACT.s, att=ACT.info.att, atq=joueurs.filter(j=>!j.dehors && j.camp===att && !j.gardien);
+      const tete=Math.max(0, ...atq.map(j=>j.pos.x*sa));
+      /* 12/12/2026 : on anticipe d'un demi-temps (0,5 s de course de l'attaquant) et on recule à une allure d'homme
+         (11 m/s), pour que le défenseur décroche AVANT d'être pris de vitesse ; le recul d'office ne sert plus qu'en secours */
+      const prevue=Math.max(tete, ...atq.map(j=>(j.pos.x+j.vel.x*.5)*sa));
       const adv=joueurs.filter(j=>!j.dehors && j.camp!==att).sort((p,q)=>q.pos.x*sa-p.pos.x*sa);
-      let devant=adv.filter(j=>j.pos.x*sa>=tete+.3).length;
+      let devant=adv.filter(j=>j.pos.x*sa>=prevue+.3).length;
+      for(const d of adv){ if(devant>=2) break; if(d.pos.x*sa>=prevue+.3 || d.gardien) continue;
+        const x=Math.min(prevue+.3, d.pos.x*sa+11*dt); d.pos.x=x*sa; devant++; }
+      devant=adv.filter(j=>j.pos.x*sa>=tete+.3).length;
       for(const d of adv){ if(devant>=2) break; if(d.pos.x*sa>=tete+.3 || d.gardien) continue;
         d.pos.x=(tete+.3)*sa; devant++; }
     }
