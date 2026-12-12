@@ -7565,8 +7565,8 @@ lecture : la page « 1999–00 La Liga » est un renvoi (« 1999–2000 »), les
 une toutes les quelques secondes). Un club qui change de nom reste **un** club (l'Español devenu Espanyol, le Barça
 Atlètic devenu Barça B, Castilla, le Real Madrid sous trois graphies, le Celta et le Deportivo sous deux). **Les huit
 équipes réserves qui ont joué la Segunda sont au registre** (Castilla, Barça B, Bilbao Athletic, Atlético B, Majorque B,
-Sevilla Atlético, Villarreal B, Atlético Malagueño) : elles font partie des classements. **À trancher pour ESP-B** : une
-réserve ne peut pas monter en Primera, ce que le moteur ignore aujourd'hui. Deux paires restent deux clubs, comme à la
+Sevilla Atlético, Villarreal B, Atlético Malagueño) : elles font partie des classements. **Gardées, décision de l'auteur
+du 12/12/2026.** Reste pour ESP-B : une réserve ne peut pas monter en Primera, ce que le moteur ignore aujourd'hui. Deux paires restent deux clubs, comme à la
 source : le CD Málaga (dissous en 1992) et le Málaga CF, le Real Burgos et le Burgos CF.
 
 **Les identifiants : six partages voulus, treize contournements.** `RMA`, `BAR`, `SEV`, `BET`, `DEP` et `ZAR` sont déjà
@@ -7580,7 +7580,7 @@ en Drôme). Contrôlés contre les tables française, anglaise, italienne, le vi
 quatre écarts écrits : le **Camp Nou** garde les 98 000 du vivier d'Europe (la fiche ne donne que la jauge des travaux en
 cours), **Santa Isabel** de Compostela les 8 000 du match de montée de 1991 (« a capacity crowd »), **Las Gaunas** de
 Logroñés le seul chiffre de la source, celui du stade de 2002, et l'ancien **Carlos Tartiere** les 23 500 de sa fiche
-pour 1982-2000. Le stade de la Federación Malagueña (Atlético Malagueño) et celui de Pinos Puente (Granada 74) sont ceux
+pour 1982-2000. **Les quatre validées par l'auteur le 12/12/2026.** Le stade de la Federación Malagueña (Atlético Malagueño) et celui de Pinos Puente (Granada 74) sont ceux
 que la fiche du club donne. Le plancher du harnais descend à 1 500 places, pour Son Bibiloni (Majorque B).
 
 **Dix-huit déménagements ou changements de nom datés à la source** (`STADE_EPOQUE`) : Anoeta (1993), Montjuïc (1997) puis
@@ -7619,10 +7619,10 @@ et `familleSponsor` range le « 906 » avec le Minitel rose. Gardé par la secti
 passer une carrière française en Espagne année par année, faute de saison espagnole. **Liste arrêtée par l'auteur :
 n'y rien ajouter sans lui.**
 
-**Pourquoi l'étape attend l'auteur.** `harness-clubs-ita.cjs` (section B) vérifie `metaClub("BAR") === undefined`
+**Pourquoi l'étape a attendu l'auteur.** `harness-clubs-ita.cjs` (section B) vérifiait `metaClub("BAR") === undefined`
 (« BAR reste hors du championnat ») : c'était vrai tant qu'aucune table ne portait le Barça, et ce ne l'est plus dès que
-`metaClub` lit `CLUBS_ESP`. L'intention du contrôle (Bari n'a pas pris le code du Barça) tient toujours, mais on ne modifie
-pas une assertion sans l'auteur. Proposition : `metaClub("BAR").nom === "FC Barcelone"`. Tout le reste est vert.
+`metaClub` lit `CLUBS_ESP`. L'intention du contrôle (Bari n'a pas pris le code du Barça) tient toujours. Avec l'accord de
+l'auteur (12/12/2026), l'assertion est devenue `metaClub("BAR").nom === "FC Barcelone"`.
 Gardé par **`harness-clubs-esp.cjs`**.
 
 ### DIVERSIFIER LES SOURCES (consigne de l'auteur, 20/10/2026)
