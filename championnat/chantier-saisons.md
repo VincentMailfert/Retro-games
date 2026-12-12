@@ -301,6 +301,34 @@ saison anglaise ; rien d'elle n'est nécessaire pour jouer) :
 
 ---
 
+### ⚠ Avant l'Allemagne : le lot structure (raccourci)
+
+Ajouté le 07/11/2026 à la demande de l'auteur : l'Allemagne suit l'Espagne, sur le même modèle.
+**Remontée ici le 12/12/2026** (ordre de priorité de l'auteur du 11/12/2026 : France, Angleterre, Allemagne,
+puis Italie, Espagne, Portugal, Écosse). Les cases n'ont pas changé d'état ; le travail d'ESP-A en attente
+sur `secours/2026-12-11` reste où il est.
+
+- [ ] **DEU-A — Les clubs** : métadonnées, couleurs vérifiées, blasons, derbys (le Revierderby
+      Schalke-Dortmund, le Nordderby Hambourg-Brême, Munich, le Rhin Cologne-Mönchengladbach),
+      Deutsche Mark puis euros à l'affichage.
+- [ ] **DEU-B — Le cadre local** : Bundesliga / 2. Bundesliga, DFB-Pokal, sièges européens allemands par
+      saison, textes et sélection allemande, et la réunification (clubs de l'Est qui entrent en 1991-92).
+- [ ] **DEU-C — Le harnais** : `harness-allemagne.cjs`.
+
+### Allemagne — 20 saisons
+
+La Bundesliga n'a que **18 clubs** (deux repêchés de 2. Bundesliga chaque fois, comme la Serie A), sauf en
+**1991-92 où elle en compte 20** avec les deux clubs de l'Est. La 2. Bundesliga, elle, change de taille :
+**deux poules de 12 en 1991-92 et 24 clubs en 1992-93** ; il faut en écarter pour revenir à 20, et le
+choix s'écrit au journal.
+
+- [ ] **DEU 1990-91** · [ ] **DEU 1991-92** · [ ] **DEU 1992-93** · [ ] **DEU 1993-94** · [ ] **DEU 1994-95**
+- [ ] **DEU 1995-96** · [ ] **DEU 1996-97** · [ ] **DEU 1997-98** · [ ] **DEU 1998-99** · [ ] **DEU 1999-00**
+- [ ] **DEU 2000-01** · [ ] **DEU 2001-02** · [ ] **DEU 2002-03** · [ ] **DEU 2003-04** · [ ] **DEU 2004-05**
+- [ ] **DEU 2005-06** · [ ] **DEU 2006-07** · [ ] **DEU 2007-08** · [ ] **DEU 2008-09** · [ ] **DEU 2009-10**
+
+---
+
 ### ⚠ Avant l'Italie : le lot structure (raccourci)
 
 Le cadre posé pour l'Angleterre sert à tout le monde ; il ne reste que ce qui est propre au pays.
@@ -381,31 +409,6 @@ La Primera passe à **22 clubs** de 1995 à 1997 avant de revenir à 20 : deux �
 
 ---
 
-### ⚠ Avant l'Allemagne : le lot structure (raccourci)
-
-Ajouté le 07/11/2026 à la demande de l'auteur : l'Allemagne suit l'Espagne, sur le même modèle.
-
-- [ ] **DEU-A — Les clubs** : métadonnées, couleurs vérifiées, blasons, derbys (le Revierderby
-      Schalke-Dortmund, le Nordderby Hambourg-Brême, Munich, le Rhin Cologne-Mönchengladbach),
-      Deutsche Mark puis euros à l'affichage.
-- [ ] **DEU-B — Le cadre local** : Bundesliga / 2. Bundesliga, DFB-Pokal, sièges européens allemands par
-      saison, textes et sélection allemande, et la réunification (clubs de l'Est qui entrent en 1991-92).
-- [ ] **DEU-C — Le harnais** : `harness-allemagne.cjs`.
-
-### Allemagne — 20 saisons
-
-La Bundesliga n'a que **18 clubs** (deux repêchés de 2. Bundesliga chaque fois, comme la Serie A), sauf en
-**1991-92 où elle en compte 20** avec les deux clubs de l'Est. La 2. Bundesliga, elle, change de taille :
-**deux poules de 12 en 1991-92 et 24 clubs en 1992-93** ; il faut en écarter pour revenir à 20, et le
-choix s'écrit au journal.
-
-- [ ] **DEU 1990-91** · [ ] **DEU 1991-92** · [ ] **DEU 1992-93** · [ ] **DEU 1993-94** · [ ] **DEU 1994-95**
-- [ ] **DEU 1995-96** · [ ] **DEU 1996-97** · [ ] **DEU 1997-98** · [ ] **DEU 1998-99** · [ ] **DEU 1999-00**
-- [ ] **DEU 2000-01** · [ ] **DEU 2001-02** · [ ] **DEU 2002-03** · [ ] **DEU 2003-04** · [ ] **DEU 2004-05**
-- [ ] **DEU 2005-06** · [ ] **DEU 2006-07** · [ ] **DEU 2007-08** · [ ] **DEU 2008-09** · [ ] **DEU 2009-10**
-
----
-
 ### ⚠ Avant le Portugal : le lot structure (raccourci)
 
 Ajouté le 09/11/2026 à la demande de l'auteur : le Portugal suit l'Allemagne, puis l'Écosse.
@@ -448,6 +451,92 @@ revenir à 20 s'écrivent au journal, comme pour la Serie A.
 - [ ] **SCO 1995-96** · [ ] **SCO 1996-97** · [ ] **SCO 1997-98** · [ ] **SCO 1998-99** · [ ] **SCO 1999-00**
 - [ ] **SCO 2000-01** · [ ] **SCO 2001-02** · [ ] **SCO 2002-03** · [ ] **SCO 2003-04** · [ ] **SCO 2004-05**
 - [ ] **SCO 2005-06** · [ ] **SCO 2006-07** · [ ] **SCO 2007-08** · [ ] **SCO 2008-09** · [ ] **SCO 2009-10**
+
+---
+
+### Après 2010 : les saisons 2010-11 à 2025-26, pays par pays
+
+Ajoutée le 12/12/2026 par la tâche planifiée, à la demande de l'auteur du 18/11/2026 : le plan s'arrêtait à
+2009-10 dans chaque pays, il court désormais jusqu'à 2025-26. Une étape par nuit, avec exactement les mêmes
+règles que pour les saisons d'avant (relevé, assemblage, harnais, livraison, journal). L'ordre des pays est
+celui de la priorité du 11/12/2026 : France, Angleterre, Allemagne, puis Italie, Espagne, Portugal, Écosse.
+Les saisons allemandes de cette suite attendent les étapes DEU-A à DEU-C et les vingt saisons d'avant ; les
+saisons écossaises attendent la décision SCO-A de l'auteur.
+
+#### Avant tout : la structure de l'époque moderne
+
+- [ ] **MOD-A — L'époque moderne** : écrire les étés internationaux **de 2010 à 2024** dans `HONNEURS_PAYS`,
+      pour chaque pays du jeu (2010 et 2012 existent déjà pour la France, l'Angleterre et l'Italie : les relire ;
+      restent 2014, 2016, 2018, l'Euro 2020 joué à l'été **2021**, 2022 au Qatar joué l'**hiver** 2022 et 2024 ;
+      aucun marqueur de triomphe sauf sacre réel du pays : l'Espagne en 2010, 2012 et 2024, l'Allemagne en 2014,
+      le Portugal en 2016, la France en 2018, l'Italie en 2021). Puis vérifier tout ce que
+      le moteur borne encore à 2010 : années (`anneeJeu`, sélecteur de saison, `VIVIER_SAISON` et ses pareils),
+      âges et années de naissance, monnaie, et les **noms des compétitions** : la **Ligue Europa dès 2009-10**
+      (la Coupe UEFA disparaît), la **Ligue Europa Conférence dès 2021-22**, la Ligue des champions à 36 clubs
+      en 2024-25. Chaque borne trouvée se corrige et se garde dans un harnais (`harness-moderne.cjs`).
+
+#### France, 16 saisons
+
+Même nommage que les saisons françaises déjà livrées : `STARS_1011`/`STARS_D2_1011`, `D1_1011`/`D2_1011`,
+`an:2010`, `saison_id/2010`, et ainsi de suite jusqu'à `STARS_2526`, `an:2025`. La Ligue 1 passe à **dix-huit
+clubs en 2023-24** et la Ligue 2 à dix-huit en 2024-25 : la règle des divisions qui ne font pas vingt
+s'applique (repêchés ou écartés selon le classement réel, écrits au journal). La saison 2019-20 s'arrête
+après vingt-huit journées (covid) : le classement final officiel fait foi.
+
+- [ ] **FRA 2010-11** · [ ] **FRA 2011-12** · [ ] **FRA 2012-13** · [ ] **FRA 2013-14**
+- [ ] **FRA 2014-15** · [ ] **FRA 2015-16** · [ ] **FRA 2016-17** · [ ] **FRA 2017-18**
+- [ ] **FRA 2018-19** · [ ] **FRA 2019-20** · [ ] **FRA 2020-21** · [ ] **FRA 2021-22**
+- [ ] **FRA 2022-23** · [ ] **FRA 2023-24** · [ ] **FRA 2024-25** · [ ] **FRA 2025-26**
+
+#### Angleterre, 16 saisons
+
+`STARS_ANG1011`/`STARS_D2_ANG1011`, `D1_ANG1011`/`D2_ANG1011`, `an:2010`, et ainsi de suite. La Premier League
+a vingt clubs, le Championship vingt-quatre : on écarte les derniers, comme avant.
+
+- [ ] **ANG 2010-11** · [ ] **ANG 2011-12** · [ ] **ANG 2012-13** · [ ] **ANG 2013-14**
+- [ ] **ANG 2014-15** · [ ] **ANG 2015-16** · [ ] **ANG 2016-17** · [ ] **ANG 2017-18**
+- [ ] **ANG 2018-19** · [ ] **ANG 2019-20** · [ ] **ANG 2020-21** · [ ] **ANG 2021-22**
+- [ ] **ANG 2022-23** · [ ] **ANG 2023-24** · [ ] **ANG 2024-25** · [ ] **ANG 2025-26**
+
+#### Allemagne, 16 saisons
+
+`STARS_DEU1011`/`STARS_D2_DEU1011`, `D1_DEU1011`/`D2_DEU1011`. Bundesliga et 2. Bundesliga à dix-huit.
+
+- [ ] **DEU 2010-11** · [ ] **DEU 2011-12** · [ ] **DEU 2012-13** · [ ] **DEU 2013-14**
+- [ ] **DEU 2014-15** · [ ] **DEU 2015-16** · [ ] **DEU 2016-17** · [ ] **DEU 2017-18**
+- [ ] **DEU 2018-19** · [ ] **DEU 2019-20** · [ ] **DEU 2020-21** · [ ] **DEU 2021-22**
+- [ ] **DEU 2022-23** · [ ] **DEU 2023-24** · [ ] **DEU 2024-25** · [ ] **DEU 2025-26**
+
+#### Italie, 16 saisons
+
+`STARS_ITA1011`/`STARS_D2_ITA1011`, `D1_ITA1011`/`D2_ITA1011`. Serie A à vingt ; Serie B ramenée à vingt
+en écartant les derniers (règle de la consigne). calcio-seriea.net ne couvre que jusqu'à 2017-18.
+
+- [ ] **ITA 2010-11** · [ ] **ITA 2011-12** · [ ] **ITA 2012-13** · [ ] **ITA 2013-14**
+- [ ] **ITA 2014-15** · [ ] **ITA 2015-16** · [ ] **ITA 2016-17** · [ ] **ITA 2017-18**
+- [ ] **ITA 2018-19** · [ ] **ITA 2019-20** · [ ] **ITA 2020-21** · [ ] **ITA 2021-22**
+- [ ] **ITA 2022-23** · [ ] **ITA 2023-24** · [ ] **ITA 2024-25** · [ ] **ITA 2025-26**
+
+#### Espagne, 16 saisons
+
+- [ ] **ESP 2010-11** · [ ] **ESP 2011-12** · [ ] **ESP 2012-13** · [ ] **ESP 2013-14**
+- [ ] **ESP 2014-15** · [ ] **ESP 2015-16** · [ ] **ESP 2016-17** · [ ] **ESP 2017-18**
+- [ ] **ESP 2018-19** · [ ] **ESP 2019-20** · [ ] **ESP 2020-21** · [ ] **ESP 2021-22**
+- [ ] **ESP 2022-23** · [ ] **ESP 2023-24** · [ ] **ESP 2024-25** · [ ] **ESP 2025-26**
+
+#### Portugal, 16 saisons
+
+- [ ] **POR 2010-11** · [ ] **POR 2011-12** · [ ] **POR 2012-13** · [ ] **POR 2013-14**
+- [ ] **POR 2014-15** · [ ] **POR 2015-16** · [ ] **POR 2016-17** · [ ] **POR 2017-18**
+- [ ] **POR 2018-19** · [ ] **POR 2019-20** · [ ] **POR 2020-21** · [ ] **POR 2021-22**
+- [ ] **POR 2022-23** · [ ] **POR 2023-24** · [ ] **POR 2024-25** · [ ] **POR 2025-26**
+
+#### Écosse, 16 saisons (attend la décision SCO-A de l'auteur)
+
+- [ ] **SCO 2010-11** · [ ] **SCO 2011-12** · [ ] **SCO 2012-13** · [ ] **SCO 2013-14**
+- [ ] **SCO 2014-15** · [ ] **SCO 2015-16** · [ ] **SCO 2016-17** · [ ] **SCO 2017-18**
+- [ ] **SCO 2018-19** · [ ] **SCO 2019-20** · [ ] **SCO 2020-21** · [ ] **SCO 2021-22**
+- [ ] **SCO 2022-23** · [ ] **SCO 2023-24** · [ ] **SCO 2024-25** · [ ] **SCO 2025-26**
 
 ---
 
@@ -552,3 +641,4 @@ années 90 **en trois langues au hasard**, avec un anti-robot qu'un autre domain
 | 2026-12-10 | ITA 2009-10 | **« Le triplé de Mourinho » livrée (v3.54)**, vingtième et dernière saison italienne, relevée et assemblée la même nuit par la tâche planifiée (`secours/2026-12-10`), **de nouveau sur Transfermarkt** : les trois domaines ont servi la page d'effectif de la Roma au premier essai, donc pas de relevé de secours. 82 pages (effectif et temps de jeu des 40 clubs et de Salernitana), une toutes les cinq secondes ; **neuf ont reçu la vérification humaine au premier passage, toutes servies à la reprise unique dix minutes plus tard** (règle d'`IMPORT_SAISON.md`). L'historique de transferts a répondu seize fois puis la vérification humaine : on ne l'a pas forcé. FBref 403 (inutile : Transfermarkt donne les minutes, aucun retenu à `minutes: null`). **Cinq clubs ajoutés à `releves/clubs-tm.json`** (Sassuolo 6574, Cittadella 4084, Grosseto 4333, Frosinone 8970, Mantova 2581), lus sur la page Serie B 2009-10 de Transfermarkt. Coups d'envoi : 22 août 2009 en Serie A, 21 août en Serie B. La Serie A au classement final ; la Serie B à vingt-deux ramenée à vingt, **Gallipoli et Salernitana écartés** (les deux derniers). **721 retenus à `arrivee` 2, 39 à 1** (règle « 2A »), 211 lignes à 0. **Sneijder n'est pas dans le jeu** : arrivé le 29 août (« Joined » Transfermarkt), une semaine après la première journée, il est hors de l'effectif du coup d'envoi comme Pandev, Toni et Beckham, arrivés en janvier ; l'auteur peut juger autrement. Felipe rendu à l'Udinese (cédé à la Fiorentina en janvier selon la page Wikipédia italienne du club) ; six attaquants pris dans les rosas Wikipédia italiennes (Biabiany, Diego Oliveira, Brienza, Volpe, Šedivec, Bergougnoux) ; naissances de Marilungo et Schiattarella sur la Wikipédia italienne. Milito joueur de l'année (88), Di Natale meilleur buteur avec vingt-neuf buts (85), Pastore meilleur jeune (76), Maicon (84) et Lúcio (82) dans l'équipe FIFA/FIFPro de l'année, Miccoli et Pazzini (78) ; en Serie B, Éder (vingt-six buts, 75), Bianchi (75), Antenucci, Pinilla, Caracciolo, Ardemagni, Mastronunzio. Quatre innommables remplacés (Júlio César, le Marco Rossi de la Sampdoria, Nenê, César) ; Gattuso et Júlio Sérgio par `_graphie` ; **`controle-graphies.cjs` a trouvé deux hommes sous deux noms**, José Ignacio Castillo et Marino Defendi, rendus à « J. I. Castillo » et « M. Defendi » ; Tomović et Jokić accentués, le prénom d'Alain Baclet corrigé (Transfermarkt écrit « Allan »). Quatorze ajustements. Nouveau `harness-ita0910.cjs`. **Les 108 harnais verts au premier passage.** **Les vingt saisons italiennes sont livrées.** Prochaine étape : ESP-A, les clubs espagnols. |
 | 2026-12-10 | ITA 2009-10 | **Sneijder ajouté (v3.55), à la demande de l'auteur.** Arrivé à l'Inter une semaine après la première journée, il était écarté par la règle du coup d'envoi ; il entre à la place de Quaresma (le moins utilisé des milieux de l'Inter, 430 minutes), noté 88/89 (quatrième du Ballon d'or FIFA 2010, équipe FIFA/FIFPro de l'année). Exception de l'auteur, pas une nouvelle règle : le relevé garde son `arrivee` 0. `harness-ita0910.cjs` vérifie désormais sa présence. |
 | 2026-12-11 | ESP-A | **Bloquée par un harnais, rien livré sur `main` : tout le travail attend l'auteur sur `secours/2026-12-11`.** Fait cette nuit : `CLUBS_ESP`, **86 clubs**, l'union des quarante classements de Primera et de Segunda (1990-91 à 2009-10, Wikipédia anglaise), les huit équipes réserves comprises ; six codes partagés avec le vivier d'Europe (RMA, BAR, SEV, BET, DEP, ZAR), treize contournements (ABC, BGS, CLT, CST, ESY, LGN, LRC, MBL, PLM, RFE, SLM, TRR, VCF) ; capacités des infobox de stade (anglaise, sinon espagnole) ; dix-huit déménagements ou changements de nom datés, vingt-deux standings d'époque, 86 blasons dans la palette maison sans exception, dix-huit derbys tirés de « Spanish football rivalries » ; `metaClub` lit `CLUBS_ESP` ; nouveau `harness-clubs-esp.cjs` vert ; version 3.56. **Le blocage** : `harness-clubs-ita.cjs` (section B) exige `metaClub("BAR") === undefined` (« BAR reste hors du championnat »), ce qui n'est plus vrai dès que le Barça est au registre. On ne modifie pas une assertion sans l'auteur ; proposition : `metaClub("BAR").nom === "FC Barcelone"` (Bari n'a toujours pas pris le code du Barça). Les 107 autres harnais sont verts ; `harness-effectif.cjs` a rougi une fois au passage complet (« FC Metz (16 joueurs) », une carrière française), vert trois fois sur trois seul. **Trois choix à valider** : les réserves au registre (à ESP-B de les empêcher de monter), le derby de Madrid et celui de Barcelone plutôt que le Clásico (`RIVAL` est un pour un, et la source range le Clásico parmi les « clásicos »), quatre capacités hors infobox écrites dans `CLAUDE.md` (Camp Nou 98 000, Santa Isabel, Las Gaunas, ancien Tartiere). Sponsors et équipementiers espagnols : non écrits, ils attendent la liste de l'auteur. |
+| 2026-12-12 | Après 2010 | **Section « Après 2010 : les saisons 2010-11 à 2025-26, pays par pays » ajoutée à la file** (demande de l'auteur du 18/11/2026), c'est l'étape de la nuit : une étape structure **MOD-A, l'époque moderne** (les étés internationaux 2014 à 2024 dans `HONNEURS_PAYS`, 2010 et 2012 existant déjà, et les bornes du moteur à 2010 : années, âges, monnaie, Ligue Europa dès 2009-10, Ligue Europa Conférence dès 2021-22), puis seize saisons par pays (FRA, ANG, DEU, ITA, ESP, POR, SCO ; l'Écosse attend toujours SCO-A). **Ordre de priorité de l'auteur du 11/12/2026 appliqué** : la section allemande remonte avant l'Italie dans la file, et `routine-consigne.md` porte le nouvel ordre et la règle de priorité ; aucune case supprimée, aucun état changé. Conséquence pour les nuits suivantes : France et Angleterre sont complètes jusqu'en 2009-10, donc la prochaine étape est **MOD-A** (structure dont dépendent les saisons françaises de 2010-11), puis FRA 2010-11. Le travail d'ESP-A reste en attente de l'auteur sur `secours/2026-12-11`. |

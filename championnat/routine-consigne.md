@@ -1,4 +1,4 @@
-# Consigne de la tâche planifiée : une étape par nuit (Italie, Espagne, Allemagne, Portugal, Écosse)
+# Consigne de la tâche planifiée : une étape par nuit (Allemagne, Italie, Espagne, Portugal, Écosse, puis après 2010)
 
 Ce fichier est la consigne complète de la tâche « MULTIPLEX 95, une saison par nuit ». La tâche elle-même
 renvoie ici. Le projet est en français : code, commentaires, messages de commit et compte rendu compris.
@@ -14,11 +14,21 @@ et l'**Écosse** (ajoutés le 09/11/2026), chacun de
 **Une seule étape par nuit, jamais deux.** L'étape du jour est la **première ligne non cochée** de
 `championnat/chantier-saisons.md`, en lisant les sections dans cet ordre et en ignorant tout le reste :
 
-1. « Avant l'Italie : le lot structure », puis « Italie, 20 saisons » ;
-2. « Avant l'Espagne : le lot structure », puis « Espagne, 20 saisons » ;
-3. « Avant l'Allemagne : le lot structure », puis « Allemagne, 20 saisons » ;
+1. « Avant l'Allemagne : le lot structure », puis « Allemagne, 20 saisons » ;
+2. « Avant l'Italie : le lot structure », puis « Italie, 20 saisons » ;
+3. « Avant l'Espagne : le lot structure », puis « Espagne, 20 saisons » ;
 4. « Avant le Portugal : le lot structure », puis « Portugal, 20 saisons » ;
-5. « Avant l'Écosse : le lot structure », puis « Écosse, 20 saisons ».
+5. « Avant l'Écosse : le lot structure », puis « Écosse, 20 saisons » ;
+6. « Après 2010 : les saisons 2010-11 à 2025-26, pays par pays » (MOD-A, puis France, Angleterre,
+   Allemagne, Italie, Espagne, Portugal, Écosse).
+
+**Ordre de priorité (décision de l'auteur du 11/12/2026, recopié ici le 12/12/2026).** Il passe avant
+l'ordre ci-dessus quand les deux divergent : d'abord une étape de structure dont dépendent les saisons
+françaises, anglaises ou allemandes (MOD-A pour toute saison à partir de 2010-11, DEU-A à DEU-C) ; sinon la
+première case vide d'une saison **française**, dans l'ordre chronologique, quelle que soit sa section ; puis
+**anglaise** ; puis **allemande** ; seulement ensuite l'Italie, l'Espagne, le Portugal et l'Écosse (qui
+attend toujours SCO-A). Une saison qui ne peut pas se faire tout de suite ne bloque pas la suite : on passe
+à la suivante du même pays, puis au pays suivant.
 
 **L'Écosse commence par une décision de l'auteur** (SCO-A, le format à 10 ou 12 clubs). Tant que
 la ligne SCO-A n'est pas cochée par lui, n'y touche pas : écris au journal que l'Écosse attend son
@@ -28,8 +38,8 @@ Dans les sections de saisons, plusieurs cases tiennent sur une ligne (« [ ] **I
 l'étape est la **première case** `[ ]` rencontrée. La ligne **ANG-F** de la section anglaise n'est pas à
 toi : ne la touche pas.
 
-Si plus aucune case de ces dix sections n'est vide, ne fais rien d'autre et dis simplement que les cinq
-pays sont livrés.
+Si plus aucune case de ces sections n'est vide, ne fais rien d'autre et dis simplement que toutes les
+saisons sont livrées.
 
 ### Si l'étape est un lot structure (ITA-A, ITA-B, ITA-C, puis ESP-…, DEU-…, POR-…, SCO-…)
 
