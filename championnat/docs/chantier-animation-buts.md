@@ -242,3 +242,25 @@ version au hors-jeu tenu va dans le jeu, sur la branche seulement, et les buts u
 - **Pas fait, et c'est voulu** : le tempo à allure humaine pour les actions sans but (arrêts, tirs ratés, hors-jeu
   sifflés). Pour un but, la bannière attend le ballon au fond ; pour un arrêt, rien n'attend l'image, qui prendrait
   du retard sur le commentaire. Question posée à l'auteur.
+
+## 12/12/2026, après-midi : v3.57 en ligne, puis le tempo des actions sans but (v3.58, sur la branche)
+
+**v3.57 publiée** sur le « publie » de l'auteur (fusion de `main` dans la branche, puis la branche poussée sur `main` ;
+la publication GitHub est passée).
+
+**v3.58 (branche `chantier/animation-lisible`, pas en ligne)**, choix de l'auteur « 1A » : le tempo à allure humaine
+vaut pour toute action qui finit sur une frappe (arrêt, tir à côté, contré), et **le commentaire attend l'image**.
+- Côté maquette : `delaiAction(l)` dit dans combien de millisecondes l'action lancée pour la ligne `l` arrive à sa
+  frappe (0 si ce n'est pas son action). Hors but, l'action ne s'étire que d'1,2 s au plus et le direct n'attend que
+  1,3 s au plus (promesse faite à l'auteur : « une seconde de plus, au pire ») ; un but garde 1,8 fois et 2,5 s.
+- Côté jeu : dans les deux directs (`lanceMatch` et `directSemaine`), avant d'écrire une ligne, `match3dDelaiAction`
+  ; si l'image n'a pas encore frappé, la ligne attend, une seule fois (`lg._attendu`).
+- `delaiFilet` corrigé : au tempo étiré, la frappe pouvait être encore à venir quand la ligne tombait ; il compte
+  désormais le temps qui reste avant elle.
+- Nouveau banc sans film, rapide : `node docs/banc-actions.cjs [--secondes 200] [--detail]`. Sur 200 s du match 0,
+  graine 7, pointe de vitesse d'un joueur avant la frappe : arrêts 136 → 37 m/s, tirs à côté 97 → 40, contrés
+  64 → 25 ; ballon qui saute un peu moins souvent (arrêts 60 % → 43 % des images). Le plafond d'1,2 s ne permet pas
+  de tout corriger : il faudrait des passes plus courtes dans la chorégraphie.
+- **Deux défauts anciens repérés par ce banc, pas encore traités** : sur une annonce de corner, le ballon traverse
+  50 m à 150 m/s ; sur une action qui « meurt », le ballon se téléporte (plus de 800 m/s sur une image).
+- `harness-match3d.cjs` vert ; `fantome-navigateur.py` : cinq matchs en 3D, zéro erreur.

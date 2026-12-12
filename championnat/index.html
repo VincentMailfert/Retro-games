@@ -901,7 +901,7 @@ body.mode-direct.direct-fini .stDirect:not(.plein){width:min(100%, 64vh);margin:
    ~97% de vrais noms ; complétés à la marge par génération procédurale).
    ===================================================================== */
 
-const VERSION = "3.57"; // numéro de version — affiché en pied de page (accueil ET jeu)
+const VERSION = "3.58"; // numéro de version — affiché en pied de page (accueil ET jeu)
 const FMT = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");
 const MF  = n => Number.isFinite(n) ? (Math.round(n/1e5)/10).toLocaleString("fr-FR")+" M" : "-"; // repli : un montant absent s'écrit —, jamais « NaN M »
 /* ---------- LES PAYS (ANG-A, v1.80) ----------
@@ -30449,6 +30449,10 @@ function directSemaine(o){
       lignes._tabJouee=true;
       return seanceDirect(lignes, i, Hc, Ac, tk, (tab, n)=>{ o.seance(tab); i=n; tickerTimer=setTimeout(tic,600); });
     }
+    /* 12/12/2026, LE COMMENTAIRE ATTEND L'IMAGE (choix de l'auteur, « 1A ») : l'action de la maquette se joue désormais
+       à une allure d'homme et peut finir un peu après le temps prévu ; on n'écrit la ligne qu'une fois la frappe partie,
+       deux secondes et demie d'attente au plus, une seule fois par ligne. */
+    if(lg && !lg._attendu && match3dActif()){ const d=match3dDelaiAction(lg); if(d>80){ lg._attendu=true; tickerTimer=setTimeout(tic,d); return; } }
     const courante=i;
     ajouteLigne(tk,lg); majTab(lg); i++;
     if(lg && lg.m) liveMin=lg.m;
@@ -31368,6 +31372,10 @@ function lanceMatch(instant){
       match3dAnnonce(lg, (3-etape)*Math.max(650,tickerDelai)); // la maquette lance l'action pour qu'elle finisse avec la ligne
       tickerTimer=setTimeout(tic, Math.max(650,tickerDelai)); return;
     }
+    /* 12/12/2026, LE COMMENTAIRE ATTEND L'IMAGE (choix de l'auteur, « 1A ») : l'action de la maquette se joue désormais
+       à une allure d'homme et peut finir un peu après le temps prévu ; on n'écrit la ligne qu'une fois la frappe partie,
+       deux secondes et demie d'attente au plus, une seule fois par ligne. */
+    if(lg && !lg._attendu && match3dActif()){ const d=match3dDelaiAction(lg); if(d>80){ lg._attendu=true; tickerTimer=setTimeout(tic,d); return; } }
     const courante=i;
     ajouteLigne(tk,lignes[i]); majTableau(lignes[i]); i++;
     if(lg && lg.m) liveMin=lg.m; // minute jouée (pour une éventuelle re-sim tactique)
@@ -36379,7 +36387,9 @@ function fabriqueMatch3D(THREE, o){
        l'action avant la frappe : chaque passe reçoit au moins le temps qu'il faut à un ballon appuyé (27 m/s au sol,
        22 en l'air, 30 pour une transversale de plus de trente mètres), chaque course celui d'un homme qui sprinte
        (9,5 m/s). L'action dure ce qu'il faut, 1,8 fois le temps prévu au plus ; le commentaire attend (depuis le 04/12, la bannière attend le ballon au fond). */
-    if(ACT && !SCN && info.genre==='but' && ACT.uTir>0 && ACT.uTir<=1){
+    /* 12/12/2026 (choix de l'auteur, « 1A ») : le même tempo pour toute action qui finit sur une frappe (arrêt, tir à
+       côté, poteau), pas seulement les buts. Le direct attend désormais l'image avant d'écrire la ligne (delaiAction). */
+    if(ACT && !SCN && ACT.uTir>0 && ACT.uTir<1){
       const uT=ACT.uTir, sec=ACT.T/uT;                       // avant la frappe, une unité d'action dure sec secondes
       const bornes=[...new Set([0, uT, ...S.flatMap(g=>[g.u0,g.u1]), ...[...K.values()].flatMap(ks=>ks.map(k=>k.u))].filter(u=>u>=0&&u<=uT))].sort((a,b)=>a-b);
       const n=bornes.length-1, f=new Array(n).fill(1);
@@ -36391,7 +36401,8 @@ function fabriqueMatch3D(THREE, o){
         if(g.a){ const d=Math.hypot(g.a.x-de.x, g.a.z-de.z); exige(g.u0, g.u1, d/(Math.max(1e-4,g.u1-g.u0)*sec*(d>30?30:(g.haut||0)>1.5?22:27))); de=g.a.clone(); }
         else if(g.j){ const ks=K.get(g.j); const e=ks && ks.filter(k=>k.u<=g.u1+1e-9).pop(); if(e) de=new THREE.Vector3(e.x,0,e.z); } }
       const nat=bornes.slice(1).map((b,k)=>(b-bornes[k])*sec), w=nat.map((x,k)=>x*f[k]);
-      const T0=ACT.T, Tmax=T0*1.8; let W=w.reduce((a,b)=>a+b,0);
+      /* hors but : une seconde de plus au plus (promesse faite à l'auteur) */
+      const T0=ACT.T, Tmax = ACT.but ? T0*1.8 : T0+1.2; let W=w.reduce((a,b)=>a+b,0);
       if(W>Tmax){ const sur=W-T0; for(let k=0;k<n;k++) w[k]=nat[k]+(w[k]-nat[k])*(Tmax-T0)/sur; W=Tmax; }
       if(W>T0+.05){
         const cum=[0]; for(let k=0;k<n;k++) cum.push(cum[k]+w[k]);
@@ -36428,7 +36439,7 @@ function fabriqueMatch3D(THREE, o){
     /* 11/12/2026 : une action de but au tempo étiré (a.tempo) ne se précipite pas quand la ligne tombe : elle garde son
        allure jusqu'à la frappe, et la bannière attend le ballon au fond. Sinon tout le retard se rattrapait en un quart
        de seconde, passes à 70 m/s comprises. */
-    else if(a.tempo && tir && a.u<hold) vitesse = hold/a.T;
+    else if(a.tempo && tir && a.u<hold) vitesse = hold/a.T;   // vaut pour toute action au tempo étiré (12/12/2026)
     else vitesse = tir ? Math.max(1/a.T, (hold-a.u)/.25) : Math.max(1/a.T, (1-a.u)/.22);
     a.u=Math.min(a.recue?1:hold, a.u + dt*vitesse);
     for(const [j,ks] of a.K){
@@ -37171,15 +37182,21 @@ function fabriqueMatch3D(THREE, o){
     annonce, ligne,
     /* le banc d'essai des buts (docs/banc-buts.cjs) lit l'état de la scène image par image : qui a le ballon, où, à quelle vitesse */
     sonde(){ const p=B.porteur; return {t:horloge, L, phase:etat.phase, att:!!ATT,
-      act:ACT?{u:ACT.u, uTir:ACT.uTir, recue:!!ACT.recue, genre:ACT.info.genre, voie:ACT.info.voie, T:ACT.T, reel:ACT.reel||null, att:ACT.info.att, s:ACT.s, uPasse:ACT._uPasse??null}:null,
+      act:ACT?{u:ACT.u, uTir:ACT.uTir, recue:!!ACT.recue, genre:ACT.info.genre, voie:ACT.info.voie, T:ACT.T, reel:ACT.reel||null, tempo:ACT.tempo||0, att:ACT.info.att, s:ACT.s, uPasse:ACT._uPasse??null}:null,
       ballon:[B.pos.x,B.pos.y,B.pos.z], joueurs:joueurs.map(j=>j.dehors?null:[+j.pos.x.toFixed(2),+j.pos.z.toFixed(2),j.camp==='dom'?0:1,j.gardien?1:0]), porteur:p?{nom:p.nom, camp:p.camp, x:p.pos.x, z:p.pos.z, v:p.vel.length()}:null}; },
     /* v3.13 : dans combien de millisecondes le tir de but en cours sera au fond (0 s'il n'y en a pas) */
     delaiFilet(){ const a=ACT; if(!a || !a.but || !a.durTir || a.uTir>1) return 0;
-      const s = a.u<a.uTir ? .25+a.durTir : (1-a.u)/Math.max(1e-3,1-a.uTir)*a.durTir;
+      /* 12/12/2026 : au tempo étiré, la frappe peut être encore à venir quand la ligne tombe : on compte le temps qui reste */
+      const s = a.u<a.uTir ? (a.uTir-a.u)*a.T/Math.max(1e-3,a.uTir)+.25+a.durTir : (1-a.u)/Math.max(1e-3,1-a.uTir)*a.durTir;
       /* v3.17 (retour de l'auteur : « la fenêtre s'affiche au moment même où la balle franchit la ligne, on n'a pas le temps
          de la voir au fond du filet ») : le tir vise la ligne, puis le ballon met 0,35 s à gagner le fond (B.filet) et le
          filet tremble 1,2 s. On attend qu'il y soit, plus une seconde pour le voir trembler. */
       return Math.round(s*1000)+350+1100; },
+    /* 12/12/2026 : dans combien de millisecondes l'action lancée pour la ligne l arrive à sa frappe (0 s'il n'y en a pas,
+       si elle est déjà partie, ou si l'action en cours n'est pas celle de cette ligne). Le direct attend ce délai, deux
+       secondes et demie au plus, avant d'écrire la ligne : le commentaire ne devance plus l'image. */
+    delaiAction(l){ const a=ACT; if(!a || !l || a.info.ligne!==l || !(a.uTir<1) || a.u>=a.uTir) return 0;
+      return Math.min(a.but ? 2500 : 1300, Math.round((a.uTir-a.u)*a.T/Math.max(1e-3,a.uTir)*1000)); },
     camera(m){ cam.mode=m; },
     zoom(z){ if(typeof z==='number') cam.zoom=clamp(z,.3,1.5); return cam.zoom; },
     /* la vitrine : remplir(oui) cadre le stade sur la hauteur (la vue en grand), tourne(d) le fait pivoter de d radians,
@@ -37826,6 +37843,7 @@ function match3dFerme(){ if(!M3D) return; const m=M3D; M3D=null; if(m.veille) cl
 /* LE BUT QU'ON VOIT ENTRER (v3.13, retour de l'auteur : « je n'ai même pas eu le temps de voir la balle rentrer ») : la
    grande fenêtre du but attend que la maquette ait mis le ballon au fond (delaiFilet). */
 function match3dDelaiFilet(){ try{ return M3D && M3D.sc && M3D.sc.delaiFilet ? M3D.sc.delaiFilet() : 0; }catch(e){ return 0; } }
+function match3dDelaiAction(l){ try{ return M3D && M3D.sc && M3D.sc.delaiAction ? M3D.sc.delaiAction(l) : 0; }catch(e){ return 0; } }
 function butApresFilet(fn){
   const d=match3dActif() ? match3dDelaiFilet() : 0;
   if(d<=0) return fn();
