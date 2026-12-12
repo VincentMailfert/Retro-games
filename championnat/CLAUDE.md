@@ -7553,6 +7553,78 @@ d'Alain Baclet** (Transfermarkt écrit « Allan »). (7) Les noms lusophones à 
 Marcus Diniz) prennent leur prénom : le jeu les écrit à l'initiale.
 Validation dédiée : **`harness-ita0910.cjs`**.
 
+### LES CLUBS ESPAGNOLS (ESP-A, v3.59, livrée le 12/12/2026)
+Première étape du lot structure qui précède l'Espagne, faite par la tâche de nuit du 11/12/2026. Comme ITA-A, rien du
+moteur n'est touché, une seule ligne de code l'est (`metaClub`, qui cherche désormais aussi dans `CLUBS_ESP`, **après**
+les tables française, anglaise et italienne). Aucune saison espagnole n'est jouable.
+
+**Combien de clubs, et comment on l'a su : 86.** Les **quarante classements finaux** (Primera et Segunda, de 1990-91 à
+2009-10) lus sur la Wikipédia anglaise (module de classement, `team_order` ou `teamN`, et `name_XXX=[[…]]`). Pièges de
+lecture : la page « 1999–00 La Liga » est un renvoi (« 1999–2000 »), les codes de club peuvent porter un accent (`MÉR`,
+`ÉCI`, `CÁD`) et l'API de la Wikipédia limite vite le débit (la moitié des pages ont dû être relues par `?action=raw`,
+une toutes les quelques secondes). Un club qui change de nom reste **un** club (l'Español devenu Espanyol, le Barça
+Atlètic devenu Barça B, Castilla, le Real Madrid sous trois graphies, le Celta et le Deportivo sous deux). **Les huit
+équipes réserves qui ont joué la Segunda sont au registre** (Castilla, Barça B, Bilbao Athletic, Atlético B, Majorque B,
+Sevilla Atlético, Villarreal B, Atlético Malagueño) : elles font partie des classements. **À trancher pour ESP-B** : une
+réserve ne peut pas monter en Primera, ce que le moteur ignore aujourd'hui. Deux paires restent deux clubs, comme à la
+source : le CD Málaga (dissous en 1992) et le Málaga CF, le Real Burgos et le Burgos CF.
+
+**Les identifiants : six partages voulus, treize contournements.** `RMA`, `BAR`, `SEV`, `BET`, `DEP` et `ZAR` sont déjà
+dans le vivier d'Europe : même club, même code. Codes pris ailleurs, donc contournés : `ABC` Albacete (`ALB` AlbinoLeffe),
+`BGS` Burgos CF (`BUR` Burnley), `CLT` Celta (`CEL` le Celtic), `CST` Castellón (`CAS` Casertana), `ESY` Espanyol, `LGN`
+Leganés (`LEG` le Legia), `LRC` Lorca (`LOR` Lorient), `MBL` Marbella, `PLM` Palamós (`PAL` Palerme), `RFE` Racing Ferrol
+(`FER` Ferencváros), `SLM` Salamanca (`SAL` la Salernitana), `TRR` Terrassa (`TER` Ternana), `VCF` Valence (`VAL` Valence
+en Drôme). Contrôlés contre les tables française, anglaise, italienne, le vivier d'Europe et `BLASONS`.
+
+**Les capacités** sont celles de l'infobox du stade (Wikipédia anglaise, l'espagnole quand l'anglaise manque), avec
+quatre écarts écrits : le **Camp Nou** garde les 98 000 du vivier d'Europe (la fiche ne donne que la jauge des travaux en
+cours), **Santa Isabel** de Compostela les 8 000 du match de montée de 1991 (« a capacity crowd »), **Las Gaunas** de
+Logroñés le seul chiffre de la source, celui du stade de 2002, et l'ancien **Carlos Tartiere** les 23 500 de sa fiche
+pour 1982-2000. Le stade de la Federación Malagueña (Atlético Malagueño) et celui de Pinos Puente (Granada 74) sont ceux
+que la fiche du club donne. Le plancher du harnais descend à 1 500 places, pour Son Bibiloni (Majorque B).
+
+**Dix-huit déménagements ou changements de nom datés à la source** (`STADE_EPOQUE`) : Anoeta (1993), Montjuïc (1997) puis
+Cornellà-El Prat (2 août 2009) pour l'Espanyol, Son Moix (juin 1999), le nouveau Carlos Tartiere (20 septembre 2000), le
+Gran Canaria (8 mai 2003), le Nuevo Colombino (2001), le Coliseum de Getafe et Butarque (1998), la Nueva Condomina (11
+octobre 2006), le stade des Jeux méditerranéens d'Almería (2004), le Nuevo Vivero (1999), San Lázaro (24 juin 1993), le
+nouveau La Victoria de Jaén (29 août 2001), l'Alfredo Di Stéfano (9 mai 2006) ; et les noms : le Luis Casanova redevient
+Mestalla en 1994, le Villamarín s'appelle Manuel Ruiz de Lopera de 1997 à 2010, El Sadar Reyno de Navarra dès 2005, le Nou
+Estadi del Llevant Ciutat de València dès 1999. Le Rayo reste à « Vallecas » (la source ne date pas le nom de Teresa
+Rivero), Numancia à Los Pajaritos (reconstruit sous le même nom en 1999, sans chiffre pour l'ancien).
+
+**Le standing** (`PRES_EPOQUE`, vingt-deux clubs) : le Barça de Cruyff à 10 de 1991 à 1999 puis de nouveau en 2005, le
+Deportivo de Lendoiro de 3 (Segunda, 1990) à 8 (titre de 2000) puis redescendu, Valence culmine à 8 de 2001 à 2004,
+l'Atlético retombe à 5 en Segunda (2000-2002), Villarreal monte de 1 à 6, Séville à 7 en 2006 ; Oviedo, le Sporting,
+Logroñés et Compostela redescendent. Des jugements, un cran par vraie marche.
+
+**Les couleurs** : maillot de l'infobox et phrase des couleurs de la Wikipédia anglaise, surnoms (rojiblancos,
+blanquiazules, txuri-urdin, albicelestes), ramenés à la palette maison **sans aucune exception**. Le Rayo porte son
+écharpe (`diag`), Sabadell et Huesca sont coupés en deux, trente rayés.
+
+**Dix-huit derbys**, tous relevés sur « Spanish football rivalries » (Wikipédia anglaise) : Madrid, Barcelone, Séville,
+Valence, le Pays basque, la Galice, les Asturies, l'Aragon, les Canaries, le sud de Madrid, la région de Murcie, le Vallès,
+la province d'Alicante, celle de Cadix, La Plana, l'Andalousie méditerranéenne, le Douro, les Ancares. **Le Clásico n'est
+pas un derby pour la source** (rangé parmi les « clásicos ») : `RIVAL` étant un pour un, le Real prend le derby de Madrid
+et le Barça celui de Barcelone. **Choix validé par l'auteur le 11/12/2026 (« ok »).**
+
+**Les sponsors et équipementiers espagnols, INVENTÉS à la demande de l'auteur (11/12/2026, « invente »)**, au gabarit
+des listes italiennes : `SPONSORS_RINGARDS_ESP` (Chupa Chups, Cola Cao, Cinco Jotas, El Almendro, Horchata Chufi,
+Aceitunas La Española), `SPONSORS_PROPRES_ESP` (Telefónica, Iberia, Renfe, El Corte Inglés, Galerías Preciados jusqu'en
+1995, Repsol, Pescanova, Canal+ España, Airtel, Movistar, Amena, Terra, et le pastiche La Ibérica de Todo),
+`SPONSORS_SULFUREUX_ESP` (Promociones Costa Dorada, 906 Caliente, Ducados, Anís del Mono, Gescartera, Afinsa, Ladrillo
+Express, et la nouvelle ère des paris en ligne en 2007, Apuestas Olé) et `EQUIPEMENTIERS_ESP` (Meyba, Rasan, Luanvi avant
+2000 ; Kelme, John Smith, Hilaturas Navarro après ; Joma dans les deux ; Bordados Doña Remedios en atelier local).
+`sponsorsDe` prend un quatrième argument (`esp`, lu quand `G.pays` vaut `"ESP"`), `cachetEquip` lit la liste espagnole,
+et `familleSponsor` range le « 906 » avec le Minitel rose. Gardé par la section F de `harness-sponsors.cjs`, qui fait
+passer une carrière française en Espagne année par année, faute de saison espagnole. **Liste arrêtée par l'auteur :
+n'y rien ajouter sans lui.**
+
+**Pourquoi l'étape attend l'auteur.** `harness-clubs-ita.cjs` (section B) vérifie `metaClub("BAR") === undefined`
+(« BAR reste hors du championnat ») : c'était vrai tant qu'aucune table ne portait le Barça, et ce ne l'est plus dès que
+`metaClub` lit `CLUBS_ESP`. L'intention du contrôle (Bari n'a pas pris le code du Barça) tient toujours, mais on ne modifie
+pas une assertion sans l'auteur. Proposition : `metaClub("BAR").nom === "FC Barcelone"`. Tout le reste est vert.
+Gardé par **`harness-clubs-esp.cjs`**.
+
 ### DIVERSIFIER LES SOURCES (consigne de l'auteur, 20/10/2026)
 
 **Transfermarkt reste la source de référence, mais elle n'est plus la seule, et une saison ne doit plus

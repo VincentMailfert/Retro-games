@@ -39,6 +39,7 @@ const api = new Function(script + "\n;return {SAISONS,nouvellePartie,genSponsors
   "SPONSORS_RINGARDS,SPONSORS_PROPRES,SPONSORS_SULFUREUX,EQUIPEMENTIERS," +
   "SPONSORS_RINGARDS_ANG,SPONSORS_PROPRES_ANG,SPONSORS_SULFUREUX_ANG,EQUIPEMENTIERS_ANG," +
   "SPONSORS_RINGARDS_ITA,SPONSORS_PROPRES_ITA,SPONSORS_SULFUREUX_ITA,EQUIPEMENTIERS_ITA,CLUBS_ITA,SIEGES_ITA,intersaison," +
+  "SPONSORS_RINGARDS_ESP,SPONSORS_PROPRES_ESP,SPONSORS_SULFUREUX_ESP,EQUIPEMENTIERS_ESP,cachetEquip," +
   "familleSponsor,IMG_MOMENT,getG:function(){return G;}};")();
 let FAILS = 0;
 const ok = (c, m) => { console.log((c ? "  ✓ " : "  ✗ ") + m); if (!c) FAILS++; };
@@ -122,6 +123,41 @@ console.log("E) Une carrière italienne ne voit que la liste italienne (v2.85)")
   ok(api.familleSponsor({ nom: "144 Bollente", rep: -12 }) === "sp_decale", "le téléphone rose italien signe sous les néons roses, comme le Minitel");
   ok(api.familleSponsor(api.SPONSORS_SULFUREUX_ITA.find(s => s.nom === "Fernet-Branca")) === "sp_vice", "l'amer milanais signe dans le salon enfumé");
   ok(api.SPONSORS_SULFUREUX_ITA.filter(s => s.moderne).length === 1, "une seule nouvelle ère italienne, celle des paris en ligne");
+}
+console.log("F) Une carrière espagnole ne verra que la liste espagnole (ESP-A, 11/12/2026)");
+{
+  /* Aucune saison espagnole n'existe encore : on lance une partie française, puis on fait passer la carrière en
+     Espagne, année par année, le temps de tirer les offres. */
+  const ES = new Set([...noms(api.SPONSORS_RINGARDS_ESP), ...noms(api.SPONSORS_PROPRES_ESP), ...noms(api.SPONSORS_SULFUREUX_ESP), ...noms(api.EQUIPEMENTIERS_ESP)]);
+  const IT = new Set([...noms(api.SPONSORS_RINGARDS_ITA), ...noms(api.SPONSORS_PROPRES_ITA), ...noms(api.SPONSORS_SULFUREUX_ITA), ...noms(api.EQUIPEMENTIERS_ITA)]);
+  const cle = Object.keys(api.SAISONS).find(k => (api.SAISONS[k].pays || "FR") === "FR");
+  for (let an = 1990; an <= 2009; an++) {
+    const vus = new Set();
+    for (const club of [api.SAISONS[cle].d1[0], api.SAISONS[cle].d2[19]]) for (let i = 0; i < 5; i++) {
+      api.nouvellePartie(club, cle);
+      const G = api.getG(); G.pays = "ESP"; G.anBase = an; G.saisonIdx = 1;
+      for (const o of api.genSponsors(1)) vus.add(o.nom);
+      for (const o of api.genEquip()) vus.add(o.nom);
+    }
+    const intrus = [...vus].filter(n => !ES.has(n));
+    if (intrus.length) ok(false, an + " : noms hors liste espagnole : " + intrus.join(", "));
+    const dans = l => l.filter(s => (!s.de || an >= s.de) && (!s.a || an <= s.a)).length;
+    if (!(dans(api.SPONSORS_RINGARDS_ESP) && dans(api.SPONSORS_PROPRES_ESP) >= 3 && dans(api.SPONSORS_SULFUREUX_ESP) && dans(api.EQUIPEMENTIERS_ESP) >= 3))
+      ok(false, an + " : une famille espagnole n'a pas assez de marques de l'époque");
+  }
+  ok(true, "de 1990 à 2009, une carrière passée en Espagne ne tire que des noms espagnols, et chaque famille a des marques de l'époque");
+  const communs = [...ES].filter(n => FR.has(n) || AN.has(n) || IT.has(n));
+  ok(communs.length === 1 && communs[0] === "Kelme", "une seule marque partagée, Kelme, que la liste française a aussi après 2000" + (communs.length ? " (communes : " + communs.join(", ") + ")" : ""));
+  const tout = [...api.SPONSORS_RINGARDS_ESP, ...api.SPONSORS_PROPRES_ESP, ...api.SPONSORS_SULFUREUX_ESP, ...api.EQUIPEMENTIERS_ESP];
+  ok(tout.every(s => !/[—<>&]/.test(JSON.stringify(s))), "aucun tiret long, aucun chevron chez les Espagnols");
+  ok(api.SPONSORS_RINGARDS_ESP.every(s => s.rep > 0 && s.ere) && api.SPONSORS_SULFUREUX_ESP.every(s => s.rep < 0 && s.ere), "le terroir espagnol rapporte de l'image, les sulfureux en coûtent, tous ont leur phrase");
+  ok(api.EQUIPEMENTIERS_ESP[api.EQUIPEMENTIERS_ESP.length - 1].nom === "Bordados Doña Remedios", "l'atelier de la brodeuse ferme la liste espagnole");
+  ok(api.familleSponsor(api.SPONSORS_SULFUREUX_ESP.find(s => s.nom === "906 Caliente")) === "sp_decale", "le téléphone rose espagnol signe sous les néons roses");
+  ok(api.familleSponsor(api.SPONSORS_SULFUREUX_ESP.find(s => s.nom === "Ducados")) === "sp_vice" && api.familleSponsor(api.SPONSORS_SULFUREUX_ESP.find(s => s.nom === "Anís del Mono")) === "sp_vice", "le tabac et l'anisette signent dans le salon enfumé");
+  ok(api.SPONSORS_SULFUREUX_ESP.filter(s => s.moderne).length === 1, "une seule nouvelle ère espagnole, celle des paris en ligne");
+  ok(api.cachetEquip("Meyba") === 1 && api.cachetEquip("Bordados Doña Remedios") === 0.14, "le cachet des équipementiers espagnols se lit comme les autres");
+  ok(api.IMG_MOMENT && [...api.SPONSORS_RINGARDS_ESP.map(s => Object.assign({ ringard: true }, s)), ...api.SPONSORS_PROPRES_ESP, ...api.SPONSORS_SULFUREUX_ESP].every(s => api.IMG_MOMENT[api.familleSponsor(s)]),
+    "chaque sponsor espagnol a sa cérémonie et sa vignette");
 }
 console.log(FAILS === 0 ? "\n✅ SPONSORS PAR PAYS : TOUT EST VERT" : "\n❌ SPONSORS PAR PAYS : " + FAILS + " ÉCHEC(S)");
 process.exit(FAILS ? 1 : 0);
