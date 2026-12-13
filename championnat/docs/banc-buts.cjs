@@ -38,6 +38,7 @@ const DELAI = +arg("delai", 2300);   // la vitesse du direct : 3000 (lente), 230
     const page = await ctx.newPage();
     page.on("pageerror", e => console.error("  ! page :", e.message));
     await page.goto("file://" + PAGE + "?match=" + match);
+    if (arg("fete", "")) await page.evaluate(f => { window.__fete = f; }, arg("fete", ""));   // une célébration précise (13/12/2026)
     /* la bannière « BUT ! » du prototype couvre le but au moment où le filet tremble ; le jeu, lui, ne la passe pas à la
        scène (son propre flash attend delaiFilet) : on la cache pour filmer ce que le joueur voit (09/12/2026) */
     await page.addStyleTag({ content: "#alerte,.groupe,#banniere{display:none!important}" });
@@ -64,7 +65,7 @@ const DELAI = +arg("delai", 2300);   // la vitesse du direct : 3000 (lente), 230
       traces.push(s);
       await page.locator("#scene").screenshot({ path: path.join(dos, String(n++).padStart(4, "0") + ".png") });
       if (apresBut < 0 && s && s.phase === "but") apresBut = k;
-      if (apresBut >= 0 && k - apresBut > IPS * 3) break;
+      if (apresBut >= 0 && k - apresBut > IPS * +arg("apres", 3)) break;
     }
     fs.writeFileSync(path.join(dos, "traces.json"), JSON.stringify(traces));
     /* le piétinement : le ballon presque immobile au sol (moins de 1,5 m/s) dans les trente derniers mètres, pendant que

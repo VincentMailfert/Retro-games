@@ -294,3 +294,21 @@ GitHub passée.
 - Banc des actions sans but (200 s, match 0) : corner annoncé, ballon qui saute 48 → 20 images ; arrêts 4 → 0 ;
   actions qui meurent 4 → 1. Banc des buts (quatre buts) : ballon qui saute **0** partout, aucun hors-jeu.
 - `harness-match3d.cjs` vert ; `fantome-navigateur.py` cinq matchs, zéro erreur. Attend l'approbation de l'auteur.
+
+## 13/12/2026, nuit : v3.62 en ligne, puis les célébrations (v3.63, sur la branche)
+
+**v3.62 publiée** sur l'approbation explicite de l'auteur ; publication GitHub passée.
+
+**v3.63 (branche, pas en ligne)**, choix de l'auteur « 2A » (finir le moment du but) :
+- **Trois fêtes de plus, toutes des années 90** (`FETES`, neuf au total) : le **plongeon** (le buteur se jette ventre à
+  terre et glisse, ceux qui arrivent à moins de six mètres plongent avec lui, Coupe du monde 94) ; la **danse** (il
+  file vers le drapeau de corner côté bancs et se déhanche, un bras en l'air, là où il est arrivé au bout d'1,8 s :
+  Italia 90) ; le **chut** (il s'arrête, dos à la caméra face aux tribunes, le doigt sur la bouche).
+- **Les battus rentrent au pas** (2,6 m/s), tête basse, au lieu de traverser la fête au trot pour regagner leur place.
+- **On ne lève les bras qu'en arrivant** : à plus de douze mètres du buteur, un coéquipier court, simplement.
+- Piège payé : le plongeon couche le joueur avec un ordre de rotation `YXZ` ; la rotation de chaque image le remet à
+  `XYZ` (sinon la pile humaine et les chutes suivantes partaient de travers).
+- Pour essayer une fête précise au banc : `node docs/banc-buts.cjs --buts 2:3 --fete plongeon --apres 4.5`.
+- `harness-match3d.cjs` vert ; `fantome-navigateur.py` cinq matchs, zéro erreur. Attend l'approbation de l'auteur.
+- Limite connue : la célébration dure 3,2 s (le direct reprend ensuite) ; le buteur n'a souvent pas le temps
+  d'atteindre le drapeau, d'où la danse « là où il est arrivé ».
