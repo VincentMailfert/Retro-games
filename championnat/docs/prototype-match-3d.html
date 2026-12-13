@@ -1514,11 +1514,16 @@ function fabriqueMatch3D(THREE, o){
       ACT={info,s,K,S,T,u:0,uTir:2,gk:null,A:V,fautif,victime:V,tacleur:fautif,uTacle:.5}; fini=true;
     }
     else if(info.genre==='corner-annonce'){
-      key(P,.12,clamp(ax0+3,-30,30),z0); pied(0,.25,P);
-      vol(.25,.45,34,side*29,.62,1.2); key(A,.45,34,side*29);
-      pied(.45,.78,A); key(A,.78,48,side*30);
-      const D=plusProche(def.filter(j=>!j.gardien), new THREE.Vector3(s*49,0,s*side*28))[0]; key(D,.78,49.5,side*27);
-      vol(.78,1,L/2+3,side*30,.62,2);
+      /* 13/12/2026 (choix de l'auteur, « 2A ») : la passe vers l'aile partait de là où était le ballon, parfois à
+         soixante mètres, en une demi-seconde (150 m/s au banc). Elle fait désormais trente mètres au plus : le
+         receveur la prend en chemin et file vers la ligne de but, et c'est de là que le défenseur la sort en corner. */
+      const px=clamp(ax0+3,-30,30), dW=Math.hypot(34-px, side*29-z0), kW=dW>30 ? 30/dW : 1;
+      const Rx=px+(34-px)*kW, Rz=z0+(side*29-z0)*kW, Ex=Math.min(48, Rx+22), Ez=side*30;
+      key(P,.12,px,z0); pied(0,.25,P);
+      vol(.25,.45,Rx,Rz,.62,1.2); key(A,.45,Rx,Rz);
+      pied(.45,.78,A); key(A,.78,Ex,Ez);
+      const D=plusProche(def.filter(j=>!j.gardien), new THREE.Vector3(s*(Ex+1),0,s*side*28))[0]; key(D,.78,Ex+1.5,side*27);
+      vol(.78,1,L/2+3,side*30,.62,2);   // derrière la ligne de but : c'est un corner
       ACT={info,s,K,S,T,u:0,uTir:2,gk:null,A,side}; fini=true;
     }
     else if(info.genre==='meurt' && !enCorner){
@@ -1846,7 +1851,12 @@ function fabriqueMatch3D(THREE, o){
     let seg=a.S.find(s=>a.u>=s.u0 && a.u<=s.u1);
     if(!seg){ for(const g of a.S) if(g.u0<=a.u && (!seg || g.u1>seg.u1)) seg=g; }
     if(seg){
-      if(seg.j){ const p=seg.j, dir=p.vel.lengthSq()>.1?p.vel.clone().normalize():new THREE.Vector3(a.s,0,0); const [o2,d2]=conduite(p, dir); B.pos.set(p.pos.x+dir.x*d2+o2.x,.62,p.pos.z+dir.z*d2+o2.z); }
+      if(seg.j){ const p=seg.j, dir=p.vel.lengthSq()>.1?p.vel.clone().normalize():new THREE.Vector3(a.s,0,0); const [o2,d2]=conduite(p, dir);
+        /* 13/12/2026 : au début d'une action, le ballon n'est pas toujours déjà au pied de celui qui le porte : il le rejoint
+           à 30 m/s au plus, au lieu de sauter jusqu'à lui en une image (120 à 170 m/s au banc) */
+        const cx=p.pos.x+dir.x*d2+o2.x, cz=p.pos.z+dir.z*d2+o2.z, dd=Math.hypot(cx-B.pos.x, cz-B.pos.z), pas=30*dt;
+        if(dd>1.2 && dd>pas) B.pos.set(B.pos.x+(cx-B.pos.x)*pas/dd, .62, B.pos.z+(cz-B.pos.z)*pas/dd);
+        else B.pos.set(cx,.62,cz); }
       else { if(!seg.de){ seg.de=B.pos.clone(); toucheBallon(); } const f=clamp((a.u-seg.u0)/Math.max(1e-6,seg.u1-seg.u0),0,1);
         B.pos.lerpVectors(seg.de, seg.a, f); B.pos.y = seg.de.y+(seg.a.y-seg.de.y)*f + Math.sin(f*Math.PI)*seg.haut; }
     }

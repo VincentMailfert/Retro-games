@@ -280,3 +280,17 @@ vaut pour toute action qui finit sur une frappe (arrêt, tir à côté, contré)
 - Buts : aucun hors-jeu ; `harness-match3d.cjs` vert ; `fantome-navigateur.py` cinq matchs, zéro erreur.
 - **v3.61** = `main` v3.60 fusionnée dans la branche + l'animation. La poussée sur `main` a été bloquée par le mode
   automatique (sécurité) : elle attend une approbation explicite de l'auteur.
+
+## 13/12/2026, soir : v3.61 en ligne, puis le corner annoncé (v3.62, sur la branche)
+
+**v3.61 publiée** sur l'approbation explicite de l'auteur (« j'approuve la mise en ligne de la 3.61 ») ; publication
+GitHub passée.
+
+**v3.62 (branche, pas en ligne)**, choix de l'auteur « 2A » :
+- **Corner annoncé** : la passe vers l'aile fait trente mètres au plus (le receveur la prend en chemin et file vers la
+  ligne de but, d'où le défenseur la sort en corner), au lieu de partir de là où était le ballon.
+- **Le ballon qui rejoint son porteur** : au début d'une action, le ballon n'est pas toujours au pied de celui qui doit
+  le porter ; il le rejoint à 30 m/s au plus au lieu de sauter jusqu'à lui en une image (120 à 170 m/s au banc).
+- Banc des actions sans but (200 s, match 0) : corner annoncé, ballon qui saute 48 → 20 images ; arrêts 4 → 0 ;
+  actions qui meurent 4 → 1. Banc des buts (quatre buts) : ballon qui saute **0** partout, aucun hors-jeu.
+- `harness-match3d.cjs` vert ; `fantome-navigateur.py` cinq matchs, zéro erreur. Attend l'approbation de l'auteur.
