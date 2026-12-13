@@ -901,7 +901,7 @@ body.mode-direct.direct-fini .stDirect:not(.plein){width:min(100%, 64vh);margin:
    ~97% de vrais noms ; complétés à la marge par génération procédurale).
    ===================================================================== */
 
-const VERSION = "3.59"; // numéro de version — affiché en pied de page (accueil ET jeu)
+const VERSION = "3.60"; // numéro de version — affiché en pied de page (accueil ET jeu)
 const FMT = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");
 const MF  = n => Number.isFinite(n) ? (Math.round(n/1e5)/10).toLocaleString("fr-FR")+" M" : "-"; // repli : un montant absent s'écrit —, jamais « NaN M »
 /* ---------- LES PAYS (ANG-A, v1.80) ----------
@@ -927,8 +927,9 @@ const PAYS={
     /* `nat` est la nationalité LOCALE, celle que porte un joueur généré et celle que la sélection
        nationale appelle (cf. selections) : un joker français signé en Angleterre garde « FR » et ne
        joue donc pas pour l'Angleterre. `triomphe` est le marqueur que finDeSaison lit comme un sacre
-       dans la dépêche de l'été — AUCUN été de la fenêtre 1990-2012 ne le porte côté anglais, et c'est
-       l'histoire qui le veut : l'Angleterre n'a rien gagné entre 1966 et 2010. */
+       dans la dépêche de l'été — AUCUN été de la fenêtre 1990-2024 ne le porte côté anglais, et c'est
+       l'histoire qui le veut : l'Angleterre n'a rien gagné depuis 1966 (MOD-A : deux finales d'Euro
+       perdues, 2021 et 2024, sans marqueur). */
     nat:"ANG", titre:"Champion d'Angleterre", triomphe:"L'ANGLETERRE SACRÉE", drapeau:'<svg class="drap" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect x="12" width="6" height="20" fill="#ce1124"/><rect y="7" width="30" height="6" fill="#ce1124"/></svg>',
     /* Vérifié : l'élite est la First Division jusqu'en 1991-92 et la Premier League à partir de 1992-93 ;
        l'échelon du dessous est la Second Division jusqu'en 1991-92, la Division One de 1992-93 à 2003-04,
@@ -991,7 +992,14 @@ function titreChampion(){ return paysVu().titre; }
    qu'un pays puisse raconter le même été avec ses propres yeux. Les textes français n'ont pas bougé d'un
    caractère. PIÈGE À NE PAS ROUVRIR : finDeSaison lit le marqueur de triomphe du pays (PAYS[x].triomphe)
    comme un sacre, et fête alors les internationaux du club. Un été qui n'est pas un sacre ne doit donc
-   JAMAIS porter ce marqueur — d'où « les Bleus » dans les étés 2008 et 2010 côté français. */
+   JAMAIS porter ce marqueur — d'où « les Bleus » dans les étés 2008 et 2010 côté français.
+   L'ÉPOQUE MODERNE (MOD-A, v3.60, 13/12/2026) : la table court désormais jusqu'à 2024, vérifiée tournoi par
+   tournoi sur la Wikipédia anglaise (pages des finales, des phases à élimination directe et des barrages).
+   Deux clés ne sont pas des étés pairs, et c'est l'histoire qui le veut : l'Euro 2020, repoussé par la
+   pandémie, se joue à l'été 2021 (clé 2021) ; la Coupe du monde au Qatar se joue en novembre et décembre
+   2022, AU MILIEU de la saison 2022-23 : elle est racontée à la fin de cette saison-là (clé 2023), sous
+   « HIVER 2022 », et l'été 2022 reste muet. Sacres du pays : la France en 2018, l'Italie en 2021, et
+   l'Angleterre toujours aucun (finales perdues en 2021 et 2024, sans marqueur). */
 const HONNEURS_PAYS={
   FR:{
     1992:"ÉTÉ 92 · Euro en Suède : le Danemark, repêché quinze jours avant le coup d'envoi, soulève le trophée. La plus improbable des histoires.",
@@ -1005,9 +1013,16 @@ const HONNEURS_PAYS={
     2008:"ÉTÉ 2008 · Euro en Autriche et en Suisse : l'Espagne met fin à quarante-quatre ans d'attente, une frappe de Torres à Vienne. Les Bleus, eux, rentrent dès le premier tour.",
     2010:"ÉTÉ 2010 · Coupe du monde en Afrique du Sud : l'Espagne sacrée pour la première fois, un but d'Iniesta à la 116e minute. Les Bleus, eux, rentrent de Knysna sans avoir gagné un match.",
     2012:"ÉTÉ 2012 · Euro en Pologne et en Ukraine : l'Espagne conserve son titre et en écrase quatre à l'Italie à Kiev, trois trophées de suite, du jamais-vu. Les Bleus sortent en quarts, battus par ce même adversaire.",
+    2014:"ÉTÉ 2014 · Coupe du monde au Brésil : l'Allemagne sacrée au Maracanã, un but de Götze en prolongation contre l'Argentine, après un 7-1 infligé au pays hôte en demi-finale. Les Bleus tombent en quarts contre ces mêmes Allemands, sur une tête de Hummels.",
+    2016:"ÉTÉ 2016 · Euro en France : le Portugal sacré au Stade de France, un but d'Éder en prolongation, Ronaldo sorti blessé avant la demi-heure. Les Bleus perdent la finale chez eux, et Griezmann finit meilleur buteur avec six buts.",
+    2018:"ÉTÉ 2018 · COUPE DU MONDE EN RUSSIE : LA FRANCE CHAMPIONNE DU MONDE ! Vingt ans après, un 4-2 contre la Croatie à Moscou, Mbappé buteur en finale à dix-neuf ans, et Deschamps sacré comme joueur puis comme sélectionneur.",
+    2021:"ÉTÉ 2021 · Euro 2020, joué un an plus tard pour cause de pandémie : l'Italie sacrée à Wembley aux tirs au but contre l'Angleterre. Les Bleus, champions du monde, sortent dès les huitièmes à Bucarest contre la Suisse, aux tirs au but, et c'est Mbappé qui manque le dernier.",
+    2023:"HIVER 2022 · Coupe du monde au Qatar, jouée en décembre en pleine saison : l'Argentine de Messi sacrée aux tirs au but à Lusail, après un 3-3 où Mbappé a marqué trois fois, le premier triplé d'une finale depuis Hurst en 1966. Les Bleus, tenants du titre, perdent leur couronne au bout de la nuit.",
+    2024:"ÉTÉ 2024 · Euro en Allemagne : l'Espagne sacrée pour la quatrième fois, un record, 2-1 contre l'Angleterre en finale à Berlin. Les Bleus tombent en demi-finale à Munich contre ces mêmes Espagnols, sur un but de Lamine Yamal, seize ans.",
   },
-  /* L'Angleterre de 1990 à 2012 : onze étés, pas un sacre, et une spécialité maison, la séance de tirs
-     au but perdue. Les faits sont vérifiés tournoi par tournoi, et le ton reste celui du jeu. */
+  /* L'Angleterre de 1990 à 2024 : dix-sept dépêches, pas un sacre (deux finales d'Euro perdues, 2021 et
+     2024), et une spécialité maison, la séance de tirs au but perdue. Les faits sont vérifiés tournoi par
+     tournoi, et le ton reste celui du jeu. */
   ANG:{
     1992:"ÉTÉ 92 · Euro en Suède : le Danemark, repêché quinze jours avant le coup d'envoi, soulève le trophée. L'Angleterre rentre dès le premier tour, battue par le pays hôte, et un tabloïd compose en première page le visage de son sélectionneur en navet.",
     1994:"ÉTÉ 94 · Coupe du monde aux États-Unis : le Brésil sacré aux tirs au but, Baggio au-dessus de la barre. L'Angleterre, elle, n'était même pas qualifiée.",
@@ -1020,12 +1035,19 @@ const HONNEURS_PAYS={
     2008:"ÉTÉ 2008 · Euro en Autriche et en Suisse : l'Espagne met fin à quarante-quatre ans d'attente, une frappe de Torres à Vienne. L'Angleterre regardait à la télévision : battue par la Croatie à Wembley en novembre, elle n'était pas qualifiée, et personne n'a oublié le parapluie de son sélectionneur.",
     2010:"ÉTÉ 2010 · Coupe du monde en Afrique du Sud : l'Espagne sacrée pour la première fois, un but d'Iniesta à la 116e minute. L'Angleterre prend quatre buts à Bloemfontein contre l'Allemagne, et tout le pays a vu que la frappe de Lampard avait franchi la ligne.",
     2012:"ÉTÉ 2012 · Euro en Pologne et en Ukraine : l'Espagne conserve son titre et en met quatre à l'Italie à Kiev, trois trophées de suite, du jamais-vu. L'Angleterre sort en quarts, aux tirs au but, contre ce même adversaire : la sixième élimination du pays dans l'exercice depuis 1990.",
+    2014:"ÉTÉ 2014 · Coupe du monde au Brésil : l'Allemagne sacrée au Maracanã, un but de Götze en prolongation contre l'Argentine. L'Angleterre rentre après deux matchs, battue par l'Italie à Manaus puis par l'Uruguay de Suárez : sa première sortie au premier tour d'une Coupe du monde depuis 1958.",
+    2016:"ÉTÉ 2016 · Euro en France : le Portugal sacré au Stade de France, un but d'Éder en prolongation contre le pays hôte. L'Angleterre sort en huitièmes à Nice, battue 2-1 par l'Islande, et son sélectionneur démissionne le soir même.",
+    2018:"ÉTÉ 2018 · Coupe du monde en Russie : la France championne du monde, 4-2 contre la Croatie à Moscou. L'Angleterre gagne enfin une séance de tirs au but en Coupe du monde, contre la Colombie, et retrouve une demi-finale pour la première fois depuis 1990, perdue en prolongation contre la Croatie. Kane finit meilleur buteur avec six buts.",
+    2021:"ÉTÉ 2021 · Euro 2020, joué un an plus tard pour cause de pandémie : l'Italie sacrée à Wembley aux tirs au but, et c'est l'Angleterre qu'elle bat en finale. Shaw avait marqué dès la deuxième minute, Bonucci égalise, et les trois derniers tireurs anglais manquent : la première finale du pays depuis 1966.",
+    2023:"HIVER 2022 · Coupe du monde au Qatar, jouée en décembre en pleine saison : l'Argentine de Messi sacrée aux tirs au but contre la France, après un 3-3 et un triplé de Mbappé en finale. L'Angleterre sort en quarts contre ces mêmes Français, et Kane envoie au-dessus de la barre le penalty de l'égalisation.",
+    2024:"ÉTÉ 2024 · Euro en Allemagne : l'Espagne sacrée pour la quatrième fois, un record, et c'est encore l'Angleterre qui perd la finale, 2-1 à Berlin, sur un but d'Oyarzabal à quatre minutes de la fin. La deuxième finale perdue de suite.",
   },
   /* L'Italie de 1992 à 2012 (ITA-B), onze étés vérifiés tournoi par tournoi sur la Wikipédia anglaise
      (« Italy at the FIFA World Cup », « Italy at the UEFA European Championship » et les pages des
-     groupes et des finales). UN SEUL SACRE, et c'est 2006 : c'est le seul été qui porte le marqueur
-     « L'ITALIE SACRÉE », si bien que finDeSaison fête les internationaux du club cet été-là et aucun autre.
-     Les deux finales perdues (1994 aux tirs au but, 2000 sur un but en or, 2012 à Kiev) ne le portent pas. */
+     groupes et des finales). DEUX SACRES, 2006 et 2021 (MOD-A : l'Euro 2020 joué à l'été 2021) : ce sont
+     les seuls étés qui portent le marqueur « L'ITALIE SACRÉE », si bien que finDeSaison fête les
+     internationaux du club ces étés-là et aucun autre. Les finales perdues (1994 aux tirs au but, 2000 sur
+     un but en or, 2012 à Kiev) ne le portent pas. */
   ITA:{
     1992:"ÉTÉ 92 · Euro en Suède : le Danemark, repêché quinze jours avant le coup d'envoi, soulève le trophée. L'Italie regardait à la télévision : l'Union soviétique lui avait pris la seule place de son groupe de qualification.",
     1994:"ÉTÉ 94 · Coupe du monde aux États-Unis : le Brésil sacré aux tirs au but à Pasadena, et c'est l'Italie qui perd la finale. Baresi manque le premier tir, Baggio envoie le dernier au-dessus de la barre.",
@@ -1038,6 +1060,12 @@ const HONNEURS_PAYS={
     2008:"ÉTÉ 2008 · Euro en Autriche et en Suisse : l'Espagne met fin à quarante-quatre ans d'attente, une frappe de Torres à Vienne. L'Italie, championne du monde, était tombée contre elle en quarts, à Vienne aussi, aux tirs au but.",
     2010:"ÉTÉ 2010 · Coupe du monde en Afrique du Sud : l'Espagne sacrée pour la première fois, un but d'Iniesta à la 116e minute. L'Italie, tenante du titre, rentre dès le premier tour, dernière de son groupe derrière la Nouvelle-Zélande, battue 3-2 par la Slovaquie à Johannesburg.",
     2012:"ÉTÉ 2012 · Euro en Pologne et en Ukraine : l'Espagne conserve son titre et en met quatre à l'Italie en finale à Kiev, trois trophées de suite, du jamais-vu. L'Italie avait sorti l'Angleterre aux tirs au but, puis l'Allemagne sur deux buts de Balotelli à Varsovie.",
+    2014:"ÉTÉ 2014 · Coupe du monde au Brésil : l'Allemagne sacrée au Maracanã, un but de Götze en prolongation contre l'Argentine. L'Italie avait battu l'Angleterre à Manaus, puis rentre dès le premier tour, battue par le Costa Rica et par l'Uruguay à Natal, le soir où Suárez mord Chiellini à l'épaule. Prandelli démissionne.",
+    2016:"ÉTÉ 2016 · Euro en France : le Portugal sacré au Stade de France, un but d'Éder en prolongation. L'Italie de Conte avait sorti l'Espagne, tenante du titre, puis tombe en quarts à Bordeaux contre l'Allemagne, au bout de dix-huit tirs au but.",
+    2018:"ÉTÉ 2018 · Coupe du monde en Russie : la France championne du monde, 4-2 contre la Croatie à Moscou. L'Italie regardait à la télévision, pour la première fois depuis 1958 : la Suède l'avait éliminée en barrage en novembre, un 0-0 à San Siro après la défaite de Solna.",
+    2021:"ÉTÉ 2021 · EURO 2020 : L'ITALIE SACRÉE À WEMBLEY ! Un an de retard pour cause de pandémie, un 1-1 contre l'Angleterre chez elle, et Donnarumma arrête le dernier tir au but, celui de Saka. Le deuxième titre européen du pays, cinquante-trois ans après 1968.",
+    2023:"HIVER 2022 · Coupe du monde au Qatar, jouée en décembre en pleine saison : l'Argentine de Messi sacrée aux tirs au but contre la France, après un 3-3 et un triplé de Mbappé. L'Italie, championne d'Europe, regardait encore à la télévision : la Macédoine du Nord l'avait éliminée en barrage à Palerme, un but de Trajkovski dans le temps additionnel.",
+    2024:"ÉTÉ 2024 · Euro en Allemagne : l'Espagne sacrée pour la quatrième fois, un record, 2-1 contre l'Angleterre à Berlin. L'Italie, tenante du titre, sort en huitièmes dans ce même stade olympique de Berlin, battue 2-0 par la Suisse.",
   },
 };
 function honneurEte(an){ const t=HONNEURS_PAYS[paysVu().code]||HONNEURS_PAYS.FR; return t[an]; }
@@ -25661,10 +25689,26 @@ const EURO_PRIME_C2=[1e6, 1.75e6, 3e6, 5e6];      // Coupe des Coupes (la plus m
    (celle où il est qualifié) : champion de D1 → C1, vainqueur de la Coupe de France → C2, 2ᵉ-4ᵉ → C3
    (sièges français Nantes/PSG/Bordeaux). Qualifié ou non, une compétition se joue toujours (siège
    français par défaut) et couronne un vainqueur. */
+/* LE NOM D'UNE COUPE D'EUROPE SUIT L'ANNÉE (MOD-A, v3.60, 13/12/2026). `an` est l'année de DÉBUT de la saison.
+   • C3 : la Coupe UEFA devient la LIGUE EUROPA à l'été 2009 (2009-10 est sa première édition).
+   • C2 : la Coupe des Coupes vit jusqu'en 1998-99 ; de 1999-00 à 2020-21 il n'y a PAS de troisième coupe
+     (personne n'y est qualifié, cf. finDeSaison) ; à partir de 2021-22, la case revit sous le nom de
+     LIGUE EUROPA CONFÉRENCE, la plus modeste des trois, comme l'était la C2 (mêmes primes).
+   • C1 : « Ligue des Champions » sur toute la fenêtre du jeu, comme avant. Le passage à 36 clubs et à la
+     phase de ligue en 2024-25 ne change rien ici : le jeu ne joue de toute façon que les huitièmes, quarts,
+     demies et finale (EURO_TOURS), et c'est ce qu'il continue de faire.
+   Les objets de COMPETS lisent ce nom par un accesseur, à l'année regardée (anVu : la saison en cours en
+   carrière, l'année de la saison choisie à l'accueil) : aucun écran n'a eu à changer. Avant 2009, chaque
+   nom est EXACTEMENT celui d'avant. */
+function nomCompet(k, an){
+  if(k==="C3") return an>=2009?"Ligue Europa":"Coupe UEFA";
+  if(k==="C2") return an>=2021?"Ligue Europa Conférence":"Coupe des Coupes";
+  return "Ligue des Champions";
+}
 const COMPETS={
-  C1:{nom:"Ligue des Champions", court:"C1", emoji:"⭐", pool:CLUBS_EUROPE.map(c=>c.id),    siege:"NAN", prime:EURO_PRIME_C1, dotV:EURO_DOTATION_VAINQUEUR, recette:EURO_RECETTE},
-  C2:{nom:"Coupe des Coupes",    court:"C2", emoji:"🏆", pool:CLUBS_EUROPE_C2.map(c=>c.id), siege:"PSG", prime:EURO_PRIME_C2, dotV:10e6,                      recette:0.7e6},
-  C3:{nom:"Coupe UEFA",          court:"C3", emoji:"🌍", pool:CLUBS_EUROPE_C3.map(c=>c.id), siege:"BOR", prime:EURO_PRIME_C3, dotV:12e6,                      recette:0.8e6},
+  C1:{get nom(){ return nomCompet("C1", anVu()); }, court:"C1", emoji:"⭐", pool:CLUBS_EUROPE.map(c=>c.id),    siege:"NAN", prime:EURO_PRIME_C1, dotV:EURO_DOTATION_VAINQUEUR, recette:EURO_RECETTE},
+  C2:{get nom(){ return nomCompet("C2", anVu()); }, court:"C2", emoji:"🏆", pool:CLUBS_EUROPE_C2.map(c=>c.id), siege:"PSG", prime:EURO_PRIME_C2, dotV:10e6,                      recette:0.7e6},
+  C3:{get nom(){ return nomCompet("C3", anVu()); }, court:"C3", emoji:"🌍", pool:CLUBS_EUROPE_C3.map(c=>c.id), siege:"BOR", prime:EURO_PRIME_C3, dotV:12e6,                      recette:0.8e6},
 };
 const EUROCLUBS=CLUBS_EUROPE.concat(CLUBS_EUROPE_C2, CLUBS_EUROPE_C3); // toutes les métadonnées (C1 + C2 + C3)
 
@@ -26272,7 +26316,16 @@ const TOURNOIS_ETE={
  2014:"la Coupe du monde, au Brésil",
  2016:"l'Euro, EN FRANCE",
  2018:"la Coupe du monde, en Russie",
- 2020:"l'Euro, aux quatre coins du continent",
+ /* MOD-A (v3.60) : l'Euro 2020 s'est joué en juin 2021, repoussé d'un an par la pandémie (la table disait
+    2020) ; le Mondial du Qatar ne tombe pas en juin mais AU MILIEU de la saison 2022-23 : il est dans
+    TOURNOIS_HIVER, et l'été 2022 n'a rien à annoncer. */
+ 2021:"l'Euro 2020, repoussé d'un an et joué aux quatre coins du continent",
+ 2024:"l'Euro, en Allemagne",
+ 2026:"la Coupe du monde, aux États-Unis, au Canada et au Mexique",
+};
+/* Le tournoi joué EN PLEINE SAISON, indexé par l'année du coup d'envoi de cette saison : la Coupe du monde
+   au Qatar, de novembre à décembre 2022, au milieu de 2022-23 (MOD-A). */
+const TOURNOIS_HIVER={
  2022:"la Coupe du monde, au Qatar",
 };
 const INTRO_SAISONS={
@@ -26310,6 +26363,8 @@ function introSaison(){
     puces.push("🌍 Pas d'Europe cette saison : le championnat, la "+libCoupeNat()+", et rien pour se cacher derrière.");
   const t=TOURNOIS_ETE[an+1];
   if(t) puces.push("🗓️ Au bout de la route, en juin, il y a <b class=\"fort\">"+esc(t)+"</b>. Vos internationaux joueront leur place toute la saison.");
+  const th=TOURNOIS_HIVER[an];
+  if(th) puces.push("🗓️ En plein milieu de la saison, de novembre à décembre, il y a <b class=\"fort\">"+esc(th)+"</b>. Le championnat s'arrête plusieurs semaines, le temps que vos internationaux aillent le jouer.");
   if(G.nouvelleEre) puces.push("💸 Nouveauté de la saison : "+esc(G.nouvelleEre.ere)+" De nouvelles offres de sponsoring vont frapper à votre porte.");
   if(moi){
     const cracks=moi.joueurs.slice().sort((a,b)=>b.note-a.note);
@@ -26508,9 +26563,16 @@ function intersaison(){
   const monC=maDiv.find(c=>c.id===G.monClub);
   { const monRang=maDiv.findIndex(c=>c.id===G.monClub)+1; // qualification européenne la saison prochaine
     const cdf=(G.coupe && G.coupe.vainqueur===G.monClub); // vainqueur de la Coupe de France → Coupe des Coupes
+    /* MOD-A (v3.60) : la qualification suit l'époque de la saison QUI VIENT (aS). La Coupe des Coupes
+       disparaît après 1998-99 : dès 1999-00, le vainqueur de la coupe nationale va en Coupe UEFA (puis
+       Ligue Europa), comme dans l'histoire, au lieu d'une coupe qui n'existait plus. À partir de 2021-22,
+       le cinquième de D1 joue la Ligue Europa Conférence (case C2, voir nomCompet). Avant 1999, rien ne
+       change. */
+    const aS=anneeJeu()+1;
     G.euroCompet = (G.div===1 && monRang===1) ? "C1"        // champion de D1 → Ligue des Champions (priorité)
-                 : cdf ? "C2"                                // sinon vainqueur Coupe de France → Coupe des Coupes
+                 : cdf ? (aS>=1999 ? "C3" : "C2")            // sinon vainqueur Coupe de France → Coupe des Coupes (Coupe UEFA dès 1999)
                  : (G.div===1 && monRang>=2 && monRang<=4) ? "C3" // sinon 2ᵉ-4ᵉ de D1 → Coupe UEFA
+                 : (aS>=2021 && G.div===1 && monRang===5) ? "C2" // dès 2021-22 : 5ᵉ de D1 → Ligue Europa Conférence
                  : null; }
   rec.push("Bilan "+G.saison+" : "+d1[0].nom+" "+libChampion()+" · "+d2[0].nom+" sacré en "+libDiv(2)+".");
   // les montées et descentes entre D1 et D2 : 3 et 3, sauf la Serie A à dix-huit (4 et 4) et l'été 2004 où elle passe à vingt (cf. echangesDiv)

@@ -5,7 +5,7 @@
    ou anglaise ne change pas d'un caractère.
    A) SIEGES_ITA : vingt saisons de Coupe d'Europe italienne, relevées et non devinées
    B) le plateau italien quitte le vivier d'Europe, et le tableau garde ses seize clubs
-   C) les étés internationaux vus d'Italie, et un seul sacre : 2006
+   C) les étés internationaux vus d'Italie, et deux sacres : 2006 et 2021 (MOD-A)
    D) la sélection nationale appelle les Italiens
    E) les noms procéduraux italiens, contrôlés contre tous les noms curés du fichier
    F) les petits clubs de la Coppa Italia
@@ -173,11 +173,13 @@ console.log("\nC) L'été international se raconte d'Italie, et un seul est un s
 {
   const anFR = Object.keys(HONNEURS_PAYS.FR).map(Number).sort((a, b) => a - b);
   const anITA = Object.keys(HONNEURS_PAYS.ITA || {}).map(Number).sort((a, b) => a - b);
-  ok(anITA.join(",") === anFR.join(","), `l'Italie raconte les mêmes onze étés que la France (${anITA.length})`);
+  ok(anITA.join(",") === anFR.join(","), `l'Italie raconte les mêmes étés que la France (${anITA.length})`);
   const sales = anITA.filter(a => /[<>"—]/.test(HONNEURS_PAYS.ITA[a]) || HONNEURS_PAYS.ITA[a].length < 60);
   ok(sales.length === 0, `aucune dépêche italienne n'est bâclée ni ne porte de chevron, de guillemet droit ou de tiret long${sales.length ? " — " + sales.join(", ") : ""}`);
   const vainqueurs = { 1992: "Danemark", 1994: "Brésil", 1996: "Allemagne", 1998: "France", 2000: "France",
-    2002: "Brésil", 2004: "Grèce", 2006: "Italie", 2008: "Espagne", 2010: "Espagne", 2012: "Espagne" };
+    2002: "Brésil", 2004: "Grèce", 2006: "Italie", 2008: "Espagne", 2010: "Espagne", 2012: "Espagne",
+    // MOD-A (v3.60) : l'époque moderne, l'Euro 2020 joué en 2021, le Mondial du Qatar raconté à la fin de 2022-23
+    2014: "Allemagne", 2016: "Portugal", 2018: "France", 2021: "Italie", 2023: "Argentine", 2024: "Espagne" };
   const faux = anITA.filter(a => !new RegExp(vainqueurs[a], "i").test(HONNEURS_PAYS.ITA[a]));
   ok(faux.length === 0, `l'été italien nomme le même vainqueur que l'été français${faux.length ? " — " + faux.join(", ") : ""}`);
   const muets = anITA.filter(a => !/Italie/i.test(HONNEURS_PAYS.ITA[a]));
@@ -185,7 +187,8 @@ console.log("\nC) L'été international se raconte d'Italie, et un seul est un s
   const bleus = anITA.filter(a => /les Bleus|LA FRANCE/.test(HONNEURS_PAYS.ITA[a]));
   ok(bleus.length === 0, "aucun été italien ne porte le marqueur de sacre français");
   const sacres = anITA.filter(a => HONNEURS_PAYS.ITA[a].includes(PAYS.ITA.triomphe));
-  ok(sacres.join(",") === "2006", `un seul été porte « ${PAYS.ITA.triomphe} », et c'est 2006 (${sacres.join(",") || "aucun"})`);
+  // MOD-A (v3.60) : l'Euro 2020, joué à l'été 2021, est le second sacre de la fenêtre
+  ok(sacres.join(",") === "2006,2021", `deux étés portent « ${PAYS.ITA.triomphe} », 2006 et 2021 (${sacres.join(",") || "aucun"})`);
   ok(/Grosso/.test(HONNEURS_PAYS.ITA[2006]) && /Berlin/i.test(HONNEURS_PAYS.ITA[2006]), "2006 : Berlin, et le dernier tir au but de Grosso");
   ok(/Baggio/.test(HONNEURS_PAYS.ITA[1994]) && /Trezeguet/.test(HONNEURS_PAYS.ITA[2000]) && /Kiev/.test(HONNEURS_PAYS.ITA[2012]),
     "les trois finales perdues sont là, sans marqueur : Baggio en 1994, Trezeguet en 2000, Kiev en 2012");
