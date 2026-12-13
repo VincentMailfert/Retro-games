@@ -7625,6 +7625,69 @@ n'y rien ajouter sans lui.**
 l'auteur (12/12/2026), l'assertion est devenue `metaClub("BAR").nom === "FC Barcelone"`.
 Gardé par **`harness-clubs-esp.cjs`**.
 
+### MOD-A — L'époque moderne (v3.60, tâche planifiée du 13/12/2026)
+
+L'étape de structure qui ouvre les saisons 2010-11 à 2025-26 (section « Après 2010 » de `chantier-saisons.md`).
+Le moteur avait été écrit pour 1990-2010 ; on a cherché tout ce qu'il bornait encore, et chaque borne trouvée est
+corrigée et gardée par **`harness-moderne.cjs`** (six sections, A à F).
+
+**Les étés internationaux de 2014 à 2024** (`HONNEURS_PAYS`, France, Angleterre, Italie : les trois pays de la table
+`PAYS` ; l'Espagne, l'Allemagne et le Portugal écriront les leurs à leur étape B, de 1992 à 2024 d'un coup). Faits
+relevés sur la Wikipédia anglaise : pages des finales, des phases à élimination directe (boîtes de match : score,
+stade, buteurs) et des barrages, jamais de mémoire. **Deux clés ne sont pas des étés pairs** : l'Euro 2020, repoussé
+par la pandémie, se joue en juin 2021 (**clé 2021**) ; la Coupe du monde au Qatar se joue en novembre et décembre 2022,
+**au milieu de la saison 2022-23** : elle se raconte à la fin de cette saison-là (**clé 2023**, la dépêche commence par
+« HIVER 2022 »), et la fin de 2021-22 reste muette. Les sacres portent le marqueur du pays et seulement eux : **la
+France en 2018** (« LA FRANCE CHAMPIONNE DU MONDE »), **l'Italie en 2021** (« L'ITALIE SACRÉE À WEMBLEY ») ;
+l'Angleterre n'en a aucun, deux finales d'Euro perdues (2021 aux tirs au but, 2024 à Berlin). Les autres vainqueurs se
+disent en minuscules (l'Allemagne 2014, le Portugal 2016, l'Argentine au Qatar, l'Espagne 2024). Côté italien, deux
+Coupes du monde regardées à la télévision : la Suède en barrage (novembre 2017), la Macédoine du Nord à Palerme (mars 2022).
+**`harness-textes-ang.cjs` et `harness-textes-ita.cjs` figeaient la table à « onze étés, 1992 à 2012 »** et les sacres
+à « 1998, 2000 » et « 2006 » : ces assertions énoncent maintenant la nouvelle borne (les dix-sept clés de 1992 à 2024,
+« 1998, 2000, 2018 », « 2006, 2021 ») avec le même sens, une note MOD-A à chaque ligne. **À relire par l'auteur.**
+Rien après 2024 : la Coupe du monde 2026 (la fin de la saison 2025-26, la dernière du plan) est documentée sur la
+Wikipédia anglaise, mais elle sort de la fenêtre de MOD-A ; elle s'écrira avec la saison 2025-26.
+
+**Le nom des coupes d'Europe suit l'année** (`nomCompet(k, an)`, `an` = année de début de saison) : **C3 = Coupe UEFA
+jusqu'en 2008-09, Ligue Europa dès 2009-10** ; **C2 = Coupe des Coupes jusqu'en 1998-99, rien de 1999-00 à 2020-21,
+Ligue Europa Conférence dès 2021-22** (la plus modeste des trois, comme l'était la C2 : mêmes primes, même vivier) ;
+C1 = Ligue des Champions partout. Les objets de `COMPETS` lisent leur `nom` par un **accesseur** à l'année regardée
+(`anVu()` : la saison en cours en carrière, l'année de la saison choisie à l'accueil), si bien qu'aucun écran n'a eu à
+changer ; avant 2009, chaque nom est exactement celui d'avant. **Conséquence voulue sur les saisons déjà livrées** : une
+carrière ouverte en 2009-10 (France, Angleterre, Italie) joue désormais la « Ligue Europa » là où elle lisait « Coupe
+UEFA » ; c'est le nom d'époque, que le sous-titre français de 2009-10 disait déjà. Le format à 36 clubs de 2024-25 ne change
+rien : le jeu ne joue que huitièmes, quarts, demies et finale.
+
+**La qualification suit l'époque de la saison qui vient** (`intersaison`, `aS = anneeJeu()+1`) : le vainqueur de la
+coupe nationale allait en Coupe des Coupes **même après sa disparition** (une carrière française de 2003 jouait une
+« Coupe des Coupes 2003-04 ») ; **dès 1999-00 il va en Coupe UEFA (puis Ligue Europa)**, comme dans l'histoire. Dès
+2021-22, **le cinquième de D1 joue la Ligue Europa Conférence** (simplification à l'image du « 2ᵉ-4ᵉ → C3 » de toujours ;
+à revoir avec l'auteur s'il veut une autre règle). Avant 1999, rien ne bouge (`harness-euro.cjs` vert). Pour les
+saisons de départ à partir de 2021-22, **`euroC2` porte les clubs de la Ligue Europa Conférence** : les assertions « euroC2
+vide dès 1999 » de `harness-angleterre.cjs` et `harness-italie.cjs` se ferment donc à 2020. Restent à étendre le jour où
+`SIEGES_ANG` ou `SIEGES_ITA` dépasseront 2009 : `harness-europe-ang.cjs` (« de 1999-00 à 2009-10, la C2 est vide ») et
+`harness-textes-ita.cjs` (délégation de six à huit clubs, C2 vivante jusqu'en 1998 seulement).
+
+**Le mot d'ouverture** (`TOURNOIS_ETE`) annonçait l'Euro 2020 pour juin 2020 et le Qatar « en juin » 2022 : l'Euro est à
+la clé 2021, le Qatar passe dans **`TOURNOIS_HIVER`** (clé 2022 : « En plein milieu de la saison, de novembre à
+décembre… »), et l'Euro 2024 en Allemagne et la Coupe du monde 2026 aux États-Unis, au Canada et au Mexique s'annoncent.
+
+**Ce qui ne borne rien, vérifié** : `anneeJeu`, le nom de saison (`AAAA-AA`, calculé), les outils de relevé (pivot à
+50 sur deux chiffres : 2010-11 donne `1011`), les libellés de division (Premier League, Championship, Serie A), la
+taille des divisions (vingt partout hors Serie A d'avant 2004 ; **la Ligue 1 à dix-huit dès 2023-24 et la Ligue 2 dès
+2024-25 se règlent par repêchés ou écartés**, comme la D1 de 1997-98), les montées et descentes, les âges (le moteur
+compte en âges, pas en années de naissance), la monnaie (« M » sans devise depuis la v2.73, donc rien à faire pour
+l'euro), et les listes datées de sponsors et d'équipementiers (aucune année vide de 2010 à 2025 ; elles n'ont **aucune
+entrée née après 2010** : ce sont des listes arrêtées par l'auteur, à lui de dire s'il veut une ère moderne).
+Une carrière ouverte en 2024-25 se nomme « 2024-25 » et joue ses trente-huit journées sans exception (section F).
+
+**Le vivier du recruteur s'arrête à l'été 2009** (`VIVIER_SAISON`, `VIVIER_SAISON_ANG`, `VIVIER_SAISON_ITA`,
+`VIVIER_PEPITES_ITA`). Le moteur ne casse pas : après la dernière liste, l'ancien vieillissement prend le relais
+(`harness-recruteur.cjs`, section D). Mais `harness-recruteur.cjs` (section A) exige une liste pour l'été de **chaque
+saison de départ** : **chaque saison moderne écrit donc la liste de son été** (`VIVIER_SAISON[2010]` avec FRA 2010-11,
+au même format que 2009 : une quarantaine de vrais joueurs, Français de l'étranger compris, clubs vérifiés à la
+source), et les étés des pays suivants avec leurs saisons. C'est écrit dans la section « Après 2010 » du chantier.
+
 ### DIVERSIFIER LES SOURCES (consigne de l'auteur, 20/10/2026)
 
 **Transfermarkt reste la source de référence, mais elle n'est plus la seule, et une saison ne doit plus
