@@ -30,6 +30,6 @@ const M = +arg("match", 0), SEC = +arg("secondes", 240), GRAINE = +arg("graine",
     const g = par[a.genre] || (par[a.genre] = { images: 0, rapides: 0, sauts: 0, vmax: 0 }); g.images++;
     s.joueurs.forEach((q, j) => { const r = p.joueurs[j]; if (!q || !r || q[3]) return; const v = Math.hypot(q[0] - r[0], q[1] - r[1]) * IPS;
       if (v > 10) g.rapides += 1 / IPS; g.vmax = Math.max(g.vmax, v); });
-    if (Math.hypot(s.ballon[0] - p.ballon[0], s.ballon[2] - p.ballon[2]) * IPS > 45) { g.sauts++; if (process.argv.includes("--detail")) console.log(" saut", a.genre, "u", a.u.toFixed(2), "uTir", a.uTir, "T", a.T, "tempo", a.tempo, "y", s.ballon[1].toFixed(1), "v", (Math.hypot(s.ballon[0] - p.ballon[0], s.ballon[2] - p.ballon[2]) * IPS).toFixed(0)); } }
+    if (Math.hypot(s.ballon[0] - p.ballon[0], s.ballon[2] - p.ballon[2]) * IPS > 45) { g.sauts++; if (process.argv.includes("--detail")) console.log(" saut", a.genre, "u", a.u.toFixed(2), "uTir", a.uTir, "T", a.T, "tempo", a.tempo, "y", s.ballon[1].toFixed(1), "v", (Math.hypot(s.ballon[0] - p.ballon[0], s.ballon[2] - p.ballon[2]) * IPS).toFixed(0), JSON.stringify(p.ballon), JSON.stringify(s.ballon), "u-1", b.u.toFixed(3), b.genre); } }
   for (const [g, v] of Object.entries(par)) console.log(g.padEnd(10), "images", String(v.images).padStart(5), "| >10 m/s", v.rapides.toFixed(1), "s-joueur | vmax", v.vmax.toFixed(1), "| sauts ballon", v.sauts);
 })().catch(e => { console.error(e); process.exit(1); });

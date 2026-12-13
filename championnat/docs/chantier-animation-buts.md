@@ -264,3 +264,19 @@ vaut pour toute action qui finit sur une frappe (arrêt, tir à côté, contré)
 - **Deux défauts anciens repérés par ce banc, pas encore traités** : sur une annonce de corner, le ballon traverse
   50 m à 150 m/s ; sur une action qui « meurt », le ballon se téléporte (plus de 800 m/s sur une image).
 - `harness-match3d.cjs` vert ; `fantome-navigateur.py` : cinq matchs en 3D, zéro erreur.
+
+## 13/12/2026 : les deux vieux défauts (choix de l'auteur, « 2A »), dans la v3.61
+
+- **Le ballon qui se téléportait** : dans `avanceAction`, entre deux segments du ballon (un trou de 0,22 à 0,25 par
+  exemple), on prenait le DERNIER segment de l'action, qui retenait alors comme point de départ la position du
+  moment ; quand son tour venait, le ballon y revenait d'un coup (plus de 800 m/s, surtout après un corner, quand le
+  ballon repartait au point de corner en plein centre). On prend maintenant le segment le plus récent déjà commencé.
+- **Le corner annoncé et les actions sans frappe** : le tempo à allure humaine vaut aussi pour elles (tout le temps de
+  l'action est déformé, une seconde de plus au plus), et le direct les attend jusqu'au suspens (1,3 s au plus).
+- Banc des actions sans but, 200 s du match 0, avant → après : actions qui meurent, pointe 1 180 → 80 m/s et ballon
+  qui saute 19 → 4 images ; arrêts 136 → 23 m/s et 34 → 4 images ; contrés 64 → 26 m/s ; tirs à côté 97 → 30 m/s.
+  **Reste le corner annoncé** : la passe vers l'aile part parfois de soixante mètres ; elle passe de 150 à 80 m/s,
+  ce qui reste trop vite. Il faudrait que l'action commence plus près, pas qu'elle dure plus.
+- Buts : aucun hors-jeu ; `harness-match3d.cjs` vert ; `fantome-navigateur.py` cinq matchs, zéro erreur.
+- **v3.61** = `main` v3.60 fusionnée dans la branche + l'animation. La poussée sur `main` a été bloquée par le mode
+  automatique (sécurité) : elle attend une approbation explicite de l'auteur.
