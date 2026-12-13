@@ -312,3 +312,17 @@ GitHub passée.
 - `harness-match3d.cjs` vert ; `fantome-navigateur.py` cinq matchs, zéro erreur. Attend l'approbation de l'auteur.
 - Limite connue : la célébration dure 3,2 s (le direct reprend ensuite) ; le buteur n'a souvent pas le temps
   d'atteindre le drapeau, d'où la danse « là où il est arrivé ».
+
+## 13/12/2026, fin de soirée : v3.63 en ligne, puis cinq secondes de fête (v3.64, sur la branche)
+
+**v3.63 publiée** sur l'approbation explicite de l'auteur.
+
+**v3.64 (branche, pas en ligne)**, choix de l'auteur « 2A » (cinq secondes de fête) :
+- `CELEBRATION` passe de 3,2 à 5 s ; la danse attend 3,2 s (ou d'être au drapeau) au lieu d'1,8.
+- **Découverte en chemin : dans le jeu, la fête se jouait sous le panneau du but.** `celebreFlash` couvre l'écran d'un
+  voile sombre et pose le tableau lumineux au milieu, pile sur le buteur, pendant cinq secondes. Avec la maquette 3D,
+  le panneau se range désormais en haut de l'écran, sans voile (`haut:match3dActif()`, classe `#butFlash.haut`).
+  Le panneau dure toujours cinq secondes (ou jusqu'au toucher), ce qui couvre la fête entière.
+- Au banc du prototype, le pilote reprend le direct plus tôt que le jeu (il n'a pas le panneau de cinq secondes) : la
+  fête y est coupée vers 4 s. Ce n'est pas le cas dans le jeu.
+- `harness-match3d.cjs` vert ; `fantome-navigateur.py` cinq matchs, zéro erreur. Attend l'approbation de l'auteur.

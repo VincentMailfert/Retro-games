@@ -160,6 +160,8 @@
   /* ---- célébration de but : panneau d'affichage LED clignotant ---- */
   #butFlash{position:fixed; inset:0; z-index:60; display:flex; align-items:center; justify-content:center;
     background:rgba(4,9,18,.55); pointer-events:none;}
+  #butFlash.haut{align-items:flex-start; background:transparent; padding-top:10px;}
+  #butFlash.haut .led{transform:scale(.82); transform-origin:top center;}
   #butFlash .led{font-family:var(--font-ui); font-weight:normal; text-align:center; padding:24px 34px;
     min-width:min(560px,92vw); max-width:min(640px,92vw); box-sizing:border-box; cursor:pointer;
     background:#0a0610; background-image:radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px); background-size:6px 6px;
@@ -901,7 +903,7 @@ body.mode-direct.direct-fini .stDirect:not(.plein){width:min(100%, 64vh);margin:
    ~97% de vrais noms ; complétés à la marge par génération procédurale).
    ===================================================================== */
 
-const VERSION = "3.63"; // numéro de version — affiché en pied de page (accueil ET jeu)
+const VERSION = "3.64"; // numéro de version — affiché en pied de page (accueil ET jeu)
 const FMT = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");
 const MF  = n => Number.isFinite(n) ? (Math.round(n/1e5)/10).toLocaleString("fr-FR")+" M" : "-"; // repli : un montant absent s'écrit —, jamais « NaN M »
 /* ---------- LES PAYS (ANG-A, v1.80) ----------
@@ -30317,6 +30319,9 @@ function celebreFlash(o, onDone){
   const old=document.getElementById("butFlash"); if(old) old.remove();
   const d=document.createElement("div");
   d.id="butFlash"; if(o.classe) d.className=o.classe;
+  /* 13/12/2026 (choix de l'auteur : des célébrations de cinq secondes) : avec la maquette 3D, le panneau du but se range en
+     haut de l'écran, sans voile sombre, pour qu'on voie la fête du buteur au lieu de la cacher sous le tableau lumineux */
+  if(o.haut) d.classList.add("haut");
   const corps=o.img
     ? `<div class="gros">${o.gros}</div>
        <div class="vignette"><img class="vimg" src="${o.img}" alt=""></div>
@@ -30840,7 +30845,7 @@ function directSemaine(o){
     if(mo && !moFait && lg && lg.mo && courante===idxMo())
       return traiteMoment(lg, ()=>{ tickerTimer=setTimeout(tic, tickerDelai); }, true);
     if(lg && lg.g){ const contre=lg.g.cote!==G.monClub;
-      butApresFilet(()=>celebreFlash({classe:contre?"contre":"", gros:titreBut(lg.g,contre),
+      butApresFilet(()=>celebreFlash({classe:contre?"contre":"", haut:match3dActif(), gros:titreBut(lg.g,contre),
         sub:`<b class="jaune">${esc(H.nom)} ${lg.g.sh} - ${lg.g.sa} ${esc(A.nom)}</b> · ${lg.m}'`,
         buteur:`${lg.g.but} ${lg.m}' ⚽`,
         detail:lg.x}, ()=>{ const d=match3dActif()?Math.max(300,tickerDelai):300; match3dSuite(lignes[i], d); apres(courante,d); })); // avec la maquette, le temps de rejouer l'engagement ; v3.13 : la fenêtre attend que le ballon soit au fond
@@ -31766,7 +31771,7 @@ function lanceMatch(instant){
     }
     if(lg && lg.g){ // BUT
       const contre=lg.g.cote!==G.monClub;
-      butApresFilet(()=>celebreFlash({classe:contre?"contre":"", gros:titreBut(lg.g,contre),
+      butApresFilet(()=>celebreFlash({classe:contre?"contre":"", haut:match3dActif(), gros:titreBut(lg.g,contre),
         sub:`<b class="jaune">${esc(eM.h.nom)} ${lg.g.sh} - ${lg.g.sa} ${esc(eM.a.nom)}</b> · ${lg.m}'`,
         buteur:`${lg.g.but} ${lg.m}' ⚽`,
         detail:lg.x}, ()=>{ const d=match3dActif()?Math.max(300,tickerDelai):300; match3dSuite(lignes[i], d); apres(courante,d); })); // avec la maquette, le temps de rejouer l'engagement ; v3.13 : la fenêtre attend que le ballon soit au fond
@@ -36087,7 +36092,7 @@ function fabriqueMatch3D(THREE, o){
      L'ÉTAT DU MATCH
      ================================================================================================ */
   const etat = { phase:'avant', buteur:null, decision:1, corner:null, sc:[0,0], celebration:0, attente:0, replace:0, envoi:null };
-  const CELEBRATION=3.2, REPLACEMENT=3;
+  const CELEBRATION=5, REPLACEMENT=3;   // 13/12/2026 : cinq secondes de fête (choix de l'auteur), le buteur a le temps d'arriver au drapeau
   function dessinerEcran(){
     if(!ecranCanvas) return;
     const x = ecranCanvas.getContext('2d');
@@ -37102,7 +37107,7 @@ function fabriqueMatch3D(THREE, o){
       if(etat.phase==='but' && j===etat.buteur && etat.fete==='genoux' && etat.celebration>1.1){ j.vel.multiplyScalar(Math.pow(.3,dt)); j.pos.addScaledVector(j.vel,dt); continue; }
       if(etat.phase==='but' && etat.fete==='pile' && j.camp===etat.buteur.camp && j.couche){ j.vel.set(0,0,0); continue; }
       if(etat.phase==='but' && etat.fete==='plongeon' && j.plonge){ j.vel.multiplyScalar(Math.pow(.25,dt)); j.pos.addScaledVector(j.vel,dt); continue; }
-      if(etat.phase==='but' && etat.fete==='corner' && j===etat.buteur && (etat.celebration>1.8 || j.pos.distanceTo(j.cible)<3)){ j.vel.multiplyScalar(Math.pow(.05,dt)); continue; }   // il danse là où il est arrivé
+      if(etat.phase==='but' && etat.fete==='corner' && j===etat.buteur && (etat.celebration>3.2 || j.pos.distanceTo(j.cible)<3)){ j.vel.multiplyScalar(Math.pow(.05,dt)); continue; }   // il danse là où il est arrivé
       const d=j.cible.clone().sub(j.pos); d.y=0; const dist=d.length();
       let vmax = j===B.porteur?6.8 : (B.vol?.recepteur===j?9.5 : 7.8);
       if(etat.phase==='but' && j===etat.buteur) vmax=9;
@@ -37373,7 +37378,7 @@ function fabriqueMatch3D(THREE, o){
       }
       else if(f==='berceau' && v<1.2) berceau(j, now);
       else if(f==='plongeon' && t>1.0){ if(!j.plonge){ j.plonge=true; const d=j.vel.lengthSq()>.5?j.vel.clone().normalize():new THREE.Vector3(sens(j),0,0); j.vel.copy(d.multiplyScalar(9)); } plongeon(j); }
-      else if(f==='corner' && (t>1.8 || j.pos.distanceTo(j.cible)<3) && v<2){ const u=Math.sin(now/150);   // la danse au drapeau : déhanché, un bras en l'air
+      else if(f==='corner' && (t>3.2 || j.pos.distanceTo(j.cible)<3) && v<2){ const u=Math.sin(now/150);   // la danse au drapeau : déhanché, un bras en l'air
         j.hancheG.rotation.set(-.2,0,-.15+u*.2); j.hancheD.rotation.set(.2,0,.15+u*.2); j.genouG.rotation.x=j.genouD.rotation.x=.35;
         j.corps.rotation.set(.05,0,u*.35); j.g.position.y+=Math.abs(u)*.15; j.epauleD.rotation.set(0,0,2.6); j.coudeD.rotation.x=-.4;
         j.epauleG.rotation.set(-.4,0,-.9+u*.4); j.coudeG.rotation.x=-1.4; }
