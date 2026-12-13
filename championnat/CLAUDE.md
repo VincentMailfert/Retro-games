@@ -7553,6 +7553,141 @@ d'Alain Baclet** (Transfermarkt écrit « Allan »). (7) Les noms lusophones à 
 Marcus Diniz) prennent leur prénom : le jeu les écrit à l'initiale.
 Validation dédiée : **`harness-ita0910.cjs`**.
 
+### LES CLUBS ESPAGNOLS (ESP-A, v3.59, livrée le 12/12/2026)
+Première étape du lot structure qui précède l'Espagne, faite par la tâche de nuit du 11/12/2026. Comme ITA-A, rien du
+moteur n'est touché, une seule ligne de code l'est (`metaClub`, qui cherche désormais aussi dans `CLUBS_ESP`, **après**
+les tables française, anglaise et italienne). Aucune saison espagnole n'est jouable.
+
+**Combien de clubs, et comment on l'a su : 86.** Les **quarante classements finaux** (Primera et Segunda, de 1990-91 à
+2009-10) lus sur la Wikipédia anglaise (module de classement, `team_order` ou `teamN`, et `name_XXX=[[…]]`). Pièges de
+lecture : la page « 1999–00 La Liga » est un renvoi (« 1999–2000 »), les codes de club peuvent porter un accent (`MÉR`,
+`ÉCI`, `CÁD`) et l'API de la Wikipédia limite vite le débit (la moitié des pages ont dû être relues par `?action=raw`,
+une toutes les quelques secondes). Un club qui change de nom reste **un** club (l'Español devenu Espanyol, le Barça
+Atlètic devenu Barça B, Castilla, le Real Madrid sous trois graphies, le Celta et le Deportivo sous deux). **Les huit
+équipes réserves qui ont joué la Segunda sont au registre** (Castilla, Barça B, Bilbao Athletic, Atlético B, Majorque B,
+Sevilla Atlético, Villarreal B, Atlético Malagueño) : elles font partie des classements. **Gardées, décision de l'auteur
+du 12/12/2026.** Reste pour ESP-B : une réserve ne peut pas monter en Primera, ce que le moteur ignore aujourd'hui. Deux paires restent deux clubs, comme à la
+source : le CD Málaga (dissous en 1992) et le Málaga CF, le Real Burgos et le Burgos CF.
+
+**Les identifiants : six partages voulus, treize contournements.** `RMA`, `BAR`, `SEV`, `BET`, `DEP` et `ZAR` sont déjà
+dans le vivier d'Europe : même club, même code. Codes pris ailleurs, donc contournés : `ABC` Albacete (`ALB` AlbinoLeffe),
+`BGS` Burgos CF (`BUR` Burnley), `CLT` Celta (`CEL` le Celtic), `CST` Castellón (`CAS` Casertana), `ESY` Espanyol, `LGN`
+Leganés (`LEG` le Legia), `LRC` Lorca (`LOR` Lorient), `MBL` Marbella, `PLM` Palamós (`PAL` Palerme), `RFE` Racing Ferrol
+(`FER` Ferencváros), `SLM` Salamanca (`SAL` la Salernitana), `TRR` Terrassa (`TER` Ternana), `VCF` Valence (`VAL` Valence
+en Drôme). Contrôlés contre les tables française, anglaise, italienne, le vivier d'Europe et `BLASONS`.
+
+**Les capacités** sont celles de l'infobox du stade (Wikipédia anglaise, l'espagnole quand l'anglaise manque), avec
+quatre écarts écrits : le **Camp Nou** garde les 98 000 du vivier d'Europe (la fiche ne donne que la jauge des travaux en
+cours), **Santa Isabel** de Compostela les 8 000 du match de montée de 1991 (« a capacity crowd »), **Las Gaunas** de
+Logroñés le seul chiffre de la source, celui du stade de 2002, et l'ancien **Carlos Tartiere** les 23 500 de sa fiche
+pour 1982-2000. **Les quatre validées par l'auteur le 12/12/2026.** Le stade de la Federación Malagueña (Atlético Malagueño) et celui de Pinos Puente (Granada 74) sont ceux
+que la fiche du club donne. Le plancher du harnais descend à 1 500 places, pour Son Bibiloni (Majorque B).
+
+**Dix-huit déménagements ou changements de nom datés à la source** (`STADE_EPOQUE`) : Anoeta (1993), Montjuïc (1997) puis
+Cornellà-El Prat (2 août 2009) pour l'Espanyol, Son Moix (juin 1999), le nouveau Carlos Tartiere (20 septembre 2000), le
+Gran Canaria (8 mai 2003), le Nuevo Colombino (2001), le Coliseum de Getafe et Butarque (1998), la Nueva Condomina (11
+octobre 2006), le stade des Jeux méditerranéens d'Almería (2004), le Nuevo Vivero (1999), San Lázaro (24 juin 1993), le
+nouveau La Victoria de Jaén (29 août 2001), l'Alfredo Di Stéfano (9 mai 2006) ; et les noms : le Luis Casanova redevient
+Mestalla en 1994, le Villamarín s'appelle Manuel Ruiz de Lopera de 1997 à 2010, El Sadar Reyno de Navarra dès 2005, le Nou
+Estadi del Llevant Ciutat de València dès 1999. Le Rayo reste à « Vallecas » (la source ne date pas le nom de Teresa
+Rivero), Numancia à Los Pajaritos (reconstruit sous le même nom en 1999, sans chiffre pour l'ancien).
+
+**Le standing** (`PRES_EPOQUE`, vingt-deux clubs) : le Barça de Cruyff à 10 de 1991 à 1999 puis de nouveau en 2005, le
+Deportivo de Lendoiro de 3 (Segunda, 1990) à 8 (titre de 2000) puis redescendu, Valence culmine à 8 de 2001 à 2004,
+l'Atlético retombe à 5 en Segunda (2000-2002), Villarreal monte de 1 à 6, Séville à 7 en 2006 ; Oviedo, le Sporting,
+Logroñés et Compostela redescendent. Des jugements, un cran par vraie marche.
+
+**Les couleurs** : maillot de l'infobox et phrase des couleurs de la Wikipédia anglaise, surnoms (rojiblancos,
+blanquiazules, txuri-urdin, albicelestes), ramenés à la palette maison **sans aucune exception**. Le Rayo porte son
+écharpe (`diag`), Sabadell et Huesca sont coupés en deux, trente rayés.
+
+**Dix-huit derbys**, tous relevés sur « Spanish football rivalries » (Wikipédia anglaise) : Madrid, Barcelone, Séville,
+Valence, le Pays basque, la Galice, les Asturies, l'Aragon, les Canaries, le sud de Madrid, la région de Murcie, le Vallès,
+la province d'Alicante, celle de Cadix, La Plana, l'Andalousie méditerranéenne, le Douro, les Ancares. **Le Clásico n'est
+pas un derby pour la source** (rangé parmi les « clásicos ») : `RIVAL` étant un pour un, le Real prend le derby de Madrid
+et le Barça celui de Barcelone. **Choix validé par l'auteur le 11/12/2026 (« ok »).**
+
+**Les sponsors et équipementiers espagnols, INVENTÉS à la demande de l'auteur (11/12/2026, « invente »)**, au gabarit
+des listes italiennes : `SPONSORS_RINGARDS_ESP` (Chupa Chups, Cola Cao, Cinco Jotas, El Almendro, Horchata Chufi,
+Aceitunas La Española), `SPONSORS_PROPRES_ESP` (Telefónica, Iberia, Renfe, El Corte Inglés, Galerías Preciados jusqu'en
+1995, Repsol, Pescanova, Canal+ España, Airtel, Movistar, Amena, Terra, et le pastiche La Ibérica de Todo),
+`SPONSORS_SULFUREUX_ESP` (Promociones Costa Dorada, 906 Caliente, Ducados, Anís del Mono, Gescartera, Afinsa, Ladrillo
+Express, et la nouvelle ère des paris en ligne en 2007, Apuestas Olé) et `EQUIPEMENTIERS_ESP` (Meyba, Rasan, Luanvi avant
+2000 ; Kelme, John Smith, Hilaturas Navarro après ; Joma dans les deux ; Bordados Doña Remedios en atelier local).
+`sponsorsDe` prend un quatrième argument (`esp`, lu quand `G.pays` vaut `"ESP"`), `cachetEquip` lit la liste espagnole,
+et `familleSponsor` range le « 906 » avec le Minitel rose. Gardé par la section F de `harness-sponsors.cjs`, qui fait
+passer une carrière française en Espagne année par année, faute de saison espagnole. **Liste arrêtée par l'auteur :
+n'y rien ajouter sans lui.**
+
+**Pourquoi l'étape a attendu l'auteur.** `harness-clubs-ita.cjs` (section B) vérifiait `metaClub("BAR") === undefined`
+(« BAR reste hors du championnat ») : c'était vrai tant qu'aucune table ne portait le Barça, et ce ne l'est plus dès que
+`metaClub` lit `CLUBS_ESP`. L'intention du contrôle (Bari n'a pas pris le code du Barça) tient toujours. Avec l'accord de
+l'auteur (12/12/2026), l'assertion est devenue `metaClub("BAR").nom === "FC Barcelone"`.
+Gardé par **`harness-clubs-esp.cjs`**.
+
+### MOD-A — L'époque moderne (v3.60, tâche planifiée du 13/12/2026)
+
+L'étape de structure qui ouvre les saisons 2010-11 à 2025-26 (section « Après 2010 » de `chantier-saisons.md`).
+Le moteur avait été écrit pour 1990-2010 ; on a cherché tout ce qu'il bornait encore, et chaque borne trouvée est
+corrigée et gardée par **`harness-moderne.cjs`** (six sections, A à F).
+
+**Les étés internationaux de 2014 à 2024** (`HONNEURS_PAYS`, France, Angleterre, Italie : les trois pays de la table
+`PAYS` ; l'Espagne, l'Allemagne et le Portugal écriront les leurs à leur étape B, de 1992 à 2024 d'un coup). Faits
+relevés sur la Wikipédia anglaise : pages des finales, des phases à élimination directe (boîtes de match : score,
+stade, buteurs) et des barrages, jamais de mémoire. **Deux clés ne sont pas des étés pairs** : l'Euro 2020, repoussé
+par la pandémie, se joue en juin 2021 (**clé 2021**) ; la Coupe du monde au Qatar se joue en novembre et décembre 2022,
+**au milieu de la saison 2022-23** : elle se raconte à la fin de cette saison-là (**clé 2023**, la dépêche commence par
+« HIVER 2022 »), et la fin de 2021-22 reste muette. Les sacres portent le marqueur du pays et seulement eux : **la
+France en 2018** (« LA FRANCE CHAMPIONNE DU MONDE »), **l'Italie en 2021** (« L'ITALIE SACRÉE À WEMBLEY ») ;
+l'Angleterre n'en a aucun, deux finales d'Euro perdues (2021 aux tirs au but, 2024 à Berlin). Les autres vainqueurs se
+disent en minuscules (l'Allemagne 2014, le Portugal 2016, l'Argentine au Qatar, l'Espagne 2024). Côté italien, deux
+Coupes du monde regardées à la télévision : la Suède en barrage (novembre 2017), la Macédoine du Nord à Palerme (mars 2022).
+**`harness-textes-ang.cjs` et `harness-textes-ita.cjs` figeaient la table à « onze étés, 1992 à 2012 »** et les sacres
+à « 1998, 2000 » et « 2006 » : ces assertions énoncent maintenant la nouvelle borne (les dix-sept clés de 1992 à 2024,
+« 1998, 2000, 2018 », « 2006, 2021 ») avec le même sens, une note MOD-A à chaque ligne. **À relire par l'auteur.**
+Rien après 2024 : la Coupe du monde 2026 (la fin de la saison 2025-26, la dernière du plan) est documentée sur la
+Wikipédia anglaise, mais elle sort de la fenêtre de MOD-A ; elle s'écrira avec la saison 2025-26.
+
+**Le nom des coupes d'Europe suit l'année** (`nomCompet(k, an)`, `an` = année de début de saison) : **C3 = Coupe UEFA
+jusqu'en 2008-09, Ligue Europa dès 2009-10** ; **C2 = Coupe des Coupes jusqu'en 1998-99, rien de 1999-00 à 2020-21,
+Ligue Europa Conférence dès 2021-22** (la plus modeste des trois, comme l'était la C2 : mêmes primes, même vivier) ;
+C1 = Ligue des Champions partout. Les objets de `COMPETS` lisent leur `nom` par un **accesseur** à l'année regardée
+(`anVu()` : la saison en cours en carrière, l'année de la saison choisie à l'accueil), si bien qu'aucun écran n'a eu à
+changer ; avant 2009, chaque nom est exactement celui d'avant. **Conséquence voulue sur les saisons déjà livrées** : une
+carrière ouverte en 2009-10 (France, Angleterre, Italie) joue désormais la « Ligue Europa » là où elle lisait « Coupe
+UEFA » ; c'est le nom d'époque, que le sous-titre français de 2009-10 disait déjà. Le format à 36 clubs de 2024-25 ne change
+rien : le jeu ne joue que huitièmes, quarts, demies et finale.
+
+**La qualification suit l'époque de la saison qui vient** (`intersaison`, `aS = anneeJeu()+1`) : le vainqueur de la
+coupe nationale allait en Coupe des Coupes **même après sa disparition** (une carrière française de 2003 jouait une
+« Coupe des Coupes 2003-04 ») ; **dès 1999-00 il va en Coupe UEFA (puis Ligue Europa)**, comme dans l'histoire. Dès
+2021-22, **le cinquième de D1 joue la Ligue Europa Conférence** (simplification à l'image du « 2ᵉ-4ᵉ → C3 » de toujours ;
+à revoir avec l'auteur s'il veut une autre règle). Avant 1999, rien ne bouge (`harness-euro.cjs` vert). Pour les
+saisons de départ à partir de 2021-22, **`euroC2` porte les clubs de la Ligue Europa Conférence** : les assertions « euroC2
+vide dès 1999 » de `harness-angleterre.cjs` et `harness-italie.cjs` se ferment donc à 2020. Restent à étendre le jour où
+`SIEGES_ANG` ou `SIEGES_ITA` dépasseront 2009 : `harness-europe-ang.cjs` (« de 1999-00 à 2009-10, la C2 est vide ») et
+`harness-textes-ita.cjs` (délégation de six à huit clubs, C2 vivante jusqu'en 1998 seulement).
+
+**Le mot d'ouverture** (`TOURNOIS_ETE`) annonçait l'Euro 2020 pour juin 2020 et le Qatar « en juin » 2022 : l'Euro est à
+la clé 2021, le Qatar passe dans **`TOURNOIS_HIVER`** (clé 2022 : « En plein milieu de la saison, de novembre à
+décembre… »), et l'Euro 2024 en Allemagne et la Coupe du monde 2026 aux États-Unis, au Canada et au Mexique s'annoncent.
+
+**Ce qui ne borne rien, vérifié** : `anneeJeu`, le nom de saison (`AAAA-AA`, calculé), les outils de relevé (pivot à
+50 sur deux chiffres : 2010-11 donne `1011`), les libellés de division (Premier League, Championship, Serie A), la
+taille des divisions (vingt partout hors Serie A d'avant 2004 ; **la Ligue 1 à dix-huit dès 2023-24 et la Ligue 2 dès
+2024-25 se règlent par repêchés ou écartés**, comme la D1 de 1997-98), les montées et descentes, les âges (le moteur
+compte en âges, pas en années de naissance), la monnaie (« M » sans devise depuis la v2.73, donc rien à faire pour
+l'euro), et les listes datées de sponsors et d'équipementiers (aucune année vide de 2010 à 2025 ; elles n'ont **aucune
+entrée née après 2010** : ce sont des listes arrêtées par l'auteur, à lui de dire s'il veut une ère moderne).
+Une carrière ouverte en 2024-25 se nomme « 2024-25 » et joue ses trente-huit journées sans exception (section F).
+
+**Le vivier du recruteur s'arrête à l'été 2009** (`VIVIER_SAISON`, `VIVIER_SAISON_ANG`, `VIVIER_SAISON_ITA`,
+`VIVIER_PEPITES_ITA`). Le moteur ne casse pas : après la dernière liste, l'ancien vieillissement prend le relais
+(`harness-recruteur.cjs`, section D). Mais `harness-recruteur.cjs` (section A) exige une liste pour l'été de **chaque
+saison de départ** : **chaque saison moderne écrit donc la liste de son été** (`VIVIER_SAISON[2010]` avec FRA 2010-11,
+au même format que 2009 : une quarantaine de vrais joueurs, Français de l'étranger compris, clubs vérifiés à la
+source), et les étés des pays suivants avec leurs saisons. C'est écrit dans la section « Après 2010 » du chantier.
+
 ### DIVERSIFIER LES SOURCES (consigne de l'auteur, 20/10/2026)
 
 **Transfermarkt reste la source de référence, mais elle n'est plus la seule, et une saison ne doit plus

@@ -232,7 +232,8 @@ for (const cle of EPREUVES) {
   if (REPET) { idle(`${cle} : sièges recopiés de SIEGES_ANG par le plateau d'essai (recoupement circulaire, sans valeur ici)`); }
   else ok(concordent, `${cle} : les sièges européens sont ceux de SIEGES_ANG[${S.an}]`);
   /* La Coupe des Coupes n'existe plus après 1999, côté anglais comme côté français. */
-  if (S.an >= 1999) ok((S.euroC2 || []).length === 0, `${cle} : euroC2 vide, la Coupe des Coupes a disparu en 1999`);
+  // MOD-A (v3.60) : de 2021-22 on, la case C2 porte la Ligue Europa Conférence (nomCompet) : la borne se ferme là
+  if (S.an >= 1999 && S.an < 2021) ok((S.euroC2 || []).length === 0, `${cle} : euroC2 vide, la Coupe des Coupes a disparu en 1999`);
   /* Les trois listes doivent être DISJOINTES : nouvellePartie y lit la compétition d'un club. */
   const vus = new Set(); const croise = [];
   for (const k of ["euroC1", "euroC2", "euroC3"]) for (const id of (S[k] || [])) { if (vus.has(id)) croise.push(id); vus.add(id); }

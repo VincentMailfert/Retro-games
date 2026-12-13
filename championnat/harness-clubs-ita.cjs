@@ -101,8 +101,8 @@ console.log("B) Les identifiants ne marchent sur les pieds de personne");
     FRM: "Fermana", LVR: "Livorno", MZA: "Monza", PRG: "Perugia" };
   const malCodés = Object.entries(CONTOURNES).filter(([id, nom]) => (metaClub(id) || {}).nom !== nom);
   ok(malCodés.length === 0, `les neuf codes de contournement désignent le bon club${malCodés.length ? " — " + malCodés.map(x => x[0]).join(", ") : ""}`);
-  ok(metaClub("LIV").nom === "Liverpool" && metaClub("BAR") === undefined && metaClub("MON").nom !== "Monza",
-    "et LIV reste Liverpool, BAR reste hors du championnat, MON reste Monaco");
+  ok(metaClub("LIV").nom === "Liverpool" && metaClub("BAR").nom === "FC Barcelone" && metaClub("MON").nom !== "Monza",
+    "et LIV reste Liverpool, BAR reste le FC Barcelone (Bari ne prend pas son code), MON reste Monaco");
 }
 
 /* ===== C) metaClub ===== */

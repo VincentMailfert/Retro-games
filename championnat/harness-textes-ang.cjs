@@ -2,7 +2,7 @@
    Quatrième étape du lot structure qui précède l'Angleterre. Aucune saison anglaise n'est encore jouable :
    ce qui se vérifie ici, c'est que le jeu ne dit plus « France » sans le savoir, et SURTOUT qu'une partie
    française ne change pas d'un caractère.
-   A) les étés internationaux par pays : onze étés chacun, et pas un mot de travers
+   A) les étés internationaux par pays : dix-sept étés chacun (1992-2024 depuis MOD-A), et pas un mot de travers
    B) le marqueur de SACRE est propre au pays, et aucun été anglais ne le porte (1990-2012)
    C) la sélection nationale appelle les joueurs du PAYS de la carrière, pas les Français
    D) les noms procéduraux : un vivier de patronymes par pays, contrôlé contre tous les noms curés
@@ -76,8 +76,11 @@ console.log("A) L'été international se raconte du pays où l'on joue");
   const anANG = Object.keys(HONNEURS_PAYS.ANG).map(Number).sort((a, b) => a - b);
   ok(anFR.join(",") === anANG.join(","),
     `les deux pays racontent EXACTEMENT les mêmes étés (${anFR.length}) : ${anFR[0]} → ${anFR[anFR.length - 1]}`);
-  ok(anFR.every(a => a % 2 === 0) && anFR[0] === 1992 && anFR[anFR.length - 1] === 2012,
-    "ce sont bien les onze étés pairs de 1992 à 2012, les seuls qui portent un grand tournoi");
+  /* MOD-A (v3.60, 13/12/2026) : la borne de 2012 est levée, la table court jusqu'à 2024. Le sens reste : les
+     seules clés sont les étés qui portent un grand tournoi, les pairs jusqu'en 2018, puis 2021 (l'Euro 2020
+     repoussé), 2023 (le Mondial du Qatar, joué au milieu de 2022-23, raconté à sa fin) et 2024. */
+  ok(anFR.join(",") === [1992, 1994, 1996, 1998, 2000, 2002, 2004, 2006, 2008, 2010, 2012, 2014, 2016, 2018, 2021, 2023, 2024].join(","),
+    "ce sont bien les dix-sept étés de tournoi de 1992 à 2024 (pairs jusqu'en 2018, puis 2021, 2023 et 2024)");
   const tous = codes.flatMap(c => Object.entries(HONNEURS_PAYS[c]).map(([a, t]) => [c + " " + a, t]));
   const sales = tous.filter(([, t]) => /[<>"—]/.test(t));
   ok(sales.length === 0, `aucune dépêche ne porte de chevron, de guillemet droit ni de tiret long${sales.length ? " — " + extrait(sales.map(x => x[0])) : ""}`);
@@ -85,13 +88,15 @@ console.log("A) L'été international se raconte du pays où l'on joue");
   ok(vides.length === 0, `aucune dépêche bâclée, la plus courte fait ${Math.min(...tous.map(x => x[1].length))} signes`);
   // le vainqueur d'un tournoi est le même partout : c'est le MÊME été, vu d'ailleurs
   const vainqueurs = { 1992: "Danemark", 1994: "Brésil", 1996: "Allemagne", 1998: "France", 2000: "France",
-    2002: "Brésil", 2004: "Grèce", 2006: "Italie", 2008: "Espagne", 2010: "Espagne", 2012: "Espagne" };
+    2002: "Brésil", 2004: "Grèce", 2006: "Italie", 2008: "Espagne", 2010: "Espagne", 2012: "Espagne",
+    // MOD-A (v3.60) : l'époque moderne, l'Euro 2020 joué en 2021, le Mondial du Qatar raconté à la fin de 2022-23
+    2014: "Allemagne", 2016: "Portugal", 2018: "France", 2021: "Italie", 2023: "Argentine", 2024: "Espagne" };
   const faux = anFR.filter(a => !new RegExp(vainqueurs[a], "i").test(HONNEURS_PAYS.ANG[a]));
   ok(faux.length === 0, `l'été anglais nomme le même vainqueur que l'été français, année par année${faux.length ? " — " + faux.join(", ") : ""}`);
   // la version anglaise parle de l'Angleterre, pas de la France
   // insensible à la casse : l'été 96 crie « EURO EN ANGLETERRE », c'est le tournoi à la maison
   const muets = anFR.filter(a => !/Angleterre/i.test(HONNEURS_PAYS.ANG[a]));
-  ok(muets.length === 0, `les onze étés anglais parlent du pays${muets.length ? " — " + muets.join(", ") : ""}`);
+  ok(muets.length === 0, `les ${anFR.length} étés anglais parlent du pays${muets.length ? " — " + muets.join(", ") : ""}`);
   const bleus = anFR.filter(a => /les Bleus|LA FRANCE/.test(HONNEURS_PAYS.ANG[a]));
   ok(bleus.length === 0, `et aucun ne parle des Bleus${bleus.length ? " — " + bleus.join(", ") : ""}`);
   // non-régression : les étés français n'ont pas bougé d'un caractère
@@ -119,11 +124,11 @@ console.log("\nB) Le sacre est une affaire de pays, et l'Angleterre n'en a aucun
   const m = PAYS.ANG.triomphe;
   const porteurs = Object.entries(HONNEURS_PAYS.ANG).filter(([, t]) => t.includes(m)).map(([a]) => a);
   ok(porteurs.length === 0,
-    `aucun des onze étés anglais ne porte le marqueur « ${m} » : entre 1966 et 2010, le pays n'a rien gagné${porteurs.length ? " — " + porteurs.join(", ") : ""}`);
-  // et le piège d'origine tient toujours côté français : seuls 1998 et 2000 sont des sacres
+    `aucun des étés anglais ne porte le marqueur « ${m} » : depuis 1966, le pays n'a rien gagné (finales d'Euro perdues en 2021 et 2024)${porteurs.length ? " — " + porteurs.join(", ") : ""}`);
+  // et le piège d'origine tient toujours côté français : seuls 1998, 2000 et 2018 (MOD-A) sont des sacres
   const sacresFR = Object.entries(HONNEURS_PAYS.FR).filter(([, t]) => t.includes(PAYS.FR.triomphe)).map(([a]) => +a);
-  ok(sacresFR.sort((a, b) => a - b).join(",") === "1998,2000",
-    "côté français, exactement deux étés sont lus comme un triomphe : 1998 et 2000");
+  ok(sacresFR.sort((a, b) => a - b).join(",") === "1998,2000,2018",
+    "côté français, exactement trois étés sont lus comme un triomphe : 1998, 2000 et 2018");
   // sur le terrain : l'intersaison d'une carrière anglaise écrit la dépêche anglaise et ne fête personne
   const G = ouvreAnglaise("MUN", 1997); // l'été 98 tombe à la première intersaison
   for (const j of api.clubById("MUN").joueurs) { j.note = Math.max(j.note, 86); }
