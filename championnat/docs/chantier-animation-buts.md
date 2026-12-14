@@ -326,3 +326,18 @@ GitHub passée.
 - Au banc du prototype, le pilote reprend le direct plus tôt que le jeu (il n'a pas le panneau de cinq secondes) : la
   fête y est coupée vers 4 s. Ce n'est pas le cas dans le jeu.
 - `harness-match3d.cjs` vert ; `fantome-navigateur.py` cinq matchs, zéro erreur. Attend l'approbation de l'auteur.
+
+## 14/12/2026 : v3.64 en ligne ; les stades Légende refaits (prototype seulement)
+
+**v3.64 publiée** (« 1A ») après fusion de `main` (une note du journal des saisons).
+
+**Les stades Légende** (choix de l'auteur « 2B » ; il trouvait les six enveloppes « pas ouf »). Constat en image
+(`?style=…` ajouté à `prototype-stade-3d.html`) : les six styles étaient presque le même stade, une façade plate de la
+hauteur des gradins sur les deux côtés tournés vers la caméra, à peine visible d'en haut. Refaits dans le moteur
+(`prototype-match-3d.html`, bloc « L'ENVELOPPE DE LÉGENDE ») : chaque style enveloppe TOUT le stade, coins arrondis
+compris (`tour`, `ruban`, `piece`), plus haut au fond et dans les coins, à hauteur des gradins côté caméra, et **le toit
+prend la matière du style** (c'est lui qu'on voit le plus d'en haut). Robe de lumière : peau de coussins en losange aux
+couleurs du club ; nid d'acier : poutres tressées sur un mur rougeoyant ; forêt blanche : colonnes fines et anneau blanc
+flottant ; brutaliste : socle, lames en porte-à-faux, corniche ; art déco : piliers ivoire, frises dorées, couronnes en
+redans ; cathédrale : vitraux en ogive tout autour, pinacles, arcs-boutants, quatre flèches. **Pas greffé dans le jeu**
+(l'auteur veut voir le rendu avant) ; planches envoyées (soir, nuit, et l'avant pour comparer).
