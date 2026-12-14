@@ -4508,6 +4508,12 @@ fin et lissé, deux voiles sombres pour le logo en haut et le texte en bas.
 - **Seulement au démarrage.** `retourAccueil` et tous les autres chemins ouvrent `ecranAccueil` comme avant.
 - **Sans 3D** (essais, pas de WebGL, mouvement réduit : `match3dPossible()` faux) : le nouveau joueur garde la vitrine en pixel
   art (`ecranVitrinePix`, l'ancienne `ecranVitrine`), le joueur qui revient l'accueil de toujours.
+- **La 3D qui ne démarre pas (v3.65, 14/12/2026)** : l'auteur, arrivé par le lien de sa bio Instagram, a vu l'écran du retour avec un
+  grand trou noir à la place du stade (Chrome refusait d'ouvrir la carte graphique : « A WebGL context could not be created »).
+  `match3dPossible()` ne testait que l'existence de `WebGLRenderingContext`. Il appelle maintenant `webglMarche()`, qui ouvre pour
+  de vrai un contexte une seule fois (résultat gardé dans `WEBGL_OK`) et le rend aussitôt. Et `accueil3dMonte` prend un 4e argument
+  `rate` : si la scène plante quand même, ou si le moteur 3D ne se télécharge pas, la vitrine passe à `ecranVitrinePix` et le retour
+  à `ecranAccueil`, au lieu de laisser le noir. Vérifié dans Chromium sans WebGL et avec le moteur 3D injoignable.
 - **La scène** : `accueil3dMonte` (une toile `.a3Toile` dans `#acc3d`, fondu de 0,7 s), `accueil3dFerme` / `accueil3dQuitte`. Elle se
   ferme toute seule dès que sa toile quitte la page (option `cache` du moteur) : pas de contexte WebGL oublié.
 - **Les fiches de vrais stades ne servent QU'ICI.** En jeu, chaque club garde son stade d'avant : brancher les vrais stades
