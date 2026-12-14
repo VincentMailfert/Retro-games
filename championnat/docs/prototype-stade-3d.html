@@ -2749,7 +2749,7 @@ function monte(){
   (ouvert?$('placeGrand'):$('placeCarte')).append(canvas);
   canvas.addEventListener('webglcontextlost', ()=>{ $('alerte').hidden=false; $('alerte').textContent='La carte graphique a interrompu le rendu 3D. Recharge la page.'; });
   try{
-    SC=fabriqueMatch3D(THREE, { canvas, vitrine:true, pixels:1.5, heure:R.heure, meteo:R.meteo, stade:Object.assign({}, S.r, {rangs:rangsVitrine(S.r.cap, S.r.virages)}),
+    SC=fabriqueMatch3D(THREE, { canvas, vitrine:true, pixels:1, lisse:2, heure:R.heure, meteo:R.meteo, stade:Object.assign({}, S.r, {rangs:rangsVitrine(S.r.cap, S.r.virages)}),
       dom:{id:C.id, maillot:C.maillot, short:C.short, xi:[]}, ext:{id:'', maillot:'#1d4f9c', short:'#ffffff', xi:[]},
       cache:()=>!ouvert && !visible,
       erreur:e=>{ $('alerte').hidden=false; $('alerte').textContent='Erreur dans la maquette : '+(e&&e.message||e); } });
