@@ -586,7 +586,7 @@ function fabriqueMatch3D(THREE, o){
       const t=new THREE.CanvasTexture(c); t.magFilter=t.minFilter=THREE.NearestFilter; t.wrapS=t.wrapT=THREE.RepeatWrapping; t.colorSpace=THREE.SRGBColorSpace; return t; };
     const pts=tour(2);
     /* le toit prend la matière du style : c'est lui qu'on voit le plus, vu d'en haut */
-    const TOITS={lumiere:[0xf2f2ee,0xc8c8c4], nid:[0x6e2a20,0x4a1a14], foret:[0xffffff,0xd8dce4], brutal:[0x7a7872,0x5a5854], deco:[0xefe5cc,0xc9a24a], cathedrale:[0x4a5468,0x343c4c]}[st];
+    const TOITS={lumiere:[0xf2f2ee,0xc8c8c4], nid:[0x6e2a20,0x4a1a14], foret:[0xffffff,0xd8dce4], brutal:[0x7a7872,0x5a5854], deco:[0xefe5cc,0xc9a24a], cathedrale:[0x7a8790,0x505a62]}[st];
     if(TOITS){ matToit.color.setHex(TOITS[0]); matToitDessous.color.setHex(TOITS[1]); }
     if(st==='lumiere'){                 // ROBE DE LUMIÈRE : une peau de coussins en losange tout autour, qui s'allume aux couleurs du club
       const t=tex(16,16,x=>{ x.fillStyle='#e6e6e2'; x.fillRect(0,0,16,16); x.fillStyle=coul; x.beginPath(); x.moveTo(8,1); x.lineTo(15,8); x.lineTo(8,15); x.lineTo(1,8); x.fill();
@@ -625,23 +625,52 @@ function fabriqueMatch3D(THREE, o){
       ruban(pts, (x,z)=>Hde(x,z)+.7, (x,z)=>Hde(x,z)+1.6, .4, ivoire);
       for(const [sx,sz] of [[1,1],[-1,1],[-1,-1],[1,-1]]){ const q={x:sx*(ox-rc*.3), z:sz*(oz-rc*.3)}, H=Hde(q.x,q.z)+1.6;
         for(let k=0;k<4;k++) box(7-k*1.6, 1.3, 7-k*1.6, k%2?or:ivoire, q.x, H+.65+k*1.3, q.z); }
-    } else if(st==='cathedrale'){       // CATHÉDRALE : verrière de vitraux tout autour, piliers et pinacles, arcs-boutants, quatre flèches
-      const pierre=M(0xc2b79c), sombre=M(0x8a806a);
-      const t=tex(24,48,x=>{ x.fillStyle='#b8ad94'; x.fillRect(0,0,24,48); const V=['#ffcf7a','#d8463a','#3a6fd0','#f2b55a','#5aa05a','#ffdb94'];
-        x.beginPath(); x.moveTo(3,48); x.lineTo(3,16); x.quadraticCurveTo(3,4,12,2); x.quadraticCurveTo(21,4,21,16); x.lineTo(21,48); x.closePath(); x.save(); x.clip();
-        for(let yy=0;yy<48;yy+=4) for(let xx=3;xx<21;xx+=3){ x.fillStyle=V[(xx*7+yy*3)%V.length]; x.fillRect(xx,yy,3,4); }
-        x.restore(); x.strokeStyle='#3a3226'; x.lineWidth=1; x.beginPath(); x.moveTo(12,2); x.lineTo(12,48); x.moveTo(3,26); x.lineTo(21,26); x.stroke(); });
-      const vit=new THREE.MeshLambertMaterial({map:t, emissive:0x000000, emissiveMap:t}); vit.userData.glow=0xd0a050; matFacade.push(vit);
-      const g=ruban(pts, ()=>0, (x,z)=>Hde(x,z)*.92, 0, vit, 1);
-      const uv=g.geometry.attributes.uv; for(let k=0;k<uv.count;k++){ uv.setX(k, uv.getX(k)*4/6); uv.setY(k, k%2 ? 1 : 0); } uv.needsUpdate=true;   // une ogive par travée de six mètres, de bas en haut
-      for(const q of tour(6)){ const H=Hde(q.x,q.z);
-        piece(q,1.3,H+1,1.3,pierre,(H+1)/2,.2);
-        const pic=new THREE.Mesh(new THREE.ConeGeometry(.75,3.2,4), pierre); pic.position.set(q.x+q.nx*.2,H+2.6,q.z+q.nz*.2); pic.castShadow=true; scene.add(pic);
-        piece(q,.7,H*.95,.8,sombre,H*.42,3.2,-.42,1);            // l'arc-boutant, qui s'appuie de dehors
-        piece(q,1.4,H*.45,1.4,pierre,H*.22,6); }
-      ruban(pts, (x,z)=>Hde(x,z)*.92, (x,z)=>Hde(x,z)*.92+1, .1, pierre);
-      for(const [sx,sz,k] of [[-1,-1,1],[1,-1,1],[-1,1,.7],[1,1,.55]]){ const x=sx*(ox-rc*.29), z=sz*(oz-rc*.29), H=Hde(x,z)*1.25+10*k;
-        box(5,H,5,pierre,x,H/2,z); box(5.6,1,5.6,sombre,x,H*.6,z); const f=new THREE.Mesh(new THREE.ConeGeometry(3.6,16*k+4,4), sombre); f.position.set(x,H+(16*k+4)/2,z); f.rotation.y=Math.PI/4; f.castShadow=true; scene.add(f); }
+    } else if(st==='cathedrale'){       // BRIQUE ET FONTE (19e siècle, refait le 14/12 : l'auteur ne voulait pas de style religieux) :
+                                        // murs de brique rouge à fenêtres cintrées, bandeaux et corniche de pierre, pilastres,
+                                        // arcs-boutants de fonte rivetée, et quatre tours d'horloge coiffées d'ardoise
+      const brique=M(0x9c4a34), briqueF=M(0x7e3626), pierreC=M(0xd8caa6), fonte=M(0x2c3a35), ardoise=M(0x3e4652);
+      const dessin=(x,lum)=>{ // une travée de six mètres : deux étages de fenêtres cintrées
+        if(!lum){ x.fillStyle='#9c4a34'; x.fillRect(0,0,24,48);
+          for(let yy=0;yy<48;yy+=2){ x.fillStyle=yy%4?'#8e4230':'#a65240'; x.fillRect(0,yy,24,1); x.fillStyle='#6e3226'; x.fillRect(0,yy+1,24,.5);
+            for(let xx=(yy%4?0:3);xx<24;xx+=6) x.fillRect(xx,yy,.5,2); }
+          x.fillStyle='#d8caa6'; x.fillRect(0,0,24,2); x.fillRect(0,20,24,2); x.fillRect(0,46,24,2); }   // bandeaux de pierre
+        else { x.fillStyle='#000'; x.fillRect(0,0,24,48); }
+        const fen=(x0,w,yb,yt)=>{ const c=x0+w/2;
+          if(!lum){ x.fillStyle='#d8caa6'; x.beginPath(); x.moveTo(x0-1,yb); x.lineTo(x0-1,yt+w/2); x.arc(c,yt+w/2,w/2+1,Math.PI,0); x.lineTo(x0+w+1,yb); x.fill(); }
+          x.fillStyle=lum?'#ffd88a':'#2a3a44'; x.beginPath(); x.moveTo(x0,yb); x.lineTo(x0,yt+w/2); x.arc(c,yt+w/2,w/2,Math.PI,0); x.lineTo(x0+w,yb); x.fill();
+          x.fillStyle=lum?'#6a4a1a':'#1a2226'; x.fillRect(c-.4,yt,.8,yb-yt); for(let y=yt+w/2+3;y<yb;y+=3) x.fillRect(x0,y,w,.6); };
+        fen(7,10,44,26); fen(8,8,18,5); };
+      const t=tex(24,48,x=>dessin(x,false)), te=tex(24,48,x=>dessin(x,true));
+      const mur=new THREE.MeshLambertMaterial({map:t, emissive:0x000000, emissiveMap:te}); mur.userData.glow=0xffc870; matFacade.push(mur);
+      const g=ruban(pts, ()=>0, (x,z)=>Hde(x,z)*.92, 0, mur, 1);
+      const uv=g.geometry.attributes.uv; for(let k=0;k<uv.count;k++){ uv.setX(k, uv.getX(k)*4/6); uv.setY(k, k%2 ? 1 : 0); } uv.needsUpdate=true;   // une travée tous les six mètres
+      for(const q of tour(6)){ const H=Hde(q.x,q.z)*.92;
+        piece(q,1.1,H,.7,briqueF,H/2,.3);                         // le pilastre
+        piece(q,1.4,.5,1,pierreC,H*.44,.35); piece(q,1.5,.6,1.1,pierreC,H+.3,.35);   // ses chapiteaux de pierre
+        const D=5.7, Ry=H*.5, nA=8;                               // l'arc-boutant de fonte : un quart d'arc de la pile au haut du mur
+        for(let i=0;i<nA;i++){ const a=(i+.5)/nA*Math.PI/2, da=Math.PI/2/nA, dd=-D*Math.sin(a), dy=Ry*Math.cos(a);
+          piece(q,.42,Math.hypot(dd,dy)*da+.08,.42,fonte,H*.42+Ry*Math.sin(a),.3+D*Math.cos(a),-Math.atan2(-dd,dy),1); }
+        piece(q,.22,H*.5*.7,.22,fonte,H*.42+H*.5*.35,.3+D*.45,0,1);   // un montant entre l'arc et la pile
+        piece(q,1.5,H*.42,1.5,brique,H*.21,6); piece(q,1.8,.4,1.8,pierreC,H*.42+.2,6); }  // la pile de brique, au pied
+      ruban(pts, (x,z)=>Hde(x,z)*.92, (x,z)=>Hde(x,z)*.92+.6, .5, pierreC);       // la corniche
+      ruban(pts, (x,z)=>Hde(x,z)*.92+.6, (x,z)=>Hde(x,z)*.92+1.3, .2, brique);    // l'attique
+      ruban(pts, (x,z)=>Hde(x,z)*.92+1.3, (x,z)=>Hde(x,z)*.92+1.6, .45, pierreC);
+      for(const q of tour(1.6)){ const H=Hde(q.x,q.z)*.92+1.6; piece(q,.12,.9,.12,fonte,H+.45,.3); }   // la grille de fonte en crête
+      const cadran=tex(32,32,x=>{ x.fillStyle='#d8caa6'; x.beginPath(); x.arc(16,16,16,0,7); x.fill(); x.fillStyle='#f6f0dc'; x.beginPath(); x.arc(16,16,13,0,7); x.fill();
+        x.fillStyle='#22201c'; for(let h=0;h<12;h++){ const a=h/12*Math.PI*2; x.fillRect(16+Math.cos(a)*11-.7,16+Math.sin(a)*11-.7,1.4,1.4); }
+        x.strokeStyle='#22201c'; x.lineWidth=1.6; x.beginPath(); x.moveTo(16,16); x.lineTo(16,6); x.moveTo(16,16); x.lineTo(22,19); x.stroke(); });
+      const matC=new THREE.MeshLambertMaterial({map:cadran, transparent:true, emissive:0x000000, emissiveMap:cadran}); matC.userData.glow=0xfff0c0; matFacade.push(matC);
+      for(const [sx,sz,k] of [[-1,-1,1],[1,-1,1],[-1,1,.75],[1,1,.6]]){ const x=sx*(ox-rc*.29), z=sz*(oz-rc*.29), H=Hde(x,z)+5+7*k, W=6;
+        box(W,H,W,brique,x,H/2,z); box(W+.5,H*.08,W+.5,pierreC,x,H*.08/2,z);                     // la tour, sur un socle de pierre
+        for(const y of [H*.45,H*.75]) box(W+.3,.5,W+.3,pierreC,x,y,z);                          // ses bandeaux
+        for(const ex of [-1,1]) for(const ez of [-1,1]) box(.7,H,.7,pierreC,x+ex*W/2,H/2,z+ez*W/2);   // les chaînes d'angle
+        box(W+1.2,.9,W+1.2,pierreC,x,H+.45,z);                                                   // la corniche
+        for(const [fx,fz] of [[1,0],[-1,0],[0,1],[0,-1]]){ const c=new THREE.Mesh(new THREE.CircleGeometry(1.9,20),matC);
+          c.position.set(x+fx*(W/2+.06),H-2.3,z+fz*(W/2+.06)); c.rotation.y=Math.atan2(fx,fz); scene.add(c); }
+        const toit=new THREE.Mesh(new THREE.CylinderGeometry(1.6,(W+1)*.72,4.2,4), ardoise); toit.position.set(x,H+.9+2.1,z); toit.rotation.y=Math.PI/4; toit.castShadow=true; scene.add(toit);   // le comble d'ardoise
+        box(3.2,.4,3.2,fonte,x,H+5.3,z); for(let i=0;i<8;i++){ const a=i/8*Math.PI*2; box(.12,.8,.12,fonte,x+Math.cos(a)*1.5,H+5.9,z+Math.sin(a)*1.5,scene,false); }   // la crête de fonte
+        box(.15,4,.15,fonte,x,H+7.3,z,scene,false); const dr=new THREE.Mesh(new THREE.PlaneGeometry(2.2,1.3), new THREE.MeshLambertMaterial({color:new THREE.Color(coul), side:THREE.DoubleSide}));
+        dr.position.set(x+1.1,H+8.6,z); scene.add(dr); }                                       // le drapeau du club
     }
   }
   /* LES SIGNES DISTINCTIFS D'UN VRAI STADE (ST.forme) : ce qui le fait reconnaître de loin */

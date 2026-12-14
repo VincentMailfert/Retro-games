@@ -24213,7 +24213,7 @@ const STYLES_STADE={
   foret:{nom:"Forêt blanche", titre:"LA FORÊT BLANCHE !", sous:"Des centaines de colonnes blanches, fines comme des troncs de bouleau, montent la garde autour de la cuvette."},
   brutal:{nom:"Brutaliste", titre:"LE BLOC !", sous:"Béton brut, porte-à-faux vertigineux, lames massives : une forteresse qui fait trembler les visiteurs avant même le coup d'envoi."},
   deco:{nom:"Art déco", titre:"LE PALAIS ART DÉCO !", sous:"Piliers ivoire cannelés, frises dorées et gradins en redans : un palais des années folles pour les soirs de gala."},
-  cathedrale:{nom:"Cathédrale", titre:"LA CATHÉDRALE !", sous:"Arcs-boutants, flèches de pierre et vitraux géants qui s'illuminent les soirs de match : le football a enfin sa cathédrale."}
+  cathedrale:{nom:"La Grande Halle", titre:"LA GRANDE HALLE !", sous:"Brique rouge, fonte rivetée et tours d'horloge : un monument du siècle des usines et des gares, qui s'illumine les soirs de match."}
 };
 /* Les familles à trois niveaux : nom de chaque niveau, coût (FF), durée (journées), prestige gagné à la livraison.
    L'éclairage part du niveau 1 (les mâts d'origine, acquis) ; la rampe exige un toit, le kop exige des virages. */
@@ -32765,7 +32765,7 @@ const hex=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.sli
 const C=Object.fromEntries(Object.entries({
   encre:'#05070f', nuit:'#080d1f', sol:'#111a36', parvis:'#1b2547', route:'#0c1228', marque:'#3d4877',
   herbe:'#1f6b3a', herbe2:'#2a8347', herbe3:'#49a85c', pierre:'#cdbf9f', or:'#b8901f', trait:'#dfe6f5', beton:'#454d75', beton2:'#5a6390', beton3:'#8a93bd', clair:'#c9cfe6',
-  siege:'#2b56a8', siege2:'#3a6fc9', jaune:'#ffd24a', rouge:'#d8433a', blanc:'#f2f5fa', peau:'#e2b58f', arbre:'#1a4a33', arbre2:'#256b45', lueur:'#3a4370'
+  siege:'#2b56a8', siege2:'#3a6fc9', jaune:'#ffd24a', rouge:'#d8433a', blanc:'#f2f5fa', peau:'#e2b58f', arbre:'#1a4a33', arbre2:'#256b45', lueur:'#3a4370', brique:'#8e3e2c', brique2:'#6e2c1e'
 }).map(([k,v])=>[k,hex(v)]));
 const hasard=(a,b)=>{ let t=(a*374761393+b*668265263)|0; t=(t^(t>>>13))*1274126177|0; return ((t^(t>>>16))>>>0)/4294967296; };
 /* ---- AU FIL DES MOIS (v2.81) : la maquette vit avec le calendrier. R.mois (0 = janvier) et R.jour (la journée : le temps
@@ -33032,7 +33032,7 @@ function rendre(ctx, R, image, E, o){
   pres.forEach((g,i)=>{ for(let r=0;r<g.n;r++) marche(g,r,i+1);
     const A=pt(g.a,g.a.n*D,0), B=pt(g.b,g.b.n*D,0), ha=g.a.n*RZ, hb=g.b.n*RZ, est=g.mx>g.my;
     if(!R.legende){ quad([A,B,[B[0],B[1],hb],[A[0],A[1],ha]],est?C.beton2:C.beton,C.encre); fenetres(A,B,0,Math.min(ha,hb),i*7+3); return; }
-    const st=R.style, fond={lumiere:est?C.clair:C.beton3, acier:est?C.beton2:C.beton, foret:est?C.beton:C.encre, brutal:est?C.beton3:C.beton2, deco:est?C.beton2:C.beton, cathedrale:est?C.pierre:C.or}[st]||C.beton;
+    const st=R.style, fond={lumiere:est?C.clair:C.beton3, acier:est?C.beton2:C.beton, foret:est?C.beton:C.encre, brutal:est?C.beton3:C.beton2, deco:est?C.beton2:C.beton, cathedrale:est?C.brique:C.brique2}[st]||C.beton;
     quad([A,B,[B[0],B[1],hb],[A[0],A[1],ha]],fond,C.encre);
     const lg=Math.hypot(B[0]-A[0],B[1]-A[1]), en=t=>[A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t,ha+(hb-ha)*t], trait=(t,z0,z1,c)=>{ const e=en(t); ligne(P(e[0],e[1],e[2]*z0),P(e[0],e[1],e[2]*z1),c); };
     const pasM=u=>Math.max(1,Math.round(lg/Math.max(u,2.2/k)));
@@ -33041,7 +33041,7 @@ function rendre(ctx, R, image, E, o){
     if(st==='foret'){ const n=pasM(3.4); for(let q=0;q<=n;q++) trait(q/n,0,1,q%2?C.clair:C.blanc); }
     if(st==='brutal'){ for(const z of [.34,.67]) ligne(P(A[0],A[1],ha*z),P(B[0],B[1],hb*z),C.encre); }
     if(st==='deco'){ for(const z of [.3,.94]) ligne(P(A[0],A[1],ha*z),P(B[0],B[1],hb*z),C.jaune); const n=Math.max(1,Math.round(lg/8)); for(let q=0;q<=n;q++) trait(q/n,.3,.94,C.jaune); }
-    if(st==='cathedrale'){ const n=pasM(4.5); for(let q=0;q<n;q++){ const t=(q+.5)/n; trait(t,.18,.7,C.jaune); const e=en(t), o=P(e[0],e[1],e[2]*.74); px(o[0],o[1],C.jaune); } ligne(P(A[0],A[1],ha*.9),P(B[0],B[1],hb*.9),est?C.or:C.jaune); } });
+    if(st==='cathedrale'){ const n=pasM(4.5); for(let q=0;q<n;q++){ const t=(q+.5)/n; trait(t,.1,.4,C.jaune); trait(t,.56,.8,C.jaune); } for(const z of [.48,.92]) ligne(P(A[0],A[1],ha*z),P(B[0],B[1],hb*z),C.pierre); } });   // brique et fonte (14/12/2026) : deux étages de fenêtres, bandeaux de pierre
   if(!vir){ let pr=[[L,W,0]]; for(let r=0;r<nE;r++) pr.push([L+r*D,W,(r+1)*RZ],[L+(r+1)*D,W,(r+1)*RZ]); pr.push([L+nE*D,W,0]); quad(pr,C.beton3,C.encre);
     pr=[[L,W,0]]; for(let r=0;r<nS;r++) pr.push([L,W+r*D,(r+1)*RZ],[L,W+(r+1)*D,(r+1)*RZ]); pr.push([L,W+nS*D,0]); quad(pr,C.beton2,C.encre); }
   if(toit) pres.forEach(toitDe);
@@ -33799,7 +33799,7 @@ const STADE3D=(()=>{
     if(legV>0.01){ const e=6+4*legV, top=GY-h-18*legV, r2=rnd(1995);
       let env;
       if(STV==='brutal'){ const yb=GY-h*.7; env=`M${f1(x0-e)} ${GY} V${f1(yb)} H${f1(x0-e-16)} V${f1(top)} H${f1(x1+e+16)} V${f1(yb)} H${f1(x1+e)} V${GY} Z`; }
-      else if(STV==='cathedrale'){ env=`M${f1(x0-e)} ${GY} V${f1(top+12)} H${f1(x0+20)} V${f1(top-16)} L${f1(x0+29)} ${f1(top-34)} L${f1(x0+38)} ${f1(top-16)} V${f1(top+12)} H${f1(x1-38)} V${f1(top-16)} L${f1(x1-29)} ${f1(top-34)} L${f1(x1-20)} ${f1(top-16)} V${f1(top+12)} H${f1(x1+e)} V${GY} Z`; }
+      else if(STV==='cathedrale'){ const ra=Math.min(40,h*.5); env=`M${f1(x0-e)} ${GY} V${f1(top+6)} H${f1(x0+14)} V${f1(top-22)} L${f1(x0+18)} ${f1(top-36)} H${f1(x0+38)} L${f1(x0+42)} ${f1(top-22)} V${f1(top+6)} H${f1(cx-ra-6)} V${f1(top-2)} A${f1(ra+6)} 18 0 0 1 ${f1(cx+ra+6)} ${f1(top-2)} V${f1(top+6)} H${f1(x1-42)} V${f1(top-22)} L${f1(x1-38)} ${f1(top-36)} H${f1(x1-18)} L${f1(x1-14)} ${f1(top-22)} V${f1(top+6)} H${f1(x1+e)} V${GY} Z`; }
       else if(STV==='deco'){ const y1=GY-h*.78, y2=GY-h*.94; env=`M${f1(x0-e)} ${GY} V${f1(y1)} H${f1(x0+12)} V${f1(y2)} H${f1(x0+30)} V${f1(top)} H${f1(x1-30)} V${f1(y2)} H${f1(x1-12)} V${f1(y1)} H${f1(x1+e)} V${GY} Z`; }
       else env=`M${f1(x0-e)} ${GY} C${f1(x0-e-6)} ${f1(GY-h*.72)} ${f1(x0+w*.08)} ${f1(top)} ${f1(cx)} ${f1(top)} C${f1(x1-w*.08)} ${f1(top)} ${f1(x1+e+6)} ${f1(GY-h*.72)} ${f1(x1+e)} ${GY} Z`;
       const halo={lumiere:'#ff7a5c',nid:'#ff5a3a',foret:'#ffe7a0',brutal:'#8a8a86',deco:'#ffd98a',cathedrale:'#ffd98a'}[STV];
@@ -33825,22 +33825,32 @@ const STADE3D=(()=>{
         for(let y=top+5;y<yb;y+=6) o+=`<line x1="${f1(L0)}" y1="${f1(y)}" x2="${f1(L1)}" y2="${f1(y)}" stroke="#7c7b75" stroke-width=".8"/>`;
         for(let q=0;q<14;q++){ const x=L0+r2()*(L1-L0); o+=`<rect x="${f1(x)}" y="${f1(top+4+r2()*8)}" width="${f1(2+r2()*3)}" height="${f1((yb-top)*(.4+r2()*.5))}" fill="#4a4944" opacity=".22"/>`; }
         o+=`<rect x="${f1(L0)}" y="${f1(top)}" width="${f1(L1-L0)}" height="3" fill="#a7a69f"/><rect x="${f1(L0)}" y="${f1(yb-4)}" width="${f1(L1-L0)}" height="4" fill="#3a3a37"/>`; }
-      else if(STV==='cathedrale'){ const VIT=['#ffcf7a','#f2b55a','#ffdb94','#eaa950','#ffd488','#f5bf66'];
-        o+=`<rect x="${f1(L0)}" y="${f1(top-40)}" width="${f1(L1-L0)}" height="${f1(H0+40)}" fill="#bdb39b"/>`;
-        for(let y=GY-12;y>top-40;y-=12) o+=`<line x1="${f1(L0)}" y1="${f1(y)}" x2="${f1(L1)}" y2="${f1(y)}" stroke="#a89f88" stroke-width=".7"/>`;
-        const fen=(x,wd,yb,yt,k)=>{ const c=VIT[k%6]; return `<path d="M${f1(x-2)} ${f1(yb)} V${f1(yt+wd*.6)} Q${f1(x-2)} ${f1(yt-2)} ${f1(x+wd/2)} ${f1(yt-wd*.3-3)} Q${f1(x+wd+2)} ${f1(yt-2)} ${f1(x+wd+2)} ${f1(yt+wd*.6)} V${f1(yb)} Z" fill="#a39a82"/>
-          <path d="M${f1(x)} ${f1(yb)} V${f1(yt+wd*.6)} Q${f1(x)} ${f1(yt)} ${f1(x+wd/2)} ${f1(yt-wd*.3)} Q${f1(x+wd)} ${f1(yt)} ${f1(x+wd)} ${f1(yt+wd*.6)} V${f1(yb)} Z" fill="${c}" opacity="${f1(.75+.25*aff)}" stroke="#5a4a30" stroke-width="1"/>
-          <line x1="${f1(x+wd/2)}" y1="${f1(yt)}" x2="${f1(x+wd/2)}" y2="${f1(yb)}" stroke="#5a4a30" stroke-width=".8"/><circle cx="${f1(x+wd/2)}" cy="${f1(yt+wd*.35)}" r="${f1(wd*.2)}" fill="none" stroke="#5a4a30" stroke-width=".8"/>`; };
-        let k=0; const rr2=Math.min(46,h*.36), ry=GY-h*.5;
-        for(let x=x0-e+4;x<x1+e-16;x+=24){ const rx=cx-x-7; if(Math.abs(rx)<rr2+14){ k++; continue; }
-          o+=fen(x,14,GY-8,GY-h*.42,k)+fen(x+2,10,GY-h*.52,GY-h*.8,k+3)+`<rect x="${f1(x+17)}" y="${f1(top)}" width="5" height="${f1(H0)}" fill="#a39a82"/><rect x="${f1(x+17)}" y="${f1(top)}" width="1.5" height="${f1(H0)}" fill="#8f8670"/>`; k++; }
-        [-1,0,1].forEach(q=>{ const px=cx+q*(rr2+26)-10, ph=q?26:34; o+=`<path d="M${f1(px-3)} ${GY} V${f1(GY-ph+6)} Q${f1(px+10)} ${f1(GY-ph-8)} ${f1(px+23)} ${f1(GY-ph+6)} V${GY} Z" fill="#8f8670"/><path d="M${f1(px)} ${GY} V${f1(GY-ph+8)} Q${f1(px+10)} ${f1(GY-ph-4)} ${f1(px+20)} ${f1(GY-ph+8)} V${GY} Z" fill="#ffd98a" opacity="${f1(.75+.2*aff)}"/>`; });
-        let ro=`<circle cx="${cx}" cy="${f1(ry)}" r="${f1(rr2+7)}" fill="#a39a82"/><circle cx="${cx}" cy="${f1(ry)}" r="${f1(rr2+7)}" fill="none" stroke="#8f8670" stroke-width="1.5"/>`;
-        for(let q=0;q<16;q++){ const a0=q/16*Math.PI*2, a1=(q+1)/16*Math.PI*2; ro+=`<path d="M${cx} ${f1(ry)} L${f1(cx+Math.cos(a0)*rr2)} ${f1(ry+Math.sin(a0)*rr2)} A${f1(rr2)} ${f1(rr2)} 0 0 1 ${f1(cx+Math.cos(a1)*rr2)} ${f1(ry+Math.sin(a1)*rr2)} Z" fill="${q%2?'#ffcf7a':'#eaa950'}" opacity="${f1(.8+.2*aff)}" stroke="#5a4a30" stroke-width="1"/>`; }
-        for(let q=0;q<8;q++){ const a=q/8*Math.PI*2; ro+=`<circle cx="${f1(cx+Math.cos(a)*rr2*.62)}" cy="${f1(ry+Math.sin(a)*rr2*.62)}" r="${f1(rr2*.16)}" fill="none" stroke="#5a4a30" stroke-width="1.2"/>`; }
-        ro+=`<circle cx="${cx}" cy="${f1(ry)}" r="${f1(rr2*.3)}" fill="#ffe7b0" stroke="#5a4a30" stroke-width="1.5"/><circle cx="${cx}" cy="${f1(ry)}" r="${f1(rr2)}" fill="none" stroke="#5a4a30" stroke-width="2"/>`;
-        o+=`<ellipse cx="${cx}" cy="${f1(ry)}" rx="${f1(rr2*2)}" ry="${f1(rr2*1.6)}" fill="#ffd98a" opacity=".14"/>`+ro;
-        for(let x=x0-e+10;x<x1+e;x+=22) o+=`<path d="M${f1(x-3)} ${f1(top+12)} L${f1(x)} ${f1(top+1)} L${f1(x+3)} ${f1(top+12)} Z" fill="#a39a82"/><circle cx="${f1(x)}" cy="${f1(top+1)}" r="1" fill="#d9b24a"/>`; }
+      else if(STV==='cathedrale'){   // BRIQUE ET FONTE (14/12/2026) : façade de brique à fenêtres cintrées, grande verrière de gare au centre, deux tours d'horloge
+        const BR='#8e3e2c', BRF='#74301f', PI_='#cbbd98', FO='#2c3a35', AR='#3e4652', LUM='#ffd88a', ra=Math.min(40,h*.5), op=f1(.7+.25*aff);
+        o+=`<rect x="${f1(L0)}" y="${f1(top-40)}" width="${f1(L1-L0)}" height="${f1(H0+40)}" fill="${BR}"/>`;
+        for(let y=GY-4;y>top-40;y-=4) o+=`<line x1="${f1(L0)}" y1="${f1(y)}" x2="${f1(L1)}" y2="${f1(y)}" stroke="${BRF}" stroke-width=".6" opacity=".55"/>`;
+        const fen=(x,wd,yb,yt)=>`<path d="M${f1(x-1.5)} ${f1(yb)} V${f1(yt+wd/2)} A${f1(wd/2+1.5)} ${f1(wd/2+1.5)} 0 0 1 ${f1(x+wd+1.5)} ${f1(yt+wd/2)} V${f1(yb)} Z" fill="${PI_}"/>`
+          +`<path d="M${f1(x)} ${f1(yb)} V${f1(yt+wd/2)} A${f1(wd/2)} ${f1(wd/2)} 0 0 1 ${f1(x+wd)} ${f1(yt+wd/2)} V${f1(yb)} Z" fill="${LUM}" opacity="${op}"/>`
+          +`<line x1="${f1(x+wd/2)}" y1="${f1(yt)}" x2="${f1(x+wd/2)}" y2="${f1(yb)}" stroke="${FO}" stroke-width=".8"/>`
+          +[.35,.65].map(u=>`<line x1="${f1(x)}" y1="${f1(yt+wd/2+(yb-yt-wd/2)*u)}" x2="${f1(x+wd)}" y2="${f1(yt+wd/2+(yb-yt-wd/2)*u)}" stroke="${FO}" stroke-width=".6"/>`).join('');
+        for(let x=x0-e+2;x<x1+e-10;x+=22){ const m=x+11; if(Math.abs(m-cx)<ra+16||m<x0+48||m>x1-48) continue;
+          o+=`<rect x="${f1(x-1)}" y="${f1(top+6)}" width="4" height="${f1(H0-6)}" fill="${BRF}"/>`+fen(x+6,11,GY-9,GY-h*.42)+fen(x+7,9,GY-h*.56,GY-h*.84); }
+        [[GY-7,7],[GY-h*.5,3],[top+5,5]].forEach(([y,hh])=>o+=`<rect x="${f1(L0)}" y="${f1(y)}" width="${f1(L1-L0)}" height="${hh}" fill="${PI_}"/>`);
+        const cadran=(x,y,r)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r+1.6)}" fill="${PI_}"/><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="#f6f0dc"/><path d="M${f1(x)} ${f1(y)} V${f1(y-r*.75)} M${f1(x)} ${f1(y)} L${f1(x+r*.5)} ${f1(y+r*.2)}" stroke="#22201c" stroke-width="1.2" fill="none"/>`;
+        // la grande verrière de gare, au centre : un arc de fonte et de verre, sous un fronton et son horloge
+        const cy0=GY-h*.42;
+        o+=`<path d="M${f1(cx-ra-6)} ${GY} V${f1(cy0)} A${f1(ra+6)} ${f1(ra+6)} 0 0 1 ${f1(cx+ra+6)} ${f1(cy0)} V${GY} Z" fill="${PI_}"/><path d="M${f1(cx-ra)} ${GY} V${f1(cy0)} A${f1(ra)} ${f1(ra)} 0 0 1 ${f1(cx+ra)} ${f1(cy0)} V${GY} Z" fill="${LUM}" opacity="${op}"/>`;
+        for(let q=1;q<8;q++){ const a=Math.PI+q*Math.PI/8; o+=`<line x1="${cx}" y1="${f1(cy0)}" x2="${f1(cx+Math.cos(a)*ra)}" y2="${f1(cy0+Math.sin(a)*ra)}" stroke="${FO}" stroke-width="1"/>`; }
+        o+=`<path d="M${f1(cx-ra*.35)} ${f1(cy0)} A${f1(ra*.35)} ${f1(ra*.35)} 0 0 1 ${f1(cx+ra*.35)} ${f1(cy0)}" fill="none" stroke="${FO}" stroke-width="1.2"/><line x1="${f1(cx-ra)}" y1="${f1(cy0)}" x2="${f1(cx+ra)}" y2="${f1(cy0)}" stroke="${FO}" stroke-width="1.6"/>`;
+        for(let x=cx-ra+ra/4;x<cx+ra-1;x+=ra/4) o+=`<line x1="${f1(x)}" y1="${f1(cy0)}" x2="${f1(x)}" y2="${GY}" stroke="${FO}" stroke-width="1"/>`;
+        for(let y=cy0+10;y<GY-2;y+=10) o+=`<line x1="${f1(cx-ra)}" y1="${f1(y)}" x2="${f1(cx+ra)}" y2="${f1(y)}" stroke="${FO}" stroke-width=".6"/>`;
+        o+=cadran(cx,top+1,8);
+        // les deux tours d'horloge, coiffées d'un comble d'ardoise et d'une crête de fonte
+        [x0+14,x1-42].forEach(tx=>{ o+=`<rect x="${f1(tx)}" y="${f1(top-22)}" width="28" height="${f1(GY-top+22)}" fill="${BR}"/><rect x="${f1(tx)}" y="${f1(top-22)}" width="3" height="${f1(GY-top+22)}" fill="${PI_}"/><rect x="${f1(tx+25)}" y="${f1(top-22)}" width="3" height="${f1(GY-top+22)}" fill="${PI_}"/>`
+          +`<rect x="${f1(tx-2)}" y="${f1(top-24)}" width="32" height="3" fill="${PI_}"/><path d="M${f1(tx)} ${f1(top-24)} L${f1(tx+4)} ${f1(top-36)} H${f1(tx+24)} L${f1(tx+28)} ${f1(top-24)} Z" fill="${AR}"/>`
+          +[0,1,2,3,4,5].map(k=>`<rect x="${f1(tx+5+k*3.6)}" y="${f1(top-39)}" width=".9" height="3" fill="${FO}"/>`).join('')
+          +cadran(tx+14,top-10,8)+fen(tx+9,10,GY-9,GY-h*.4); });
+      }
       else if(STV==='deco'){ o+=`<rect x="${f1(L0)}" y="${f1(top)}" width="${f1(L1-L0)}" height="${f1(H0)}" fill="#14221e"/><rect x="${f1(L0)}" y="${GY-14}" width="${f1(L1-L0)}" height="14" fill="#ffd98a" opacity="${f1(.18+.15*aff)}"/>`;
         for(let x=x0-e;x<x1+e;x+=30){ o+=`<rect x="${f1(x)}" y="${f1(top)}" width="10" height="${f1(H0)}" fill="#e6d9b8"/><rect x="${f1(x+7)}" y="${f1(top)}" width="3" height="${f1(H0)}" fill="#c3b48f"/><rect x="${f1(x+2.5)}" y="${f1(top)}" width=".9" height="${f1(H0)}" fill="#b9ab88"/><rect x="${f1(x+5)}" y="${f1(top)}" width=".9" height="${f1(H0)}" fill="#b9ab88"/>`;
           o+=`<line x1="${f1(x+20)}" y1="${f1(top+14)}" x2="${f1(x+20)}" y2="${GY-26}" stroke="#d9b24a" stroke-width=".6" opacity=".7"/>`;
@@ -35533,57 +35543,132 @@ function fabriqueMatch3D(THREE, o){
     }
   }
 
-  /* la façade de légende, dans le style choisi à l'écran Club : elle habille les côtés tournés vers la caméra (on la voit
-     de dehors), et les flèches ou les poutres qui dépassent du toit se dressent aussi côté fond */
+  /* L'ENVELOPPE DE LÉGENDE (refaite le 14/12/2026, l'auteur trouvait les six styles « pas ouf ») : avant, une façade plate
+     de la hauteur des gradins sur les deux côtés tournés vers la caméra, à peine visible et presque la même d'un style à
+     l'autre. Désormais chaque style enveloppe TOUT le stade, coins arrondis compris, et lui donne sa silhouette : plus
+     haut au fond et dans les coins (on le voit de loin), à la hauteur des gradins côté caméra (il ne cache pas le match). */
   const matFacade=[matVitre];
   if(ST.legende){
-    const st=ST.style, hA=MARCHE*nFond+(ST.toit?6.5:4.5), dS=RZ+prof(nFond)+.7, dE=RX+prof(nFond)+.7;
-    const murs=[{x:0, z:dS, l:2*RX, ry:0, h:hA}];
-    if(bol) murs.push({x:dE, z:0, l:2*RZ, ry:1, h:hA});
-    const pilier=(x,z,w,h,mat)=>box(w,h,w,mat,x,h/2,z);
-    for(const m of murs){
-      const le=t=>({x:m.x+(m.ry?0:t), z:m.z+(m.ry?t:0)}), H=m.h;
-      if(st==='lumiere'){
-        const c=document.createElement('canvas'); c.width=16; c.height=16; const x=c.getContext('2d');
-        x.fillStyle='#d8d8d8'; x.fillRect(0,0,16,16); x.fillStyle=o.dom&&o.dom.maillot||'#c8312f';
-        x.beginPath(); x.moveTo(8,1); x.lineTo(15,8); x.lineTo(8,15); x.lineTo(1,8); x.fill();
-        const t=new THREE.CanvasTexture(c); t.magFilter=t.minFilter=THREE.NearestFilter; t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(Math.round(m.l/4), Math.max(1,Math.round(H/4))); t.colorSpace=THREE.SRGBColorSpace;
-        const mat=new THREE.MeshLambertMaterial({map:t, emissive:0x000000, emissiveMap:t}); mat.userData.glow=0x9a9a9a; matFacade.push(mat);
-        box(m.ry?1:m.l, H, m.ry?m.l:1, mat, m.x, H/2, m.z);
-      } else if(st==='nid'){
-        const mat=new THREE.MeshLambertMaterial({color:0x8a3b2e, emissive:0x000000}); mat.userData.glow=0x6a1a0c; matFacade.push(mat);
-        const n=Math.round(m.l/5);
-        for(let i=0;i<n;i++) for(const sgn of [-1,1]){ const p=le(-m.l/2+(i+.5)*m.l/n);
-          const b=new THREE.Mesh(new THREE.BoxGeometry(.5, H*1.3, .5), mat); b.position.set(p.x, H/2, p.z);
-          if(m.ry) b.rotation.x=sgn*.6; else b.rotation.z=sgn*.6; b.castShadow=true; scene.add(b); }
-        box(m.ry?1:m.l, 1, m.ry?m.l:1, mat, m.x, H, m.z);
-      } else if(st==='foret'){
-        const mat=M(0xf2f2ee), n=Math.round(m.l/2.2);
-        for(let i=0;i<n;i++){ const p=le(-m.l/2+(i+.5)*m.l/n); pilier(p.x,p.z,.55,H+1+rnd()*2.5,mat); }
-      } else if(st==='brutal'){
-        const mat=M(0x8c8a84), n=Math.round(m.l/10);
-        box(m.ry?1.2:m.l, H*.55, m.ry?m.l:1.2, mat, m.x, H*.275, m.z);
-        for(let i=0;i<n;i++){ const p=le(-m.l/2+(i+.5)*m.l/n); box(m.ry?5:1.6, H+2.5, m.ry?1.6:5, mat, p.x+(m.ry?2:0), (H+2.5)/2, p.z+(m.ry?0:2)); }
-      } else if(st==='deco'){
-        const ivoire=M(0xeee4cc), or=new THREE.MeshLambertMaterial({color:0xd4a83a, emissive:0x000000}); or.userData.glow=0x6a4a00; matFacade.push(or);
-        const n=Math.round(m.l/3.5);
-        for(let i=0;i<n;i++){ const p=le(-m.l/2+(i+.5)*m.l/n); pilier(p.x,p.z,1,H,ivoire); }
-        box(m.ry?1.4:m.l, 1.2, m.ry?m.l:1.4, or, m.x, H+.6, m.z);
-        box(m.ry?1.2:m.l, .5, m.ry?m.l:1.2, ivoire, m.x, H*.45, m.z);
-      } else if(st==='cathedrale'){
-        const pierre=M(0xb8ad94), vitrail=new THREE.MeshLambertMaterial({color:0x3a5fa8, emissive:0x000000}); vitrail.userData.glow=0x3a5ab0; matFacade.push(vitrail);
-        box(m.ry?.6:m.l, H*.8, m.ry?m.l:.6, vitrail, m.x, H*.4, m.z);
-        const n=Math.round(m.l/6.5);
-        for(let i=0;i<=n;i++){ const p=le(-m.l/2+i*m.l/n); pilier(p.x,p.z,1.1,H,pierre);
-          const pic=new THREE.Mesh(new THREE.ConeGeometry(.8,3,4), pierre); pic.position.set(p.x,H+1.5,p.z); pic.castShadow=true; scene.add(pic); }
-      }
+    const st=ST.style, ox=RX+prof(nFond)+.9, oz=RZ+prof(nFond)+.9;
+    const rc=Math.min(ox-1, oz-1, bol ? (ARR>0 ? ARR+prof(nFond) : prof(nFond)*.9+4) : 3);
+    const hBas=MARCHE*nFond+(ST.toit?3:2), hHautE=(ST.toit?hToit:hHaut)+(st==='brutal'?2:3.5);
+    const Hde=(x,z)=>{ const f=clamp((z/oz+.15)/1.15,0,1), g=clamp((x/ox+.6)/1.6,0,1); return hHautE-(hHautE-hBas)*Math.max(0,f*.8+g*.4-.2); };
+    /* le tour du stade, échantillonné tous les `pas` mètres : position, normale vers l'extérieur, tangente */
+    const tour=(pas,d=0)=>{ const a=ox-rc+d*0, b=oz-rc, R=rc+d, segs=[], out=[];
+      segs.push({l:2*b, f:t=>[ox+d, -b+t, 1,0]});                                   // côté est
+      segs.push({l:Math.PI*R/2, f:t=>{ const q=t/R; return [a+R*Math.cos(q), b+R*Math.sin(q), Math.cos(q), Math.sin(q)]; }});
+      segs.push({l:2*a, f:t=>[a-t, oz+d, 0,1]});                                    // côté sud (caméra)
+      segs.push({l:Math.PI*R/2, f:t=>{ const q=Math.PI/2+t/R; return [-a+R*Math.cos(q), b+R*Math.sin(q), Math.cos(q), Math.sin(q)]; }});
+      segs.push({l:2*b, f:t=>[-ox-d, b-t, -1,0]});
+      segs.push({l:Math.PI*R/2, f:t=>{ const q=Math.PI+t/R; return [-a+R*Math.cos(q), -b+R*Math.sin(q), Math.cos(q), Math.sin(q)]; }});
+      segs.push({l:2*a, f:t=>[-a+t, -oz-d, 0,-1]});
+      segs.push({l:Math.PI*R/2, f:t=>{ const q=-Math.PI/2+t/R; return [a+R*Math.cos(q), -b+R*Math.sin(q), Math.cos(q), Math.sin(q)]; }});
+      const L0=segs.reduce((k,g)=>k+g.l,0), n=Math.max(16,Math.round(L0/pas));
+      let k=0, base=0; for(let i=0;i<n;i++){ let t=i*L0/n; while(k<segs.length-1 && t>base+segs[k].l){ base+=segs[k].l; k++; }
+        const [x,z,nx,nz]=segs[k].f(t-base); out.push({x,z,nx,nz,tx:-nz,tz:nx,s:t}); }
+      out.L=L0; return out; };
+    /* un ruban continu autour du stade (y0 → y1 selon l'endroit), décalé de d vers l'extérieur */
+    const ruban=(pts,y0f,y1f,d,mat,vScale)=>{ const P=[],U=[],I=[]; const n=pts.length;
+      for(let i=0;i<=n;i++){ const q=pts[i%n], s0=i<n?q.s:pts.L, y0=y0f(q.x,q.z), y1=y1f(q.x,q.z);
+        P.push(q.x+q.nx*d,y0,q.z+q.nz*d, q.x+q.nx*d,y1,q.z+q.nz*d); U.push(s0/4, y0/(vScale||4), s0/4, y1/(vScale||4)); }
+      for(let i=0;i<n;i++){ const a=2*i; I.push(a,a+2,a+1, a+1,a+2,a+3); }
+      const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(P,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2)); g.setIndex(I); g.computeVertexNormals();
+      mat.side=THREE.DoubleSide; const m=new THREE.Mesh(g,mat); m.castShadow=true; m.receiveShadow=true; scene.add(m); return m; };
+    /* une pièce posée sur le tour, tournée dans le sens de la tangente, éventuellement penchée (dans le plan du mur : pn=0, vers dehors : pn=1) */
+    const piece=(q,w,h,dd,mat,y,dOut=0,pench=0,pn=0)=>{ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,dd),mat);
+      m.position.set(q.x+q.nx*dOut, y, q.z+q.nz*dOut); m.rotation.order='YXZ'; m.rotation.y=Math.atan2(q.tx,q.tz)+Math.PI/2;
+      if(pn) m.rotation.x=pench; else m.rotation.z=pench; m.castShadow=true; scene.add(m); return m; };
+    const coul=o.dom&&o.dom.maillot||'#c8312f', coul2=o.dom&&o.dom.short||'#ffffff';
+    const tex=(w,h,dessin)=>{ const c=document.createElement('canvas'); c.width=w; c.height=h; dessin(c.getContext('2d'));
+      const t=new THREE.CanvasTexture(c); t.magFilter=t.minFilter=THREE.NearestFilter; t.wrapS=t.wrapT=THREE.RepeatWrapping; t.colorSpace=THREE.SRGBColorSpace; return t; };
+    const pts=tour(2);
+    /* le toit prend la matière du style : c'est lui qu'on voit le plus, vu d'en haut */
+    const TOITS={lumiere:[0xf2f2ee,0xc8c8c4], nid:[0x6e2a20,0x4a1a14], foret:[0xffffff,0xd8dce4], brutal:[0x7a7872,0x5a5854], deco:[0xefe5cc,0xc9a24a], cathedrale:[0x7a8790,0x505a62]}[st];
+    if(TOITS){ matToit.color.setHex(TOITS[0]); matToitDessous.color.setHex(TOITS[1]); }
+    if(st==='lumiere'){                 // ROBE DE LUMIÈRE : une peau de coussins en losange tout autour, qui s'allume aux couleurs du club
+      const t=tex(16,16,x=>{ x.fillStyle='#e6e6e2'; x.fillRect(0,0,16,16); x.fillStyle=coul; x.beginPath(); x.moveTo(8,1); x.lineTo(15,8); x.lineTo(8,15); x.lineTo(1,8); x.fill();
+        x.fillStyle='rgba(255,255,255,.35)'; x.fillRect(6,4,2,2); x.fillStyle='#9a9a96'; x.fillRect(0,0,16,1); x.fillRect(0,0,1,16); });
+      const mat=new THREE.MeshLambertMaterial({map:t, emissive:0x000000, emissiveMap:t}); mat.userData.glow=0xbbbbbb; matFacade.push(mat);
+      ruban(pts, ()=>0, (x,z)=>Hde(x,z), 0, mat, 3);
+      ruban(pts, (x,z)=>Hde(x,z)-.01, (x,z)=>Hde(x,z)+.9, -1.6, M(0xd8d8d4));                          // la lèvre du haut, rentrée vers le toit
+    } else if(st==='nid'){              // NID D'ACIER : des poutres tressées qui enlacent la cuvette et passent par-dessus le bord
+      const mat=new THREE.MeshLambertMaterial({color:0x8e3a2c, emissive:0x000000, flatShading:true}); mat.userData.glow=0x7a1c0a; matFacade.push(mat);
+      const fond=new THREE.MeshLambertMaterial({color:0x2a1410, emissive:0x000000}); fond.userData.glow=0x4a0c02; matFacade.push(fond);
+      ruban(pts, ()=>0, (x,z)=>Hde(x,z)*.92, -.6, fond);   // le mur sombre derrière les poutres, qui rougeoie la nuit
+      for(const q of tour(3.4)){ const H=Hde(q.x,q.z), l=H*1.45;
+        for(const sg of [-1,1]) piece(q,.55,l,.55,mat,H/2,.3,sg*(.62+rnd()*.12));
+        if(rnd()<.35) piece(q,.45,l*.8,.45,mat,H*.55,.6,(rnd()-.5)*1.2); }
+      ruban(pts, (x,z)=>Hde(x,z), (x,z)=>Hde(x,z)+.7, .3, mat);
+    } else if(st==='foret'){            // FORÊT BLANCHE : des centaines de colonnes fines, qui tiennent un anneau blanc flottant
+      const blanc=M(0xf4f4f0);
+      ruban(pts, ()=>0, (x,z)=>Hde(x,z)*.7, -.4, M(0x9aa0a8));
+      for(const q of tour(1.25)){ const H=Hde(q.x,q.z)+1.2+rnd()*2.2, r=.22+rnd()*.12;
+        const c=new THREE.Mesh(new THREE.CylinderGeometry(r*.8,r,H,5), blanc); c.position.set(q.x+q.nx*(.6+rnd()*1.6),H/2,q.z+q.nz*(.6+rnd()*1.6)); c.castShadow=true; scene.add(c); }
+      const anneau=new THREE.MeshLambertMaterial({color:0xffffff, emissive:0x000000}); anneau.userData.glow=0xd8e6ff; matFacade.push(anneau);
+      ruban(pts, (x,z)=>Hde(x,z)+.9, (x,z)=>Hde(x,z)+1.8, 1.2, anneau);
+    } else if(st==='brutal'){           // BRUTALISTE : un socle de béton brut, des lames massives en porte-à-faux, une corniche lourde
+      const beton=M(0x8a8882), sombre=M(0x6c6a65);
+      ruban(pts, ()=>0, (x,z)=>Hde(x,z)*.6, 0, sombre);
+      ruban(pts, (x,z)=>Hde(x,z)*.6, (x,z)=>Hde(x,z)+.2, -1.2, M(0x3a3a3c));
+      for(const q of tour(6.5)){ const H=Hde(q.x,q.z)+2.5; piece(q,1.5,H,5.5,beton,H/2,2.2); }
+      ruban(pts, (x,z)=>Hde(x,z)+.2, (x,z)=>Hde(x,z)+2.6, 3.4, beton);
+      ruban(pts, (x,z)=>Hde(x,z)+2.59, (x,z)=>Hde(x,z)+2.6, 1, beton);
+    } else if(st==='deco'){             // ART DÉCO : piliers ivoire cannelés, frises dorées, couronne en redans aux quatre coins
+      const ivoire=M(0xefe5cc), or=new THREE.MeshLambertMaterial({color:0xd8ac3c, emissive:0x000000, flatShading:true}); or.userData.glow=0x8a5e00; matFacade.push(or);
+      const fenetre=new THREE.MeshLambertMaterial({color:0x26394f, emissive:0x000000}); fenetre.userData.glow=0xb08a40; matFacade.push(fenetre);
+      ruban(pts, ()=>0, (x,z)=>Hde(x,z), -.3, fenetre);
+      for(const q of tour(3.2)){ const H=Hde(q.x,q.z); piece(q,.9,H,.9,ivoire,H/2,.3); piece(q,1.2,.7,1.2,or,H+.35,.3); }
+      for(const y of [.24,.62]) ruban(pts, (x,z)=>Hde(x,z)*y, (x,z)=>Hde(x,z)*y+.7, .8, or);
+      ruban(pts, (x,z)=>Hde(x,z)+.7, (x,z)=>Hde(x,z)+1.6, .4, ivoire);
+      for(const [sx,sz] of [[1,1],[-1,1],[-1,-1],[1,-1]]){ const q={x:sx*(ox-rc*.3), z:sz*(oz-rc*.3)}, H=Hde(q.x,q.z)+1.6;
+        for(let k=0;k<4;k++) box(7-k*1.6, 1.3, 7-k*1.6, k%2?or:ivoire, q.x, H+.65+k*1.3, q.z); }
+    } else if(st==='cathedrale'){       // BRIQUE ET FONTE (19e siècle, refait le 14/12 : l'auteur ne voulait pas de style religieux) :
+                                        // murs de brique rouge à fenêtres cintrées, bandeaux et corniche de pierre, pilastres,
+                                        // arcs-boutants de fonte rivetée, et quatre tours d'horloge coiffées d'ardoise
+      const brique=M(0x9c4a34), briqueF=M(0x7e3626), pierreC=M(0xd8caa6), fonte=M(0x2c3a35), ardoise=M(0x3e4652);
+      const dessin=(x,lum)=>{ // une travée de six mètres : deux étages de fenêtres cintrées
+        if(!lum){ x.fillStyle='#9c4a34'; x.fillRect(0,0,24,48);
+          for(let yy=0;yy<48;yy+=2){ x.fillStyle=yy%4?'#8e4230':'#a65240'; x.fillRect(0,yy,24,1); x.fillStyle='#6e3226'; x.fillRect(0,yy+1,24,.5);
+            for(let xx=(yy%4?0:3);xx<24;xx+=6) x.fillRect(xx,yy,.5,2); }
+          x.fillStyle='#d8caa6'; x.fillRect(0,0,24,2); x.fillRect(0,20,24,2); x.fillRect(0,46,24,2); }   // bandeaux de pierre
+        else { x.fillStyle='#000'; x.fillRect(0,0,24,48); }
+        const fen=(x0,w,yb,yt)=>{ const c=x0+w/2;
+          if(!lum){ x.fillStyle='#d8caa6'; x.beginPath(); x.moveTo(x0-1,yb); x.lineTo(x0-1,yt+w/2); x.arc(c,yt+w/2,w/2+1,Math.PI,0); x.lineTo(x0+w+1,yb); x.fill(); }
+          x.fillStyle=lum?'#ffd88a':'#2a3a44'; x.beginPath(); x.moveTo(x0,yb); x.lineTo(x0,yt+w/2); x.arc(c,yt+w/2,w/2,Math.PI,0); x.lineTo(x0+w,yb); x.fill();
+          x.fillStyle=lum?'#6a4a1a':'#1a2226'; x.fillRect(c-.4,yt,.8,yb-yt); for(let y=yt+w/2+3;y<yb;y+=3) x.fillRect(x0,y,w,.6); };
+        fen(7,10,44,26); fen(8,8,18,5); };
+      const t=tex(24,48,x=>dessin(x,false)), te=tex(24,48,x=>dessin(x,true));
+      const mur=new THREE.MeshLambertMaterial({map:t, emissive:0x000000, emissiveMap:te}); mur.userData.glow=0xffc870; matFacade.push(mur);
+      const g=ruban(pts, ()=>0, (x,z)=>Hde(x,z)*.92, 0, mur, 1);
+      const uv=g.geometry.attributes.uv; for(let k=0;k<uv.count;k++){ uv.setX(k, uv.getX(k)*4/6); uv.setY(k, k%2 ? 1 : 0); } uv.needsUpdate=true;   // une travée tous les six mètres
+      for(const q of tour(6)){ const H=Hde(q.x,q.z)*.92;
+        piece(q,1.1,H,.7,briqueF,H/2,.3);                         // le pilastre
+        piece(q,1.4,.5,1,pierreC,H*.44,.35); piece(q,1.5,.6,1.1,pierreC,H+.3,.35);   // ses chapiteaux de pierre
+        const D=5.7, Ry=H*.5, nA=8;                               // l'arc-boutant de fonte : un quart d'arc de la pile au haut du mur
+        for(let i=0;i<nA;i++){ const a=(i+.5)/nA*Math.PI/2, da=Math.PI/2/nA, dd=-D*Math.sin(a), dy=Ry*Math.cos(a);
+          piece(q,.42,Math.hypot(dd,dy)*da+.08,.42,fonte,H*.42+Ry*Math.sin(a),.3+D*Math.cos(a),-Math.atan2(-dd,dy),1); }
+        piece(q,.22,H*.5*.7,.22,fonte,H*.42+H*.5*.35,.3+D*.45,0,1);   // un montant entre l'arc et la pile
+        piece(q,1.5,H*.42,1.5,brique,H*.21,6); piece(q,1.8,.4,1.8,pierreC,H*.42+.2,6); }  // la pile de brique, au pied
+      ruban(pts, (x,z)=>Hde(x,z)*.92, (x,z)=>Hde(x,z)*.92+.6, .5, pierreC);       // la corniche
+      ruban(pts, (x,z)=>Hde(x,z)*.92+.6, (x,z)=>Hde(x,z)*.92+1.3, .2, brique);    // l'attique
+      ruban(pts, (x,z)=>Hde(x,z)*.92+1.3, (x,z)=>Hde(x,z)*.92+1.6, .45, pierreC);
+      for(const q of tour(1.6)){ const H=Hde(q.x,q.z)*.92+1.6; piece(q,.12,.9,.12,fonte,H+.45,.3); }   // la grille de fonte en crête
+      const cadran=tex(32,32,x=>{ x.fillStyle='#d8caa6'; x.beginPath(); x.arc(16,16,16,0,7); x.fill(); x.fillStyle='#f6f0dc'; x.beginPath(); x.arc(16,16,13,0,7); x.fill();
+        x.fillStyle='#22201c'; for(let h=0;h<12;h++){ const a=h/12*Math.PI*2; x.fillRect(16+Math.cos(a)*11-.7,16+Math.sin(a)*11-.7,1.4,1.4); }
+        x.strokeStyle='#22201c'; x.lineWidth=1.6; x.beginPath(); x.moveTo(16,16); x.lineTo(16,6); x.moveTo(16,16); x.lineTo(22,19); x.stroke(); });
+      const matC=new THREE.MeshLambertMaterial({map:cadran, transparent:true, emissive:0x000000, emissiveMap:cadran}); matC.userData.glow=0xfff0c0; matFacade.push(matC);
+      for(const [sx,sz,k] of [[-1,-1,1],[1,-1,1],[-1,1,.75],[1,1,.6]]){ const x=sx*(ox-rc*.29), z=sz*(oz-rc*.29), H=Hde(x,z)+5+7*k, W=6;
+        box(W,H,W,brique,x,H/2,z); box(W+.5,H*.08,W+.5,pierreC,x,H*.08/2,z);                     // la tour, sur un socle de pierre
+        for(const y of [H*.45,H*.75]) box(W+.3,.5,W+.3,pierreC,x,y,z);                          // ses bandeaux
+        for(const ex of [-1,1]) for(const ez of [-1,1]) box(.7,H,.7,pierreC,x+ex*W/2,H/2,z+ez*W/2);   // les chaînes d'angle
+        box(W+1.2,.9,W+1.2,pierreC,x,H+.45,z);                                                   // la corniche
+        for(const [fx,fz] of [[1,0],[-1,0],[0,1],[0,-1]]){ const c=new THREE.Mesh(new THREE.CircleGeometry(1.9,20),matC);
+          c.position.set(x+fx*(W/2+.06),H-2.3,z+fz*(W/2+.06)); c.rotation.y=Math.atan2(fx,fz); scene.add(c); }
+        const toit=new THREE.Mesh(new THREE.CylinderGeometry(1.6,(W+1)*.72,4.2,4), ardoise); toit.position.set(x,H+.9+2.1,z); toit.rotation.y=Math.PI/4; toit.castShadow=true; scene.add(toit);   // le comble d'ardoise
+        box(3.2,.4,3.2,fonte,x,H+5.3,z); for(let i=0;i<8;i++){ const a=i/8*Math.PI*2; box(.12,.8,.12,fonte,x+Math.cos(a)*1.5,H+5.9,z+Math.sin(a)*1.5,scene,false); }   // la crête de fonte
+        box(.15,4,.15,fonte,x,H+7.3,z,scene,false); const dr=new THREE.Mesh(new THREE.PlaneGeometry(2.2,1.3), new THREE.MeshLambertMaterial({color:new THREE.Color(coul), side:THREE.DoubleSide}));
+        dr.position.set(x+1.1,H+8.6,z); scene.add(dr); }                                       // le drapeau du club
     }
-    /* ce qui dépasse du toit, côté fond */
-    const yT = (ST.toit ? hToit : hHaut) , dZ=RZ+prof(nFond)+.6, dX=RX+prof(nFond)+.6;
-    if(st==='cathedrale') for(const [x,z] of [[-dX,-dZ],[RX,-dZ],[-dX,RZ]]){ box(3,yT+6,3,M(0xb8ad94),x,(yT+6)/2,z); const f=new THREE.Mesh(new THREE.ConeGeometry(2.3,9,4), M(0x7a6f5c)); f.position.set(x,yT+10.5,z); f.castShadow=true; scene.add(f); }
-    if(st==='nid'){ const mat=matFacade[matFacade.length-1]; for(let i=0;i<10;i++){ const x=-RX+i*(2*RX)/9; for(const sgn of [-1,1]){ const b=new THREE.Mesh(new THREE.BoxGeometry(.6, yT+8, .6), mat); b.position.set(x, (yT+8)/2, -dZ); b.rotation.z=sgn*.5; scene.add(b); } } }
-    if(st==='foret'){ const mat=M(0xf2f2ee); for(let i=0;i<24;i++){ const x=-RX+i*(2*RX)/23; box(.6, yT+4+rnd()*3, .6, mat, x, (yT+4)/2, -dZ); } }
-    if(st==='deco' || st==='lumiere' || st==='brutal'){ /* le bord du toit prend la couleur du style */ }
   }
   /* LES SIGNES DISTINCTIFS D'UN VRAI STADE (ST.forme) : ce qui le fait reconnaître de loin */
   if(F && RANGS){
