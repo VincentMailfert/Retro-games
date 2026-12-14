@@ -341,3 +341,13 @@ couleurs du club ; nid d'acier : poutres tressées sur un mur rougeoyant ; forê
 flottant ; brutaliste : socle, lames en porte-à-faux, corniche ; art déco : piliers ivoire, frises dorées, couronnes en
 redans ; cathédrale : vitraux en ogive tout autour, pinacles, arcs-boutants, quatre flèches. **Pas greffé dans le jeu**
 (l'auteur veut voir le rendu avant) ; planches envoyées (soir, nuit, et l'avant pour comparer).
+
+## 14/12/2026 (suite) : stades Légende greffés, la Cathédrale devient La Grande Halle
+
+- Les six enveloppes refaites sont greffées dans le jeu (bloc MATCH3D), v3.66 sur la branche.
+- À la demande de l'auteur (« pas de style religieux, plutôt une architecture historique du 19e »), la Cathédrale devient
+  **La Grande Halle** : brique rouge à deux étages de fenêtres cintrées, bandeaux et corniche de pierre, pilastres,
+  arcs-boutants de fonte rivetée (gardés à sa demande), crête de fonte, quatre tours d'horloge coiffées d'ardoise et
+  du drapeau du club. La clé interne reste `cathedrale` (sauvegardes intactes).
+- Même style dans l'aperçu du choix (vueVille : façade de gare, grande verrière de fonte au centre, deux tours d'horloge)
+  et dans le stade en pixel art (brique, fenêtres, bandeaux de pierre).
