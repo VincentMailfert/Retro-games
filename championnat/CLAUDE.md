@@ -7688,6 +7688,54 @@ saison de départ** : **chaque saison moderne écrit donc la liste de son été*
 au même format que 2009 : une quarantaine de vrais joueurs, Français de l'étranger compris, clubs vérifiés à la
 source), et les étés des pays suivants avec leurs saisons. C'est écrit dans la section « Après 2010 » du chantier.
 
+### FRA 2010-11 — LE RÉVEIL DES DOGUES (v3.64, tâche planifiée du 14/12/2026)
+Première saison française de la suite « après 2010 » (ordre de priorité de l'auteur du 11/12/2026, juste après MOD-A), et
+**première saison française passée par les outils de relevé** (`releves/FRA-2010-11`, `releves/outils/assemble.cjs`) au lieu du
+relevé à la main des vingt saisons d'avant. Relevée et assemblée la même nuit sur `secours/2026-12-14`. **Transfermarkt a tout
+servi** : 80 pages (effectif détaillé et temps de jeu des 40 clubs), trois servies par `.de` après un échec de `.com` (effectif de
+Lille et de Nice, temps de jeu de Grenoble, postes en allemand traduits), et **253 historiques de transferts**. Coups d'envoi :
+**7 août 2010 en Ligue 1, 6 août en Ligue 2** (Wikipédia anglaise).
+**Les outils ont appris la France** (sans rien changer pour l'Angleterre et l'Italie : vérificateur identique sur les 35 relevés,
+assemblages ANG 2005-06, ANG 2009-10, ITA 1995-96 et ITA 2009-10 identiques octet pour octet) : le pays `FRA` lit le registre
+`CLUBS` + `CLUBS_D2` + `CLUBS_EXTRA`, des tables sans suffixe (`STARS_1011`, `D1_1011`), une clé de saison sans préfixe
+(`"2010-11"`, `pays:"FR"`), vingt clubs par division (dix-huit à venir en 2023-24 et 2024-25 : à adapter ce jour-là), et l'OM à
+deux lettres dans le contrôle d'identité. Les quarante clubs ont leur identifiant dans `releves/clubs-tm.json` (`pays: "FRA"`).
+**Le plateau tombe juste pour la neuvième fois de suite** : vingt et vingt, aucun écarté, listes rangées au vrai classement final
+(et `CLASSEMENT_REEL["2010-11"]` écrit). **Un club neuf, Évian Thonon Gaillard** (`ETG`), champion de Ligue 2 un an après être
+monté du National : **Parc des Sports d'Annecy, 15 660 places** (infobox de la Wikipédia anglaise ; Thonon n'a pas de stade aux
+normes et l'UEFA a refusé Genève le 8 juin 2010), **rose et blanc** depuis 2009 (Wikipédia française), blason uni, et un mot du
+club qui raconte l'exil. Le nom du stade n'est pas « Parc des Sports » tout court, déjà celui d'Arles-Avignon.
+**Le coup d'envoi, et le piège du jour.** « Im Team seit » antérieur au coup d'envoi → 2 ; dans la saison → 0 ; après la saison ou
+absent → recoupé. **Cette fois, les « arrivés en cours de saison » ont été recoupés aussi**, et c'est là qu'était le piège :
+Transfermarkt date la montée d'un jeune chez les pros, pas son arrivée, et **Haïdara (Nancy), Boly (Auxerre), Moulin et M'Baye
+Niang (Caen), Djibril Sidibé (Troyes) et Ben Yedder (Toulouse)** étaient à la réserve de leur club au coup d'envoi ; **Pejcinovic**
+était à Nice depuis le 16 juillet (3 463 minutes). Une équipe réserve se reconnaît au nom du club dans l'historique (« AS Nancy B »,
+« SM Caen B ») ; trois noms ne se reconnaissent pas (« Brest B », « Nizza U19 », « Stade Laval B ») et leurs sept hommes, tous à
+moins de vingt minutes, restent non recoupés. Arrivés après le coup d'envoi et donc hors de leur club d'arrivée : **Gourcuff**
+(Lyon le 25 août ; 172 minutes à Bordeaux, il sort au temps de jeu et n'est nulle part au plateau), **Rémy** (retenu à Nice),
+**Gignac** (77 minutes à Toulouse, sorti au temps de jeu), **Rozehnal** (prêté à Lille le 31 août), **Fanni** (retenu à Rennes).
+Quatorze ailiers ou milieux offensifs passent en `A` dans les neuf clubs qui n'avaient pas quatre attaquants au coup d'envoi.
+**Notes** : 531 héritées de 2009-10, 65 de plus loin, 164 calculées ; élite 70,2 / 70, dessous 66,2 / 66 (collé à 09/10). Table
+`ajust-FRA-1011.json` : **Hazard, meilleur joueur (83/95)**, **Moussa Sow, meilleur buteur avec vingt-cinq buts (82/84 : le calcul
+seul le laissait à 68)**, **Sakho, meilleur espoir (79/90)**, Gameiro (80/86), Nenê (80/83), Rami, M'Vila, Martin, André Ayew,
+Ruffier, Pujol, El Arabi ; en Ligue 2 **Ribas, meilleur joueur et meilleur buteur (76/86)**, **Costil, meilleur gardien (73/85)**,
+Helstad ; les jeunes que rien ne trahit (**Varane 66/92**, Koulibaly, Haïdara, Ghoulam, Coquelin, Aboubakar, Krychowiak, Ben Yedder).
+**Cinq pépites forcées**, chacune au club ou à sa réserve au coup d'envoi d'après l'historique : **Grenier** (Lyon), **Kurzawa**
+(Monaco), **Kondogbia** (Lens), **Veretout** (Nantes), **Thauvin** (Grenoble).
+**Les graphies du jeu.** **Les prénoms à trait d'union** sont le cas neuf : le jeu écrit « A.-P. Gignac », « J.-P. Mignot »,
+« P.-E. Aubameyang », « J.-J. Pierre » depuis des années, et l'outil les aurait rebaptisés « A. Gignac » ou mis en toutes lettres.
+`assemble.cjs` propose désormais cette forme, **seulement si le jeu la donne déjà au même homme**. Six graphies forcées (`_graphie`) :
+Cristiano (Cris), Adriano (Monaco), Eduardo Ribeiro (Eduardo), C.-y. Park, **« A. Traoré » rendu à Alain** (l'homme de l'ancre, règle
+de 08/09) et **« A. Camara » à Abdoul** (prêté à Vannes en 09/10, revenu à Rennes). `controle-graphies.cjs` : aucune paire neuve.
+**Le recruteur de l'été 2010** (exigé depuis MOD-A) : `VIVIER_SAISON[2010]`, soixante-huit noms, chacun à son club de la fin du
+mercato (Koscielny, Squillaci et Gallas à Londres, Henry à New York, Govou à Athènes, Villa au Barça, Özil, Khedira et Di María au
+Real, Silva et Touré à City, Ibrahimović et Robinho au Milan, Cavani à Naples) ; 47 % de noms communs avec 2009, aucune note figée.
+**Sièges** : Marseille, Lyon et Auxerre en C1 ; Lille, Montpellier et le Paris SG (Coupe de France 2010) en Ligue Europa.
+**Étés** : 2011 muet, l'Euro 2012 à la deuxième intersaison, le Mondial 2014 (écrit par MOD-A) à la quatrième.
+Validation dédiée : **`harness1011.cjs`**. Pour ajouter 11/12 : même méthode (`releves/FRA-2011-12`, `node releves/outils/assemble.cjs
+. 2011 <sortie> FRA`, `reglages-FRA-1112.json` avec `pays: "FRA"`), la liste de l'été 2011, harnais calqué sur `harness1011.cjs`.
+Montpellier sera champion, Lille garde Hazard une saison de plus.
+
 ### DIVERSIFIER LES SOURCES (consigne de l'auteur, 20/10/2026)
 
 **Transfermarkt reste la source de référence, mais elle n'est plus la seule, et une saison ne doit plus
