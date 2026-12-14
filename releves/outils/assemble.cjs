@@ -8,7 +8,9 @@ const fs = require("fs"), path = require("path");
 const R = process.argv[2], AN = +process.argv[3], OUT = process.argv[4], PAYS = process.argv[5] || "ANG";
 const yy = n => String(n % 100).padStart(2, "0");
 const SUF = yy(AN) + yy(AN + 1), CLE = `${PAYS}-${AN}-${yy(AN + 1)}`;
-const DU_PAYS = new RegExp("_" + PAYS + "\\d{4}$"); // STARS_ANG9495, STARS_D2_ITA9091…
+// la France, premier pays du jeu, n'a pas de suffixe : STARS_0910, STARS_D2_0910 (FRA 2010-11, 14/12/2026)
+const PFX = PAYS === "FRA" ? "" : PAYS;
+const DU_PAYS = new RegExp("^STARS_(?:D2_)?" + PFX + "\\d{4}$"); // STARS_ANG9495, STARS_D2_ITA9091, STARS_0910…
 const P = JSON.parse(fs.readFileSync(`${R}/releves/${CLE}/plateau.json`, "utf8"));
 const J = JSON.parse(fs.readFileSync(`${R}/releves/${CLE}/joueurs.json`, "utf8"));
 // Relevé de secours sans Transfermarkt (décision de l'auteur du 30/11/2026, voir routine-consigne.md) : l'homme est
@@ -132,7 +134,7 @@ function note(nom, age, calc) {
 // ---------- effectifs ----------
 const ordre = ["G", "D", "M", "A"];
 const sortie = { d1: P.d1, d2: P.d2, stars1: {}, stars2: {}, prenoms: [], vides: [] };
-const SUIV = TABLES[`STARS_${PAYS}${yy(AN + 1)}${yy(AN + 2)}`], SUIV2 = TABLES[`STARS_D2_${PAYS}${yy(AN + 1)}${yy(AN + 2)}`];
+const SUIV = TABLES[`STARS_${PFX}${yy(AN + 1)}${yy(AN + 2)}`], SUIV2 = TABLES[`STARS_D2_${PFX}${yy(AN + 1)}${yy(AN + 2)}`];
 for (const [div, codes, rangs] of [[1, P.d1, P.classementD1], [2, P.d2, P.classementD2]]) {
   for (const c of codes) {
     const rangClub = rangs.findIndex(r => r.code === c) + 1, quota = div === 1 ? 20 : 18;
@@ -193,9 +195,9 @@ const ligneClub = (c, L) => {
   const parPoste = ordre.map(k => L.filter(l => l.poste === k).map(l => `["${l.nom}","${l.poste}",${l.age},${l.n},${l.p}]`).join(",")).filter(Boolean);
   return ` ${c}:[` + parPoste.join(",\n   ") + "]";
 };
-sortie.texteStars = `const STARS_${PAYS}${SUF}={\n` + P.d1.map(c => ligneClub(c, sortie.stars1[c])).join(",\n") + ",\n};\n"
-  + `const STARS_D2_${PAYS}${SUF}={\n` + P.d2.map(c => ligneClub(c, sortie.stars2[c])).join(",\n") + ",\n};\n"
-  + `const D1_${PAYS}${SUF}=${JSON.stringify(P.d1)};\nconst D2_${PAYS}${SUF}=${JSON.stringify(P.d2)};\n`;
+sortie.texteStars = `const STARS_${PFX}${SUF}={\n` + P.d1.map(c => ligneClub(c, sortie.stars1[c])).join(",\n") + ",\n};\n"
+  + `const STARS_D2_${PFX}${SUF}={\n` + P.d2.map(c => ligneClub(c, sortie.stars2[c])).join(",\n") + ",\n};\n"
+  + `const D1_${PFX}${SUF}=${JSON.stringify(P.d1)};\nconst D2_${PFX}${SUF}=${JSON.stringify(P.d2)};\n`;
 sortie.pays = PAYS;
 const stat = L => { const n = L.map(l => l.n).sort((a, b) => a - b); return { moy: +(n.reduce((s, x) => s + x, 0) / n.length).toFixed(1), med: n[n.length >> 1], max: n[n.length - 1], nb: n.length }; };
 sortie.stats = { elite: stat(Object.values(sortie.stars1).flat()), dessous: stat(Object.values(sortie.stars2).flat()) };
