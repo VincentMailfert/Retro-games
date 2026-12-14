@@ -1,0 +1,31 @@
+@font-face{font-family:"Archivo Black";src:url("../fonts/fontsource-archivo-black-5.3.1/files/archivo-black-latin-400-normal.woff2") format("woff2");}
+@font-face{font-family:"Archivo Black";src:url("../fonts/fontsource-archivo-black-5.3.1/files/archivo-black-latin-ext-400-normal.woff2") format("woff2");unicode-range:U+0100-024F;}
+@font-face{font-family:"VT323";src:url("../fonts/fontsource-vt323-5.3.1/files/vt323-latin-400-normal.woff2") format("woff2");}
+@font-face{font-family:"VT323";src:url("../fonts/fontsource-vt323-5.3.1/files/vt323-latin-ext-400-normal.woff2") format("woff2");unicode-range:U+0100-024F;}
+@font-face{font-family:"Plex";src:url("../fonts/fontsource-ibm-plex-sans-5.3.1/files/ibm-plex-sans-latin-600-normal.woff2") format("woff2");font-weight:600;}
+@font-face{font-family:"Plex";src:url("../fonts/fontsource-ibm-plex-sans-5.3.1/files/ibm-plex-sans-latin-ext-600-normal.woff2") format("woff2");font-weight:600;unicode-range:U+0100-024F;}
+@font-face{font-family:"Plex";src:url("../fonts/fontsource-ibm-plex-sans-5.3.1/files/ibm-plex-sans-latin-400-normal.woff2") format("woff2");font-weight:400;}
+@font-face{font-family:"Plex";src:url("../fonts/fontsource-ibm-plex-sans-5.3.1/files/ibm-plex-sans-latin-ext-400-normal.woff2") format("woff2");font-weight:400;unicode-range:U+0100-024F;}
+@font-face{font-family:"VCR";src:url("../src/VCR_OSD_MONO_1.001.ttf");}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1626}
+body{color:#f2f5fa;font-family:"Plex",sans-serif;position:relative}
+#fond{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,#173563 0%,#0e1f3b 45%,#08111f 100%)}
+#lignes{position:absolute;inset:0;opacity:.07;background:
+  radial-gradient(circle at 50% 50%,transparent 229px,#fff 230px,#fff 236px,transparent 237px),
+  linear-gradient(#fff,#fff) 0 50%/100% 6px no-repeat}
+#crt{position:absolute;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 2px,transparent 2px 5px)}
+#vign{position:absolute;inset:0;pointer-events:none;z-index:49;box-shadow:inset 0 0 260px 60px rgba(0,0,0,.7)}
+#scene{position:absolute;inset:0}
+/* Fin : appel à jouer, repris de la loterie */
+#fin{position:absolute;inset:0;text-align:center}
+#fin .logo{position:absolute;top:330px;left:0;right:0;transform-origin:50% 0}
+#fin .quand{position:absolute;top:850px;left:0;right:0;font-family:"VT323";font-size:50px;letter-spacing:8px;text-transform:uppercase;color:#7f93b5}
+#fin .titre{position:absolute;top:925px;left:90px;right:90px;font-family:"Plex";font-weight:600;font-size:74px;line-height:1.12;color:#f2f5fa}
+#fin .titre b{color:#ffd24a;font-weight:600}
+#fin .sous{position:absolute;top:1125px;left:90px;right:90px;font-family:"Plex";font-weight:400;font-size:40px;color:#8ea3c6}
+#fin .bouton{position:absolute;top:1250px;left:120px;right:120px;height:150px;background:#ffd24a;color:#0b1626;
+  box-shadow:0 12px 0 #a8801c,0 0 80px rgba(255,210,74,.35);display:flex;align-items:center;justify-content:center;gap:34px;
+  font-family:"Plex";font-weight:600;font-size:62px;letter-spacing:8px}
+#fin .bouton i{width:0;height:0;border-top:30px solid transparent;border-bottom:30px solid transparent;border-left:44px solid #0b1626}
+#fin .site{position:absolute;top:1450px;left:0;right:0;font-family:"Plex";font-weight:600;font-size:44px;color:#f2f5fa;letter-spacing:1px}

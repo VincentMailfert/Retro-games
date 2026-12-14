@@ -1,0 +1,11 @@
+#av{position:absolute;inset:0;text-align:center}
+#av .tag{position:absolute;top:290px;left:0;right:0}
+#av .tag span{display:inline-block;background:#ff6f61;color:#0b1626;font-family:VCR,monospace;font-size:30px;letter-spacing:3px;padding:12px 30px;transform:skewX(-10deg)}
+#av h1{position:absolute;left:0;right:0;font-family:"Archivo Black";font-weight:400;font-size:122px;line-height:1;color:#fffbea;letter-spacing:1px}
+#av .bl{position:absolute;top:680px;left:0;right:0;display:flex;justify-content:center}
+#av .bl svg{width:200px;height:240px;display:block;filter:drop-shadow(9px 11px 0 rgba(0,0,0,.35))}
+#av .qui{position:absolute;top:1000px;left:70px;right:70px;font-size:46px;color:#d9e4f2}
+#av .quoi{position:absolute;top:1066px;left:70px;right:70px;font-size:46px;color:#ffd24a;font-weight:600;line-height:1.3}
+#av .pour{position:absolute;left:90px;right:90px;font-size:38px;color:#9fb2cc}
+#av .case{position:absolute;top:1480px;left:0;right:0;display:flex;justify-content:center}
+#av .case span{border:3px solid #ffd24a;color:#ffd24a;font-family:VCR,monospace;font-size:34px;letter-spacing:2px;padding:16px 38px;background:#10233f}

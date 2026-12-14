@@ -1,0 +1,29 @@
+# Réels Multiplex
+
+Depuis le 14 décembre 2026, Vincent veut que tous les posts Multiplex soient des vidéos (réels), jamais des images ni des carrousels.
+Ce dossier fabrique ces réels : une page HTML animée, filmée image par image par Playwright, encodée en MP4 par ffmpeg.
+
+Format : 1080x1920, 30 images par seconde, muet (Vincent a refusé la musique générée). Le texte important reste entre 285 et 1635 pixels de haut.
+Chaque réel se termine par la fin validée de la loterie : logo, « Prends les rênes de ton club », « et réécris l'histoire. », bouton JOUER qui pulse, multiplex.club.
+Règles de Vincent : aucun plan de moins de 0,5 s, pas de fondu entre plans, pas d'image fantôme, pas de reflet qui balaie, texte jamais ton sur ton.
+
+## Lancer
+
+    mkdir -p /tmp/fonts && cd /tmp/fonts && npm pack @fontsource/vt323 @fontsource/archivo-black @fontsource/ibm-plex-sans && for f in *.tgz; do tar xzf $f && mv package ${f%.tgz}; done
+    cd medias/outils/reels
+    FONTS=/tmp/fonts SRC=$PWD python3 filmer.py SERIE contenu.json sortie.mp4            # la vidéo
+    FONTS=/tmp/fonts SRC=$PWD python3 filmer.py SERIE contenu.json sortie.mp4 --stills 2,6,11   # images fixes pour vérifier
+
+## Séries (SERIE = nom des fichiers .js et .css)
+
+- avis : Avis de recherche. contenu = une entrée de serie.json (n, qui, quoi, pour, case) + blasonSvg + fin {quand, titre}. Voir faire_avis.py.
+- quiz : Devine le joueur et Joueur flouté, construits à partir du visuel 1080x1350 du post (png, plaque de fond, morceaux révélés un par un). Voir faire_quiz.py et analyse.py.
+- ligne : La ligne cachée. contenu = n, titre, sous, unite, lignes [[rang, nom ou null, détail, valeur]], fin. Voir faire_ligne.py.
+- nouveautes : réel du jeudi.
+      {"couverture": {"titre": "3 nouveautés dans Multiplex cette semaine 🤩", "liste": ["…", "…"]},
+       "diapos": [{"kick": "NOUVEAU", "titre": "…", "texte": "… **gras** …", "images": ["file:///chemin/capture.png"], "disposition": "ligne"}],
+       "fin": {"quand": "Gratuit · PC et mobile"}}
+
+Champ fin, pour toutes les séries : quand (petite ligne au-dessus), titre (HTML, <b> en jaune), sous. Par défaut : « Prends les rênes de ton club » et « et réécris l'histoire. ».
+
+Les vidéos vont dans medias/videos/<serie>/ et sont servies par https://raw.githubusercontent.com/VincentMailfert/Retro-games/medias/videos/<serie>/<fichier>.mp4 (pour Buffer : upload_asset avec cette adresse, puis post Instagram type reel, shouldShareToFeed true).

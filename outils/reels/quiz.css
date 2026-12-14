@@ -1,0 +1,6 @@
+#qz{position:absolute;inset:0}
+#qz .plaque{position:absolute;inset:0;background-size:1080px 1920px}
+#qz .cam{position:absolute;overflow:visible;left:0;top:285px;width:1080px;height:1350px}
+#qz .c{position:absolute;background-repeat:no-repeat;background-size:1080px 1350px}
+#qz .q{position:absolute;font-family:VCR,monospace;color:#ffd24a;text-shadow:0 6px 0 #b8001f;text-align:center}
+#qz .halo{position:absolute;border:5px solid #ffd24a;border-radius:16px;box-shadow:0 0 40px rgba(255,210,74,.7)}

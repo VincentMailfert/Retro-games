@@ -1,0 +1,15 @@
+#lc{position:absolute;inset:0;text-align:center}
+#lc .tag{position:absolute;top:300px;left:0;right:0}
+#lc .tag span{display:inline-block;background:#ff6f61;color:#0b1626;font-family:VCR,monospace;font-size:30px;letter-spacing:3px;padding:12px 30px;transform:skewX(-10deg)}
+#lc h1{position:absolute;top:400px;left:60px;right:60px;font-size:52px;line-height:1.22;color:#f2f5fa;font-weight:600}
+#lc .sous{position:absolute;top:545px;left:60px;right:60px;font-size:28px;color:#7e96b5}
+#lc .liste{position:absolute;left:100px;right:100px;text-align:left}
+#lc .entete{display:flex;justify-content:flex-end;font-family:VCR,monospace;font-size:22px;color:#7e96b5;letter-spacing:2px;padding-bottom:10px;border-bottom:2px solid #1a3150}
+#lc .row{position:absolute;left:0;right:0;display:flex;align-items:center;border-bottom:2px solid #1a3150}
+#lc .rg{width:80px;color:#7e96b5;font-family:VCR,monospace}
+#lc .nom{flex:1;display:flex;flex-direction:column;justify-content:center}
+#lc .det{font-size:23px;color:#7e96b5;margin-top:2px}
+#lc .bt{font-family:VCR,monospace;color:#ffd24a;width:120px;text-align:right}
+#lc .case{display:inline-block;align-self:flex-start;border:3px solid #ffd24a;color:#ffd24a;font-family:VCR,monospace;padding:4px 44px;letter-spacing:8px;background:#10233f}
+#lc .appel{position:absolute;left:0;right:0;font-family:VCR,monospace;font-size:34px;letter-spacing:3px;color:#d9e4f2}
+#lc .appel b{color:#ffd24a;font-weight:normal}
