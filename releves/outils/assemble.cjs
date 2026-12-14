@@ -87,7 +87,10 @@ function resoudre(j) {
   if (!/^[0-9]{4}/.test(j.naissance || "")) return null;
   const by = +j.naissance.slice(0, 4);
   const t0 = j.nom.trim().split(/\s+/), formeCourte = t0.length > 2 ? t0[0][0].toUpperCase() + ". " + t0[t0.length - 1] : formeInitiale(j.nom);
-  const formes = [...new Set([j.court, formeInitiale(j.nom), formeInitiales(j.nom), formeCourte, j.nom])];
+  // prénom à trait d'union : le jeu écrit « A.-P. Gignac », « J.-P. Mignot » (FRA 2010-11, 14/12/2026) ; la forme ne sert
+  // que si le jeu la donne déjà à CE même homme (candidats ci-dessous), elle n'est jamais inventée
+  const formeTrait = t0.length >= 2 && /^[A-ZÀ-Þ][a-zà-ÿ]+(-[A-ZÀ-Þ][a-zà-ÿ]+)+$/.test(t0[0]) ? t0[0].split("-").map(x => x[0] + ".").join("-") + " " + t0.slice(1).join(" ") : null;
+  const formes = [...new Set([j.court, formeInitiale(j.nom), formeInitiales(j.nom), formeCourte, j.nom, formeTrait].filter(Boolean))];
   // toutes les graphies que le jeu donne à CE même homme (à l'accent près), la plus proche d'abord :
   // le recruteur de l'été, puis les tables du pays par proximité d'année, puis le reste
   const cands = [];
