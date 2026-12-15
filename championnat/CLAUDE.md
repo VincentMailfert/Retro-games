@@ -7631,6 +7631,77 @@ n'y rien ajouter sans lui.**
 l'auteur (12/12/2026), l'assertion est devenue `metaClub("BAR").nom === "FC Barcelone"`.
 Gardé par **`harness-clubs-esp.cjs`**.
 
+### LES CLUBS ALLEMANDS (DEU-A, v3.66, tâche planifiée du 15/12/2026)
+Première étape du lot structure qui précède l'Allemagne, choisie par l'ordre de priorité de l'auteur du 11/12/2026
+(FRA 2010-11 attend toujours sa décision sur le compte figé de `harness-europe-ang.cjs`, et DEU-A est une étape de
+structure dont dépendent les saisons allemandes). Comme ITA-A et ESP-A, rien du moteur n'est touché, une seule ligne
+de code l'est (`metaClub`, qui cherche désormais aussi dans `CLUBS_DEU`, **après** les tables française, anglaise,
+italienne et espagnole). Aucune saison allemande n'est jouable.
+
+**Combien de clubs, et comment on l'a su : 78.** Les **quarante classements finaux** (Bundesliga et 2. Bundesliga, de
+1990-91 à 2009-10) lus sur la Wikipédia anglaise (`name_XXX=[[…]]` des modules de classement). Pièges de lecture : la
+page « 1999–00 Bundesliga » n'existe pas (« 1999–2000 »), la page 2. Bundesliga 1991-92 cite TSV Havelse pour un
+barrage (Havelse est au registre pour 1990-91, où il a vraiment joué), et neuf clubs y sont liés sous deux titres
+(Blau-Weiß 90, Homburg, Schweinfurt, Hansa Rostock, Gütersloh, VfB Leipzig sous le titre de Lok Leipzig, Ahlen,
+Reutlingen, Ulm). Contrôle : chaque saison compte bien 18 clubs en Bundesliga (20 en 1991-92) et 20, 24, 24, 20 puis
+18 en 2. Bundesliga. Un club qui change de nom reste un club : Bayer 05 Uerdingen devenu KFC Uerdingen (1995), LR
+Ahlen devenu Rot Weiss Ahlen (2006), VfB Leipzig (le club de 1991 à 2004, aujourd'hui 1. FC Lokomotive). Les huit
+clubs de l'Est entrés en 1991-92 sont là (Hansa Rostock, Dynamo Dresde, VfB Leipzig, Chemnitz, Iéna, Erfurt, Halle,
+Stahl Brandebourg), plus Cottbus, Aue, Zwickau, Union et Babelsberg ensuite.
+
+**Les identifiants : cinq partages voulus, sept contournements.** `BAY`, `DOR`, `WER`, `KAI` et `MGL` sont déjà dans
+le vivier d'Europe : même club, même code, et ils y gagnent leurs couleurs. Codes pris ailleurs, donc contournés :
+`HBS` Hertha (`HER` Hércules), `LVK` Leverkusen (`LEV` Levante), `SVW` Waldhof, `STA` Stahl Brandebourg, `HFC` Halle,
+`OLB` Oldenburg, `BAB` Babelsberg. Les autres codes sont libres (`SCH` Schalke, `TSV` 1860, `SGE` Francfort…).
+
+**Les stades et les capacités** ont été relevés club par club (Wikipédia anglaise, l'allemande quand l'anglaise
+manque, le 15/12/2026). Le stade est celui de la première saison du club dans la fenêtre, sous le nom qu'il portait
+alors (Neckarstadion, Ulrich-Haberland-Stadion, Wilhelm-Koch-Stadion, Hindenburgstadion, Stadion am Alsenweg du Waldhof
+avant le Carl-Benz-Stadion de février 1994). **Différence avec l'Espagne** : beaucoup de stades allemands ont été
+reconstruits pour le Mondial 2006, et leur infobox donne la jauge d'aujourd'hui ; quand le texte de la source donne
+un chiffre **d'époque**, c'est lui qui est pris (Westfalenstadion 53 872, Parkstadion 70 600, Volksparkstadion 61 300,
+Müngersdorf 61 000, Niedersachsenstadion 55 000, Betzenberg 38 000, Ludwigspark 35 303, Grünwalder 29 766, Böllenfalltor
+30 000, Hombourg 21 813, Rosenau 28 000, Ostseestadion 25 500, Dreisamstadion 15 000, Preußenstadion 21 700, Lohrheide
+19 500, Kurt-Wabbel 23 860, Millerntor 20 629, Paderborn 12 000…), sinon celui de l'infobox. Le Zentralstadion de VfB
+Leipzig (1992-1995) prend les 50 000 places homologuées pour la Bundesliga, pas les 120 000 de sa fiche. Plancher du
+harnais : 3 000 places (la Kampfbahn de Havelse, 3 500).
+
+**Trente-six clubs déménagent ou voient leur stade renommé** (`STADE_EPOQUE`), daté par la saison du premier match :
+l'Allianz Arena (2005) pour le Bayern et 1860 (passé par l'Olympiastadion de 1995 à 2004, une saison au Grünwalder en
+2004-05), le Borussia-Park (2004), l'Arena AufSchalke (2001) devenue Veltins-Arena (2005), la Volkswagen Arena (2002),
+le Volksparkstadion reconstruit (2000) puis AOL Arena et HSH Nordbank Arena, le RheinEnergieStadion (2003-04), le
+Signal Iduna Park (décembre 2005), le Gottlieb-Daimler-Stadion (1993) puis la Mercedes-Benz Arena (2008), la BayArena
+(1998), le Paul-Janes-Stadion de Düsseldorf (2002-2004) avant la LTU arena, la Rhein-Neckar-Arena (janvier 2009), le
+Neuer Tivoli et l'Impuls Arena (2009), les Kickers de Stuttgart au Neckarstadion en 1991-92, Union au Jahn-Sportpark en
+2008-09. **Non comptés** : les demi-saisons ailleurs (Leverkusen à Düsseldorf au printemps 2009, Hoffenheim au
+Carl-Benz-Stadion à l'automne 2008), les rénovations sans changement de nom ni de jauge relevée (Hertha, Dresde).
+
+**Le standing** (`PRES_EPOQUE`, vingt-neuf clubs) : le Bayern à 9 puis 10 dès 2000 (la Ligue des champions de 2001),
+Dortmund de 5 à 8 (titres de 1995 et 1996, Munich 1997) puis retombé à 5 avec la quasi-faillite de 2005, Kaiserslautern
+champion en 1991 et 1998 et relégué en 1996 et 2006, Schalke de 4 (2. Bundesliga 1990-91) à 7 avec l'Arena, le Hertha à
+2 en 2. Bundesliga (1991-1997) puis 6 en Ligue des champions, Wolfsburg champion en 2009 (6), Hoffenheim promu en 2008
+(4). Des jugements, un cran par vraie marche, comme pour l'Italie et l'Espagne.
+
+**Les couleurs** : couleurs du club dans le texte ou l'infobox, ramenées à la palette maison **sans exception** : le brun
+de Sankt Pauli prend le grenat, le bleu marine de Bochum, Oldenburg et Babelsberg le bleu nuit, le violet d'Aue,
+d'Osnabrück et de Tennis Borussia celui de Toulouse. **Le dessin du maillot des années 90 n'est presque jamais décrit
+à la source** : le style vient alors du maillot actuel de l'infobox, et à défaut il est uni. Trois clubs rayés
+(Aachen, Francfort, Waldhof) ; aucun écharpé ni coupé.
+
+**Vingt-deux derbys**, tous relevés sur « German football rivalries » (Wikipédia anglaise) : le Revierderby, le
+Nordderby, Munich, le Rhin (Cologne-Mönchengladbach), Stuttgart (VfB-Kickers), le derby badois (Karlsruhe-Fribourg), le
+Main (Francfort-Offenbach), le Sud-Ouest (Kaiserslautern-Waldhof), la Sarre, le derby politique (Sankt Pauli-Rostock),
+Berlin (Hertha-Union), la Basse-Saxe, la frontière (Osnabrück-Münster), Meppen-Oldenbourg, la Franconie, Augsbourg-
+Ingolstadt, l'Erzgebirge, Chemnitz-Halle, la Thuringe, le Brandebourg (Babelsberg-Cottbus), le tramway (Duisbourg-
+Düsseldorf), Bochum (VfL-Wattenscheid). `RIVAL` étant un pour un, **le Klassiker Bayern-Dortmund reste hors de la
+table** (le Bayern prend Munich, Dortmund la Ruhr), comme le Clásico en Espagne : choix à valider par l'auteur.
+
+**Ce qui n'est pas fait, exprès.** La monnaie : l'item « Deutsche Mark puis euros » de la ligne DEU-A n'a plus d'objet,
+l'auteur a tranché le 12/11/2026 (ITA-B) que tous les championnats comptent en « M » sans devise. Les sponsors et
+équipementiers allemands : **liste arrêtée par l'auteur, elle l'attend** (rien d'écrit). La réunification et le reste
+du cadre local : DEU-B.
+Gardé par **`harness-clubs-deu.cjs`**.
+
 ### MOD-A — L'époque moderne (v3.60, tâche planifiée du 13/12/2026)
 
 L'étape de structure qui ouvre les saisons 2010-11 à 2025-26 (section « Après 2010 » de `chantier-saisons.md`).
