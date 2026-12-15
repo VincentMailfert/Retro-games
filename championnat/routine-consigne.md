@@ -229,6 +229,13 @@ reste vide.
 - **Un harnais rouge arrête la livraison.** Il ne se contourne pas, ne s'assouplit pas, et on ne modifie pas
   une assertion pour la faire passer. Seule exception, déjà jugée par l'auteur : compléter une liste de
   référence d'un cas réel (une particule comme « Dalla », un patronyme de `NOMS_ANG`), avec une note.
+  **Seconde exception, décidée par l'auteur le 15/12/2026 (« ne te limite pas à un chiffre précis, ajoute une
+  saison à chaque fois que c'est nécessaire »)** : un harnais qui fige le NOMBRE de saisons d'un pays (« vingt
+  saisons françaises », « la table couvre vingt saisons ») et qui rougit parce qu'une vraie saison vient
+  s'ajouter se corrige sans attendre. On ne met pas un nouveau chiffre exact : on vérifie que les saisons déjà
+  connues sont toutes là et que la série ne saute aucune année, sans plafond (modèle : `harness-europe-ang.cjs`,
+  sections A et B, corrigées avec FRA 2010-11). Une note à la ligne, et une phrase au journal. Cela ne vaut que
+  pour un compte de saisons : toute autre assertion rouge reste un blocage.
 - **Si tu bloques** (relevé faux, effectif impossible à compléter en vrais joueurs, harnais rouge) : ne livre
   rien de la saison, laisse la ligne non cochée, et pousse **uniquement une ligne de journal** qui explique
   franchement le blocage. Sans accès à Transfermarkt, n'ajoute aucune pépite non vérifiée : livre sans elles

@@ -26,8 +26,9 @@ const PAYS = (/^([A-Z]{3})-\d{4}-\d{2}$/.exec(path.basename(path.resolve(dossier
 const anDossier = +((/-(\d{4})-/.exec(path.basename(path.resolve(dossier))) || [])[1]);
 // l'élite à sa vraie taille (la Serie A à dix-huit jusqu'en 2003-04, décision de l'auteur v3.00), vingt ailleurs
 const TAILLE_D1 = (PAYS === "ITA" && anDossier <= 2003) ? 18 : 20;
-const CLASSES_D1 = PAYS === "ITA" ? [TAILLE_D1] : [20, 22];
-const CLASSES_D2 = PAYS === "ITA" ? [20, 22, 24] : [24];
+// la France de 2010-11 à 2022-23 a vingt clubs en Ligue 1 et en Ligue 2 (dix-huit ensuite : à adapter le moment venu)
+const CLASSES_D1 = PAYS === "ITA" ? [TAILLE_D1] : PAYS === "FRA" ? [20] : [20, 22];
+const CLASSES_D2 = PAYS === "ITA" ? [20, 22, 24] : PAYS === "FRA" ? [20] : [24];
 // deux points la victoire en Italie jusqu'en 1993-94, trois ensuite (et toujours trois en Angleterre dans le chantier)
 const PTS_VICTOIRE = (PAYS === "ITA" && anDossier <= 1993) ? 2 : 3;
 const NB_RETENUS = TAILLE_D1 * 20 + 20 * 18;
@@ -35,9 +36,13 @@ const NB_RETENUS = TAILLE_D1 * 20 + 20 * 18;
 // Registre des clubs du pays dans le jeu, lu dans index.html (lecture seule).
 const racine = path.resolve(__dirname, "..");
 const html = fs.readFileSync(path.join(racine, "championnat", "index.html"), "utf8");
-const bloc = html.slice(html.indexOf(`const CLUBS_${PAYS}=[`), html.indexOf("];", html.indexOf(`const CLUBS_${PAYS}=[`)));
+// la France, premier pays du jeu, n'a pas de suffixe : ses clubs sont dans CLUBS, CLUBS_D2 et CLUBS_EXTRA, ses tables
+// s'appellent STARS_1011, STARS_D2_1011 (FRA 2010-11, première saison française relevée avec ces outils, 14/12/2026)
+const PFX = PAYS === "FRA" ? "" : PAYS;
+const REGISTRES = PAYS === "FRA" ? ["CLUBS", "CLUBS_D2", "CLUBS_EXTRA"] : [`CLUBS_${PAYS}`];
+const bloc = REGISTRES.map(t => html.slice(html.indexOf(`const ${t}=[`), html.indexOf("];", html.indexOf(`const ${t}=[`)))).join("\n");
 const CODES_ANG = new Set([...bloc.matchAll(/id:"([A-Z]+)"/g)].map(m => m[1]));
-if (CODES_ANG.size < 50) err(`registre CLUBS_${PAYS} illisible (${CODES_ANG.size} codes trouvés)`);
+if (CODES_ANG.size < 50) err(`registre ${REGISTRES.join("+")} illisible (${CODES_ANG.size} codes trouvés)`);
 
 // Identifiants Transfermarkt vérifiés des clubs (releves/clubs-tm.json).
 const TABLE_TM = JSON.parse(fs.readFileSync(path.join(__dirname, "clubs-tm.json"), "utf8")).clubs;
@@ -45,10 +50,10 @@ const TABLE_TM = JSON.parse(fs.readFileSync(path.join(__dirname, "clubs-tm.json"
 // Effectifs connus, pour le contrôle d'identité : ceux du jeu (STARS_ANGxxxx) et ceux des
 // autres relevés posés à côté de celui-ci. Clé : année du coup d'envoi → code → noms courts.
 const connus = {};
-for (const m of html.matchAll(new RegExp(`const STARS_(?:D2_)?${PAYS}(\\d{2})(\\d{2})=\\{([\\s\\S]*?)\\n\\};`, "g"))) {
+for (const m of html.matchAll(new RegExp(`const STARS_(?:D2_)?${PFX}(\\d{2})(\\d{2})=\\{([\\s\\S]*?)\\n\\};`, "g"))) {
   const a = (+m[1] < 50 ? 2000 : 1900) + +m[1];
   connus[a] = connus[a] || {};
-  for (const c of m[3].matchAll(/\n ([A-Z]{3}):\[([\s\S]*?)\]\],?/g))
+  for (const c of m[3].matchAll(/\n ([A-Z]{2,4}):\[([\s\S]*?)\]\],?/g)) // {2,4} : l'OM (14/12/2026)
     connus[a][c[1]] = new Set([...c[2].matchAll(/\["([^"]+)"/g)].map(x => x[1]));
 }
 const dossierReleves = path.dirname(path.resolve(dossier));

@@ -48,8 +48,11 @@ const ANS = Object.keys(SIEGES_ANG).map(Number).sort((a, b) => a - b);
 /* ===== A) la table des sièges anglais ===== */
 console.log("A) SIEGES_ANG : vingt saisons de Coupe d'Europe anglaise, relevées et non devinées");
 {
-  ok(ANS.length === 20 && ANS[0] === 1990 && ANS[19] === 2009,
-    `la table couvre les vingt saisons du chantier, de ${ANS[0]}-91 à ${ANS[19]}-10`);
+  // Pas de compte figé (décision de l'auteur du 15/12/2026, « ne te limite pas à un chiffre précis ») : la table part de 1990,
+  // ne saute aucune année, couvre au moins les vingt saisons du chantier et grandit avec les saisons anglaises d'après 2010.
+  const suivies = ANS.every((an, i) => an === ANS[0] + i);
+  ok(ANS.length >= 20 && ANS[0] === 1990 && suivies && ANS.includes(2009),
+    `la table couvre ${ANS.length} saisons d'affilée, de ${ANS[0]}-91 à ${ANS[ANS.length - 1]}-${String((ANS[ANS.length - 1] + 1) % 100).padStart(2, "0")}`);
   const inconnus = [];
   for (const an of ANS) for (const k of ["C1", "C2", "C3"])
     for (const id of SIEGES_ANG[an][k]) if (!CODES_ANG.has(id)) inconnus.push(an + " " + k + " " + id);
@@ -106,7 +109,12 @@ console.log("A) SIEGES_ANG : vingt saisons de Coupe d'Europe anglaise, relevées
 console.log("\nB) La France ne bouge pas : sur les vingt saisons, le tableau est celui d'avant la v1.85");
 {
   const clesFR = Object.keys(SAISONS).filter(k => (SAISONS[k].pays || "FR") === "FR");
-  ok(clesFR.length === 20, `les vingt saisons françaises sont au registre (${clesFR.length})`);
+  // Pas de compte figé (décision de l'auteur du 15/12/2026) : les vingt saisons historiques (1990-91 à 2009-10) sont toutes là,
+  // et chaque saison française ajoutée ensuite (2010-11 et après) passe la même non-régression ci-dessous.
+  const HISTORIQUES = Array.from({ length: 20 }, (_, i) => `${1990 + i}-${String((1991 + i) % 100).padStart(2, "0")}`);
+  const manquantes = HISTORIQUES.filter(k => !clesFR.includes(k));
+  ok(clesFR.length >= 20 && manquantes.length === 0,
+    `les vingt saisons françaises historiques sont au registre, ${clesFR.length} en tout${manquantes.length ? " — manquent " + manquantes.join(", ") : ""}`);
   let ecarts = 0, viviersCourts = 0, siegesFaux = 0, sansAjax = [], surDeuxTerrains = [];
   for (const cle of clesFR) {
     const S = SAISONS[cle];

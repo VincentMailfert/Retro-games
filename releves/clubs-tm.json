@@ -778,7 +778,248 @@
    "nom": "Mantova",
    "nom_tm": "Mantova 1911",
    "pays": "ITA"
+  },
+  "LIL": {
+   "tm": 1082,
+   "nom": "Lille",
+   "nom_tm": "LOSC Lille",
+   "pays": "FRA"
+  },
+  "OM": {
+   "tm": 244,
+   "nom": "Marseille",
+   "nom_tm": "Olympique Marseille",
+   "pays": "FRA"
+  },
+  "LYO": {
+   "tm": 1041,
+   "nom": "Lyon",
+   "nom_tm": "Olympique Lyon",
+   "pays": "FRA"
+  },
+  "PSG": {
+   "tm": 583,
+   "nom": "Paris SG",
+   "nom_tm": "Paris Saint-Germain",
+   "pays": "FRA"
+  },
+  "SOC": {
+   "tm": 750,
+   "nom": "Sochaux",
+   "nom_tm": "FC Sochaux-Montbéliard",
+   "pays": "FRA"
+  },
+  "REN": {
+   "tm": 273,
+   "nom": "Rennes",
+   "nom_tm": "Stade Rennais FC",
+   "pays": "FRA"
+  },
+  "BOR": {
+   "tm": 40,
+   "nom": "Bordeaux",
+   "nom_tm": "FC Girondins Bordeaux",
+   "pays": "FRA"
+  },
+  "TOU": {
+   "tm": 415,
+   "nom": "Toulouse",
+   "nom_tm": "FC Toulouse",
+   "pays": "FRA"
+  },
+  "AJA": {
+   "tm": 290,
+   "nom": "Auxerre",
+   "nom_tm": "AJ Auxerre",
+   "pays": "FRA"
+  },
+  "STE": {
+   "tm": 618,
+   "nom": "Saint-Étienne",
+   "nom_tm": "AS Saint-Étienne",
+   "pays": "FRA"
+  },
+  "LOR": {
+   "tm": 1158,
+   "nom": "Lorient",
+   "nom_tm": "FC Lorient",
+   "pays": "FRA"
+  },
+  "VAN": {
+   "tm": 1423,
+   "nom": "Valenciennes",
+   "nom_tm": "Valenciennes FC",
+   "pays": "FRA"
+  },
+  "NCY": {
+   "tm": 1159,
+   "nom": "Nancy",
+   "nom_tm": "AS Nancy-Lorraine",
+   "pays": "FRA"
+  },
+  "MTP": {
+   "tm": 969,
+   "nom": "Montpellier",
+   "nom_tm": "Montpellier HSC",
+   "pays": "FRA"
+  },
+  "CAE": {
+   "tm": 1162,
+   "nom": "Caen",
+   "nom_tm": "SM Caen",
+   "pays": "FRA"
+  },
+  "BRE": {
+   "tm": 3911,
+   "nom": "Brest",
+   "nom_tm": "Stade Brestois 29",
+   "pays": "FRA"
+  },
+  "NIC": {
+   "tm": 417,
+   "nom": "Nice",
+   "nom_tm": "OGC Nice",
+   "pays": "FRA"
+  },
+  "MON": {
+   "tm": 162,
+   "nom": "Monaco",
+   "nom_tm": "AS Monaco",
+   "pays": "FRA"
+  },
+  "LEN": {
+   "tm": 826,
+   "nom": "Lens",
+   "nom_tm": "RC Lens",
+   "pays": "FRA"
+  },
+  "ARL": {
+   "tm": 11300,
+   "nom": "Arles-Avignon",
+   "nom_tm": "AC Arles-Avignon",
+   "pays": "FRA"
+  },
+  "ETG": {
+   "tm": 14171,
+   "nom": "Évian Thonon Gaillard",
+   "nom_tm": "FC Évian Thonon Gaillard",
+   "pays": "FRA"
+  },
+  "ACA": {
+   "tm": 1147,
+   "nom": "AC Ajaccio",
+   "nom_tm": "AC Ajaccio",
+   "pays": "FRA"
+  },
+  "DIJ": {
+   "tm": 2969,
+   "nom": "Dijon",
+   "nom_tm": "Dijon FCO",
+   "pays": "FRA"
+  },
+  "LMN": {
+   "tm": 1164,
+   "nom": "Le Mans",
+   "nom_tm": "Le Mans FC",
+   "pays": "FRA"
+  },
+  "SED": {
+   "tm": 1081,
+   "nom": "Sedan",
+   "nom_tm": "CS Sedan-Ardennes",
+   "pays": "FRA"
+  },
+  "ANG": {
+   "tm": 1420,
+   "nom": "Angers",
+   "nom_tm": "Angers SCO",
+   "pays": "FRA"
+  },
+  "CLE": {
+   "tm": 3524,
+   "nom": "Clermont",
+   "nom_tm": "Clermont Foot Auvergne 63",
+   "pays": "FRA"
+  },
+  "BLG": {
+   "tm": 7042,
+   "nom": "Boulogne",
+   "nom_tm": "US Boulogne",
+   "pays": "FRA"
+  },
+  "LEH": {
+   "tm": 738,
+   "nom": "Le Havre",
+   "nom_tm": "Le Havre AC",
+   "pays": "FRA"
+  },
+  "REI": {
+   "tm": 1421,
+   "nom": "Reims",
+   "nom_tm": "Stade Reims",
+   "pays": "FRA"
+  },
+  "IST": {
+   "tm": 2580,
+   "nom": "Istres",
+   "nom_tm": "FC Istres Ouest Provence",
+   "pays": "FRA"
+  },
+  "TRS": {
+   "tm": 3161,
+   "nom": "Tours",
+   "nom_tm": "Tours FC",
+   "pays": "FRA"
+  },
+  "NAN": {
+   "tm": 995,
+   "nom": "Nantes",
+   "nom_tm": "FC Nantes",
+   "pays": "FRA"
+  },
+  "CHA": {
+   "tm": 1175,
+   "nom": "Châteauroux",
+   "nom_tm": "LB Châteauroux",
+   "pays": "FRA"
+  },
+  "LAV": {
+   "tm": 1080,
+   "nom": "Laval",
+   "nom_tm": "Stade Lavallois",
+   "pays": "FRA"
+  },
+  "TRO": {
+   "tm": 1095,
+   "nom": "Troyes",
+   "nom_tm": "ESTAC Troyes",
+   "pays": "FRA"
+  },
+  "MET": {
+   "tm": 347,
+   "nom": "Metz",
+   "nom_tm": "FC Metz",
+   "pays": "FRA"
+  },
+  "VNS": {
+   "tm": 1377,
+   "nom": "Vannes",
+   "nom_tm": "Vannes OC",
+   "pays": "FRA"
+  },
+  "NIM": {
+   "tm": 1160,
+   "nom": "Nîmes",
+   "nom_tm": "Nîmes Olympique",
+   "pays": "FRA"
+  },
+  "GRE": {
+   "tm": 1290,
+   "nom": "Grenoble",
+   "nom_tm": "Grenoble Foot 38",
+   "pays": "FRA"
   }
  },
- "_note_ita": "Clubs italiens (code CLUBS_ITA -> verein), relevés le 15/11/2026 sur les pages de championnat Transfermarkt.de 1990-91 (Serie A IT1, Serie B IT2, Serie C1 IT3A pour Monza et Como). Licata (verein 31154, Serie C1 IT3B) n est pas dans CLUBS_ITA. Piacenza (1408), Venezia (607), Casertana (4106) et Palermo (458) ajoutés le 19/11/2026, relevés sur la page de championnat Transfermarkt.de Serie B 1991-92 (IT2, saison_id 1991). Vicenza (2655), Acireale (4337) et Ravenna (1105) ajoutés le 21/11/2026, relevés sur la page de championnat Transfermarkt.de Serie B 1993-94 (IT2, saison_id 1993). Perugia (839) et Chievo Verona (862) ajoutés le 22/11/2026, relevés sur la page de championnat Transfermarkt.de Serie B 1994-95 (IT2, saison_id 1994). Pistoiese (1307) ajoutée le 23/11/2026, relevée sur la page de championnat Transfermarkt.de Serie B 1995-96 (IT2, saison_id 1995). Castel di Sangro (3512) et Empoli (749) ajoutés le 24/11/2026, relevés sur la page de championnat Transfermarkt.de Serie B 1996-97 (IT2, saison_id 1996). Treviso (2251, « Treviso FBC 1993 ») ajouté le 25/11/2026, relevé sur la page de championnat Transfermarkt.de Serie B 1997-98 (IT2, saison_id 1997). Alzano Virescit (4338), Savoia (4341, « AC Savoia 1908 ») et Fermana (4033, « Fermana Calcio 1920 ») ajoutés le 27/11/2026, relevés sur la page de championnat Transfermarkt.co.uk Serie B 1999-00 (IT2, saison_id 1999). Siena (1387), Livorno (1210) et Catania (1627) ajoutés le 03/12/2026, relevés sur la page de championnat Transfermarkt.com Serie B 2002-03 (IT2, saison_id 2002). AlbinoLeffe (4541, « UC AlbinoLeffe ») ajouté le 04/12/2026, relevé sur la page de championnat Transfermarkt.com Serie B 2003-04 (IT2, saison_id 2003). Arezzo (4255) et Crotone (4083) ajoutés le 05/12/2026, lus sur Wikidata (propriété P7223, identifiant Transfermarkt) parce que la page de championnat Transfermarkt Serie B 2004-05 a répondu 405 ; Crotone confirmé par le titre de sa page d'effectif servie (« FC Crotone - Detailed squad 04/05 ») ; la page d'Arezzo n'a pas été servie, son nom Transfermarkt reste à confirmer. Sassuolo (6574), Cittadella (4084), Grosseto (4333), Frosinone (8970) et Mantova (2581) ajoutés le 10/12/2026 pour ITA 2009-10, lus sur la page « Serie B 2009/2010 » de Transfermarkt (startseite/wettbewerb/IT2, saison_id 2009), chacun confirmé par sa page d'effectif servie (le nom du club dans le titre)."
+ "_note_ita": "Clubs italiens (code CLUBS_ITA -> verein), relevés le 15/11/2026 sur les pages de championnat Transfermarkt.de 1990-91 (Serie A IT1, Serie B IT2, Serie C1 IT3A pour Monza et Como). Licata (verein 31154, Serie C1 IT3B) n est pas dans CLUBS_ITA. Piacenza (1408), Venezia (607), Casertana (4106) et Palermo (458) ajoutés le 19/11/2026, relevés sur la page de championnat Transfermarkt.de Serie B 1991-92 (IT2, saison_id 1991). Vicenza (2655), Acireale (4337) et Ravenna (1105) ajoutés le 21/11/2026, relevés sur la page de championnat Transfermarkt.de Serie B 1993-94 (IT2, saison_id 1993). Perugia (839) et Chievo Verona (862) ajoutés le 22/11/2026, relevés sur la page de championnat Transfermarkt.de Serie B 1994-95 (IT2, saison_id 1994). Pistoiese (1307) ajoutée le 23/11/2026, relevée sur la page de championnat Transfermarkt.de Serie B 1995-96 (IT2, saison_id 1995). Castel di Sangro (3512) et Empoli (749) ajoutés le 24/11/2026, relevés sur la page de championnat Transfermarkt.de Serie B 1996-97 (IT2, saison_id 1996). Treviso (2251, « Treviso FBC 1993 ») ajouté le 25/11/2026, relevé sur la page de championnat Transfermarkt.de Serie B 1997-98 (IT2, saison_id 1997). Alzano Virescit (4338), Savoia (4341, « AC Savoia 1908 ») et Fermana (4033, « Fermana Calcio 1920 ») ajoutés le 27/11/2026, relevés sur la page de championnat Transfermarkt.co.uk Serie B 1999-00 (IT2, saison_id 1999). Siena (1387), Livorno (1210) et Catania (1627) ajoutés le 03/12/2026, relevés sur la page de championnat Transfermarkt.com Serie B 2002-03 (IT2, saison_id 2002). AlbinoLeffe (4541, « UC AlbinoLeffe ») ajouté le 04/12/2026, relevé sur la page de championnat Transfermarkt.com Serie B 2003-04 (IT2, saison_id 2003). Arezzo (4255) et Crotone (4083) ajoutés le 05/12/2026, lus sur Wikidata (propriété P7223, identifiant Transfermarkt) parce que la page de championnat Transfermarkt Serie B 2004-05 a répondu 405 ; Crotone confirmé par le titre de sa page d'effectif servie (« FC Crotone - Detailed squad 04/05 ») ; la page d'Arezzo n'a pas été servie, son nom Transfermarkt reste à confirmer. Sassuolo (6574), Cittadella (4084), Grosseto (4333), Frosinone (8970) et Mantova (2581) ajoutés le 10/12/2026 pour ITA 2009-10, lus sur la page « Serie B 2009/2010 » de Transfermarkt (startseite/wettbewerb/IT2, saison_id 2009), chacun confirmé par sa page d'effectif servie (le nom du club dans le titre).",
+ "_note_fra": "Clubs français (code CLUBS / CLUBS_D2 / CLUBS_EXTRA -> verein), relevés le 14/12/2026 pour FRA 2010-11 sur les pages de championnat Transfermarkt.com Ligue 1 (FR1) et Ligue 2 (FR2), saison_id 2010 : les quarante clubs de la saison, nom Transfermarkt recopié de ces pages. Évian Thonon Gaillard (ETG) entre au registre du jeu avec cette saison."
 }

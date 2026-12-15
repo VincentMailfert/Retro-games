@@ -1,0 +1,24 @@
+{
+ "an": 2010,
+ "pays": "FRA",
+ "version_avant": "3.66",
+ "version_apres": "3.67",
+ "nom": "Le réveil des Dogues",
+ "sous": "Le troisième titre de Lille, et le premier depuis 1954 : Rudi Garcia, meilleur entraîneur de la saison, mène les Dogues au doublé avec la Coupe de France, gagnée contre le Paris SG sur un but de Ludovic Obraniak dans les dernières minutes. Eden Hazard est meilleur joueur du championnat à vingt ans, Moussa Sow meilleur buteur avec vingt-cinq buts, et Gervinho, Adil Rami et Yohan Cabaye complètent la bande. Marseille, deuxième, garde la Coupe de la Ligue contre Montpellier ; Steve Mandanda est meilleur gardien, Mamadou Sakho meilleur espoir. Monaco, Lens et Arles-Avignon descendent. En Ligue 2, Évian Thonon Gaillard, monté du National l'été d'avant et exilé à Annecy faute de stade à Thonon, monte encore, champion devant Ajaccio et Dijon, qui découvre la première division ; Sebastián Ribas, vingt-trois buts, est meilleur joueur et meilleur buteur de la division.",
+ "euroC1": [
+  "OM",
+  "LYO",
+  "AJA"
+ ],
+ "euroC2": [],
+ "euroC3": [
+  "LIL",
+  "MTP",
+  "PSG"
+ ],
+ "entete": "FRA 2010-11 (v3.67, tâche planifiée du 14/12/2026) : effectifs réels 2010-11 relevés sur Transfermarkt (saison_id/2010, releves/FRA-2010-11), assemblés par releves/outils/assemble.cjs, la première saison française passée par les outils de relevé. 20 par club en Ligue 1, 18 en Ligue 2.",
+ "reel": {
+  "d1": "LIL OM LYO PSG SOC REN BOR TOU AJA STE LOR VAN NCY MTP CAE BRE NIC MON LEN ARL",
+  "d2": "ETG ACA DIJ LMN SED ANG CLE BLG LEH REI IST TRS NAN CHA LAV TRO MET VNS NIM GRE"
+ }
+}
