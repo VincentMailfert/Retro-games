@@ -903,7 +903,7 @@ body.mode-direct.direct-fini .stDirect:not(.plein){width:min(100%, 64vh);margin:
    ~97% de vrais noms ; complétés à la marge par génération procédurale).
    ===================================================================== */
 
-const VERSION = "3.65"; // numéro de version — affiché en pied de page (accueil ET jeu)
+const VERSION = "3.66"; // numéro de version — affiché en pied de page (accueil ET jeu)
 const FMT = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");
 const MF  = n => Number.isFinite(n) ? (Math.round(n/1e5)/10).toLocaleString("fr-FR")+" M" : "-"; // repli : un montant absent s'écrit —, jamais « NaN M »
 /* ---------- LES PAYS (ANG-A, v1.80) ----------
@@ -4741,7 +4741,9 @@ const RIVAL={PSG:"OM",OM:"PSG",LEN:"LIL",LIL:"LEN",LYO:"STE",STE:"LYO",NAN:"BOR"
  /* Italie (ITA-A) */
  INT:"MIL",MIL:"INT", ROM:"LAZ",LAZ:"ROM", JUV:"TOR",TOR:"JUV", GEN:"SAM",SAM:"GEN", HEL:"CHI",CHI:"HEL", PAL:"CTN",CTN:"PAL", BAI:"LEC",LEC:"BAI", ATA:"BRS",BRS:"ATA", CTZ:"COS",COS:"CTZ", PRG:"TER",TER:"PRG", MOD:"REG",REG:"MOD", PAR:"PIA",PIA:"PAR", MES:"RGC",RGC:"MES", FIO:"BGN",BGN:"FIO", LVR:"PIS",PIS:"LVR", CES:"RIM",RIM:"CES", PAD:"CIT",CIT:"PAD", UDI:"TRI",TRI:"UDI", VEN:"TRV",TRV:"VEN", CRM:"MAN",MAN:"CRM", AVE:"SAL",SAL:"AVE", NAP:"FOG",FOG:"NAP", GRO:"SIE",SIE:"GRO", ANC:"PES",PES:"ANC", COM:"MZA",MZA:"COM",
  /* Espagne (ESP-A) */
- RMA:"ATM",ATM:"RMA", BAR:"ESY",ESY:"BAR", SEV:"BET",BET:"SEV", VCF:"LEV",LEV:"VCF", ATH:"RSO",RSO:"ATH", DEP:"CLT",CLT:"DEP", OVI:"SPG",SPG:"OVI", ZAR:"HUE",HUE:"ZAR", LPA:"TEN",TEN:"LPA", GET:"LGN",LGN:"GET", MUR:"CTG",CTG:"MUR", SAB:"TRR",TRR:"SAB", HER:"ELC",ELC:"HER", CAD:"XER",XER:"CAD", VIL:"CST",CST:"VIL", MLG:"ALM",ALM:"MLG", VLL:"NUM",NUM:"VLL", LUG:"PNF",PNF:"LUG"};
+ RMA:"ATM",ATM:"RMA", BAR:"ESY",ESY:"BAR", SEV:"BET",BET:"SEV", VCF:"LEV",LEV:"VCF", ATH:"RSO",RSO:"ATH", DEP:"CLT",CLT:"DEP", OVI:"SPG",SPG:"OVI", ZAR:"HUE",HUE:"ZAR", LPA:"TEN",TEN:"LPA", GET:"LGN",LGN:"GET", MUR:"CTG",CTG:"MUR", SAB:"TRR",TRR:"SAB", HER:"ELC",ELC:"HER", CAD:"XER",XER:"CAD", VIL:"CST",CST:"VIL", MLG:"ALM",ALM:"MLG", VLL:"NUM",NUM:"VLL", LUG:"PNF",PNF:"LUG",
+ /* Allemagne (DEU-A) */
+ DOR:"SCH",SCH:"DOR", HSV:"WER",WER:"HSV", BAY:"TSV",TSV:"BAY", KOE:"MGL",MGL:"KOE", VFB:"SKI",SKI:"VFB", KSC:"FRE",FRE:"KSC", SGE:"OFC",OFC:"SGE", KAI:"SVW",SVW:"KAI", SAA:"HOM",HOM:"SAA", STP:"HRO",HRO:"STP", HBS:"UNI",UNI:"HBS", HAN:"EBS",EBS:"HAN", OSN:"PRM",PRM:"OSN", MEP:"OLB",OLB:"MEP", NUR:"FUE",FUE:"NUR", AUG:"ING",ING:"AUG", AUE:"ZWI",ZWI:"AUE", CFC:"HFC",HFC:"CFC", JEN:"ERF",ERF:"JEN", BAB:"COT",COT:"BAB", MSV:"DUS",DUS:"MSV", BOC:"SGW",SGW:"BOC"};
 const NOMS_RIVALITES={"PSG-OM":"Le Classique","LEN-LIL":"Le derby du Nord","LYO-STE":"Le derby du Rhône",
  "NAN-BOR":"Le derby de l'Atlantique","NIC-MON":"Le derby de la Côte d'Azur","GUI-REN":"Le derby breton",
  "MET-NCY":"Le derby lorrain","CAE-LEH":"Le derby normand","ACA-BAS":"Le derby corse",
@@ -4821,7 +4823,32 @@ const NOMS_RIVALITES={"PSG-OM":"Le Classique","LEN-LIL":"Le derby du Nord","LYO-
  "VIL-CST":"Le derby de La Plana",
  "MLG-ALM":"Le derby de l'Andalousie méditerranéenne",
  "VLL-NUM":"Le derby du Douro",
- "LUG-PNF":"Le derby des Ancares"};
+ "LUG-PNF":"Le derby des Ancares",
+ /* Allemagne (DEU-A) : vingt-deux derbys, tous relevés sur « German football rivalries » (Wikipédia anglaise,
+    15/12/2026), traduits ; RIVAL étant un pour un, Dortmund prend le Revierderby, Hambourg le Nordderby, le Bayern
+    le derby de Munich, et le Klassiker Bayern-Dortmund reste hors de la table. */
+ "DOR-SCH":"Le Revierderby",
+ "HSV-WER":"Le Nordderby",
+ "BAY-TSV":"Le derby de Munich",
+ "KOE-MGL":"Le derby du Rhin",
+ "VFB-SKI":"Le derby de Stuttgart",
+ "KSC-FRE":"Le derby badois",
+ "SGE-OFC":"Le derby du Main",
+ "KAI-SVW":"Le derby du Sud-Ouest",
+ "SAA-HOM":"Le derby sarrois",
+ "STP-HRO":"Le derby politique",
+ "HBS-UNI":"Le derby de Berlin",
+ "HAN-EBS":"Le derby de Basse-Saxe",
+ "OSN-PRM":"Le derby de la frontière",
+ "MEP-OLB":"Le derby Meppen-Oldenbourg",
+ "NUR-FUE":"Le derby de Franconie",
+ "AUG-ING":"Le derby Augsbourg-Ingolstadt",
+ "AUE-ZWI":"Le derby de l'Erzgebirge",
+ "CFC-HFC":"Le derby Chemnitz-Halle",
+ "JEN-ERF":"Le derby de Thuringe",
+ "BAB-COT":"Le derby du Brandebourg",
+ "MSV-DUS":"Le derby du tramway",
+ "BOC-SGW":"Le derby de Bochum"};
 function nomRivalite(a,b){ return NOMS_RIVALITES[a+"-"+b]||NOMS_RIVALITES[b+"-"+a]||"Le derby"; }
 const JAMAIS_CHAMPION=new Set(["AJA","LEN","MET","MTP","REN","BAS","GUI","LEH","CAN","MAR","GUE","TOU","CAE","NCY","LYO"]);
 // premier titre réel (année de début de la saison du sacre) : une carrière lancée après ne le vit plus comme une malédiction
@@ -5535,6 +5562,89 @@ const BLASONS={
  VLL :{a:"#5b2d8e",b:"#ffffff",st:"ray"},  // Real Valladolid
  XER :{a:"#1c4fa0",b:"#ffffff",st:"uni"},  // Xerez
  ZAR :{a:"#ffffff",b:"#1c4fa0",st:"uni"},  // Real Saragosse
+
+ /* --- Allemagne (DEU-A) : couleurs relevées club par club (texte et infobox de la Wikipédia anglaise,
+    l'allemande quand l'anglaise manque, 15/12/2026), ramenées à la palette maison. Le brun de Sankt Pauli
+    prend le grenat, le bleu marine de Bochum, Oldenburg et Babelsberg le bleu nuit, le violet d'Aue,
+    d'Osnabrück et de Tennis Borussia celui de Toulouse. Rayés : Aachen, Francfort et Waldhof. --- */
+ AAC :{a:"#f7d917",b:"#111111",st:"ray"},  // Alemannia Aachen
+ AHL :{a:"#d40026",b:"#ffffff",st:"uni"},  // Rot Weiss Ahlen
+ AUE :{a:"#5b2d8e",b:"#ffffff",st:"uni"},  // Erzgebirge Aue
+ AUG :{a:"#ffffff",b:"#d40026",st:"uni"},  // FC Augsbourg
+ BAB :{a:"#0a2a6b",b:"#ffffff",st:"uni"},  // SV Babelsberg
+ BAY :{a:"#d40026",b:"#ffffff",st:"uni"},  // Bayern Munich
+ BIE :{a:"#1c4fa0",b:"#ffffff",st:"uni"},  // Arminia Bielefeld
+ BOC :{a:"#0a2a6b",b:"#ffffff",st:"uni"},  // VfL Bochum
+ BWB :{a:"#ffffff",b:"#1c4fa0",st:"uni"},  // Blau-Weiß 90 Berlin
+ CFC :{a:"#37a6dc",b:"#ffffff",st:"uni"},  // Chemnitzer FC
+ COT :{a:"#d40026",b:"#ffffff",st:"uni"},  // Energie Cottbus
+ DAR :{a:"#1c4fa0",b:"#ffffff",st:"uni"},  // Darmstadt 98
+ DOR :{a:"#f7d917",b:"#111111",st:"uni"},  // Borussia Dortmund
+ DRE :{a:"#f7d917",b:"#111111",st:"uni"},  // Dynamo Dresde
+ DUS :{a:"#d40026",b:"#ffffff",st:"uni"},  // Fortuna Düsseldorf
+ EBS :{a:"#f7d917",b:"#1c4fa0",st:"uni"},  // Eintracht Brunswick
+ ERF :{a:"#d40026",b:"#ffffff",st:"uni"},  // Rot-Weiß Erfurt
+ ESS :{a:"#d40026",b:"#ffffff",st:"uni"},  // Rot-Weiss Essen
+ FKO :{a:"#d40026",b:"#ffffff",st:"uni"},  // Fortuna Cologne
+ FRE :{a:"#d40026",b:"#ffffff",st:"uni"},  // SC Fribourg
+ FSV :{a:"#111111",b:"#1c4fa0",st:"uni"},  // FSV Francfort
+ FUE :{a:"#ffffff",b:"#1c7c3a",st:"uni"},  // Greuther Fürth
+ GUT :{a:"#1c7c3a",b:"#ffffff",st:"uni"},  // FC Gütersloh
+ HAN :{a:"#d40026",b:"#111111",st:"uni"},  // Hanovre 96
+ HAV :{a:"#d40026",b:"#ffffff",st:"uni"},  // TSV Havelse
+ HBS :{a:"#1c4fa0",b:"#ffffff",st:"uni"},  // Hertha Berlin
+ HFC :{a:"#ffffff",b:"#d40026",st:"uni"},  // Hallescher FC
+ HOF :{a:"#1c4fa0",b:"#ffffff",st:"uni"},  // Hoffenheim
+ HOM :{a:"#ffffff",b:"#1c7c3a",st:"uni"},  // FC Hombourg
+ HRO :{a:"#ffffff",b:"#1c4fa0",st:"uni"},  // Hansa Rostock
+ HSV :{a:"#ffffff",b:"#d40026",st:"uni"},  // Hambourg SV
+ ING :{a:"#d40026",b:"#111111",st:"uni"},  // FC Ingolstadt
+ JAH :{a:"#ffffff",b:"#d40026",st:"uni"},  // Jahn Ratisbonne
+ JEN :{a:"#1c4fa0",b:"#ffffff",st:"uni"},  // Carl Zeiss Iéna
+ KAI :{a:"#d40026",b:"#ffffff",st:"uni"},  // 1. FC Kaiserslautern
+ KOB :{a:"#1c4fa0",b:"#111111",st:"uni"},  // TuS Coblence
+ KOE :{a:"#ffffff",b:"#d40026",st:"uni"},  // 1. FC Cologne
+ KSC :{a:"#1c4fa0",b:"#ffffff",st:"uni"},  // Karlsruher SC
+ LOK :{a:"#1c4fa0",b:"#ffffff",st:"uni"},  // VfB Leipzig
+ LUB :{a:"#1c7c3a",b:"#ffffff",st:"uni"},  // VfB Lübeck
+ LVK :{a:"#d40026",b:"#111111",st:"uni"},  // Bayer Leverkusen
+ MAI :{a:"#d40026",b:"#ffffff",st:"uni"},  // Mayence 05
+ MEP :{a:"#1c4fa0",b:"#ffffff",st:"uni"},  // SV Meppen
+ MGL :{a:"#ffffff",b:"#111111",st:"uni"},  // Borussia Mönchengladbach
+ MSV :{a:"#1c4fa0",b:"#ffffff",st:"uni"},  // MSV Duisbourg
+ NUR :{a:"#7a1f3d",b:"#111111",st:"uni"},  // 1. FC Nuremberg
+ OBH :{a:"#d40026",b:"#ffffff",st:"uni"},  // Rot-Weiß Oberhausen
+ OFC :{a:"#d40026",b:"#ffffff",st:"uni"},  // Kickers Offenbach
+ OLB :{a:"#0a2a6b",b:"#ffffff",st:"uni"},  // VfB Oldenburg
+ OSN :{a:"#5b2d8e",b:"#ffffff",st:"uni"},  // VfL Osnabrück
+ PRM :{a:"#ffffff",b:"#111111",st:"uni"},  // Preußen Münster
+ REM :{a:"#1c4fa0",b:"#ffffff",st:"uni"},  // FC Remscheid
+ REU :{a:"#d40026",b:"#111111",st:"uni"},  // SSV Reutlingen
+ SAA :{a:"#1c4fa0",b:"#111111",st:"uni"},  // 1. FC Sarrebruck
+ SCH :{a:"#0a3580",b:"#ffffff",st:"uni"},  // Schalke 04
+ SCP :{a:"#1c4fa0",b:"#111111",st:"uni"},  // SC Paderborn
+ SFS :{a:"#ffffff",b:"#d40026",st:"uni"},  // Sportfreunde Siegen
+ SGE :{a:"#d40026",b:"#111111",st:"ray"},  // Eintracht Francfort
+ SGW :{a:"#ffffff",b:"#111111",st:"uni"},  // SG Wattenscheid
+ SKI :{a:"#1d6bb5",b:"#ffffff",st:"uni"},  // Stuttgarter Kickers
+ STA :{a:"#1c4fa0",b:"#ffffff",st:"uni"},  // Stahl Brandebourg
+ STP :{a:"#7a1f3d",b:"#ffffff",st:"uni"},  // FC St. Pauli
+ SVW :{a:"#1c4fa0",b:"#111111",st:"ray"},  // Waldhof Mannheim
+ SWF :{a:"#1c7c3a",b:"#ffffff",st:"uni"},  // Schweinfurt 05
+ TEB :{a:"#5b2d8e",b:"#ffffff",st:"uni"},  // Tennis Borussia Berlin
+ TRE :{a:"#1c4fa0",b:"#111111",st:"uni"},  // Eintracht Trèves
+ TSV :{a:"#37a6dc",b:"#ffffff",st:"uni"},  // TSV 1860 Munich
+ UER :{a:"#d40026",b:"#1c4fa0",st:"uni"},  // KFC Uerdingen
+ UHA :{a:"#d40026",b:"#1c4fa0",st:"uni"},  // SpVgg Unterhaching
+ ULM :{a:"#ffffff",b:"#111111",st:"uni"},  // SSV Ulm
+ UNI :{a:"#d40026",b:"#ffffff",st:"uni"},  // Union Berlin
+ VFB :{a:"#ffffff",b:"#d40026",st:"uni"},  // VfB Stuttgart
+ WAC :{a:"#ffffff",b:"#111111",st:"uni"},  // Wacker Burghausen
+ WEH :{a:"#d40026",b:"#111111",st:"uni"},  // Wehen Wiesbaden
+ WER :{a:"#1c7c3a",b:"#ffffff",st:"uni"},  // Werder Brême
+ WOB :{a:"#1c7c3a",b:"#ffffff",st:"uni"},  // VfL Wolfsburg
+ WSV :{a:"#d40026",b:"#1c4fa0",st:"uni"},  // Wuppertaler SV
+ ZWI :{a:"#d40026",b:"#ffffff",st:"uni"},  // FSV Zwickau
 };
 let _blN=0;
 /* L'encre du code court dans l'écu : la couleur du club si elle se lit (écu uni), sinon bleu nuit ou blanc cassé,
@@ -5997,7 +6107,103 @@ const CLUBS_ESP=[
  {id:"XER", nom:"Xerez",                  stade:"Chapín",                       cap:20523, pres:1, budget:6e6},
  {id:"ZAR", nom:"Real Saragosse",         stade:"La Romareda",                  cap:33608, pres:4, budget:18e6},
 ];
-function metaClub(id){ return CLUBS.find(c=>c.id===id)||CLUBS_D2.find(c=>c.id===id)||CLUBS_EXTRA.find(c=>c.id===id)||CLUBS_ANG.find(c=>c.id===id)||CLUBS_ITA.find(c=>c.id===id)||CLUBS_ESP.find(c=>c.id===id); }
+/* ---------- LES CLUBS ALLEMANDS (DEU-A, v3.66) ----------
+   Les 78 clubs qui ont traversé la Bundesliga et la 2. Bundesliga entre 1990-91 et 2009-10, relevés sur les
+   quarante classements finaux de la Wikipédia anglaise (« 1990–91 Bundesliga » … « 2009–10 2. Bundesliga »),
+   l'union faisant la liste ; un club qui change de nom reste un club (Bayer 05 Uerdingen devenu KFC Uerdingen
+   en 1995, LR Ahlen devenu Rot Weiss Ahlen en 2006, SpVgg Fürth devenue Greuther Fürth en 1996). Les clubs de
+   l'Est entrent en 1991-92 (Hansa Rostock et Dynamo Dresde en Bundesliga, dix en 2. Bundesliga). TSV Havelse
+   (2. Bundesliga 1990-91) en est ; la 2. Bundesliga de 1991-92 joue en deux poules de douze. Même règle que
+   pour l'Angleterre, l'Italie et l'Espagne : le stade est celui du DÉBUT de la fenêtre (1990), ou de la
+   première saison du club dans la fenêtre, STADE_EPOQUE porte les déménagements. Capacités : le chiffre de
+   l'époque quand la source en donne un (Westfalenstadion 53 872, Parkstadion 70 600, Volksparkstadion
+   61 300, Müngersdorf 61 000, Niedersachsenstadion 55 000, Betzenberg 38 000…), sinon celui de l'infobox du
+   stade (Wikipédia anglaise, l'allemande quand l'anglaise manque, relevées le 15/12/2026). Budgets au barème
+   FRANÇAIS du moteur. Cinq identifiants sont ceux que le vivier d'Europe porte DÉJÀ (BAY, DOR, WER, KAI,
+   MGL). Codes pris ailleurs, donc contournés : HBS (Hertha, HER est Hércules), LVK (Leverkusen, LEV est
+   Levante), SVW (Waldhof), STA (Stahl Brandebourg), HFC (Halle), OLB (Oldenburg), BAB (Babelsberg).
+   Voir « LES CLUBS ALLEMANDS » dans CLAUDE.md. */
+const CLUBS_DEU=[
+ {id:"AAC", nom:"Alemannia Aachen",         stade:"Tivoli",                          cap:21300,  pres:2, budget:8e6},
+ {id:"AHL", nom:"Rot Weiss Ahlen",          stade:"Wersestadion",                    cap:12500,  pres:1, budget:6e6},
+ {id:"AUE", nom:"Erzgebirge Aue",           stade:"Erzgebirgsstadion",               cap:15500,  pres:1, budget:6e6},
+ {id:"AUG", nom:"FC Augsbourg",             stade:"Rosenaustadion",                  cap:28000,  pres:2, budget:8e6},
+ {id:"BAB", nom:"SV Babelsberg",            stade:"Karl-Liebknecht-Stadion",         cap:10787,  pres:1, budget:6e6},
+ {id:"BAY", nom:"Bayern Munich",            stade:"Olympiastadion",                  cap:63118,  pres:9, budget:75e6},
+ {id:"BIE", nom:"Arminia Bielefeld",        stade:"Alm",                             cap:27332,  pres:2, budget:8e6},
+ {id:"BOC", nom:"VfL Bochum",               stade:"Ruhrstadion",                     cap:26000,  pres:4, budget:18e6},
+ {id:"BWB", nom:"Blau-Weiß 90 Berlin",      stade:"Olympiastadion",                  cap:74475,  pres:1, budget:6e6},
+ {id:"CFC", nom:"Chemnitzer FC",            stade:"Sportforum",                      cap:18500,  pres:2, budget:8e6},
+ {id:"COT", nom:"Energie Cottbus",          stade:"Stadion der Freundschaft",        cap:22528,  pres:2, budget:8e6},
+ {id:"DAR", nom:"Darmstadt 98",             stade:"Böllenfalltor",                   cap:30000,  pres:2, budget:8e6},
+ {id:"DOR", nom:"Borussia Dortmund",        stade:"Westfalenstadion",                cap:53872,  pres:5, budget:26e6},
+ {id:"DRE", nom:"Dynamo Dresde",            stade:"Rudolf-Harbig-Stadion",           cap:32249,  pres:3, budget:13e6},
+ {id:"DUS", nom:"Fortuna Düsseldorf",       stade:"Rheinstadion",                    cap:54000,  pres:4, budget:18e6},
+ {id:"EBS", nom:"Eintracht Brunswick",      stade:"Stadion an der Hamburger Straße", cap:24406,  pres:2, budget:8e6},
+ {id:"ERF", nom:"Rot-Weiß Erfurt",          stade:"Steigerwaldstadion",              cap:18611,  pres:1, budget:6e6},
+ {id:"ESS", nom:"Rot-Weiss Essen",          stade:"Georg-Melches-Stadion",           cap:15000,  pres:2, budget:8e6},
+ {id:"FKO", nom:"Fortuna Cologne",          stade:"Südstadion",                      cap:11748,  pres:1, budget:6e6},
+ {id:"FRE", nom:"SC Fribourg",              stade:"Dreisamstadion",                  cap:15000,  pres:2, budget:8e6},
+ {id:"FSV", nom:"FSV Francfort",            stade:"Bornheimer Hang",                 cap:12542,  pres:1, budget:6e6},
+ {id:"FUE", nom:"Greuther Fürth",           stade:"Playmobil-Stadion",               cap:14500,  pres:2, budget:8e6},
+ {id:"GUT", nom:"FC Gütersloh",             stade:"Heidewaldstadion",                cap:12500,  pres:1, budget:6e6},
+ {id:"HAN", nom:"Hanovre 96",               stade:"Niedersachsenstadion",            cap:55000,  pres:3, budget:13e6},
+ {id:"HAV", nom:"TSV Havelse",              stade:"TSV-Kampfbahn",                   cap:3500,   pres:1, budget:6e6},
+ {id:"HBS", nom:"Hertha Berlin",            stade:"Olympiastadion",                  cap:74475,  pres:4, budget:18e6},
+ {id:"HFC", nom:"Hallescher FC",            stade:"Kurt-Wabbel-Stadion",             cap:23860,  pres:1, budget:6e6},
+ {id:"HOF", nom:"Hoffenheim",               stade:"Dietmar-Hopp-Stadion",            cap:6350,   pres:2, budget:8e6},
+ {id:"HOM", nom:"FC Hombourg",              stade:"Waldstadion",                     cap:21813,  pres:2, budget:8e6},
+ {id:"HRO", nom:"Hansa Rostock",            stade:"Ostseestadion",                   cap:25500,  pres:3, budget:13e6},
+ {id:"HSV", nom:"Hambourg SV",              stade:"Volksparkstadion",                cap:61300,  pres:6, budget:36e6},
+ {id:"ING", nom:"FC Ingolstadt",            stade:"Tuja-Stadion",                    cap:11418,  pres:1, budget:6e6},
+ {id:"JAH", nom:"Jahn Ratisbonne",          stade:"Jahnstadion",                     cap:12500,  pres:1, budget:6e6},
+ {id:"JEN", nom:"Carl Zeiss Iéna",          stade:"Ernst-Abbe-Sportfeld",            cap:15000,  pres:2, budget:8e6},
+ {id:"KAI", nom:"1. FC Kaiserslautern",     stade:"Fritz-Walter-Stadion",            cap:38000,  pres:5, budget:26e6},
+ {id:"KOB", nom:"TuS Coblence",             stade:"Stadion Oberwerth",               cap:15000,  pres:1, budget:6e6},
+ {id:"KOE", nom:"1. FC Cologne",            stade:"Müngersdorfer Stadion",           cap:61000,  pres:6, budget:36e6},
+ {id:"KSC", nom:"Karlsruher SC",            stade:"Wildparkstadion",                 cap:33180,  pres:4, budget:18e6},
+ {id:"LOK", nom:"VfB Leipzig",              stade:"Bruno-Plache-Stadion",            cap:12300,  pres:2, budget:8e6},
+ {id:"LUB", nom:"VfB Lübeck",               stade:"Lohmühle",                        cap:17849,  pres:1, budget:6e6},
+ {id:"LVK", nom:"Bayer Leverkusen",         stade:"Ulrich-Haberland-Stadion",        cap:30210,  pres:6, budget:36e6},
+ {id:"MAI", nom:"Mayence 05",               stade:"Bruchwegstadion",                 cap:7134,   pres:2, budget:8e6},
+ {id:"MEP", nom:"SV Meppen",                stade:"Hindenburgstadion",               cap:15111,  pres:1, budget:6e6},
+ {id:"MGL", nom:"Borussia Mönchengladbach", stade:"Bökelberg",                       cap:34500,  pres:5, budget:26e6},
+ {id:"MSV", nom:"MSV Duisbourg",            stade:"Wedaustadion",                    cap:30112,  pres:3, budget:13e6},
+ {id:"NUR", nom:"1. FC Nuremberg",          stade:"Städtisches Stadion",             cap:50000,  pres:4, budget:18e6},
+ {id:"OBH", nom:"Rot-Weiß Oberhausen",      stade:"Niederrheinstadion",              cap:17165,  pres:1, budget:6e6},
+ {id:"OFC", nom:"Kickers Offenbach",        stade:"Bieberer Berg",                   cap:20500,  pres:2, budget:8e6},
+ {id:"OLB", nom:"VfB Oldenburg",            stade:"Donnerschwee",                    cap:12000,  pres:1, budget:6e6},
+ {id:"OSN", nom:"VfL Osnabrück",            stade:"Bremer Brücke",                   cap:16100,  pres:2, budget:8e6},
+ {id:"PRM", nom:"Preußen Münster",          stade:"Preußenstadion",                  cap:21700,  pres:1, budget:6e6},
+ {id:"REM", nom:"FC Remscheid",             stade:"Röntgen-Stadion",                 cap:12463,  pres:1, budget:6e6},
+ {id:"REU", nom:"SSV Reutlingen",           stade:"Stadion an der Kreuzeiche",       cap:15228,  pres:1, budget:6e6},
+ {id:"SAA", nom:"1. FC Sarrebruck",         stade:"Ludwigsparkstadion",              cap:35303,  pres:2, budget:8e6},
+ {id:"SCH", nom:"Schalke 04",               stade:"Parkstadion",                     cap:70600,  pres:4, budget:18e6},
+ {id:"SCP", nom:"SC Paderborn",             stade:"Hermann-Löns-Stadion",            cap:12000,  pres:1, budget:6e6},
+ {id:"SFS", nom:"Sportfreunde Siegen",      stade:"Leimbachstadion",                 cap:18500,  pres:1, budget:6e6},
+ {id:"SGE", nom:"Eintracht Francfort",      stade:"Waldstadion",                     cap:60100,  pres:6, budget:36e6},
+ {id:"SGW", nom:"SG Wattenscheid",          stade:"Lohrheidestadion",                cap:19500,  pres:2, budget:8e6},
+ {id:"SKI", nom:"Stuttgarter Kickers",      stade:"Waldau",                          cap:11410,  pres:2, budget:8e6},
+ {id:"STA", nom:"Stahl Brandebourg",        stade:"Stahlstadion",                    cap:15500,  pres:1, budget:6e6},
+ {id:"STP", nom:"FC St. Pauli",             stade:"Wilhelm-Koch-Stadion",            cap:20629,  pres:3, budget:13e6},
+ {id:"SVW", nom:"Waldhof Mannheim",         stade:"Alsenweg",                        cap:15200,  pres:2, budget:8e6},
+ {id:"SWF", nom:"Schweinfurt 05",           stade:"Willy-Sachs-Stadion",             cap:14718,  pres:1, budget:6e6},
+ {id:"TEB", nom:"Tennis Borussia Berlin",   stade:"Mommsenstadion",                  cap:15005,  pres:1, budget:6e6},
+ {id:"TRE", nom:"Eintracht Trèves",         stade:"Moselstadion",                    cap:10256,  pres:1, budget:6e6},
+ {id:"TSV", nom:"TSV 1860 Munich",          stade:"Grünwalder Stadion",              cap:29766,  pres:2, budget:8e6},
+ {id:"UER", nom:"KFC Uerdingen",            stade:"Grotenburg-Stadion",              cap:34500,  pres:3, budget:13e6},
+ {id:"UHA", nom:"SpVgg Unterhaching",       stade:"Sportpark Unterhaching",          cap:11000,  pres:2, budget:8e6},
+ {id:"ULM", nom:"SSV Ulm",                  stade:"Donaustadion",                    cap:17400,  pres:1, budget:6e6},
+ {id:"UNI", nom:"Union Berlin",             stade:"Alte Försterei",                  cap:22012,  pres:1, budget:6e6},
+ {id:"VFB", nom:"VfB Stuttgart",            stade:"Neckarstadion",                   cap:60058,  pres:6, budget:36e6},
+ {id:"WAC", nom:"Wacker Burghausen",        stade:"Wacker-Arena",                    cap:10000,  pres:1, budget:6e6},
+ {id:"WEH", nom:"Wehen Wiesbaden",          stade:"Brita-Arena",                     cap:12066,  pres:1, budget:6e6},
+ {id:"WER", nom:"Werder Brême",             stade:"Weserstadion",                    cap:42100,  pres:6, budget:36e6},
+ {id:"WOB", nom:"VfL Wolfsburg",            stade:"Elsterweg",                       cap:17600,  pres:2, budget:8e6},
+ {id:"WSV", nom:"Wuppertaler SV",           stade:"Stadion am Zoo",                  cap:23067,  pres:1, budget:6e6},
+ {id:"ZWI", nom:"FSV Zwickau",              stade:"Westsachsenstadion",              cap:5000,   pres:1, budget:6e6},
+];
+function metaClub(id){ return CLUBS.find(c=>c.id===id)||CLUBS_D2.find(c=>c.id===id)||CLUBS_EXTRA.find(c=>c.id===id)||CLUBS_ANG.find(c=>c.id===id)||CLUBS_ITA.find(c=>c.id===id)||CLUBS_ESP.find(c=>c.id===id)||CLUBS_DEU.find(c=>c.id===id); }
 /* Le prestige des fiches est celui de 1995 : une carrière lancée à une autre saison prend celui de son époque
    ([à partir de, prestige] ; null rend la valeur de la fiche). Le budget suit dans la même proportion. */
 const PRES_EPOQUE={
@@ -6115,6 +6321,39 @@ const PRES_EPOQUE={
  TEN:[[1992,4],[1999,3]],
  RAY:[[1999,3],[2003,2]],
  RAC:[[2007,4]],
+ /* --- Allemagne (DEU-A) : le Bayern au sommet (10 dès 2000, la Ligue des champions de 2001), le Dortmund des
+    titres de 1995 et 1996 et de Munich 1997 puis de la quasi-faillite de 2005, le Kaiserslautern champion en
+    1991 et 1998 et relégué en 1996 et 2006, le Schalke de l'Arena, le Hertha remonté en 1997, Wolfsburg
+    champion en 2009, Hoffenheim promu en 2008. Des jugements, un cran par vraie marche. --- */
+ AAC:[[2004,3]],
+ BAY:[[2000,10]],
+ BIE:[[1999,3]],
+ BOC:[[1993,3]],
+ COT:[[2000,3]],
+ DOR:[[1995,7],[1997,8],[2003,6],[2005,5],[2008,6]],
+ DRE:[[1995,1],[2004,2]],
+ DUS:[[1992,3],[1997,2],[2002,1],[2009,2]],
+ FRE:[[1993,4],[1997,3]],
+ HAN:[[2002,4]],
+ HBS:[[1991,2],[1997,4],[1999,6],[2003,5]],
+ HOF:[[2008,4]],
+ HRO:[[2005,2],[2007,3],[2008,2]],
+ HSV:[[1993,5],[2000,6]],
+ KAI:[[1991,6],[1996,4],[1997,6],[2002,5],[2006,3]],
+ KOE:[[1993,5],[1998,3],[2000,4]],
+ KSC:[[1993,5],[1998,3],[2000,2],[2007,3]],
+ LVK:[[1997,7],[2005,6]],
+ MAI:[[2004,3]],
+ MGL:[[1999,3],[2001,4],[2007,3],[2008,4]],
+ NUR:[[1994,3],[1996,2],[1998,3],[2007,4]],
+ SCH:[[1991,5],[1996,6],[2001,7]],
+ SGE:[[1996,4]],
+ STP:[[2002,2],[2007,3]],
+ TSV:[[1994,4],[2004,3]],
+ UER:[[1996,2]],
+ VFB:[[1991,7],[1994,6],[2003,7]],
+ WER:[[1995,5],[2003,7]],
+ WOB:[[1997,3],[2001,4],[2009,6]],
 };
 // le stade aussi : [à partir de, nom, places] ; null rend celui de la fiche (sources : Wikipédia, vérifié le 30/09/2026)
 const STADE_EPOQUE={
@@ -6209,6 +6448,48 @@ const STADE_EPOQUE={
  BET:[[1997,"Manuel Ruiz de Lopera",60721],[2010,null]],
  OSA:[[2005,"Reyno de Navarra",23576]],
  LEV:[[1999,"Ciutat de València",26354]],
+ /* --- Allemagne (DEU-A) : déménagements, reconstructions sur place et changements de nom de 1990 à 2010,
+    relevés à la source (infobox et texte des Wikipédia anglaise et allemande, 15/12/2026), datés par la
+    saison du premier match sous le nouveau nom : l'Allianz Arena (2005) pour le Bayern et 1860, le
+    Borussia-Park (2004), l'Arena AufSchalke (2001), la Volkswagen Arena (2002), le Volksparkstadion
+    reconstruit (2000), le Signal Iduna Park (décembre 2005), le Carl-Benz-Stadion (février 1994), la
+    Rhein-Neckar-Arena (janvier 2009), le Neuer Tivoli et l'Impuls Arena (2009). --- */
+ AAC:[[2009,"Neuer Tivoli",32960]],
+ AUG:[[2009,"Impuls Arena",30660]],
+ BAY:[[2005,"Allianz Arena",75024]],
+ BIE:[[2003,"SchücoArena",27332]],
+ BOC:[[2006,"rewirpowerSTADION",26000]],
+ CFC:[[1999,"Stadion an der Gellertstraße",15000]],
+ DOR:[[2005,"Signal Iduna Park",81365]],
+ DUS:[[2002,"Paul-Janes-Stadion",7200],[2004,"LTU arena",54600],[2009,"Esprit Arena",54600]],
+ EBS:[[2008,"Eintracht-Stadion",24406]],
+ FRE:[[2004,"badenova-Stadion",24000]],
+ FSV:[[2006,"Frankfurter Volksbank Stadion",12542],[2008,"Commerzbank-Arena",60100],[2009,"Frankfurter Volksbank Stadion",12542]],
+ HAN:[[2002,"AWD-Arena",55000],[2004,"AWD-Arena",49000]],
+ HOF:[[2008,"Rhein-Neckar-Arena",30150]],
+ HRO:[[2001,"Ostseestadion",29000],[2007,"DKB-Arena",29000]],
+ HSV:[[2000,"Volksparkstadion",57000],[2001,"AOL Arena",57000],[2006,"HSH Nordbank Arena",57000]],
+ KOE:[[2003,"RheinEnergieStadion",50000]],
+ LOK:[[1991,"Zentralstadion",50000],[1995,null]],
+ LVK:[[1998,"BayArena",30210]],
+ MEP:[[1992,"Emslandstadion",15111],[2005,"Vivaris Arena Emsland",15111]],
+ MGL:[[2004,"Borussia-Park",54057]],
+ MSV:[[2003,"MSV-Arena",31514]],
+ NUR:[[1991,"Frankenstadion",50000],[2005,"easyCredit-Stadion",50000]],
+ OLB:[[1991,"Marschweg-Stadion",15200]],
+ OSN:[[1995,"Piepenbrock-Stadion",16100],[2004,"Osnatel-Arena",16100]],
+ SCH:[[2001,"Arena AufSchalke",62271],[2005,"Veltins-Arena",62271]],
+ SCP:[[2008,"Paragon Arena",15000],[2009,"Energieteam Arena",15000]],
+ SGE:[[2005,"Commerzbank-Arena",60100]],
+ SKI:[[1991,"Neckarstadion",60058],[1992,null],[2004,"Gazi-Stadion auf der Waldau",11410]],
+ STA:[[1992,"Stadion am Quenz",15500]],
+ STP:[[1999,"Millerntor-Stadion",20629]],
+ SVW:[[1993,"Carl-Benz-Stadion",25667]],
+ TSV:[[1995,"Olympiastadion",63118],[2004,"Grünwalder Stadion",15000],[2005,"Allianz Arena",75024]],
+ UHA:[[2003,"Generali Sportpark",11000]],
+ UNI:[[2008,"Friedrich-Ludwig-Jahn-Sportpark",19708],[2009,null]],
+ VFB:[[1993,"Gottlieb-Daimler-Stadion",60058],[2008,"Mercedes-Benz Arena",60058]],
+ WOB:[[2002,"Volkswagen Arena",30000]],
 };
 function metaSaison(id, an){
   const c=metaClub(id); if(!c) return c;
