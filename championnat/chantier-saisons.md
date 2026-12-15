@@ -308,9 +308,16 @@ Ajouté le 07/11/2026 à la demande de l'auteur : l'Allemagne suit l'Espagne, su
 puis Italie, Espagne, Portugal, Écosse). Les cases n'ont pas changé d'état ; le travail d'ESP-A en attente
 sur `secours/2026-12-11` reste où il est.
 
-- [ ] **DEU-A — Les clubs** : métadonnées, couleurs vérifiées, blasons, derbys (le Revierderby
+- [x] **DEU-A — Les clubs** : métadonnées, couleurs vérifiées, blasons, derbys (le Revierderby
       Schalke-Dortmund, le Nordderby Hambourg-Brême, Munich, le Rhin Cologne-Mönchengladbach),
       Deutsche Mark puis euros à l'affichage.
+      *Fait le 15/12/2026 (v3.66) par la tâche de nuit, choisie par l'ordre de priorité (FRA 2010-11 attend la
+      décision de l'auteur). Ils sont **78**, l'union des quarante classements de Bundesliga et de 2. Bundesliga ;
+      table `CLUBS_DEU`, cinq codes partagés exprès avec le vivier d'Europe (`BAY`, `DOR`, `WER`, `KAI`, `MGL`), sept
+      contournements, trente-six déménagements ou changements de nom datés, vingt-neuf standings d'époque, des
+      couleurs à la palette maison, vingt-deux derbys (le Klassiker reste hors de `RIVAL`, à valider). La monnaie
+      n'a plus d'objet (tout compte en « M » depuis ITA-B) ; les sponsors et équipementiers attendent la liste de
+      l'auteur. Voir « LES CLUBS ALLEMANDS » dans `CLAUDE.md`, gardé par `harness-clubs-deu.cjs`.*
 - [ ] **DEU-B — Le cadre local** : Bundesliga / 2. Bundesliga, DFB-Pokal, sièges européens allemands par
       saison, textes et sélection allemande, et la réunification (clubs de l'Est qui entrent en 1991-92).
 - [ ] **DEU-C — Le harnais** : `harness-allemagne.cjs`.
