@@ -125,7 +125,7 @@ function fabriqueCampus3D(THREE, o){
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene();
   const camera = new THREE.OrthographicCamera(-1,1,1,-1,1,1200);
-  let vivant = true, idRaf = 0;
+  let vivant = true, idRaf = 0, fermee = false;
   const signale = e => { if(signale.vu) return; signale.vu=true; try{ console.error(e); }catch(_){} if(o.erreur) o.erreur(e); };
   const clamp = THREE.MathUtils.clamp;
   const hasard=(a,b)=>{ let t=(a*374761393+b*668265263)|0; t=(t^(t>>>13))*1274126177|0; return ((t^(t>>>16))>>>0)/4294967296; };
@@ -572,7 +572,9 @@ function fabriqueCampus3D(THREE, o){
   canvas.addEventListener('wheel',surMolette,{passive:false});
   canvas.addEventListener('pointerdown',surDown); canvas.addEventListener('pointermove',surMove);
   canvas.addEventListener('pointerup',surUp); canvas.addEventListener('pointercancel',surUp);
-  canvas.addEventListener('webglcontextlost', e=>e.preventDefault());
+  /* LA CARTE GRAPHIQUE QUI LÂCHE (v3.69) : la scène s'arrête net et prévient o.perdu(), pour que le jeu remette ses dessins. */
+  const surPerte = e=>{ e.preventDefault(); if(!vivant) return; vivant=false; cancelAnimationFrame(idRaf); if(o.perdu){ try{ o.perdu(); }catch(_){} } };
+  canvas.addEventListener('webglcontextlost', surPerte);
   let dernierW=0, dernierH=0;
   function redimensionner(){ const {w,h}=taille(); if(w===dernierW && h===dernierH) return; dernierW=w; dernierH=h;
     renderer.setSize(Math.max(80,Math.floor(w/o.pixels)), Math.max(40,Math.floor(h/o.pixels)), false); }
@@ -615,11 +617,12 @@ function fabriqueCampus3D(THREE, o){
     tourne(d){ cam.angleCible+=d; cam.tranquille=performance.now(); },
     recentre(){ cam.zoom=1; cam.pan.x=cam.pan.y=0; },
     ferme(){
-      if(!vivant) return; vivant=false; cancelAnimationFrame(idRaf);
+      const deja=!vivant; vivant=false; cancelAnimationFrame(idRaf); canvas.removeEventListener('webglcontextlost', surPerte);
+      if(deja && fermee) return; fermee=true;
       canvas.removeEventListener('pointerdown',surDown); canvas.removeEventListener('pointermove',surMove);
       canvas.removeEventListener('pointerup',surUp); canvas.removeEventListener('pointercancel',surUp); canvas.removeEventListener('wheel',surMolette);
       scene.traverse(x=>{ if(x.geometry) x.geometry.dispose(); const m=x.material; if(m){ (Array.isArray(m)?m:[m]).forEach(mm=>{ if(mm.map) mm.map.dispose(); if(mm.emissiveMap) mm.emissiveMap.dispose(); mm.dispose(); }); } });
-      renderer.dispose(); try{ renderer.forceContextLoss(); }catch(_){}
+      renderer.dispose(); try{ if(!renderer.getContext().isContextLost()) renderer.forceContextLoss(); }catch(_){}
     }
   };
 }

@@ -903,7 +903,7 @@ body.mode-direct.direct-fini .stDirect:not(.plein){width:min(100%, 64vh);margin:
    ~97% de vrais noms ; complétés à la marge par génération procédurale).
    ===================================================================== */
 
-const VERSION = "3.68"; // numéro de version — affiché en pied de page (accueil ET jeu)
+const VERSION = "3.69"; // numéro de version — affiché en pied de page (accueil ET jeu)
 const FMT = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");
 const MF  = n => Number.isFinite(n) ? (Math.round(n/1e5)/10).toLocaleString("fr-FR")+" M" : "-"; // repli : un montant absent s'écrit —, jamais « NaN M »
 /* ---------- LES PAYS (ANG-A, v1.80) ----------
@@ -30305,23 +30305,37 @@ const ACCUEIL_STADES=[
 const A3_DUREE=9000;                       // un stade reste neuf secondes
 let A3=null;                               // la scène à l'écran : {sc, cv} ; A3_T : la minuterie du défilé
 let A3_T=0;
-function accueil3dFerme(v){ v=v||A3; if(!v) return; if(v===A3) A3=null; if(v.sc){ try{ v.sc.ferme(); }catch(e){} v.sc=null; } if(v.cv) v.cv.remove(); }
+/* UNE SEULE CARTE GRAPHIQUE POUR TOUT L'ACCUEIL (v3.69, constat de l'auteur du 16/12/2026 : sur son PC, la carte graphique du
+   navigateur avait planté et plus aucun match ne passait en 3D). Jusqu'ici, chaque stade du défilé ouvrait son propre contexte
+   WebGL et refermait le précédent : sept par minute, plus de quatre cents par heure, autant de shaders recompilés et
+   d'ombres refaites. Sur une carte graphique fragile, chaque ouverture est une occasion de planter, et le navigateur coupe la
+   3D pour toute la session après quelques plantages. Désormais le défilé garde la même toile et le même renderer (v.rendu) :
+   le stade suivant se pose dedans (o.renderer du moteur), et la carte ne se ferme qu'en quittant l'accueil. */
+function accueil3dRendu(v){ const r=v && v.rendu; if(!r) return; v.rendu=null; try{ r.dispose(); }catch(e){} try{ if(!r.getContext().isContextLost()) r.forceContextLoss(); }catch(e){} }
+function accueil3dFerme(v){ v=v||A3; if(!v) return; if(v===A3) A3=null; if(v.sc){ try{ v.sc.ferme(); }catch(e){} v.sc=null; } accueil3dRendu(v); if(v.cv) v.cv.remove(); v.cv=null; }
 function accueil3dQuitte(){ clearTimeout(A3_T); A3_T=0; accueil3dFerme(); }
 /* monte un stade derrière le texte : l'ancienne toile s'éteint, la nouvelle s'allume. `pret` est appelé quand le nouveau stade
    est là (ou tout de suite si la 3D ne vient pas : le fond de nuit, le logo et le bouton suffisent). */
 function accueil3dMonte(etat, coul, pret, rate){ // rate : l'écran de repli si la 3D ne vient pas (sinon il resterait un trou noir)
   const boite=document.getElementById("acc3d"); if(!boite){ if(pret) pret(); return; }
-  const vieux=A3, moi={sc:null, cv:null}; A3=moi;
+  const vieux=A3, moi={sc:null, cv:null, rendu:null}; A3=moi;
   if(vieux && vieux.cv) vieux.cv.classList.remove("vu");
   const suite=()=>{
-    if(vieux) accueil3dFerme(vieux);
-    if(A3!==moi || !document.getElementById("acc3d")){ return; }
+    // le stade d'avant rend sa scène, mais passe sa toile et sa carte graphique au suivant
+    if(vieux){ if(vieux.sc && vieux.rendu && vieux.cv && vieux.cv.isConnected){ try{ vieux.sc.ferme(); }catch(e){} vieux.sc=null;
+        moi.cv=vieux.cv; moi.rendu=vieux.rendu; vieux.cv=null; vieux.rendu=null; }
+      accueil3dFerme(vieux); }
+    if(A3!==moi || !document.getElementById("acc3d")){ accueil3dFerme(moi); return; }
     match3dCharge().then(THREE=>{
-      const b=document.getElementById("acc3d"); if(A3!==moi || !b){ return; }
-      const cv=document.createElement("canvas"); cv.className="a3Toile"; cv.setAttribute("aria-hidden","true"); b.insertBefore(cv, b.firstChild); moi.cv=cv;
-      try{ moi.sc=fabriqueMatch3D(THREE, { canvas:cv, vitrine:true, pixels:RENDU_3D.pixels, lisse:RENDU_3D.lisse, decalage:.3, heure:"nuit", meteo:"sec", stade:etat,
+      const b=document.getElementById("acc3d"); if(A3!==moi || !b){ accueil3dFerme(moi); return; }
+      if(!moi.cv || !b.contains(moi.cv)){ accueil3dRendu(moi); if(moi.cv) moi.cv.remove();
+        const toile=document.createElement("canvas"); toile.className="a3Toile"; toile.setAttribute("aria-hidden","true"); b.insertBefore(toile, b.firstChild); moi.cv=toile; }
+      const cv=moi.cv;
+      try{ if(!moi.rendu) moi.rendu=new THREE.WebGLRenderer({canvas:cv, antialias:false, powerPreference:'high-performance'});
+        moi.sc=fabriqueMatch3D(THREE, { canvas:cv, renderer:moi.rendu, vitrine:true, pixels:RENDU_3D.pixels, lisse:RENDU_3D.lisse, decalage:.3, heure:"nuit", meteo:"sec", stade:etat,
         dom:{id:coul.id||"", maillot:coul.a, short:coul.b, xi:[]}, ext:{id:"", maillot:"#1d4f9c", short:"#ffffff", xi:[]},
-        cache:()=>{ if(cv.isConnected) return false; setTimeout(()=>accueil3dFerme(moi), 0); return true; } });   // on a quitté l'accueil : la scène se ferme
+        cache:()=>{ if(cv.isConnected) return false; setTimeout(()=>accueil3dFerme(moi), 0); return true; },   // on a quitté l'accueil : la scène se ferme
+        perdu:()=>{ match3dPerte(); accueil3dFerme(moi); if(A3===moi) A3=null; if(rate && document.getElementById("acc3d")) rate(); } });   // la carte graphique a lâché : l'écran de repli
         const debout=()=>window.innerHeight>window.innerWidth*1.15;
         moi.sc.zoom(debout() ? .66 : .9);   // au téléphone, le stade déborde un peu : on le voit de près, sans le couper
       }catch(e){ accueil3dFerme(moi); WEBGL_OK=false; if(rate && document.getElementById("acc3d")) rate(); else if(pret) pret(); return; }
@@ -35873,6 +35887,14 @@ function rangsVitrine(cap, virages){
   const u=Math.max(0,Math.min(1,(cap-20000)/35000))*vir, moy=rows.reduce((a,b)=>a+b,0)/4;
   return rows.map(r=>Math.max(1,Math.round(r+(moy-r)*u))).map(r=>Math.max(2,Math.min(16,Math.round(r*1.8))));
 }
+/* une vitrine dont la carte graphique a lâché : on ferme la vue en grand si elle est ouverte, on rend la scène, et le pixel art
+   qui attendait dessous réapparaît (v3.69) */
+function vitrinePerdue(v, ferme){
+  const boite=v && v.cv && v.cv.parentNode;
+  try{ if(document.getElementById("mqGrand") && vitrineGrand.v===v) maquetteGrandFerme(true); }catch(e){}
+  ferme();
+  for(const b of [boite, ...document.querySelectorAll(".maquette.en3d, .cadreC.en3d")]) if(b && b.classList && !b.querySelector("canvas.st3dVit")) b.classList.remove("en3d");
+}
 function vitrinePose(boite, cv){ boite.classList.add("en3d"); boite.insertBefore(cv, boite.firstChild); }
 function stadeVitrineFerme(){ const v=SVIT; SVIT=null; if(!v) return; if(v.sc){ try{ v.sc.ferme(); }catch(e){} } if(v.cv) v.cv.remove(); }
 function stadeVitrine(){
@@ -35895,7 +35917,8 @@ function stadeVitrine(){
     let sc=null;
     try{ sc=fabriqueMatch3D(THREE, { canvas:cv, vitrine:true, pixels:RENDU_3D.pixels, lisse:RENDU_3D.lisse, heure:mo.heure, meteo:mo.meteo, stade:etat,
       dom:{id:c.id, maillot:B.a, short:B.b, xi:[]}, ext:{id:"", maillot:"#1d4f9c", short:"#ffffff", xi:[]},
-      cache:()=>!cv.isConnected || (!document.getElementById("mqGrand") && cv.offsetParent===null) }); }
+      cache:()=>!cv.isConnected || (!document.getElementById("mqGrand") && cv.offsetParent===null),
+      perdu:()=>{ if(!SVIT || SVIT.jeton!==jeton) return; match3dPerte(); vitrinePerdue(SVIT, stadeVitrineFerme); } }); }
     catch(e){ SVIT=null; return; }
     SVIT.sc=sc; SVIT.cv=cv;
     const b=document.querySelector(".cp-stade .maquette"); if(b && !b.querySelector("canvas.st3dVit")) vitrinePose(b, cv);
@@ -35948,7 +35971,8 @@ function campusVitrine(){
     cv.setAttribute("aria-label", px.getAttribute("aria-label")||"Maquette du campus");
     let sc=null;
     try{ sc=fabriqueCampus3D(THREE, { canvas:cv, pixels:1.5, heure:mo.heure, meteo:mo.meteo, campus:R, club:{maillot:B.a, short:B.b},
-      cache:()=>!cv.isConnected || (!document.getElementById("mqGrand") && cv.offsetParent===null) }); }
+      cache:()=>!cv.isConnected || (!document.getElementById("mqGrand") && cv.offsetParent===null),
+      perdu:()=>{ if(!CVIT || CVIT.jeton!==jeton) return; match3dPerte(); vitrinePerdue(CVIT, campusVitrineFerme); } }); }
     catch(e){ CVIT=null; return; }
     CVIT.sc=sc; CVIT.cv=cv;
     const b=document.querySelector(".cadreC"); if(b && !b.querySelector("canvas.st3dVit")) vitrinePose(b, cv);
@@ -35983,14 +36007,18 @@ function fabriqueMatch3D(THREE, o){
   o = Object.assign({pixels:1.5, decalage:0, camera:'auto', heure:'jour', meteo:'sec', stade:{}, enPause:()=>false}, o||{});
   const canvas = o.canvas;
   const reduit = typeof matchMedia==='function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const renderer = new THREE.WebGLRenderer({canvas, antialias:false, powerPreference:'high-performance'});
+  /* LA CARTE GRAPHIQUE PRÊTÉE (v3.69, l'accueil qui rouvrait la carte graphique toutes les neuf secondes) : o.renderer, s'il est
+     déjà posé sur ce même canvas, est repris tel quel au lieu d'ouvrir un nouveau contexte WebGL. Les shaders déjà compilés
+     resservent, et ferme() rend la scène sans fermer la carte : c'est à celui qui a prêté le renderer de le fermer. */
+  const prete = !!(o.renderer && o.renderer.domElement===canvas);
+  const renderer = prete ? o.renderer : new THREE.WebGLRenderer({canvas, antialias:false, powerPreference:'high-performance'});
   renderer.setPixelRatio(1);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.BasicShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene();
   const camera = new THREE.OrthographicCamera(-1,1,1,-1,1,800);
-  let vivant = true, idRaf = 0;
+  let vivant = true, idRaf = 0, fermee = false;
   const signale = e => { if(signale.vu) return; signale.vu=true; try{ console.error(e); }catch(_){} if(o.erreur) o.erreur(e); };
 
   const M = c => new THREE.MeshLambertMaterial({color:c, flatShading:true});
@@ -38389,7 +38417,10 @@ function fabriqueMatch3D(THREE, o){
   canvas.addEventListener('wheel',surMolette,{passive:false});
   canvas.addEventListener('pointerdown',surDown); canvas.addEventListener('pointermove',surMove);
   canvas.addEventListener('pointerup',surUp); canvas.addEventListener('pointercancel',surUp);
-  canvas.addEventListener('webglcontextlost', e=>e.preventDefault());
+  /* LA CARTE GRAPHIQUE QUI LÂCHE (v3.69) : la scène s'arrête net et prévient o.perdu(), pour que le jeu remette ses dessins
+     au lieu de laisser une toile noire ou figée. */
+  const surPerte = e=>{ e.preventDefault(); if(!vivant) return; vivant=false; cancelAnimationFrame(idRaf); if(o.perdu){ try{ o.perdu(); }catch(_){} } };
+  canvas.addEventListener('webglcontextlost', surPerte);
 
   /* LE LISSAGE (o.lisse = 2, 3 ou 4, facultatif ; retour de l'auteur du 27/11/2026 sur les vrais stades : « comment réduire
      la pixellisation quand l'écran tourne ? »). Les pixels du jeu restent aussi gros, mais chacun devient la MOYENNE de
@@ -38504,13 +38535,17 @@ function fabriqueMatch3D(THREE, o){
     tourne(d){ cam.angleCible+=d; cam.tranquille=performance.now(); },
     recentre(){ cam.zoom=1; cam.pan.x=cam.pan.y=0; },
     ferme(){
-      if(!vivant) return; vivant=false; cancelAnimationFrame(idRaf);
+      const deja=!vivant; vivant=false; cancelAnimationFrame(idRaf); canvas.removeEventListener('webglcontextlost', surPerte);
+      if(deja && fermee) return; fermee=true;
       canvas.removeEventListener('pointerdown',surDown); canvas.removeEventListener('pointermove',surMove);
       canvas.removeEventListener('pointerup',surUp); canvas.removeEventListener('pointercancel',surUp); canvas.removeEventListener('wheel',surMolette);
       scene.traverse(x=>{ if(x.geometry) x.geometry.dispose(); const m=x.material; if(m){ (Array.isArray(m)?m:[m]).forEach(mm=>{ if(mm.map) mm.map.dispose(); mm.dispose(); }); } });
+      scene.traverse(x=>{ if(x.shadow && x.shadow.map){ try{ x.shadow.dispose(); }catch(_){} } });
       if(cibleLisse){ cibleLisse.dispose(); passeLisse.mat.dispose(); }
-      renderer.dispose(); try{ renderer.forceContextLoss(); }catch(_){}
-    }
+      if(prete){ renderer.setRenderTarget(null); renderer.renderLists.dispose(); }
+      else { renderer.dispose(); try{ if(!renderer.getContext().isContextLost()) renderer.forceContextLoss(); }catch(_){} }
+    },
+    renderer
   };
 }
 /* ---- MATCH3D : FIN ---- */
@@ -38537,7 +38572,7 @@ function fabriqueCampus3D(THREE, o){
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene();
   const camera = new THREE.OrthographicCamera(-1,1,1,-1,1,1200);
-  let vivant = true, idRaf = 0;
+  let vivant = true, idRaf = 0, fermee = false;
   const signale = e => { if(signale.vu) return; signale.vu=true; try{ console.error(e); }catch(_){} if(o.erreur) o.erreur(e); };
   const clamp = THREE.MathUtils.clamp;
   const hasard=(a,b)=>{ let t=(a*374761393+b*668265263)|0; t=(t^(t>>>13))*1274126177|0; return ((t^(t>>>16))>>>0)/4294967296; };
@@ -38984,7 +39019,9 @@ function fabriqueCampus3D(THREE, o){
   canvas.addEventListener('wheel',surMolette,{passive:false});
   canvas.addEventListener('pointerdown',surDown); canvas.addEventListener('pointermove',surMove);
   canvas.addEventListener('pointerup',surUp); canvas.addEventListener('pointercancel',surUp);
-  canvas.addEventListener('webglcontextlost', e=>e.preventDefault());
+  /* LA CARTE GRAPHIQUE QUI LÂCHE (v3.69) : la scène s'arrête net et prévient o.perdu(), pour que le jeu remette ses dessins. */
+  const surPerte = e=>{ e.preventDefault(); if(!vivant) return; vivant=false; cancelAnimationFrame(idRaf); if(o.perdu){ try{ o.perdu(); }catch(_){} } };
+  canvas.addEventListener('webglcontextlost', surPerte);
   let dernierW=0, dernierH=0;
   function redimensionner(){ const {w,h}=taille(); if(w===dernierW && h===dernierH) return; dernierW=w; dernierH=h;
     renderer.setSize(Math.max(80,Math.floor(w/o.pixels)), Math.max(40,Math.floor(h/o.pixels)), false); }
@@ -39027,11 +39064,12 @@ function fabriqueCampus3D(THREE, o){
     tourne(d){ cam.angleCible+=d; cam.tranquille=performance.now(); },
     recentre(){ cam.zoom=1; cam.pan.x=cam.pan.y=0; },
     ferme(){
-      if(!vivant) return; vivant=false; cancelAnimationFrame(idRaf);
+      const deja=!vivant; vivant=false; cancelAnimationFrame(idRaf); canvas.removeEventListener('webglcontextlost', surPerte);
+      if(deja && fermee) return; fermee=true;
       canvas.removeEventListener('pointerdown',surDown); canvas.removeEventListener('pointermove',surMove);
       canvas.removeEventListener('pointerup',surUp); canvas.removeEventListener('pointercancel',surUp); canvas.removeEventListener('wheel',surMolette);
       scene.traverse(x=>{ if(x.geometry) x.geometry.dispose(); const m=x.material; if(m){ (Array.isArray(m)?m:[m]).forEach(mm=>{ if(mm.map) mm.map.dispose(); if(mm.emissiveMap) mm.emissiveMap.dispose(); mm.dispose(); }); } });
-      renderer.dispose(); try{ renderer.forceContextLoss(); }catch(_){}
+      renderer.dispose(); try{ if(!renderer.getContext().isContextLost()) renderer.forceContextLoss(); }catch(_){}
     }
   };
 }
@@ -39060,6 +39098,14 @@ function webglMarche(){
     if(gl){ const x=gl.getExtension("WEBGL_lose_context"); if(x) x.loseContext(); } }
   catch(e){ WEBGL_OK=false; }
   return WEBGL_OK;
+}
+/* LA CARTE GRAPHIQUE QUI LÂCHE EN COURS DE ROUTE (v3.69). Une scène qui perd son contexte prévient le jeu, qui remet ses dessins.
+   Au premier lâcher, le prochain écran retente la 3D (le test de webglMarche est refait) ; au deuxième dans la même session,
+   on n'insiste plus : rouvrir sans cesse une carte graphique qui plante finit par faire couper la 3D par le navigateur. */
+let PERTES_3D=0;
+function match3dPerte(){
+  PERTES_3D++; WEBGL_OK = PERTES_3D>=2 ? false : null;
+  try{ console.warn("Multiplex : la carte graphique a interrompu la 3D ("+PERTES_3D+(PERTES_3D>=2?", la 3D reste éteinte pour cette session)":")")); }catch(e){}
 }
 function match3dPossible(){ return typeof document!=="undefined" && !EN_TEST() && !REDUIT && typeof WebGLRenderingContext!=="undefined" && webglMarche(); }
 /* le moteur 3D se télécharge en douce peu après l'ouverture du jeu : au premier coup d'envoi, il est déjà là */
@@ -39138,7 +39184,8 @@ function match3dOuvre(H, A, o, dom, ext, R){
     const bande=document.getElementById("stDirect"); if(!bande) return;
     const cv=document.createElement("canvas"); cv.className="st3d"; cv.setAttribute("role","img"); cv.setAttribute("aria-label","Le match en maquette");
     bande.appendChild(cv);
-    let sc=null; try{ sc=fabriqueMatch3D(THREE, Object.assign({canvas:cv}, reglages)); }catch(e){ cv.remove(); M3D=null; stadeDirect2D(); return; }
+    const perdu=()=>{ if(!M3D || M3D.jeton!==jeton) return; match3dPerte(); match3dFerme(); bande.classList.remove("en3d"); try{ stadeDirectPlein(false); }catch(e){} stadeDirect2D(); };
+    let sc=null; try{ sc=fabriqueMatch3D(THREE, Object.assign({canvas:cv, perdu}, reglages)); }catch(e){ cv.remove(); M3D=null; stadeDirect2D(); return; }
     stadeNomAnnonce(H, o);
     M3D.sc=sc; M3D.cv=cv; bande.classList.add("en3d"); bande.classList.remove("attente3d"); if(STD){ STD.attente=false; if(STD.secours){ clearTimeout(STD.secours); STD.secours=null; } } stadeDirectBoutonPlein(bande);
     if(STD && STD.tic){ clearInterval(STD.tic); STD.tic=null; } // la bande 2D s'efface et ne se repeint plus

@@ -118,14 +118,18 @@ function fabriqueMatch3D(THREE, o){
   o = Object.assign({pixels:1.5, decalage:0, camera:'auto', heure:'jour', meteo:'sec', stade:{}, enPause:()=>false}, o||{});
   const canvas = o.canvas;
   const reduit = typeof matchMedia==='function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const renderer = new THREE.WebGLRenderer({canvas, antialias:false, powerPreference:'high-performance'});
+  /* LA CARTE GRAPHIQUE PRÊTÉE (v3.69, l'accueil qui rouvrait la carte graphique toutes les neuf secondes) : o.renderer, s'il est
+     déjà posé sur ce même canvas, est repris tel quel au lieu d'ouvrir un nouveau contexte WebGL. Les shaders déjà compilés
+     resservent, et ferme() rend la scène sans fermer la carte : c'est à celui qui a prêté le renderer de le fermer. */
+  const prete = !!(o.renderer && o.renderer.domElement===canvas);
+  const renderer = prete ? o.renderer : new THREE.WebGLRenderer({canvas, antialias:false, powerPreference:'high-performance'});
   renderer.setPixelRatio(1);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.BasicShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene();
   const camera = new THREE.OrthographicCamera(-1,1,1,-1,1,800);
-  let vivant = true, idRaf = 0;
+  let vivant = true, idRaf = 0, fermee = false;
   const signale = e => { if(signale.vu) return; signale.vu=true; try{ console.error(e); }catch(_){} if(o.erreur) o.erreur(e); };
 
   const M = c => new THREE.MeshLambertMaterial({color:c, flatShading:true});
@@ -2524,7 +2528,10 @@ function fabriqueMatch3D(THREE, o){
   canvas.addEventListener('wheel',surMolette,{passive:false});
   canvas.addEventListener('pointerdown',surDown); canvas.addEventListener('pointermove',surMove);
   canvas.addEventListener('pointerup',surUp); canvas.addEventListener('pointercancel',surUp);
-  canvas.addEventListener('webglcontextlost', e=>e.preventDefault());
+  /* LA CARTE GRAPHIQUE QUI LÂCHE (v3.69) : la scène s'arrête net et prévient o.perdu(), pour que le jeu remette ses dessins
+     au lieu de laisser une toile noire ou figée. */
+  const surPerte = e=>{ e.preventDefault(); if(!vivant) return; vivant=false; cancelAnimationFrame(idRaf); if(o.perdu){ try{ o.perdu(); }catch(_){} } };
+  canvas.addEventListener('webglcontextlost', surPerte);
 
   /* LE LISSAGE (o.lisse = 2, 3 ou 4, facultatif ; retour de l'auteur du 27/11/2026 sur les vrais stades : « comment réduire
      la pixellisation quand l'écran tourne ? »). Les pixels du jeu restent aussi gros, mais chacun devient la MOYENNE de
@@ -2639,13 +2646,17 @@ function fabriqueMatch3D(THREE, o){
     tourne(d){ cam.angleCible+=d; cam.tranquille=performance.now(); },
     recentre(){ cam.zoom=1; cam.pan.x=cam.pan.y=0; },
     ferme(){
-      if(!vivant) return; vivant=false; cancelAnimationFrame(idRaf);
+      const deja=!vivant; vivant=false; cancelAnimationFrame(idRaf); canvas.removeEventListener('webglcontextlost', surPerte);
+      if(deja && fermee) return; fermee=true;
       canvas.removeEventListener('pointerdown',surDown); canvas.removeEventListener('pointermove',surMove);
       canvas.removeEventListener('pointerup',surUp); canvas.removeEventListener('pointercancel',surUp); canvas.removeEventListener('wheel',surMolette);
       scene.traverse(x=>{ if(x.geometry) x.geometry.dispose(); const m=x.material; if(m){ (Array.isArray(m)?m:[m]).forEach(mm=>{ if(mm.map) mm.map.dispose(); mm.dispose(); }); } });
+      scene.traverse(x=>{ if(x.shadow && x.shadow.map){ try{ x.shadow.dispose(); }catch(_){} } });
       if(cibleLisse){ cibleLisse.dispose(); passeLisse.mat.dispose(); }
-      renderer.dispose(); try{ renderer.forceContextLoss(); }catch(_){}
-    }
+      if(prete){ renderer.setRenderTarget(null); renderer.renderLists.dispose(); }
+      else { renderer.dispose(); try{ if(!renderer.getContext().isContextLost()) renderer.forceContextLoss(); }catch(_){} }
+    },
+    renderer
   };
 }
 /* ---- MATCH3D : FIN ---- */
