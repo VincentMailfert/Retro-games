@@ -1,58 +1,267 @@
 {
  "_graphie": [
-  ["LYO", "Cris", "Cristiano", "Cristiano Marques Gomes, défenseur né en 1977, « Cristiano » au jeu depuis 04/05 (Lyon en 10/11, 33 ans) ; « Cris » est l'Angevin de 03/04 (même forçage qu'en 10/11)"],
-  ["MON", "Adriano", "Adriano", "Adriano Pereira da Silva, défenseur né en 1982, « Adriano » à Monaco de 07/08 à 10/11 ; l'autre « Adriano », avant-centre né en 1982 aussi, est un autre homme (poste incompatible)"],
-  ["LEN", "Eduardo", "Eduardo Ribeiro", "Eduardo Ribeiro dos Santos, avant-centre né en 1980, « Eduardo Ribeiro » au jeu depuis 07/08 (Lens en 10/11, 30 ans) ; « Eduardo » est au Toulousain de 03/04"],
-  ["AJA", "Alain Traoré", "A. Traoré", "Alain Traoré, milieu né en 1988, « A. Traoré » à Auxerre en 06/07, 07/08, 09/10 et 10/11 : l'homme de l'ancre garde son nom (règle de 08/09, même forçage qu'en 10/11)"],
-  ["NCY", "Hélder", "Hélder", "Hélder Maurílio da Silva Ferreira, défenseur né en 1988, « Hélder » à Nancy en 08/09 (20 ans), prêté ensuite au Rapid, au Dinamo et à Timișoara, revenu à Nancy le 30 juin 2011 (historique de transferts) ; l'autre « Hélder », du vivier européen, a quatre ans de plus"]
+  [
+   "LYO",
+   "Cris",
+   "Cristiano",
+   "Cristiano Marques Gomes, défenseur né en 1977, « Cristiano » au jeu depuis 04/05 (Lyon en 10/11, 33 ans) ; « Cris » est l'Angevin de 03/04 (même forçage qu'en 10/11)"
+  ],
+  [
+   "MON",
+   "Adriano",
+   "Adriano",
+   "Adriano Pereira da Silva, défenseur né en 1982, « Adriano » à Monaco de 07/08 à 10/11 ; l'autre « Adriano », avant-centre né en 1982 aussi, est un autre homme (poste incompatible)"
+  ],
+  [
+   "LEN",
+   "Eduardo",
+   "Eduardo Ribeiro",
+   "Eduardo Ribeiro dos Santos, avant-centre né en 1980, « Eduardo Ribeiro » au jeu depuis 07/08 (Lens en 10/11, 30 ans) ; « Eduardo » est au Toulousain de 03/04"
+  ],
+  [
+   "AJA",
+   "Alain Traoré",
+   "A. Traoré",
+   "Alain Traoré, milieu né en 1988, « A. Traoré » à Auxerre en 06/07, 07/08, 09/10 et 10/11 : l'homme de l'ancre garde son nom (règle de 08/09, même forçage qu'en 10/11)"
+  ],
+  [
+   "NCY",
+   "Hélder",
+   "Hélder",
+   "Hélder Maurílio da Silva Ferreira, défenseur né en 1988, « Hélder » à Nancy en 08/09 (20 ans), prêté ensuite au Rapid, au Dinamo et à Timișoara, revenu à Nancy le 30 juin 2011 (historique de transferts) ; l'autre « Hélder », du vivier européen, a quatre ans de plus"
+  ],
+  [
+   "REN",
+   "Abdoulaye Diallo",
+   "A. Diallo",
+   "Abdoulaye Diallo, gardien né en 1992, « A. Diallo » à Rennes en 09/10 (17 ans) : même homme ; l'« A. Diallo » des D2 de 90/91 et 91/92 en est un autre, ce qui faisait refuser la graphie à l'outil"
+  ],
+  [
+   "GUI",
+   "Mustapha Diallo",
+   "M. Diallo",
+   "Mustapha Diallo, milieu né en 1986, « M. Diallo » à Guingamp en 09/10 (Ligue 2) : même homme ; l'avant-centre d'Amiens de 03/04 en est un autre"
+  ]
  ],
  "_forcer": [
-  ["BLG", "N'Golo Kanté", "vingt ans, 11 minutes, à l'équipe réserve de Boulogne depuis juillet 2010 (historique) : futur champion du monde 2018"],
-  ["PSG", "Alphonse Areola", "dix-huit ans, monté des moins de 19 ans du Paris SG le 1er juillet 2011 (historique), troisième gardien sans jouer : futur champion du monde 2018"],
-  ["LYO", "Alassane Pléa", "dix-huit ans, à l'équipe réserve de Lyon depuis le 1er juillet 2011 (historique), sur le banc sans jouer : futur international"],
-  ["MON", "Layvin Kurzawa", "dix-neuf ans, 360 minutes, à Monaco depuis les moins de 17 ans, monté de la réserve le 1er juillet 2010 (historique) : futur international"],
-  ["AJA", "Paul-Georges Ntep", "dix-neuf ans, monté de la réserve d'Auxerre le 30 juillet 2011 (historique), sur le banc sans jouer : futur international"]
+  [
+   "BLG",
+   "N'Golo Kanté",
+   "vingt ans, 11 minutes, à l'équipe réserve de Boulogne depuis juillet 2010 (historique) : futur champion du monde 2018"
+  ],
+  [
+   "PSG",
+   "Alphonse Areola",
+   "dix-huit ans, monté des moins de 19 ans du Paris SG le 1er juillet 2011 (historique), troisième gardien sans jouer : futur champion du monde 2018"
+  ],
+  [
+   "LYO",
+   "Alassane Pléa",
+   "dix-huit ans, à l'équipe réserve de Lyon depuis le 1er juillet 2011 (historique), sur le banc sans jouer : futur international"
+  ],
+  [
+   "MON",
+   "Layvin Kurzawa",
+   "dix-neuf ans, 360 minutes, à Monaco depuis les moins de 17 ans, monté de la réserve le 1er juillet 2010 (historique) : futur international"
+  ],
+  [
+   "AJA",
+   "Paul-Georges Ntep",
+   "dix-neuf ans, monté de la réserve d'Auxerre le 30 juillet 2011 (historique), sur le banc sans jouer : futur international"
+  ]
  ],
  "_retirer": [
-  ["STE", "Paulão", "Paulo Afonso Santos Júnior, défenseur né en 1982 : aucun nom libre (« Paulão » est un avant-centre du vivier européen, nom complet trop long pour l'écran) ; remplacé par l'homme suivant présent au coup d'envoi"]
+  [
+   "STE",
+   "Paulão",
+   "Paulo Afonso Santos Júnior, défenseur né en 1982 : aucun nom libre (« Paulão » est un avant-centre du vivier européen, nom complet trop long pour l'écran) ; remplacé par l'homme suivant présent au coup d'envoi"
+  ]
  ],
  "_ajouter": [
-  ["STE", "Carlos Bocanegra", "défenseur international américain, à Saint-Étienne depuis le 16 juillet 2010 et jusqu'au 17 août 2011 (historique de transferts), 90 minutes en Ligue 1 : présent au coup d'envoi du 6 août"]
+  [
+   "STE",
+   "Carlos Bocanegra",
+   "défenseur international américain, à Saint-Étienne depuis le 16 juillet 2010 et jusqu'au 17 août 2011 (historique de transferts), 90 minutes en Ligue 1 : présent au coup d'envoi du 6 août"
+  ]
  ],
- "E. Hazard": [86, 95, "meilleur joueur du championnat 2011-12 (trophée UNFP) pour la deuxième année de suite, vingt buts, troisième buteur"],
- "Y. Belhanda": [79, 88, "meilleur espoir de Ligue 1 2011-12 (trophée UNFP) et but de l'année, champion avec Montpellier, équipe type"],
- "H. Lloris": [86, 92, "meilleur gardien de Ligue 1 2011-12 (trophée UNFP), équipe type"],
- "O. Giroud": [82, 86, "meilleur buteur de Ligue 1 avec vingt et un buts, à égalité avec Nenê, champion avec Montpellier, équipe type"],
- "Nenê": [82, 83, "meilleur buteur de Ligue 1 avec vingt et un buts, à égalité avec Giroud, équipe type"],
- "M. Debuchy": [78, 85, "équipe type UNFP de la saison"],
- "Hilton": [74, 78, "équipe type UNFP de la saison, champion à trente-quatre ans"],
- "N. N'Koulou": [79, 90, "équipe type UNFP de la saison, nommé meilleur espoir"],
- "H. Bedimo": [75, 78, "équipe type UNFP de la saison, champion avec Montpellier"],
- "É. Capoue": [79, 92, "équipe type UNFP de la saison"],
- "R. Mavuba": [79, 85, "équipe type UNFP de la saison"],
- "J. Pastore": [80, 88, "arrivé de Palerme au Paris SG le 6 août 2011, treize buts, huitième buteur du championnat"],
- "P.-E. Aubameyang": [78, 92, "seize buts, quatrième buteur du championnat"],
- "Y. Gouffran": [76, 84, "quatorze buts, sixième buteur du championnat"],
- "A. Lacazette": [72, 90, "vingt ans, 2 206 minutes, nommé meilleur espoir UNFP"],
- "R. Cabella": [72, 85, "vingt et un ans, champion avec Montpellier, nommé meilleur espoir UNFP"],
- "J. Rothen": [76, 76, "meilleur joueur de Ligue 2 2011-12 (trophée UNFP), champion avec Bastia"],
- "M. Novaes": [74, 76, "meilleur gardien de Ligue 2 2011-12 (trophée UNFP), champion avec Bastia"],
- "C. Fauré": [72, 72, "meilleur buteur de Ligue 2 avec quinze buts, monté avec Reims"],
- "R. Alessandrini": [72, 84, "nommé meilleur joueur de Ligue 2 (trophée UNFP)"],
- "R. Mendes": [70, 84, "nommé meilleur joueur de Ligue 2 (trophée UNFP), treize buts"],
- "S. Mané": [64, 90, "dix-neuf ans, monté de la réserve de Metz, 1 171 minutes : futur ballon d'or africain"],
- "K. Zouma": [64, 88, "seize ans et 1 680 minutes à Saint-Étienne : futur international"],
- "L. Digne": [68, 86, "dix-huit ans, monté de la réserve de Lille en janvier, 1 413 minutes : futur international"],
- "S. Umtiti": [67, 88, "dix-huit ans, monté de la réserve de Lyon en janvier, 1 602 minutes : futur champion du monde"],
- "Djibril Sidibé": [64, 82, "dix-neuf ans, 3 259 minutes à Troyes : futur champion du monde"],
- "Benjamin Mendy": [63, 88, "dix-sept ans, 2 897 minutes au Havre : futur champion du monde"],
- "W. Boly": [68, 84, "vingt ans, 3 137 minutes à Auxerre"],
- "M'Baye Niang": [62, 86, "dix-sept ans, 1 043 minutes à Caen"],
- "T. Hazard": [60, 84, "dix-huit ans, 785 minutes à Lens : futur international belge"],
- "J. Veretout": [65, 86, "dix-huit ans, 3 327 minutes à Nantes"],
- "N. Kanté": [60, 88, "pépite forcée"],
- "A. Areola": [60, 88, "pépite forcée"],
- "A. Pléa": [58, 85, "pépite forcée"],
- "L. Kurzawa": [64, 88, "pépite forcée"],
- "P. Ntep": [58, 84, "pépite forcée"]
+ "E. Hazard": [
+  86,
+  95,
+  "meilleur joueur du championnat 2011-12 (trophée UNFP) pour la deuxième année de suite, vingt buts, troisième buteur"
+ ],
+ "Y. Belhanda": [
+  79,
+  88,
+  "meilleur espoir de Ligue 1 2011-12 (trophée UNFP) et but de l'année, champion avec Montpellier, équipe type"
+ ],
+ "H. Lloris": [
+  86,
+  92,
+  "meilleur gardien de Ligue 1 2011-12 (trophée UNFP), équipe type"
+ ],
+ "O. Giroud": [
+  82,
+  86,
+  "meilleur buteur de Ligue 1 avec vingt et un buts, à égalité avec Nenê, champion avec Montpellier, équipe type"
+ ],
+ "Nenê": [
+  82,
+  83,
+  "meilleur buteur de Ligue 1 avec vingt et un buts, à égalité avec Giroud, équipe type"
+ ],
+ "M. Debuchy": [
+  78,
+  85,
+  "équipe type UNFP de la saison"
+ ],
+ "Hilton": [
+  74,
+  78,
+  "équipe type UNFP de la saison, champion à trente-quatre ans"
+ ],
+ "N. N'Koulou": [
+  79,
+  90,
+  "équipe type UNFP de la saison, nommé meilleur espoir"
+ ],
+ "H. Bedimo": [
+  75,
+  78,
+  "équipe type UNFP de la saison, champion avec Montpellier"
+ ],
+ "É. Capoue": [
+  79,
+  92,
+  "équipe type UNFP de la saison"
+ ],
+ "R. Mavuba": [
+  79,
+  85,
+  "équipe type UNFP de la saison"
+ ],
+ "J. Pastore": [
+  80,
+  88,
+  "arrivé de Palerme au Paris SG le 6 août 2011, treize buts, huitième buteur du championnat"
+ ],
+ "P.-E. Aubameyang": [
+  78,
+  92,
+  "seize buts, quatrième buteur du championnat"
+ ],
+ "Y. Gouffran": [
+  76,
+  84,
+  "quatorze buts, sixième buteur du championnat"
+ ],
+ "A. Lacazette": [
+  72,
+  90,
+  "vingt ans, 2 206 minutes, nommé meilleur espoir UNFP"
+ ],
+ "R. Cabella": [
+  72,
+  85,
+  "vingt et un ans, champion avec Montpellier, nommé meilleur espoir UNFP"
+ ],
+ "J. Rothen": [
+  76,
+  76,
+  "meilleur joueur de Ligue 2 2011-12 (trophée UNFP), champion avec Bastia"
+ ],
+ "M. Novaes": [
+  74,
+  76,
+  "meilleur gardien de Ligue 2 2011-12 (trophée UNFP), champion avec Bastia"
+ ],
+ "C. Fauré": [
+  72,
+  72,
+  "meilleur buteur de Ligue 2 avec quinze buts, monté avec Reims"
+ ],
+ "R. Alessandrini": [
+  72,
+  84,
+  "nommé meilleur joueur de Ligue 2 (trophée UNFP)"
+ ],
+ "R. Mendes": [
+  70,
+  84,
+  "nommé meilleur joueur de Ligue 2 (trophée UNFP), treize buts"
+ ],
+ "S. Mané": [
+  64,
+  90,
+  "dix-neuf ans, monté de la réserve de Metz, 1 171 minutes : futur ballon d'or africain"
+ ],
+ "K. Zouma": [
+  64,
+  88,
+  "seize ans et 1 680 minutes à Saint-Étienne : futur international"
+ ],
+ "L. Digne": [
+  68,
+  86,
+  "dix-huit ans, monté de la réserve de Lille en janvier, 1 413 minutes : futur international"
+ ],
+ "S. Umtiti": [
+  67,
+  88,
+  "dix-huit ans, monté de la réserve de Lyon en janvier, 1 602 minutes : futur champion du monde"
+ ],
+ "Djibril Sidibé": [
+  64,
+  82,
+  "dix-neuf ans, 3 259 minutes à Troyes : futur champion du monde"
+ ],
+ "Benjamin Mendy": [
+  63,
+  88,
+  "dix-sept ans, 2 897 minutes au Havre : futur champion du monde"
+ ],
+ "W. Boly": [
+  68,
+  84,
+  "vingt ans, 3 137 minutes à Auxerre"
+ ],
+ "M'Baye Niang": [
+  62,
+  86,
+  "dix-sept ans, 1 043 minutes à Caen"
+ ],
+ "T. Hazard": [
+  60,
+  84,
+  "dix-huit ans, 785 minutes à Lens : futur international belge"
+ ],
+ "J. Veretout": [
+  65,
+  86,
+  "dix-huit ans, 3 327 minutes à Nantes"
+ ],
+ "N. Kanté": [
+  60,
+  88,
+  "pépite forcée"
+ ],
+ "A. Areola": [
+  60,
+  88,
+  "pépite forcée"
+ ],
+ "A. Pléa": [
+  58,
+  85,
+  "pépite forcée"
+ ],
+ "L. Kurzawa": [
+  64,
+  88,
+  "pépite forcée"
+ ],
+ "P. Ntep": [
+  58,
+  84,
+  "pépite forcée"
+ ]
 }
