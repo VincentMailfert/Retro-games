@@ -1,0 +1,24 @@
+{
+ "an": 2011,
+ "pays": "FRA",
+ "version_avant": "3.67",
+ "version_apres": "3.68",
+ "nom": "La Paillade au paradis",
+ "sous": "Le premier titre de Montpellier : la Paillade de René Girard, meilleur entraîneur de la saison, finit avec quatre-vingt-deux points, trois de plus que le Paris SG racheté par le Qatar, et le sacre se décide le dernier jour à Auxerre. Olivier Giroud et Nenê finissent meilleurs buteurs avec vingt et un buts chacun ; Eden Hazard est meilleur joueur pour la deuxième année de suite, Younès Belhanda meilleur espoir, Hugo Lloris meilleur gardien. Lyon gagne la Coupe de France contre Quevilly, un club de National, et Marseille garde la Coupe de la Ligue pour la troisième fois de suite, sur un but de Brandão en prolongation contre Lyon. Caen, Dijon et Auxerre descendent, Auxerre après trente-deux ans dans l'élite. En Ligue 2, Bastia, monté du National l'été d'avant, enchaîne une deuxième montée avec Jérôme Rothen, meilleur joueur de la division ; Reims revient en première division après trente-trois ans, avec Troyes. À Boulogne, déjà relégué, un milieu de vingt ans de l'équipe réserve entre en jeu le dernier jour contre Monaco : N'Golo Kanté.",
+ "euroC1": [
+  "LIL",
+  "OM",
+  "LYO"
+ ],
+ "euroC2": [],
+ "euroC3": [
+  "PSG",
+  "SOC",
+  "REN"
+ ],
+ "entete": "FRA 2011-12 (v3.68, tâche planifiée du 16/12/2026) : effectifs réels 2011-12 relevés sur Transfermarkt (saison_id/2011, releves/FRA-2011-12), assemblés par releves/outils/assemble.cjs. 20 par club en Ligue 1, 18 en Ligue 2.",
+ "reel": {
+  "d1": "MTP PSG LIL LYO BOR REN STE TOU ETG OM NCY VAN NIC SOC BRE ACA LOR CAE DIJ AJA",
+  "d2": "BAS REI TRO SED CLE TRS GUI MON NAN IST ANG LEN ARL CHA LEH LAV LMN MET BLG AMI"
+ }
+}
