@@ -4520,6 +4520,23 @@ fin et lissé, deux voiles sombres pour le logo en haut et le texte en bas.
   de vrai un contexte une seule fois (résultat gardé dans `WEBGL_OK`) et le rend aussitôt. Et `accueil3dMonte` prend un 4e argument
   `rate` : si la scène plante quand même, ou si le moteur 3D ne se télécharge pas, la vitrine passe à `ecranVitrinePix` et le retour
   à `ecranAccueil`, au lieu de laisser le noir. Vérifié dans Chromium sans WebGL et avec le moteur 3D injoignable.
+- **La carte graphique qui plante (v3.70, 16/12/2026)** : deuxième fois en trois jours que l'auteur voit son PC refuser la 3D
+  (match sous la neige en pixel art, console : « GL_VENDOR = Disabled », « BindToCurrentSequence failed »). Le processus graphique de
+  Chrome avait planté, et Chrome coupe la 3D pour toute la session après quelques plantages. Un site ne peut pas la rallumer ; ce
+  que le jeu peut faire, c'est ne pas provoquer ces plantages et bien retomber quand ils arrivent. Trois changements :
+  (1) **une seule carte graphique pour tout l'accueil** : chaque stade du défilé ouvrait son propre contexte WebGL (mesuré dans
+  Chromium : 15 contextes en deux minutes, plus de 400 par heure, shaders recompilés et ombres refaites à chaque fois). Le moteur
+  MATCH3D accepte maintenant `o.renderer` (un renderer déjà posé sur le même canvas) : il le reprend, et son `ferme()` rend la scène
+  sans fermer la carte. `accueil3dMonte` garde la toile et le renderer (`A3.rendu`) d'un stade à l'autre ; `accueil3dRendu` ne le
+  ferme qu'en quittant l'accueil. Mesuré : 1 contexte pour tout le défilé, mémoire stable (programmes, textures). (2) **la perte en
+  cours de route** : les moteurs MATCH3D et CAMPUS3D écoutent `webglcontextlost` et appellent `o.perdu()` ; le direct repasse sur
+  ses dessins (`stadeDirect2D`), les vitrines rendent leur pixel art (`vitrinePerdue`), l'accueil passe à son écran de repli.
+  Avant, la toile restait noire ou figée. (3) `match3dPerte()` : au premier lâcher, le prochain écran retente la 3D (`WEBGL_OK`
+  remis à null) ; au deuxième dans la session, on n'insiste plus (`WEBGL_OK=false`), et un avertissement part dans la console.
+  **Le fantôme** (`controle_3d` dans `fantome-navigateur.py`, une fois par nuit) compte les contextes ouverts par l'accueil en une
+  minute (plus de 3 : alerte), vérifie que le premier direct montre bien la maquette 3D, puis coupe la carte graphique en plein
+  match et vérifie le retour aux dessins. Preuve : sur la v3.69 il sonne deux fois (8 contextes, toile figée), sur la v3.70 il est vert.
+  Pas encore fait : les deux vitrines de l'écran Club (stade et campus) tiennent toujours deux contextes en même temps.
 - **La scène** : `accueil3dMonte` (une toile `.a3Toile` dans `#acc3d`, fondu de 0,7 s), `accueil3dFerme` / `accueil3dQuitte`. Elle se
   ferme toute seule dès que sa toile quitte la page (option `cache` du moteur) : pas de contexte WebGL oublié.
 - **Les fiches de vrais stades ne servent QU'ICI.** En jeu, chaque club garde son stade d'avant : brancher les vrais stades

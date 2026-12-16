@@ -6,7 +6,7 @@ On note : les erreurs de la page, les écrans où il reste coincé (rien à cliq
 clics et de secondes avant le coup d'envoi du premier match, et le nombre de mots à lire sur chaque écran rencontré.
 Usage : python3 fantome-navigateur.py [--essais N] [--graine N] [--captures dossier] [--json fichier]
 Prérequis : playwright pour Python et Chromium ; three.module.js 0.160.0 dans /tmp/fonts/three-0.160.0/build/
-(npm pack three@0.160.0), sinon la 3D reste éteinte et le jeu se rabat sur ses dessins, ce qui reste un bon test.
+(npm pack three@0.160.0). Sans lui, la 3D reste éteinte et le contrôle de la 3D (controle_3d, v3.70) est sauté : il le dit.
 Rien ne part sur internet : la page est ouverte depuis le disque, toute requête extérieure est coupée."""
 import json, os, random, sys, time
 from playwright.sync_api import sync_playwright
@@ -114,8 +114,53 @@ def essai(p, n, profil, alea):
             "clics": len(journal), "duree_s": round(time.time() - t0), "ecrans": [{"ecran": k, "mots": v} for k, v in ecrans.items()],
             "journal": journal[-60:]}
 
+SONDE_GL = """(()=>{ window.__gl={crees:0, perdus:0};
+  const orig=HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext=function(t,...a){ const deja=this.__ctx, c=orig.call(this,t,...a);
+    if(c && !deja && /webgl/.test(t)){ this.__ctx=c; __gl.crees++; this.addEventListener('webglcontextlost',()=>__gl.perdus++); }
+    return c; }; })();"""
+
+def controle_3d(p):
+    """LA 3D VUE PAR LE FANTÔME (v3.70, constat de l'auteur du 16/12/2026 : sur son PC, la carte graphique du navigateur avait
+    planté, plus aucun match ne passait en 3D, et le fantôme n'avait rien vu, parce qu'il ne regardait que les erreurs et que le
+    jeu retombe sur ses dessins sans en écrire). Trois contrôles, une fois par nuit :
+      1. l'accueil, une minute : combien de fois il ouvre la carte graphique (jusqu'en v3.68, un contexte WebGL neuf par stade
+         du défilé, sept par minute ; depuis la v3.70, un seul pour tout le défilé) ;
+      2. le premier direct : la maquette 3D est-elle vraiment à l'écran ?
+      3. la carte graphique qui lâche en plein match : le direct doit retomber sur ses dessins, sans toile noire."""
+    if not os.path.exists(THREE): return ["three.module.js absent : contrôle de la 3D sauté"], {}
+    b = p.chromium.launch(args=["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"])
+    ctx = b.new_context(viewport={"width": 1280, "height": 800}, device_scale_factor=1, locale="fr-FR")
+    ctx.add_init_script(SONDE_GL)
+    ctx.route("**/*", lambda r: r.fulfill(path=THREE, content_type="application/javascript") if "three.module.js" in r.request.url
+              else (r.continue_() if r.request.url.startswith(("file:", "data:", "blob:")) else r.abort()))
+    pg = ctx.new_page(); pg.on("dialog", lambda d: d.accept()); soucis, mesures = [], {}
+    pg.goto(URL); pg.wait_for_timeout(60000)
+    n = pg.evaluate("__gl.crees"); mesures["contextes_accueil_1_min"] = n
+    if n > 3: soucis.append(f"l'accueil a ouvert la carte graphique {n} fois en une minute (2 attendus : le test de départ et le défilé)")
+    if not pg.evaluate("!!document.querySelector('canvas.a3Toile.vu')"): soucis.append("l'accueil n'affiche pas son stade en 3D")
+    for _ in range(40):  # jusqu'au premier coup d'envoi, par la magie
+        if pg.evaluate("document.body.classList.contains('mode-direct')"): break
+        st = pg.evaluate(ETAT, PRIO)
+        act = st["calque"][0] if st["calque"] else ("bMagie" if not st["jeu"] and st["magie"] else (st["prio"] or st["big"] or [None])[0])
+        if act: clique(pg, act)
+        pg.wait_for_timeout(4500 if act == "bMagie" else 1300)
+    try: pg.wait_for_function("!!document.querySelector('#stDirect.en3d canvas.st3d')", timeout=15000); mesures["direct_en_3d"] = True
+    except Exception: mesures["direct_en_3d"] = False; soucis.append("le premier direct ne montre pas la maquette 3D (le jeu est resté sur ses dessins)")
+    if mesures["direct_en_3d"]:
+        pg.evaluate("()=>{ const cv=document.querySelector('canvas.st3d'); const gl=cv.getContext('webgl2')||cv.getContext('webgl'); gl.getExtension('WEBGL_lose_context').loseContext(); }")
+        pg.wait_for_timeout(2500)
+        r = pg.evaluate("()=>({toile:!!document.querySelector('canvas.st3d'), en3d:!!document.querySelector('#stDirect.en3d'), dessins:!!(typeof STD!=='undefined'&&STD&&STD.tic)})")
+        mesures["perte_en_match"] = r
+        if r["toile"] or r["en3d"] or not r["dessins"]: soucis.append(f"la carte graphique lâche en plein match et le direct ne retombe pas sur ses dessins ({r})")
+    pg.screenshot(path=f"{CAPT}/controle-3d.png"); b.close()
+    return soucis, mesures
+
 resultats = []
 with sync_playwright() as p:
+    soucis_3d, mesures_3d = controle_3d(p)
+    print("Contrôle de la 3D : " + (" · ".join(f"{k} = {v}" for k, v in mesures_3d.items()) or "-")
+          + (" · ✗ " + " ; ".join(soucis_3d) if soucis_3d else " · rien à signaler"), flush=True)
     for n in range(ESSAIS):
         profil = "pressé" if n % 2 == 0 else "passionné"
         r = essai(p, n, profil, random.Random(GRAINE + n))
@@ -127,8 +172,9 @@ with sync_playwright() as p:
               + (f" · BLOQUÉ sur {r['bloque']['ecran']}" if r["bloque"] else ""), flush=True)
         for e in r["erreurs"]: print("     " + e)
 anomalies = [r for r in resultats if r["erreurs"] or r["bloque"] or not ({"cinq_matchs", "renvoye"} & set(r["reperes"]))]
+anomalies += [{"controle_3d": s} for s in soucis_3d if "absent" not in s]
 verbeux = sorted({(e["ecran"], e["mots"]) for r in resultats for e in r["ecrans"]}, key=lambda x: -x[1])[:6]
 print("\nÉcrans les plus bavards : " + " · ".join(f"{m} mots ({s.split('|')[0]} {s.split('|')[1][:30]})" for s, m in verbeux))
-if SORTIE: json.dump({"graine": GRAINE, "essais": resultats}, open(SORTIE, "w"), ensure_ascii=False, indent=1)
+if SORTIE: json.dump({"graine": GRAINE, "controle_3d": {"mesures": mesures_3d, "soucis": soucis_3d}, "essais": resultats}, open(SORTIE, "w"), ensure_ascii=False, indent=1)
 print("TOUT EST VERT" if not anomalies else f"✗ {len(anomalies)} PARCOURS À REGARDER (captures dans {CAPT})")
 sys.exit(1 if anomalies else 0)
