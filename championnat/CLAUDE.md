@@ -4440,6 +4440,12 @@ blason (`kitDuClub` : uni, rayé, moitiés, diagonale), avec l'écusson sur le c
   club seulement**). Sans motif, le buste reste uni comme avant. Gardiens, banc et arbitre ne changent pas.
 - Gardé par **`harness-maillot.cjs`** (A à E, dont six saisons et six maillots rangés).
 
+### UN ABSENT SE VEND AU RABAIS (v3.69, constat de l'auteur du 16/12/2026)
+« Un de mes joueurs suspendu pour 15 matchs a été revendu facilement à 100 % du prix à un autre club. » `valeur(j)` applique
+désormais une décote de **4 % par journée d'absence restante** (la plus longue de `susp` et `bless`, pas leur somme), plafonnée
+à **60 %** (15 journées et plus). Barème et extension aux blessés choisis par l'auteur. Toutes les transactions lisent `valeur` :
+ventes, vente éclair, offres étrangères, prêts, achats chez l'IA.
+
 ### LE CENTRE D'ENTRAÎNEMENT EN VITRINE SUR L'ÉCRAN CLUB (v3.31, demande de l'auteur du 24/11/2026, prototype validé le même jour)
 « Le rendu du stade en 3D est canon hors match, je veux la même chose pour le centre d'entraînement », puis « wow j'adore ».
 Prototype : `docs/prototype-centre-3d.html`. Moteur à part (le campus n'a rien d'un match) : **`fabriqueCampus3D(THREE, o)`**,
