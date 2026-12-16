@@ -7814,6 +7814,57 @@ Real, Silva et Touré à City, Ibrahimović et Robinho au Milan, Cavani à Naple
 . 2011 <sortie> FRA`, `reglages-FRA-1112.json` avec `pays: "FRA"`), la liste de l'été 2011, harnais calqué sur `harness1011.cjs`.
 Montpellier sera champion, Lille garde Hazard une saison de plus.
 
+### FRA 2011-12 — LA PAILLADE AU PARADIS (v3.68, relevée et livrée le 16/12/2026)
+Deuxième saison française de la suite « après 2010 », choisie par l'ordre de priorité de l'auteur (première case française vide),
+**relevée et assemblée la même nuit** sur `secours/2026-12-16` par les outils de 2010-11, sans les modifier. **Transfermarkt a tout
+servi par `.com`** : 80 pages (effectif détaillé et temps de jeu des 40 clubs), **378 historiques de transferts**, et onze fiches de
+joueur pour des dates de naissance absentes des pages d'effectif (des hommes listés seulement au temps de jeu : M'Vila, Moussa Sissoko,
+Haïdara, Boly, Benjamin Mendy…, la plupart déjà connus du relevé 2010-11). Coups d'envoi : **6 août 2011 en Ligue 1, 29 juillet en
+Ligue 2** (Wikipédia anglaise).
+**Le plateau tombe juste pour la dixième fois de suite**, et **aucun club neuf** : Bastia, Guingamp et Amiens, montés du National, sont
+au registre depuis la base 95-96 ; leurs identifiants Transfermarkt (595, 855, 1416) entrent dans `releves/clubs-tm.json`. Listes
+rangées au vrai classement final, `CLASSEMENT_REEL["2011-12"]` écrit.
+**Le coup d'envoi.** Même règle qu'en 10/11 (« Im Team seit » avant le coup d'envoi → 2, dans la saison → 0, après ou absent →
+recoupé, et toutes les arrivées dans la saison avec du temps de jeu recoupées aussi). **Quinze jeunes rattrapés à la réserve de leur
+club** : **Lucas Digne** (Lille) et **Samuel Umtiti** (Lyon), montés en janvier, **Sadio Mané** (Metz), **Romain Saïss** (Clermont),
+Lopy, Nsor, Diarra, Sané, Soukouna, Bahoken, Pinteaux, Nsame, Nomenjanahary, Abdelhamid, Chadili. **Le piège du jour** : la réserve se
+reconnaît au nom du club dans l'historique, mais Transfermarkt n'écrit pas le même nom pour l'équipe première et la réserve
+(« Lille » et « LOSC Lille B », « US Boulogne » et « Boulogne B ») ; le premier passage laissait Digne, Umtiti, Mané et Saïss « arrivés
+en cours de saison ». Le rapprochement se fait désormais au mot entier. Restent hors de leur club d'arrivée : **Lugano** (27 août),
+**Alex, Maxwell et Thiago Motta** (janvier) au Paris SG, **Joe Cole** (prêté à Lille le 31 août), **Lemoine** et **Gradel**
+(Saint-Étienne), **Kakuta** (Dijon), **Krychowiak** (91 minutes à Bordeaux au coup d'envoi, sorti au temps de jeu, nulle part au
+plateau), **Thauvin** (réserve de Grenoble au coup d'envoi, à Bastia le 10 août). Dix-huit ailiers passent en `A` dans les treize clubs
+qui n'avaient pas quatre attaquants (Le Havre et Boulogne n'en avaient qu'un).
+**Notes** : 498 héritées de 2010-11, 83 de plus loin, 179 calculées ; élite 70,0 / 70, dessous 66,1 / 66 (collé à 10/11). Table
+`ajust-FRA-1112.json` : **Hazard, meilleur joueur pour la deuxième année de suite (86)**, **Belhanda, meilleur espoir (79/88)**,
+**Lloris, meilleur gardien (86)**, **Giroud et Nenê, meilleurs buteurs à vingt et un buts (82)**, l'équipe type UNFP (Debuchy,
+N'Koulou, Hilton, Bedimo, Capoue, Mavuba), Pastore, Aubameyang, Gouffran ; Lacazette et Cabella (nommés meilleur espoir) ; en Ligue 2
+**Rothen, meilleur joueur (76)**, **Magno Novaes, meilleur gardien (74)**, **Fauré, meilleur buteur avec quinze buts (72 : le calcul
+seul le laissait à 64)**, Alessandrini et Mendes ; les jeunes que rien ne trahit (**Mané 64/90**, Zouma à seize ans, Digne, Umtiti,
+Djibril Sidibé, Benjamin Mendy, Boly, M'Baye Niang, Thorgan Hazard, Veretout).
+**Cinq pépites forcées**, chacune au club ou à sa réserve au coup d'envoi d'après l'historique : **N'Golo Kanté** (réserve de Boulogne
+depuis juillet 2010, onze minutes, entré le dernier jour contre Monaco), **Areola** (Paris SG, troisième gardien), **Pléa** (réserve
+de Lyon), **Kurzawa** (Monaco), **Ntep** (Auxerre).
+**Les graphies du jeu.** Cristiano, Adriano, Eduardo Ribeiro et « A. Traoré » (Alain) forcés comme en 10/11 ; **Hélder** (Nancy, déjà au
+jeu en 08/09, revenu de trois prêts) ; et deux cas neufs, **« A. Diallo »** (Abdoulaye, gardien de Rennes, au jeu en 09/10) et
+**« M. Diallo »** (Mustapha, Guingamp, au jeu en 09/10), que l'outil mettait en toutes lettres parce qu'un autre homme du jeu porte la
+même forme courte : `controle-graphies.cjs` les a signalés, `_graphie` les rend. **Paulão** (Saint-Étienne, défenseur né en 1982)
+n'a aucun nom libre (« Paulão » est un avant-centre du vivier européen, et le jeu refuse un même nom en France et en Europe) : retiré,
+remplacé par **Carlos Bocanegra**, présent au coup d'envoi du 6 août (parti aux Rangers le 17). Vrais homonymes laissés tels quels :
+« A. Bamba » (Abdoulaye, Dijon) et Ali Bamba (Le Mans), nés à un an d'écart.
+**Le recruteur de l'été 2011** : `VIVIER_SAISON[2011]`, quatre-vingt-six noms à leur club de la fin du mercato (Nasri, Clichy et Agüero à
+City, Fàbregas et Alexis Sánchez au Barça, Cabaye et Ben Arfa à Newcastle, Rami à Valence, Toulalan à Málaga, Cissé à la Lazio, Mexès
+au Milan, Varane, Coentrão et Şahin au Real, Mata et Lukaku à Chelsea, Forlán à l'Inter, Eto'o à l'Anji, Falcao à l'Atlético, Neuer et
+Boateng au Bayern, Pirlo et Vidal à la Juventus) ; Pastore, Ménez et Govou, qui jouent en France en 2011-12, en sortent. **Piège** : une première
+version reprenait 80 % des noms de 2010, or `harness-recruteur.cjs` n'en permet que 55 % d'un été au suivant ; vingt-sept noms sont
+sortis, trente-deux sont entrés (44 %). Trois candidats écartés parce qu'un autre homme du jeu porte déjà leur nom (Marcelo,
+P. Jones, J. Rodríguez).
+**Sièges** : Lille, Marseille et Lyon en C1 ; le Paris SG, Sochaux et Rennes (place du vainqueur de la Coupe de la Ligue, Marseille déjà
+en C1) en Ligue Europa. **Étés** : l'Euro 2012 à la première intersaison, 2013 muet, le Mondial 2014 à la troisième.
+  Validation dédiée : **`harness1112.cjs`**. Pour ajouter 12/13 : même méthode (`releves/FRA-2012-13`, `node releves/outils/assemble.cjs
+. 2012 <sortie> FRA`, `reglages-FRA-1213.json`), la liste de l'été 2012 (au plus 55 % de noms repris de 2011), harnais calqué sur
+`harness1112.cjs`. Le Paris SG d'Ibrahimović et de Thiago Silva sera champion.
+
 ### DIVERSIFIER LES SOURCES (consigne de l'auteur, 20/10/2026)
 
 **Transfermarkt reste la source de référence, mais elle n'est plus la seule, et une saison ne doit plus
