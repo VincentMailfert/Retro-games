@@ -6,7 +6,10 @@
   "https://en.wikipedia.org/wiki/2012%E2%80%9313_Ligue_1",
   "https://en.wikipedia.org/wiki/2012%E2%80%9313_Ligue_2",
   "https://www.transfermarkt.com/x/startseite/wettbewerb/FR1/plus/?saison_id=2012",
-  "https://www.transfermarkt.com/x/startseite/wettbewerb/FR2/plus/?saison_id=2012"
+  "https://www.transfermarkt.com/x/startseite/wettbewerb/FR2/plus/?saison_id=2012",
+  "https://www.transfermarkt.com (kader + leistungsdaten pour les 40 clubs, saison_id 2012 ; trois pages servies par .de ou .co.uk après un refus de .com : temps de jeu d'Évian et de Dijon, effectif du Gazélec)",
+  "https://www.transfermarkt.com/ceapi/transferHistory/list/<id> (453 hommes recoupés)",
+  "https://www.transfermarkt.com/a/profil/spieler/<id> (34 dates de naissance absentes des pages d'effectif)"
  ],
  "classementD1": [
   {
@@ -619,5 +622,9 @@
   "GFC": 3558
  },
  "ecartes": [],
- "noms_proposes": []
+ "noms_proposes": [
+  "Le Paris de Zlatan",
+  "Zlatan règne sur Paris",
+  "Ibra débarque au Parc"
+ ]
 }
