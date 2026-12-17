@@ -7888,6 +7888,54 @@ en C1) en Ligue Europa. **Étés** : l'Euro 2012 à la première intersaison, 20
 . 2012 <sortie> FRA`, `reglages-FRA-1213.json`), la liste de l'été 2012 (au plus 55 % de noms repris de 2011), harnais calqué sur
 `harness1112.cjs`. Le Paris SG d'Ibrahimović et de Thiago Silva sera champion.
 
+### FRA 2012-13 — LE PARIS DE ZLATAN (v3.71, relevée et livrée le 17/12/2026)
+Troisième saison française de la suite « après 2010 », choisie par l'ordre de priorité de l'auteur (première case française vide),
+**relevée et assemblée la même nuit** sur `secours/2026-12-17`. Les outils d'assemblage (`assemble.cjs`, `inserer.cjs`,
+`controle-graphies.cjs`) et le vérificateur servent tels quels ; seul le script de relevé, hors dépôt, a été réécrit. **Transfermarkt a
+tout servi** : 80 pages (77 par `.com` ; le temps de jeu d'Évian et l'effectif du Gazélec par `.de`, celui de Dijon par `.co.uk`, après une
+vérification humaine de `.com`, un essai par domaine), **453 historiques de transferts** et 34 fiches de joueur pour des dates de
+naissance absentes des pages d'effectif. Coups d'envoi : **10 août 2012 en Ligue 1, 27 juillet en Ligue 2** (Wikipédia anglaise).
+**Le plateau tombe juste pour la onzième fois de suite**, et **aucun club neuf** : Nîmes, Niort et le Gazélec Ajaccio, montés du National,
+sont au registre (`CLUBS_EXTRA`, `CLUBS_D2`) ; les identifiants Transfermarkt de Niort (1161) et du Gazélec (3558) entrent dans
+`releves/clubs-tm.json`. Pénalités au classement : Ajaccio −2 en Ligue 1, Sedan et le Gazélec −3 en Ligue 2. `CLASSEMENT_REEL["2012-13"]` écrit.
+**Le coup d'envoi.** Même règle qu'en 10/11 et 11/12 (« Im Team seit » avant le coup d'envoi → 2, dans la saison → 0, après ou absent →
+recoupé, toutes les arrivées dans la saison avec du temps de jeu recoupées aussi, et les doublons). **Vingt jeunes rattrapés à la réserve
+ou chez les jeunes de leur club** : **Neal Maupay** (Nice, seize ans, 758 minutes), **Divock Origi** (Lille), Roussillon (Sochaux), Yago
+(Toulouse), Nguette (Valenciennes), Cyprien et Plumain (Lens), Elhadji Ba (Le Havre), Nsame (Angers), Corentin Jean (Troyes)… Restent hors
+de leur club d'arrivée : au Paris SG **Van der Wiel** (31 août), **Lucas Moura** et **Beckham** (janvier) ; **Barton** (prêté à Marseille le
+31 août) ; **Bisevac** et **Malbranque** (Lyon) ; **Makoun** (Rennes, 24 août) ; **Landreau** (Bastia en septembre : il est à Lille au coup
+d'envoi) ; en Ligue 2, **Zoumana Touré** (Le Havre, 28 juillet) et **Tavarès** (Dijon, 30 juillet), arrivés au lendemain du coup d'envoi.
+**Lloris** est à Lyon (parti à Tottenham le 31 août), **Rabiot** au Paris SG (prêté à Toulouse le 31 janvier). **Le piège du jour** :
+Transfermarkt écrit « Defensive Midfield », et le premier passage du script de relevé rangeait ces milieux en défense (Valenciennes, Guingamp
+et Niort tombaient à quatre milieux) ; corrigé avant le vérificateur. Dix-sept ailiers passent en `A`, et **un milieu offensif, Adrien
+Regattin** (Toulouse n'avait que deux avant-centres et un ailier au coup d'envoi : Ben Basat et Djaló sont arrivés après).
+**Notes** : 508 héritées de 2011-12, 78 de plus loin, 174 calculées ; élite 70,0 / 70, dessous 65,8 / 66 (collé à 11/12). Table
+`ajust-FRA-1213.json` : **Ibrahimović, meilleur joueur et meilleur buteur avec trente buts (88)**, **Sirigu, meilleur gardien (84)**,
+**Thauvin, meilleur espoir à Bastia (78/90)**, l'équipe type UNFP (Thiago Silva 86, Matuidi, Maxwell, Jallet, Verratti, N'Koulou, Payet,
+Valbuena, Aubameyang), Cvitanich (dix-neuf buts), Lavezzi, Digne et Cabella (nommés meilleur espoir) ; en Ligue 2 **Imbula, meilleur joueur
+(76/89)**, **Boucher, meilleur gardien (74)**, **Yatabaré, meilleur buteur avec vingt-trois buts (76)**, Djordjevic, Germain, Keșerü,
+**Raphaël Guerreiro** (dix-neuf ans, équipe type), Calvé, Cichero ; Origi et Mahrez, que rien ne trahit encore.
+**Cinq pépites forcées**, chacune au club ou chez ses jeunes au coup d'envoi d'après l'historique : **Kingsley Coman** (moins de 17 ans du
+Paris SG, trois minutes en février), **Adrien Rabiot** et **Areola** (Paris SG), **Anthony Martial** (réserve de Lyon), **Thomas Lemar**
+(réserve de Caen, douze minutes).
+**Les graphies du jeu.** « A. Traoré » (Alain, parti d'Auxerre à Lorient), « A. Camara » (Abdoul, Sochaux), « M. Diallo » (Mustapha,
+Guingamp), **« Eduardo Ribeiro »** (même identifiant Transfermarkt qu'à Lens, à Ajaccio depuis janvier 2012) et « Adriano » (Monaco) forcés
+par `_graphie` ; l'outil les mettait en toutes lettres, ou ne trouvait aucun nom libre pour les deux mononymes. **Raphaël Guerreiro** porte
+son nom entier (« R. Guerreiro » est le milieu d'Auxerre, de Caen et de Châteauroux des années 90). `controle-graphies.cjs` : aucune paire neuve (Ali Bamba
+et Alaeddine Yahia, déjà connus).
+**Le recruteur de l'été 2012** : `VIVIER_SAISON[2012]`, quatre-vingt-cinq noms à leur club de la fin du mercato (Giroud, Cazorla et Podolski
+à Arsenal, van Persie et Kagawa à United, Hazard et Oscar à Chelsea, Modrić au Real, Jordi Alba et Song au Barça, Pogba à la Juventus,
+Lassana Diarra à l'Anji, Hulk et Witsel au Zénith, Reus à Dortmund, Mandžukić et Shaqiri au Bayern, Lukaku prêté à West Bromwich) ;
+Ibrahimović, Thiago Silva et Lavezzi, qui jouent au Paris SG, en sortent. 45 noms sur 85 repris de 2011 (53 %, sous les 55 % de
+`harness-recruteur.cjs`). Écartés pour leur nom, porté par un autre homme du jeu : Javi Martínez, Arda Turan, Mkhitaryan (« H. Mkhitaryan »
+est son père, à Valence en 92-94) et Mousa Dembélé (un « M. Dembélé » joue en France en 2012-13) ; Lloris, à Lyon au coup
+d'envoi, n'y est pas.
+**Sièges** : Montpellier, le Paris SG et Lille en C1 ; Lyon (Coupe de France 2012), Bordeaux et Marseille (Coupe de la Ligue 2012) en Ligue
+Europa. **Étés** : 2013 muet, le Mondial 2014 à la deuxième intersaison, 2015 muet.
+  Validation dédiée : **`harness1213.cjs`**. Pour ajouter 13/14 : même méthode (`releves/FRA-2013-14`, `node releves/outils/assemble.cjs
+. 2013 <sortie> FRA`, `reglages-FRA-1314.json`), la liste de l'été 2013 (au plus 55 % de noms repris de 2012), harnais calqué sur
+`harness1213.cjs`. Le Paris SG garde le titre ; Monaco, promu, recrute Falcao et James Rodríguez.
+
 ### DIVERSIFIER LES SOURCES (consigne de l'auteur, 20/10/2026)
 
 **Transfermarkt reste la source de référence, mais elle n'est plus la seule, et une saison ne doit plus
