@@ -1,0 +1,16 @@
+{
+ "an": 2012,
+ "pays": "FRA",
+ "version_avant": "3.70",
+ "version_apres": "3.71",
+ "nom": "Le Paris de Zlatan",
+ "sous": "Le Paris SG racheté par le Qatar recrute Zlatan Ibrahimović et Thiago Silva au Milan, Ezequiel Lavezzi à Naples et Marco Verratti, vingt ans, à Pescara : avec Carlo Ancelotti, il est champion pour la première fois depuis 1994, quatre-vingt-trois points, douze de plus que Marseille, et le titre se gagne à Lyon le 12 mai sur un but de Jérémy Ménez. Ibrahimović finit meilleur joueur et meilleur buteur avec trente buts ; Salvatore Sirigu est meilleur gardien, Florian Thauvin, à Bastia, meilleur espoir. David Beckham, arrivé en janvier, joue au Parc des Princes le dernier match de sa carrière. Bordeaux gagne la Coupe de France contre Évian, trois buts à deux, et Saint-Étienne la Coupe de la Ligue contre Rennes sur un but de Brandão, son premier trophée depuis 1981. Nancy, Troyes et Brest descendent. En Ligue 2, Monaco, relégué deux ans plus tôt, remonte en champion avec Claudio Ranieri ; Guingamp et Nantes, absent depuis quatre ans, montent avec lui. À Caen, un milieu de seize ans de l'équipe réserve joue ses premières minutes : Thomas Lemar.",
+ "euroC1": ["MTP", "PSG", "LIL"],
+ "euroC2": [],
+ "euroC3": ["LYO", "BOR", "OM"],
+ "entete": "FRA 2012-13 (v3.71, tâche planifiée du 17/12/2026) : effectifs réels 2012-13 relevés sur Transfermarkt (saison_id/2012, releves/FRA-2012-13), assemblés par releves/outils/assemble.cjs. 20 par club en Ligue 1, 18 en Ligue 2.",
+ "reel": {
+  "d1": "PSG OM LYO NIC STE LIL BOR LOR MTP TOU VAN BAS REN REI SOC ETG ACA NCY TRO BRE",
+  "d2": "MON GUI NAN CAE ANG LEH DIJ NIM AJA TRS ARL LEN IST CLE NIO CHA LAV LMN SED GFC"
+ }
+}
