@@ -326,6 +326,22 @@ toujours « raconter quelque chose ».
   poste avant et après). Garde-fou aussi dans `harness-legendes.cjs` : chaque joueur d'une partie a un prix > 0.
   **Règle qui en découle** : quand un joueur humain signale un bug que le fantôme n'a pas vu, on corrige le jeu ET on
   ajoute au fantôme le geste ou la vérification qui l'aurait attrapé, avec la preuve qu'il sonne sur l'ancienne version.
+  **LE TOUR DES ÉCRANS (v3.72, nuit du 17/12/2026, premier ratissage large)**. Le bug : sur ordinateur, le mercato montrait
+  un cadre vide à droite du marché des transferts tant qu'aucun joueur n'était choisi (`#ficheM.mercFiche`, bordé, 26 px de
+  haut). La cause : `rend()` vide la fiche latérale (`innerHTML=""`) mais son cadre reste dessiné. La correction : une ligne
+  de style, `.mercFiche:empty{visibility:hidden}` (la place reste réservée, rien ne saute quand on choisit un joueur). La
+  vérification ajoutée : `controle_ecrans` dans `fantome-navigateur.py`, une fois par nuit, sur ordinateur (1366 px) puis
+  sur téléphone (390 px) : une partie neuve, les huit grands écrans (calendrier, effectif, mercato, finances, club,
+  classement, coupe, Europe), et sur chacun pas de cadre bordé vide, pas de « undefined », « NaN », « null » ni
+  « [object Object] », pas d'image cassée. Preuve : sur la v3.71 il sonne une fois (« ecranMercato sur ordinateur : un
+  cadre vide »), sur la v3.72 il est vert. Sa ligne de bilan s'appelle « Tour des écrans ». Il ne juge pas la mise en
+  page : un texte qui déborde reste l'affaire des captures regardées une à une.
+  Deux habitudes du jeu à connaître avant de crier au bug (fausses alertes de mes invariants cette nuit, corrigées dans
+  mon script, pas dans le jeu) : (1) le but d'un moment de match (penalty, coup franc, cadeau de la 90e) et celui d'un
+  match truqué s'ajoutent au score après le fil du direct, donc « score = buts du fil » ne vaut que sans moment ; (2) une
+  Serie A à dix-huit garde 38 dates dont quatre vides (les trêves, v3.00), donc on compte les journées non vides ; et le
+  coach de VOTRE club peut pousser un joueur au-dessus de son potentiel (v1.74), donc « note ≤ potentiel » ne vaut que
+  pour les autres clubs.
 - **L'ACCUEIL EN DOUCEUR (v3.43, choix de l'auteur du 02/12/2026, « A pour chaque » sur la page « Accueil en douceur »)** :
   réponse aux onze fenêtres comptées par le fantôme. Pendant les **`ACCUEIL_J` = 5 premières journées de la PREMIÈRE
   carrière d'un navigateur** (`G.accueil`, posé par `nouvellePartie` d'après `accueilPremiere()` : jamais au harnais,

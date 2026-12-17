@@ -156,11 +156,53 @@ def controle_3d(p):
     pg.screenshot(path=f"{CAPT}/controle-3d.png"); b.close()
     return soucis, mesures
 
+ECRANS_VUS = ["ecranCalendrier", "ecranEffectif", "ecranMercato", "ecranFinances", "ecranClub", "ecranClassement", "ecranCoupe", "ecranEurope"]
+OEIL = """()=>{
+  const vis=e=>e.offsetParent!==null&&getComputedStyle(e).visibility!=='hidden';
+  const vides=[...document.querySelectorAll('#app *')].filter(e=>{ if(!vis(e)||e.children.length||e.textContent.trim()) return false;
+      if(/^(INPUT|TEXTAREA|SELECT|CANVAS|IMG|PROGRESS|HR|BUTTON|svg|path|rect|circle)$/i.test(e.tagName)||e.closest('svg')) return false;
+      const r=e.getBoundingClientRect(), s=getComputedStyle(e);
+      return r.width>120&&r.height>8&&parseFloat(s.borderTopWidth)>0&&s.borderTopStyle!=='none'&&!/rgba\\(0, 0, 0, 0\\)|transparent/.test(s.borderTopColor)&&s.backgroundImage==='none'; })
+    .map(e=>e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className?'.'+String(e.className).trim().split(/\\s+/).join('.'):''));
+  const t=document.getElementById('app').innerText, m=t.match(/\\bundefined\\b|\\bNaN\\b|\\[object Object\\]|\\bnull\\b/);
+  const img=[...document.images].filter(i=>vis(i)&&i.complete&&i.naturalWidth===0).length;
+  return {vides, sale:m?m[0]+' : …'+t.slice(Math.max(0,m.index-50),m.index+30).replace(/\\s+/g,' ')+'…':null, img};
+}"""
+
+def controle_ecrans(p):
+    """L'ŒIL DU JOUEUR, EN AUTOMATIQUE (v3.72, ratissage du 17/12/2026 : sur ordinateur, le mercato montrait un cadre vide à
+    droite du marché tant qu'aucun joueur n'était choisi, et aucun contrôle ne regardait les écrans avec des yeux). Une fois par
+    nuit, sur ordinateur puis sur téléphone, une partie neuve et les huit grands écrans. Sur chacun : pas de cadre bordé vide
+    (un panneau qui attend son contenu se cache), pas de « undefined », « NaN », « null » ni « [object Object] » à l'écran,
+    pas d'image cassée. Ce contrôle ne juge pas la mise en page : un texte qui déborde reste l'affaire des captures."""
+    soucis = []
+    for nom, larg, haut, mobile in (("ordinateur", 1366, 768, False), ("téléphone", 390, 844, True)):
+        b = p.chromium.launch(args=["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"])
+        ctx = b.new_context(viewport={"width": larg, "height": haut}, device_scale_factor=1, is_mobile=mobile, has_touch=mobile, locale="fr-FR")
+        ctx.route("**/*", lambda r: r.fulfill(path=THREE, content_type="application/javascript") if "three.module.js" in r.request.url and os.path.exists(THREE)
+                  else (r.continue_() if r.request.url.startswith(("file:", "data:", "blob:")) else r.abort()))
+        pg = ctx.new_page(); pg.on("dialog", lambda d: d.accept()); erreurs = []
+        pg.on("pageerror", lambda e: erreurs.append(str(e).split("\n")[0][:200]))
+        pg.goto(URL); pg.wait_for_timeout(1500)
+        pg.evaluate("()=>{ const S=SAISONS['1995-96']; nouvellePartie(S.d1[0], '1995-96'); }"); pg.wait_for_timeout(800)
+        clique(pg, "bIntro"); pg.wait_for_timeout(600)
+        for e in ECRANS_VUS:
+            pg.evaluate("(e)=>{ ['fiche','msgbox'].forEach(i=>{const n=document.getElementById(i); if(n) n.style.display='none';}); window[e](); }", e); pg.wait_for_timeout(500)
+            r = pg.evaluate(OEIL)
+            for v in r["vides"]: soucis.append(f"{e} sur {nom} : un cadre vide à l'écran ({v})")
+            if r["sale"]: soucis.append(f"{e} sur {nom} : texte cassé à l'écran ({r['sale']})")
+            if r["img"]: soucis.append(f"{e} sur {nom} : {r['img']} image(s) cassée(s)")
+        for x in sorted(set(erreurs)): soucis.append(f"erreur de page sur {nom} pendant le tour des écrans : {x}")
+        b.close()
+    return soucis
+
 resultats = []
 with sync_playwright() as p:
     soucis_3d, mesures_3d = controle_3d(p)
     print("Contrôle de la 3D : " + (" · ".join(f"{k} = {v}" for k, v in mesures_3d.items()) or "-")
           + (" · ✗ " + " ; ".join(soucis_3d) if soucis_3d else " · rien à signaler"), flush=True)
+    soucis_ecrans = controle_ecrans(p)
+    print("Tour des écrans : " + ("✗ " + " ; ".join(soucis_ecrans) if soucis_ecrans else "rien à signaler"), flush=True)
     for n in range(ESSAIS):
         profil = "pressé" if n % 2 == 0 else "passionné"
         r = essai(p, n, profil, random.Random(GRAINE + n))
@@ -173,8 +215,9 @@ with sync_playwright() as p:
         for e in r["erreurs"]: print("     " + e)
 anomalies = [r for r in resultats if r["erreurs"] or r["bloque"] or not ({"cinq_matchs", "renvoye"} & set(r["reperes"]))]
 anomalies += [{"controle_3d": s} for s in soucis_3d if "absent" not in s]
+anomalies += [{"tour_des_ecrans": s} for s in soucis_ecrans]
 verbeux = sorted({(e["ecran"], e["mots"]) for r in resultats for e in r["ecrans"]}, key=lambda x: -x[1])[:6]
 print("\nÉcrans les plus bavards : " + " · ".join(f"{m} mots ({s.split('|')[0]} {s.split('|')[1][:30]})" for s, m in verbeux))
-if SORTIE: json.dump({"graine": GRAINE, "controle_3d": {"mesures": mesures_3d, "soucis": soucis_3d}, "essais": resultats}, open(SORTIE, "w"), ensure_ascii=False, indent=1)
+if SORTIE: json.dump({"graine": GRAINE, "controle_3d": {"mesures": mesures_3d, "soucis": soucis_3d}, "tour_des_ecrans": soucis_ecrans, "essais": resultats}, open(SORTIE, "w"), ensure_ascii=False, indent=1)
 print("TOUT EST VERT" if not anomalies else f"✗ {len(anomalies)} PARCOURS À REGARDER (captures dans {CAPT})")
 sys.exit(1 if anomalies else 0)
