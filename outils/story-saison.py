@@ -48,6 +48,7 @@ async def main(jeu, cle, accroche, sortie):
         logo = open(os.path.join(ICI, "logo.svg")).read()
         maillots = "".join(f"<img src='{c['src']}' alt=''>" for c in S["clubs"] if c["src"])
         e = html.escape
+        ligue = "Ligue 1" if S['pays'] == "FR" and int(S['titre'][:4]) >= 2002 else LIGUE.get(S['pays'], '')  # la D1 s'appelle Ligue 1 depuis 2002-03
         n = len(S['clubs']); cols = 6 if n % 6 == 0 or n <= 18 else 5; rangs = -(-n // cols); taille = 118 if rangs <= 3 else 92
         page = f"""<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{{font-family:VT;src:url(file://{fonte('vt323-latin-400-normal.woff2')})}}
@@ -74,7 +75,7 @@ body{{width:1080px;height:1920px;background:#0b1626;color:#e8eef8;font-family:Pl
 .url{{margin-top:22px;text-align:center;font-family:VT;font-size:44px;color:#7e96b5;letter-spacing:1px}}
 </style></head><body>
 <div class=haut><div class=tag><span>NOUVELLE SAISON</span></div>
-<div class=ligue>{drapeau(S['pays'])}<span>{e(LIGUE.get(S['pays'], ''))}&nbsp;{e(S['titre'])}</span></div>
+<div class=ligue>{drapeau(S['pays'])}<span>{e(ligue)}&nbsp;{e(S['titre'])}</span></div>
 <div class=nom>« {e(S['nom'])} »</div>
 <div class=acc>{e(accroche)}</div><div class=appel>Réécris l'histoire avec le club de ton choix<br>sur <b>multiplex.club</b></div></div>
 <div class=grille>{maillots}</div>
