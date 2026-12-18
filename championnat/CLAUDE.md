@@ -7936,6 +7936,59 @@ Europa. **Étés** : 2013 muet, le Mondial 2014 à la deuxième intersaison, 201
 . 2013 <sortie> FRA`, `reglages-FRA-1314.json`), la liste de l'été 2013 (au plus 55 % de noms repris de 2012), harnais calqué sur
 `harness1213.cjs`. Le Paris SG garde le titre ; Monaco, promu, recrute Falcao et James Rodríguez.
 
+### FRA 2013-14 — FALCAO SUR LE ROCHER (v3.72, relevée et livrée le 18/12/2026)
+Quatrième saison française de la suite « après 2010 », choisie par l'ordre de priorité de l'auteur (première case française vide),
+**relevée et assemblée la même nuit** sur `secours/2026-12-18`. Les outils d'assemblage et le vérificateur servent tels quels ; le
+script de relevé, hors dépôt, a été réécrit pour la nuit, et **éprouvé contre la saison livrée** : relancé sur le Paris SG et Nice
+de 2012-13, il retrouve exactement leurs vingt retenus. **Transfermarkt a tout servi** : 80 pages (65 par `.com`, 14 par `.de`, une
+par `.co.uk`, après une vérification humaine de `.com`, un essai par domaine ; l'effectif de Guingamp, refusé par les trois au premier
+passage, servi par `.de` au second), **401 historiques de transferts** et 45 fiches pour des dates de naissance absentes. Coups
+d'envoi : **9 août 2013 en Ligue 1, 2 août en Ligue 2** (Wikipédia anglaise).
+**Le plateau tombe juste pour la douzième fois de suite** (vingt et vingt, aucun écarté, aucune pénalité : les deux points retirés à
+Monaco ont été rendus le 13 août 2013). `CLASSEMENT_REEL["2013-14"]` écrit. **Un club neuf, le CA Bastia** (`CAB`, le Cercle athlétique
+bastiais), champion de CFA en 2012 et monté du National en 2013 : son stade d'Erbajolo n'est pas aux normes, il joue au **stade
+Armand-Cesari**, celui du Sporting (**16 000 places**, infobox de la Wikipédia anglaise ; le nom n'est pas « Furiani », celui que le
+registre donne au Sporting), **en noir et blanc** (le noir, couleur des arbitres, qu'il a obtenu le droit de porter à la fin des années
+1970, Wikipédia française), blason uni, et un mot du club qui raconte l'exil. **Créteil** (`CRE`) revient avec ses métadonnées de 99/00.
+Identifiants Transfermarkt de Créteil (2067) et du CA Bastia (28559) dans `releves/clubs-tm.json`.
+**Le coup d'envoi.** Même règle que de 10/11 à 12/13. **Le piège du jour** : la réserve se reconnaissait au nom de l'équipe première
+lu dans l'historique du joueur lui-même ; un jeune sans aucun transfert vers l'équipe première (« Brest B », « Stade Laval B »,
+« Tours B ») restait « ailleurs au coup d'envoi ». Le script réunit désormais tous les noms que les historiques donnent à chaque
+club (et quelques formes courtes : Brest, Laval, Châteauroux), au mot entier, en tenant **le Sporting et le CA Bastia séparés**. **Vingt
+jeunes rattrapés à la réserve ou chez les jeunes** : **Corentin Tolisso** (Lyon, 1 475 minutes), Rémi Walter (Nancy), Santamaria et
+Gradit (Tours), Ilaimaharitra (Sochaux), Crivelli (Bordeaux), Lefebvre (Auxerre)… Restent hors de leur club d'arrivée : à Monaco
+**Kondogbia** (30 août), **Berbatov** (janvier), Abdennour, Elderson et Sergio Romero ; au Paris SG **Cabaye** (janvier) ; à Marseille
+**Thauvin** (2 septembre ; à Lille au coup d'envoi sans y figurer, il n'est nulle part au plateau) ; à Rennes Toivonen, Grosicki, Kadir,
+M'Bengue ; à Toulouse Aguilar, Chantôme, Braithwaite ; à Bastia Boudebouz et Krasić ; M'Baye Niang à Montpellier (janvier).
+**Areola** est à Lens (prêté le 23 juillet), **Tisserand** à Monaco (prêté à Lens le 20 janvier 2014). Quinze ailiers passent en `A`.
+**Notes** : 474 héritées de 2012-13, 86 de plus loin, 200 calculées ; élite 70,0 / 70, dessous 65,9 / 66 (collé à 12/13). Table
+`ajust-FRA-1314.json` : **Ibrahimović, meilleur joueur et meilleur buteur avec vingt-six buts (88)**, **Sirigu, meilleur gardien (84)**,
+**Verratti, meilleur espoir (81/92)**, l'équipe type UNFP (Thiago Motta 82, **Cavani 85**, Aurier, Perrin, Kurzawa, **James Rodríguez 82**,
+Lacazette), **Falcao (85)** et Moutinho (82) à Monaco, les buteurs à seize buts (Aboubakar, Ben Yedder, Gignac, Kalou), Enyeama et
+Ruffier (nommés meilleur gardien), Cabella ; en Ligue 2 **Diafra Sakho, meilleur joueur (76)**, **Areola, meilleur gardien (75/88)**,
+**Delort, meilleur buteur avec vingt-quatre buts (76)**, **N'Golo Kanté**, arrivé de Boulogne à Caen (73/90), Duhamel, Bekamenga et
+l'équipe type (Métanire, Marchal, Yahia, Baal, Nivet, Jeff Louis, Salibur).
+**Quatre pépites forcées**, chacune au club ou chez ses jeunes au coup d'envoi d'après l'historique : **Kingsley Coman** (Paris SG,
+52 minutes), **Nabil Fekir** (Lyon), **Allan Saint-Maximin** (Saint-Étienne, seize ans), **Thomas Lemar** (Caen). **Clément Lenglet**
+(réserve de Nancy, dix-huit minutes) était la cinquième, retirée : `assemble.cjs` fait sortir pour une pépite le moins utilisé des
+postes au-dessus du minimum, et c'était Rémi Walter, 1 831 minutes au coup d'envoi.
+**Les graphies du jeu.** « A. Traoré » (Alain, Lorient), « M. Diallo » (Mustapha, Guingamp) et « Eduardo Ribeiro » (Ajaccio) forcés par
+`_graphie` comme en 12/13. **Fabinho** (Monaco, défenseur né en 1993) n'a aucun nom libre : retiré, remplacé par **Marcel Tisserand**,
+présent au coup d'envoi (même règle que Paulão en 11/12). `controle-graphies.cjs` : deux paires neuves, deux vrais homonymes chacune
+(**Abdou Traoré**, Bordeaux, n'est pas Alain ; **Adamo Coulibaly**, avant-centre de Lens, n'est pas Adama, défenseur d'Auxerre). James
+Rodríguez porte son nom entier (« J. Rodríguez » est à un autre homme).
+**Le recruteur de l'été 2013** : `VIVIER_SAISON[2013]`, cent quatre noms à leur club de la fin du mercato (Bale et Illarramendi au Real,
+Neymar au Barça, Özil à Arsenal, Fellaini à United, Fernandinho, Navas, Negredo et Jovetić à City, Willian, Schürrle et Eto'o à
+Chelsea, Eriksen, Soldado, Lamela et Capoue à Tottenham, Götze au Bayern, Aubameyang à Dortmund, Tevez et Llorente à la Juventus,
+Higuaín à Naples, Kaká au Milan, Villa à l'Atlético) ; Cavani, Falcao, James Rodríguez, Moutinho, Kondogbia et Sakho, en France au coup
+d'envoi, n'y sont pas. 57 noms sur 104 repris de 2012 (55 %, à la limite de `harness-recruteur.cjs` : une première version en reprenait
+65 %). Écartés pour leur nom : Koke (un « Koke » joue en France en 04/05 et 05/06), et Yann M'Vila garde son nom entier.
+**Sièges** : le Paris SG, Marseille et Lyon en C1 ; Bordeaux (Coupe de France 2013), Nice et Saint-Étienne (Coupe de la Ligue 2013) en
+Ligue Europa. **Étés** : le Mondial 2014 à la première intersaison, 2015 muet, l'Euro 2016 en France à la troisième.
+  Validation dédiée : **`harness1314.cjs`**. Pour ajouter 14/15 : même méthode (`releves/FRA-2014-15`, `node releves/outils/assemble.cjs
+. 2014 <sortie> FRA`, `reglages-FRA-1415.json`), la liste de l'été 2014 (au plus 55 % de noms repris de 2013), harnais calqué sur
+`harness1314.cjs`. Le Marseille de Bielsa mène l'automne, le Paris SG garde le titre.
+
 ### DIVERSIFIER LES SOURCES (consigne de l'auteur, 20/10/2026)
 
 **Transfermarkt reste la source de référence, mais elle n'est plus la seule, et une saison ne doit plus
