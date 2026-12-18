@@ -97,5 +97,5 @@ contrôle, sans effet sur le plateau.
   Transfermarkt nomme en toutes lettres ; le prénom s'écrit à l'assemblage quand le nom du jeu prend une initiale.
 - **Florian Thauvin** n'est retenu nulle part : il appartient à Lille au coup d'envoi (sans y figurer à l'effectif de la
   saison) et signe à Marseille le 2 septembre.
-- **Fabinho** (Monaco) est retenu par le tri aux minutes, mais aucun nom libre ne lui reste dans le jeu : il est remplacé
-  à l'assemblage, pas dans le relevé.
+- **Fabinho** (Monaco) est retenu par le tri aux minutes, mais « Fabinho » est déjà au jeu pour un autre homme : sur décision
+  de l'auteur (18/12/2026), il entre à l'assemblage sous « Fabinho Tavares » (v3.74).
