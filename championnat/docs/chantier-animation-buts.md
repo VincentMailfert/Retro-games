@@ -144,7 +144,7 @@ comparable. Vidéos : Drive, sous-dossier 2026-12-09, fichiers « gardien-filet-
    celle dont le départ tombe près du ballon du jeu (la passe d'approche disparaît). StatsBomb open-data pour classer.
 3. Brancher la banque dans `lanceAction` quand elle se lit bien (le patch du 09/12 en est la base).
 4. Ce qui fait un beau but à l'écran : deux ou trois passes rapides avant, un vrai geste qui déclenche, une frappe
-   sèche, un ralenti très court (le plongeon et le filet sont faits, 09/12/2026).
+   sèche, un ralenti très court (le plongeon et le filet sont faits, 09/12/2026 ; le ralenti à la frappe, 18/12/2026).
 5. Chaque semaine : une amélioration ciblée sur une branche, le banc rejoué avant et après, la vidéo comparée
    déposée dans le Drive.
 
@@ -326,3 +326,48 @@ GitHub passée.
 - Au banc du prototype, le pilote reprend le direct plus tôt que le jeu (il n'a pas le panneau de cinq secondes) : la
   fête y est coupée vers 4 s. Ce n'est pas le cas dans le jeu.
 - `harness-match3d.cjs` vert ; `fantome-navigateur.py` cinq matchs, zéro erreur. Attend l'approbation de l'auteur.
+
+## Semaine du 18/12/2026 : le ralenti du but (branche `chantier/animation-buts-2026-12-18`)
+
+La semaine précédente (v3.57 à v3.64) était déjà sur `main` : nouvelle branche ouverte depuis `main` v3.72.
+
+**Le constat.** Au banc, sur les quatre buts de référence, la frappe se jouait au plan moyen : vingt-deux joueurs grands
+comme des fourmis, et le ballon allait au fond en 0,3 à 0,5 s (8 à 13 images). Le gros plan n'arrivait qu'une fois le
+ballon dans le filet, pour la fête. Le moment du but, celui qui doit donner le petit pic de plaisir, passait trop vite et
+trop loin pour qu'on le voie.
+
+**Le changement (bloc MATCH3D).** Sur un tir qui va au fond, le temps du jeu ralentit d'un coup au contact du pied
+(`RALENTI.bas` = 0,36 de la vitesse, atteint en 5 % du trajet), reste lent jusqu'à la moitié du vol, puis revient à
+pleine vitesse avant la ligne (85 % du trajet) : le ballon frappe le filet à sa vraie vitesse. Tout ralentit ensemble,
+le pied du tireur, le plongeon, le ballon (`ralentiBut()` multiplie le pas du jeu dans `image`). En même temps, la
+caméra se resserre en un quart de seconde sur le ballon et le but (`cadrage`, cas « ralenti »), puis enchaîne sur le gros
+plan de la fête, déjà en place.
+- Le ralenti ne commence qu'à la frappe (`a.recue`) : l'image ne guette jamais la ligne du commentaire, et `delaiAction`
+  ne bouge pas.
+- `delaiFilet` compte le temps ajouté (`ralentiEnPlus`, intégré sur le reste du vol) : la bannière du jeu attend
+  toujours le ballon au fond, une seconde de filet comprise.
+- La sonde donne `ral` (le facteur du moment). `window.__sansRalenti` l'éteint.
+
+**Mesures du banc (graine 7, vitesse normale, buts 0:6, 1:3, 1:21, 2:8).** Jusqu'à la frappe, les deux versions sont
+identiques image pour image (frappe aux images 240, 240, 135 et 240). De la frappe au ballon au fond : 11, 13, 8 et 11
+images avant ; 22, 26, 15 et 22 après, soit 0,3 à 0,5 s de plus par but. Le reste est inchangé : piétinement identique
+(0,36, 0,2, 0 et 0,08 s), aucun hors-jeu, ballon qui saute 0 partout. Mesuré sur la v3.72 : pointe de vitesse d'un
+joueur 22 à 26 m/s (`mesure-buts.cjs` compte par image filmée ; en ralenti, ses vitesses paraissent plus basses qu'elles
+ne sont, le lire avec `ral`).
+
+**À l'oeil.** Le but se voit enfin : la frappe, le gardien qui part, le ballon qui file sont grands à l'écran, et le
+filet tremble de près. Limite assumée, à trancher par l'auteur : le resserrement annonce le but une demi-seconde avant
+que le ballon entre. Le pylône d'éclairage passe parfois devant le but dans le cadre serré.
+
+**Observation du banc, à vérifier au jeu avant d'y toucher** : dans le prototype, la ligne du but (« BUUUT ! ») s'affiche
+deux ou trois images avant la frappe. Le jeu, lui, attend `match3dDelaiAction` ; le pilote du prototype ne le fait
+peut-être pas.
+
+**Le stock** : Drive « Banc des buts (avant-après) », sous-dossier 2026-12-18 : quatre avant-après, huit planches, et les
+quatre vidéos de référence de la v3.72 (« reference-v372-… »).
+
+`harness-match3d.cjs` et `harness.cjs` verts. Attend le « publie » de l'auteur.
+
+**La suite, dans l'ordre :** (1) le vrai geste qui déclenche (un crochet, une feinte de frappe avant le tir, pris dans
+la banque) ; (2) plus de vraies actions dans la banque (StatsBomb pour classer, monter vers cinquante buts) pour
+dépasser 4 buts sur 11 en vraie action ; (3) un ralenti aussi sur le poteau, si l'auteur veut garder le suspense.

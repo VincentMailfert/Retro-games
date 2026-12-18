@@ -1825,6 +1825,32 @@ function fabriqueMatch3D(THREE, o){
 
   /* l'action avance avec le temps, mais garde le tir en suspens tant que la ligne n'est pas tombée */
   const SUSPENS=.94, T_ACTION=3.4, GRACE_TIR=.3, FILET_T=.3;
+  /* LE RALENTI DU BUT (chantier des buts, 18/12/2026, point 4 de « la suite » : « une frappe sèche, un ralenti très court »).
+     Sur un tir qui va au fond, le temps du jeu ralentit d'un coup au contact du pied (RALENTI.bas, en 0,05 du trajet), reste
+     lent pendant la première moitié du vol, puis revient à pleine vitesse avant la ligne : le ballon frappe le filet à sa
+     vraie vitesse. Tout ralentit ensemble (joueurs, plongeon, ballon), la caméra se resserre sur le tireur et le but.
+     Le ralenti ne commence qu'à la frappe : l'image ne guette jamais la ligne du commentaire, et delaiFilet compte le temps
+     qu'il ajoute (0,5 s environ pour un tir de 0,6 s). window.__sansRalenti l'éteint (banc d'essai). */
+  const RALENTI = {bas:.36, entre:.05, tient:.5, sort:.85};
+  const lisseR = x => x*x*(3-2*x);
+  function ralentiDe(w){
+    if(!(w>=0) || w>=RALENTI.sort) return 1;
+    if(w<RALENTI.entre) return 1+(RALENTI.bas-1)*lisseR(w/RALENTI.entre);
+    if(w<RALENTI.tient) return RALENTI.bas;
+    return RALENTI.bas+(1-RALENTI.bas)*lisseR((w-RALENTI.tient)/(RALENTI.sort-RALENTI.tient));
+  }
+  function ralentiBut(){
+    const a=ACT;
+    if(!a || !a.but || !a.durTir || !a.recue || !(a.uTir<1) || a.u<a.uTir || (typeof window!=='undefined' && window.__sansRalenti)) return 1;
+    return ralentiDe((a.u-a.uTir)/Math.max(1e-6,1-a.uTir));
+  }
+  /* les secondes que le ralenti ajoute au vol, depuis la part w0 du trajet déjà faite */
+  function ralentiEnPlus(durTir, w0){
+    if(typeof window!=='undefined' && window.__sansRalenti) return 0;
+    let s=0; const n=40;
+    for(let i=0;i<n;i++){ const w=w0+(1-w0)*(i+.5)/n; s+=(1/ralentiDe(w)-1)*(1-w0)/n; }
+    return s*durTir;
+  }
   /* la profondeur de la poche du filet, t secondes après que le tir a passé la ligne */
   const filetPoche = t => t<FILET_T ? 0 : t<FILET_T+.12 ? 2.4*(t-FILET_T)/.12 : 2.4*Math.exp(-(t-FILET_T-.12)*2.2)*Math.cos((t-FILET_T-.12)*11);
   function avanceAction(dt){
@@ -2467,6 +2493,10 @@ function fabriqueMatch3D(THREE, o){
     const p = (etat.phase==='but' && etat.buteur) ? etat.buteur.pos : B.pos;
     if(cam.mode==='ballon') return {cible:new THREE.Vector3(p.x*.85,0,p.z*.85), demi:pres*(etat.phase==='but'?.8:1)};
     const penalty = ACT && ACT.info.voie==='pen' && ACT.info.genre!=='carton';
+    if(ACT && ralentiBut()<1 && etat.phase!=='but'){                    // le ralenti du but : le tireur, le ballon et le but, de près
+      const sA=ACT.s, gx=sA*(L/2), bx=B.pos.x, bz=B.pos.z, d=Math.hypot(gx-bx, bz);
+      return {cible:new THREE.Vector3(bx+(gx-bx)*.42, 0, bz*.6), demi:clamp(d*.5+pres*.25, pres*.6, pres*1.05)};
+    }
     if(etat.phase==='but' || gros.t>0 || penalty){                     // le gros plan des temps forts
       const q = (etat.phase==='but' && etat.buteur) ? etat.buteur.pos : (gros.t>0 && gros.sur) ? gros.sur : B.pos;
       return {cible:new THREE.Vector3(q.x*.9,0,q.z*.9), demi:pres*.78};
@@ -2483,7 +2513,7 @@ function fabriqueMatch3D(THREE, o){
   }
   const V_DROITE=new THREE.Vector3(), V_HAUT=new THREE.Vector3();
   function placerCamera(dt){
-    const c=cadrage(), k=Math.min(1,dt*(etat.phase==='but'||ACT?2:1.1));
+    const c=cadrage(), k=Math.min(1,dt*(ralentiBut()<1?4.5 : etat.phase==='but'||ACT?2:1.1));
     if(cam.zoom<1 && !o.vitrine){ const suivi=clamp((1-cam.zoom)*1.6,0,1), p=(etat.phase==='but'&&etat.buteur)?etat.buteur.pos:B.pos;   // zoomé, on colle davantage au ballon
       c.cible.lerp(new THREE.Vector3(p.x,0,p.z), suivi); }
     c.demi*=cam.zoom;
@@ -2561,7 +2591,7 @@ function fabriqueMatch3D(THREE, o){
     redimensionner();
     const dt=Math.min(.05,(now-avant)/1000); avant=now;
     const fige = !!o.enPause();
-    const dJeu = fige ? 0 : dt*(typeof window!=='undefined' && window.__vit || 1);
+    const dJeu = fige ? 0 : dt*(typeof window!=='undefined' && window.__vit || 1)*ralentiBut();   // le ralenti du but (18/12/2026)
     horloge+=dJeu; if(gros.t>0) gros.t-=dJeu;
     if(!o.vitrine){
     majJeu(dJeu);
@@ -2620,13 +2650,14 @@ function fabriqueMatch3D(THREE, o){
   return {
     annonce, ligne,
     /* le banc d'essai des buts (docs/banc-buts.cjs) lit l'état de la scène image par image : qui a le ballon, où, à quelle vitesse */
-    sonde(){ const p=B.porteur; return {t:horloge, L, phase:etat.phase, att:!!ATT,
+    sonde(){ const p=B.porteur; return {t:horloge, L, phase:etat.phase, att:!!ATT, ral:+ralentiBut().toFixed(3),
       act:ACT?{u:ACT.u, uTir:ACT.uTir, recue:!!ACT.recue, genre:ACT.info.genre, voie:ACT.info.voie, T:ACT.T, reel:ACT.reel||null, tempo:ACT.tempo||0, att:ACT.info.att, s:ACT.s, uPasse:ACT._uPasse??null}:null,
       ballon:[B.pos.x,B.pos.y,B.pos.z], joueurs:joueurs.map(j=>j.dehors?null:[+j.pos.x.toFixed(2),+j.pos.z.toFixed(2),j.camp==='dom'?0:1,j.gardien?1:0]), porteur:p?{nom:p.nom, camp:p.camp, x:p.pos.x, z:p.pos.z, v:p.vel.length()}:null}; },
     /* v3.13 : dans combien de millisecondes le tir de but en cours sera au fond (0 s'il n'y en a pas) */
     delaiFilet(){ const a=ACT; if(!a || !a.but || !a.durTir || a.uTir>1) return 0;
       /* 12/12/2026 : au tempo étiré, la frappe peut être encore à venir quand la ligne tombe : on compte le temps qui reste */
-      const s = a.u<a.uTir ? (a.uTir-a.u)*a.T/Math.max(1e-3,a.uTir)+.25+a.durTir : (1-a.u)/Math.max(1e-3,1-a.uTir)*a.durTir;
+      const s = (a.u<a.uTir ? (a.uTir-a.u)*a.T/Math.max(1e-3,a.uTir)+.25+a.durTir : (1-a.u)/Math.max(1e-3,1-a.uTir)*a.durTir)
+        + ralentiEnPlus(a.durTir, a.u<a.uTir ? 0 : (a.u-a.uTir)/Math.max(1e-3,1-a.uTir));   // le ralenti du but (18/12/2026)
       /* v3.17 (retour de l'auteur : « la fenêtre s'affiche au moment même où la balle franchit la ligne, on n'a pas le temps
          de la voir au fond du filet ») : le tir vise la ligne, puis le ballon met 0,35 s à gagner le fond (B.filet) et le
          filet tremble 1,2 s. On attend qu'il y soit, plus une seconde pour le voir trembler. */
