@@ -315,6 +315,7 @@
   #listeM td.mClub{max-width:150px; overflow:hidden; text-overflow:ellipsis;}
   #listeM .mcCourt{display:none;}
   .mercFiche{position:sticky;top:12px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:12px 14px;}
+  .mercFiche:empty{visibility:hidden;} /* v3.73 : tant qu'aucun joueur n'est choisi, pas de cadre vide à droite du marché (la place reste réservée, rien ne saute) */
   .mercFiche .noteLed, tr.mercDet .noteLed{font-family:var(--font-led);font-size:26px;color:var(--jaune);
     text-shadow:0 0 2px currentColor, 0 1px 0 rgba(0,0,0,.6);}
   .mercFiche .avis, tr.mercDet .avis{font-size:14px;background:rgba(255,255,255,.05);border-radius:3px;
@@ -903,7 +904,7 @@ body.mode-direct.direct-fini .stDirect:not(.plein){width:min(100%, 64vh);margin:
    ~97% de vrais noms ; complétés à la marge par génération procédurale).
    ===================================================================== */
 
-const VERSION = "3.72"; // numéro de version — affiché en pied de page (accueil ET jeu)
+const VERSION = "3.73"; // numéro de version — affiché en pied de page (accueil ET jeu)
 const FMT = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");
 const MF  = n => Number.isFinite(n) ? (Math.round(n/1e5)/10).toLocaleString("fr-FR")+" M" : "-"; // repli : un montant absent s'écrit —, jamais « NaN M »
 /* ---------- LES PAYS (ANG-A, v1.80) ----------
@@ -18621,7 +18622,7 @@ function estContre(c,m){
 // même rencontre. Sans mémoire, un match à quatre buts avait près d'une chance sur quatre de
 // servir deux fois le même commentaire (23 lignes au pool, tirage avec remise).
 const P_CF_MAITRE=0.14; // part des buts de son équipe que le maître signe sur coup franc direct, s'il est sur la pelouse
-function marque(c, sh, sa, verbeux, ev, m, prefixe, contre, vus){
+function marque(c, sh, sa, verbeux, ev, m, prefixe, contre, vus, adv){ // adv (v3.73) : le club qui encaisse, pour les lignes qui nomment {D}
   const mcf=contre ? null : enJeu(c).find(x=>x.maitreCF), surCF=!!mcf && Math.random()<P_CF_MAITRE;
   const j=surCF ? mcf : tireur(c);
   // LA LIGNE EST TIRÉE AVANT LE PASSEUR (v1.05) : le corner direct est le seul but où personne ne
@@ -18641,7 +18642,7 @@ function marque(c, sh, sa, verbeux, ev, m, prefixe, contre, vus){
   // uid/pasUid : permettent d'annuler proprement un but pré-tiré si la tactique change en cours de match (cf. rejoueDepuis)
   if(verbeux){
     ev.push({m,t:"but",ic:"but",g:{cote:c.id,but:j.nom,pas:p?p.nom:null,sh,sa,uid:j.uid,pasUid:p?p.uid:null,contre:!!contre,ph:phaseTir(lgn)},
-      x:fmtC(lgn,j,c)+(p?" Passe décisive de "+p.nom+".":"")+"  "+prefixe}); }
+      x:fmtC(lgn,j,adv||c)+(p?" Passe décisive de "+p.nom+".":"")+"  "+prefixe}); } // v3.73 : {D} est le club qui DÉFEND (avant, « un défenseur de {D} » nommait le club du buteur)
 }
 /* Commentaire lié au nombre de buts d'un joueur dans le match : doublé, triplé… et le COUP DU CHAPEAU
    (trois buts d'affilée, sans qu'un autre joueur — coéquipier ou adversaire — n'ait marqué entre-temps). */
@@ -18892,7 +18893,7 @@ function simuleMatch(home,away,verbeux,opts){
     const r=Math.random();
     if(r < elh/90){ // évènement côté domicile
       const ct=estContre(home,m);
-      if(Math.random()<0.42){ sh++; marque(home,sh,sa,verbeux,ev,m,"("+home.id+" "+sh+"-"+sa+")",ct,vusC); if(verbeux) DERN_ATT={cote:home.id,m,but:true}; }
+      if(Math.random()<0.42){ sh++; marque(home,sh,sa,verbeux,ev,m,"("+home.id+" "+sh+"-"+sa+")",ct,vusC,away); if(verbeux) DERN_ATT={cote:home.id,m,but:true}; }
       else if(verbeux&&Math.random()<.7){
         const arr=Math.random()<.5, tir=tireur(home), lgn=pickNR(arr?(ct?COMM.arretContre:COMM.arret):(ct?COMM.rateContre:COMM.rate),vusC);
         ev.push({m,t:"occ",ic:arr?"arret":"rate",x:fmtC(lgn,tir,away),
@@ -18901,7 +18902,7 @@ function simuleMatch(home,away,verbeux,opts){
       }
     } else if(r < (elh+ela)/90){
       const ct=estContre(away,m);
-      if(Math.random()<0.42){ sa++; marque(away,sh,sa,verbeux,ev,m,"("+home.id+" "+sh+"-"+sa+")",ct,vusC); if(verbeux) DERN_ATT={cote:away.id,m,but:true}; }
+      if(Math.random()<0.42){ sa++; marque(away,sh,sa,verbeux,ev,m,"("+home.id+" "+sh+"-"+sa+")",ct,vusC,home); if(verbeux) DERN_ATT={cote:away.id,m,but:true}; }
       else if(verbeux&&Math.random()<.7){
         const arr=Math.random()<.5, tir=tireur(away), lgn=pickNR(arr?(ct?COMM.arretContre:COMM.arret):(ct?COMM.rateContre:COMM.rate),vusC);
         ev.push({m,t:"occ",ic:arr?"arret":"rate",x:fmtC(lgn,tir,home),
@@ -19022,13 +19023,13 @@ function simuleReste(home,away,mStart,sh,sa,mulH,mulA,vus,opts){
     const elh=lh*mulH, ela=la*mulA, r=Math.random();
     if(r < elh/90){
       const ct=estContre(home,m);
-      if(Math.random()<0.42){ sh++; marque(home,sh,sa,true,ev,m,"("+home.id+" "+sh+"-"+sa+")",ct,vusC); DERN_ATT={cote:home.id,m,but:true}; }
+      if(Math.random()<0.42){ sh++; marque(home,sh,sa,true,ev,m,"("+home.id+" "+sh+"-"+sa+")",ct,vusC,away); DERN_ATT={cote:home.id,m,but:true}; }
       else if(Math.random()<.7){ const arr=Math.random()<.5, tir=tireur(home), lgn=pickNR(arr?(ct?COMM.arretContre:COMM.arret):(ct?COMM.rateContre:COMM.rate),vusC);
         ev.push({m,t:"occ",ic:arr?"arret":"rate",x:fmtC(lgn,tir,away),q:{but:tir.nom,cote:home.id,bu:ct||Math.random()<MONTEE_RATEE,contre:ct,ph:phaseTir(lgn)}});
         DERN_ATT={cote:home.id,m,but:false}; }
     } else if(r < (elh+ela)/90){
       const ct=estContre(away,m);
-      if(Math.random()<0.42){ sa++; marque(away,sh,sa,true,ev,m,"("+home.id+" "+sh+"-"+sa+")",ct,vusC); DERN_ATT={cote:away.id,m,but:true}; }
+      if(Math.random()<0.42){ sa++; marque(away,sh,sa,true,ev,m,"("+home.id+" "+sh+"-"+sa+")",ct,vusC,home); DERN_ATT={cote:away.id,m,but:true}; }
       else if(Math.random()<.7){ const arr=Math.random()<.5, tir=tireur(away), lgn=pickNR(arr?(ct?COMM.arretContre:COMM.arret):(ct?COMM.rateContre:COMM.rate),vusC);
         ev.push({m,t:"occ",ic:arr?"arret":"rate",x:fmtC(lgn,tir,home),q:{but:tir.nom,cote:away.id,bu:ct||Math.random()<MONTEE_RATEE,contre:ct,ph:phaseTir(lgn)}});
         DERN_ATT={cote:away.id,m,but:false}; }
@@ -19792,7 +19793,7 @@ function jouerJournee(evCb){
       lignes.push(...lignesBlessure(q.c, q.j, q.b.m, rel));
     }
     const fin=r.ev.pop();
-    r.ev=r.ev.concat(lignes).sort((x,y)=>x.m-y.m); r.ev.push(fin);
+    r.ev=lignes.concat(r.ev).sort((x,y)=>x.m-y.m); r.ev.push(fin); // v3.73 : à minute égale, le changement passe AVANT ce que l'entrant fait (le moteur le compte sur la pelouse dès sa minute d'entrée ; avant, on lisait son but puis son entrée)
     // un moment de match à l'ultime seconde ?
     const moi=hid===G.monClub?h:a, adv=hid===G.monClub?a:h;
     if(Math.random()<0.26){
@@ -20057,8 +20058,10 @@ function gardienDe(club, m){ const g=club&&enJeu(club, m).find(j=>j.pos==="G"); 
    celui qui subit. Sans camps (ou sans contre), on retombe sur la montée générique.            */
 function monteeUn(info, lignes, campA, campD, m){ // m : la minute de l'action (qui est sur la pelouse à ce moment)
   if(info && info.contre && campA && campD){
-    let rec=quelconque(campA, m); if(rec.nom===info.but) rec=quelconque(campA, m); // éviter que le voleur soit le buteur
-    return pickM(MONTEE_CONTRE,lignes)(rec.nom, quelconque(campD, m).nom);
+    // v3.73 : des joueurs de champ seulement (avant, un match sur dix racontait un gardien qui « pique le ballon au milieu »)
+    const champ=c=>{ const L=enJeu(c, m), C=L.filter(j=>j.pos!=="G"); return PICK(C.length?C:L); };
+    let rec=champ(campA); if(rec.nom===info.but) rec=champ(campA); // éviter que le voleur soit le buteur
+    return pickM(MONTEE_CONTRE,lignes)(rec.nom, champ(campD).nom);
   }
   if(info && info.ph==="cf") return pickM(MONTEE_CF,lignes);      // le maître du coup franc pose le ballon (cf. TIRS_CF)
   if(info && info.ph==="bal") return pickM(MONTEE_ARRET,lignes);  // la conclusion vient d'un corner (cf. TIRS_ARRET)
@@ -20440,11 +20443,13 @@ function finirJournee(delta){
     // finances : billetterie à domicile + droits TV + sponsor
     const caisse0=G.tresorerie; // v3.01 : le solde de la journée, que lisent les fenêtres de la caisse
     if(hid===G.monClub){
-      const aff=affluence(h,a), pb=palierBillet();
+      // v3.73 : la billetterie encaisse le public du coup d'envoi (r.aff, celui que le direct et la feuille de match annoncent).
+      // Avant, elle recomptait après le match, classement et forme déjà changés : deux chiffres pour le même soir, sept fois sur dix.
+      const aff=(r.aff>0 ? r.aff : affluence(h,a)), pb=palierBillet();
       let recette, libBill;
       if(G.promoBillets){
         // opération « tribunes scolaires » : les places ajoutées par la promo sont bradées (PROMO_PRIX), les autres au tarif normal
-        const affNorm=affluence(h,a,true), promo=Math.max(0, aff-affNorm);
+        const affNorm=Math.min(aff, affluence(h,a,true)), promo=Math.max(0, aff-affNorm);
         recette=affNorm*pb.prix + promo*PROMO_PRIX;
         libBill="Billetterie + OPÉ SCOLAIRES ("+FMT(promo)+" places à "+UU(PROMO_PRIX)+") : "+FMT(aff)+" spectateurs, recette "+MM(recette,2)+".";
         // le geste envers le quartier fait monter la réputation, et ce gain est ACQUIS : il ne redescend pas parce qu'on
@@ -25174,7 +25179,7 @@ function ouvreMaillot(suite){
       return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #1f3352">
         <div style="min-width:0"><b class="fort">${esc(o.nom)}</b><br>
           <span class="dim" style="font-size:13px">${UU(o.fixe)}/journée${o.prime?" + "+UU(o.prime)+" par victoire":""}</span> ${imageSponsor(o)}</div>
-        <button class="${conf?"big":"act"} bMaSig" data-c="${cle}" style="white-space:nowrap;flex-shrink:0">${conf?"Confirmer":"Signer"}</button></div>`; };
+        <button class="${conf?"big":"act"} bMaSig" data-c="${cle}" style="white-space:nowrap;flex-shrink:0;width:auto;margin:0">${conf?"Confirmer":"Signer"}</button></div>`; };
     const titre = sp.length&&eq.length ? "👕 LE MAILLOT EST NU" : (sp.length ? "👕 PAS DE SPONSOR MAILLOT" : "👕 PAS D'ÉQUIPEMENTIER");
     fiche.innerHTML=`<div class="fbox" style="max-width:480px;width:100%;max-height:92vh;overflow:auto;background:#0b1626;border:2px solid #ffd24a;box-shadow:0 0 40px rgba(0,0,0,.85);padding:14px">
       <h2>${titre}</h2>
@@ -25318,7 +25323,7 @@ function ouvreMarche(suite){
         <div style="min-width:0"><b class="fort">${esc(nomLong(j.nom))}</b> <span class="pos-${j.pos}">${j.pos}</span>
           <span class="dim">· ${j.age} ans · note</span> <b>${j.note}</b><br>
           <span class="dim" style="font-size:13px">${sous}</span>${extra||""}</div>
-        ${ok?`<button class="${conf?"big":"act"} bMkSig" data-c="${cle}" style="white-space:nowrap;flex-shrink:0">${conf?"Confirmer : ":"Signer · "}${prixTxt}</button>`
+        ${ok?`<button class="${conf?"big":"act"} bMkSig" data-c="${cle}" style="white-space:nowrap;flex-shrink:0;width:auto;margin:0">${conf?"Confirmer : ":"Signer · "}${prixTxt}</button>`
             :`<span class="rouge" style="font-size:13px;white-space:nowrap;flex-shrink:0">${prixTxt} · hors budget</span>`}
       </div>`;
     };

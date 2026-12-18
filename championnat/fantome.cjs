@@ -65,7 +65,7 @@ global.setTimeout = () => 0; global.setInterval = () => 0; // aucune minuterie d
 
 const ECRANS = ["ecranCalendrier", "ecranClassement", "ecranCoupe", "ecranEurope", "ecranEffectif", "ecranMercato",
   "ecranFinances", "ecranClub", "ecranBoutique", "ecranTrophees"];
-const epilogue = "\n;return {nouvellePartie,jouerJournee,intersaison,offresDebut,preparerEte,basculeSaison,classement,clubById," +
+const epilogue = "\n;return {monteeUn:(typeof monteeUn==='function'?monteeUn:null),onzeDe:onze,nouvellePartie,jouerJournee,intersaison,offresDebut,preparerEte,basculeSaison,classement,clubById," +
   "sauvegardeLocale,chargeLocale,partiesListe,SAISONS,choisirSponsor,accepterOffreExt,refuserOffreExt,accepterOffrePret,refuserOffrePret," +
   "ecranBilan,ecranEte,fenetreOuverte,prixAchat,valeur,finaliseAchat,venteEclair,listerVente,empruntJoueur,preteJoueur,rappelPret,refusEmprunt,refusDepart," +
   "tarifPret,dureesPret,titulariser,mettreAuRepos,nommerCapitaine,ouvreRecrutement,embaucherCoach,remercierCoach,genCandidatsCoach,STAFF_POSTES," +
@@ -292,13 +292,56 @@ function verifiePrets(moment) {
 // ce que le joueur VOIT au mercato : jamais un prix à zéro
 const PRIX_NUL = /(ACHETER : |mPrix[^>]*>|Prix demandé : <b[^>]*>)0,0\b/;
 
+/* UN SEUL PUBLIC PAR SOIR (v3.73, invariant du ratissage du 18/12/2026). Il protège un chiffre que le joueur lit à trois
+   endroits : la phrase du coup d'envoi (« devant 16 038 spectateurs »), la feuille de match, et la ligne de billetterie
+   des dépêches. Jusqu'en v3.72 la billetterie recomptait le public après le match (classement et forme déjà changés) :
+   deux chiffres pour le même soir, sept matchs à domicile sur dix. Le public ne dépasse jamais non plus les places. */
+const SPECT = /([\d\s\u00a0\u202f]+) spectateurs/;
+function verifieAffluence(r) {
+  if (!r || !r.res || !r.monMatch || !r.monMatch.ev) return;
+  const G = api.getG(), e = r.res.find(x => x.mien); if (!e || e.h.id !== G.monClub) return;
+  const l0 = r.monMatch.ev.find(x => x.m === 0 && SPECT.test(x.x || "")), nb = (G.news || []).find(x => /Billetterie/.test(x) && x.startsWith("J" + G.journee + " "));
+  if (!l0 || !nb) return;
+  const dit = +SPECT.exec(l0.x)[1].replace(/\D/g, ""), caisse = +SPECT.exec(nb.slice(nb.indexOf(" : ")))[1].replace(/\D/g, "");
+  if (dit !== caisse) note("affluence", `${FMTN(dit)} spectateurs annoncés au coup d'envoi, ${FMTN(caisse)} à la billetterie (J${G.journee}, ${e.h.id} reçoit ${e.a.id})`);
+  if (dit > e.h.cap || caisse > e.h.cap) note("affluence", `${Math.max(dit, caisse)} spectateurs pour ${e.h.cap} places (J${G.journee}, ${e.h.id})`);
+}
+/* LE FIL DU MATCH SE TIENT (v3.73, même nuit). Deux choses qu'un joueur lisait de travers jusqu'en v3.72 :
+   (1) un remplaçant marquait, passait ou prenait un carton AVANT la ligne qui annonce son entrée, à la même minute ;
+   (2) la ligne de but « passe trop courte d'un défenseur de X » nommait le club du buteur au lieu de celui qui défend. */
+function verifieFil(r) {
+  if (!r || !r.res || !r.monMatch || !r.monMatch.ev) return;
+  const G = api.getG(), ev = r.monMatch.ev, ou = `J${G.journee}`;
+  if (!(ev[0] && ev[0].m === 0 && ev[0].t === "sys")) note("fil", `le fil ne commence pas par le coup d'envoi (${ou})`);
+  ev.forEach((l, i) => {
+    if (l.ic === "sub" && l.uid) for (let k = i - 1; k >= 0 && ev[k].m === l.m; k--) { const x = ev[k];
+      if ((x.g && (x.g.uid === l.uid || x.g.pasUid === l.uid)) || (x.c && x.c.uid === l.uid)) note("fil", `à la ${l.m}e, le remplaçant agit avant la ligne de son entrée : « ${String(x.x).slice(0, 70)}… » puis « ${String(l.x).slice(0, 70)} » (${ou})`); }
+    if (l.t === "but" && l.g) { const c = api.clubById(l.g.cote); if (c && String(l.x).includes("défenseur de " + c.nom)) note("fil", `la ligne de but nomme en défense le club du buteur : « ${String(l.x).slice(0, 90)}… » (${l.g.but}, ${l.g.cote}, ${ou})`); }
+  });
+}
+const FMTN = n => String(n).replace(/\B(?=(\d{3})+$)/g, " ");
+
+/* LE CONTRE NE RACONTE PAS LE GARDIEN (v3.73, même nuit). La montée d'un contre nomme celui qui vole le ballon et celui qui le
+   perd : jusqu'en v3.72 ils étaient tirés parmi les onze, gardien compris (« D. Subasic surgit » dans la défense d'en face).
+   Soixante tirages par saison, avec un hasard à part pour ne pas décaler celui de la carrière. */
+function verifieContre() {
+  if (typeof api.monteeUn !== "function") return;
+  const G = api.getG(), A = G.clubs[0], D = G.clubs[1], champ = [A, D].flatMap(c => c.joueurs.filter(j => j.pos !== "G").map(j => j.nom));
+  const gk = [A, D].map(c => (api.onzeDe(c).find(j => j.pos === "G") || {}).nom).filter(n => n && !champ.includes(n));
+  const sv = Math.random; Math.random = mulberry32(4242);
+  try { for (let i = 0; i < 60; i++) { const t = String(api.monteeUn({ contre: true, but: "" }, [], A, D, 10)), g = gk.find(n => t.includes(n));
+    if (g) { note("fil", `un contre raconte le gardien ${g} en joueur de champ : « ${t} »`); break; } } }
+  catch (err) { note("plantage", `verifieContre : ${err.message}`); }
+  Math.random = sv;
+}
 function joueSaison() {
+  verifieContre();
   const G0 = api.getG(), max = (G0.calendrier ? G0.calendrier.length : 38) + 6;
   for (let k = 0; k < max && !api.getG().finie && !api.getG().vire; k++) {
     const G = api.getG(); ctx.journee = G.journee + 1;
     gestesDeLaSemaine();
     const avant = G.journee;
-    api.jouerJournee();
+    { const r = api.jouerJournee(); verifieAffluence(r); verifieFil(r); }
     if (api.getG().journee === avant && !api.getG().finie && !api.getG().vire) { note("calendrier", `la journée ${avant + 1} ne passe pas`); return false; }
     if (R() < 0.12) rendEcrans([PICK(ECRANS)]);
     if (k % 6 === 5) { verifieEtat("journée " + ctx.journee); verifiePrets("journée " + ctx.journee); }
