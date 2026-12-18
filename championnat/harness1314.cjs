@@ -8,6 +8,7 @@
    la liste du recruteur de l'été 2013, l'année de base, les étés internationaux (Mondial 2014 à la PREMIÈRE
    intersaison, 2015 muet, Euro 2016 en France à la troisième), les sièges européens, et une carrière
    multi-saisons depuis 13/14.
+      Fabinho rendu à Monaco sur décision de l'auteur (v3.74).
    Usage : node harness1314.cjs                                                                         */
 const fs = require("fs");
 const path = require("path");
@@ -180,13 +181,18 @@ try {
   // Boudebouz (2 septembre) ; à Montpellier, M'Baye Niang (janvier) ; à Toulouse, Aguilar et Braithwaite.
   const tard = [[S1, "MON", "G. Kondogbia"], [S1, "MON", "D. Berbatov"], [S1, "PSG", "Y. Cabaye"], [S1, "OM", "F. Thauvin"],
                 [S1, "REN", "O. Toivonen"], [S1, "BAS", "R. Boudebouz"], [S1, "MTP", "M. Niang"], [S1, "TOU", "A. Aguilar"],
-                [S1, "TOU", "M. Braithwaite"], [S1, "MON", "Fabinho"]];
+                [S1, "TOU", "M. Braithwaite"]];
   const intrus = tard.filter(([T, id, n]) => trouve(T[id], n));
-  if (intrus.length) fail("arrivés après le coup d'envoi (ou innommables) et pourtant au club : " + intrus.map(t => t[2] + " (" + t[1] + ")").join(", "));
-  else ok("Kondogbia, Berbatov, Cabaye, Thauvin, Toivonen, Boudebouz, M'Baye Niang, Aguilar et Braithwaite ne sont pas dans leur club d'arrivée ; Fabinho, sans nom libre, non plus");
-  // MARCEL TISSERAND, à Monaco au coup d'envoi (prêté à Lens le 20 janvier 2014), remplace Fabinho.
-  if (!trouve(S1.MON, "M. Tisserand") || trouve(S2.LEN, "M. Tisserand")) fail("Tisserand est à Monaco au coup d'envoi, pas à Lens");
-  else ok("Tisserand à Monaco, son club du coup d'envoi");
+  if (intrus.length) fail("arrivés après le coup d'envoi et pourtant au club : " + intrus.map(t => t[2] + " (" + t[1] + ")").join(", "));
+  else ok("Kondogbia, Berbatov, Cabaye, Thauvin, Toivonen, Boudebouz, M'Baye Niang, Aguilar et Braithwaite ne sont pas dans leur club d'arrivée");
+  // FABINHO EST À MONACO (décision de l'auteur du 18/12/2026, v3.74 : « il faut Fabinho »). Prêté par Rio Ave le 19 juillet
+  // 2013, 2 384 minutes. « Fabinho » est déjà au milieu de Toulouse de 06/07, un autre homme : il porte « Fabinho Tavares »,
+  // comme Eduardo Ribeiro. Tisserand (178 minutes), qui le remplaçait en v3.72, sort au temps de jeu, et n'est pas à Lens.
+  const fab = trouve(S1.MON, "Fabinho Tavares");
+  if (!fab || fab[2] !== 20) fail("Fabinho Tavares, vingt ans, doit être à Monaco");
+  else ok("Fabinho Tavares, vingt ans, à Monaco, noté " + fab[3]);
+  if (trouve(S1.MON, "Fabinho") || trouve(S1.MON, "M. Tisserand") || trouve(S2.LEN, "M. Tisserand")) fail("ni « Fabinho » (le Toulousain de 06/07) ni Tisserand à Monaco, ni Tisserand à Lens");
+  else ok("« Fabinho » reste au Toulousain de 06/07, Tisserand sort au temps de jeu");
 
   // LES VÉTÉRANS : dix-huit hommes de trente-cinq ans et plus, dont Grégory Malicki à 40 ans, Flavio Roma et Jérôme Leroy à 39.
   const vets = [];

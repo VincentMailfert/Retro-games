@@ -8055,8 +8055,11 @@ l'équipe type (Métanire, Marchal, Yahia, Baal, Nivet, Jeff Louis, Salibur).
 (réserve de Nancy, dix-huit minutes) était la cinquième, retirée : `assemble.cjs` fait sortir pour une pépite le moins utilisé des
 postes au-dessus du minimum, et c'était Rémi Walter, 1 831 minutes au coup d'envoi.
 **Les graphies du jeu.** « A. Traoré » (Alain, Lorient), « M. Diallo » (Mustapha, Guingamp) et « Eduardo Ribeiro » (Ajaccio) forcés par
-`_graphie` comme en 12/13. **Fabinho** (Monaco, défenseur né en 1993) n'a aucun nom libre : retiré, remplacé par **Marcel Tisserand**,
-présent au coup d'envoi (même règle que Paulão en 11/12). `controle-graphies.cjs` : deux paires neuves, deux vrais homonymes chacune
+`_graphie` comme en 12/13. **Fabinho** (Monaco, né en 1993, 2 384 minutes) n'avait aucun nom libre (« Fabinho » est le milieu de
+Toulouse de 06/07, Fábio Gomes da Silva, né en 1980) : la v3.72 le remplaçait par Marcel Tisserand. **Décision de l'auteur du
+18/12/2026 (v3.74) : « il faut Fabinho »** ; il revient par `_graphie` sous **« Fabinho Tavares »**, surnom suivi du nom de famille,
+comme Eduardo Ribeiro, et Tisserand (178 minutes) sort au temps de jeu. **Règle pour la suite** : un vrai joueur important sans nom
+libre ne se remplace pas ; il prend son surnom ou son prénom suivi de son nom de famille. `controle-graphies.cjs` : deux paires neuves, deux vrais homonymes chacune
 (**Abdou Traoré**, Bordeaux, n'est pas Alain ; **Adamo Coulibaly**, avant-centre de Lens, n'est pas Adama, défenseur d'Auxerre). James
 Rodríguez porte son nom entier (« J. Rodríguez » est à un autre homme).
 **Le recruteur de l'été 2013** : `VIVIER_SAISON[2013]`, cent quatre noms à leur club de la fin du mercato (Bale et Illarramendi au Real,
