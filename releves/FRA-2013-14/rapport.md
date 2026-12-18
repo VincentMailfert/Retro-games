@@ -83,8 +83,11 @@ DNCG).
 **Contrôle 2 : identité des clubs** : les trente-huit autres clubs partagent chacun au moins trois hommes avec leur
 effectif 2012-13 (relevé FRA-2012-13 ou tables du jeu), contrôle du vérificateur.
 
-**Contrôle 3 : non-régression des filtres** : le même script, relancé sur le Paris SG et Nice de 2012-13, est comparé aux
-effectifs retenus du relevé FRA-2012-13 déjà livré (résultat ci-dessous, section « Doutes » si écart).
+**Contrôle 3 : non-régression des filtres** : le même script, relancé sur le Paris SG et Nice de 2012-13 (saison_id 2012,
+coups d'envoi du 10 août et du 27 juillet 2012), retrouve **exactement** les vingt retenus de chacun des deux clubs du
+relevé FRA-2012-13 déjà livré (même identifiants Transfermarkt, mêmes arrivées pour tous les retenus). Seuls quatre jeunes
+non retenus de Nice (Hassen, Rougeaux, Gautier Lloris, Constant) restent à `null` faute d'historique servi pendant ce
+contrôle, sans effet sur le plateau.
 
 ## Doutes
 
