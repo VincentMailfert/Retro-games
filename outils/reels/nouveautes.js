@@ -1,12 +1,21 @@
 // Nouveautés de la semaine en réel : une couverture, puis une scène par nouveauté, puis la fin.
-// SPEC.couverture={titre, liste:[...]}, SPEC.diapos=[{kick,titre,texte,images:[uri],disposition:'ligne'|'colonne'}]
-const D_COUV=()=>2.2+0.45*window.SPEC.couverture.liste.length+1.2, D_DIAPO=5.0;
+// SPEC.couverture={titre, image?}, SPEC.diapos=[{kick,titre,texte,images:[uri],disposition:'ligne'|'colonne'}]
+// La couverture est aussi la miniature du réel sur Instagram : elle est complète dès la première image
+// (titre + une capture du jeu), sans animation d'entrée. Miniature Buffer : thumbnailOffset 1000.
+// SPEC.couverture.image (facultatif) = la capture mise en vitrine ; sinon la première image des diapos.
+const D_COUV=()=>2.4, D_DIAPO=5.0;
 function DUREE_SCENE(){ return D_COUV()+D_DIAPO*window.SPEC.diapos.length; }
+function vitrine(){
+  const C=window.SPEC.couverture||{};
+  if(C.image) return C.image;
+  for(const D of window.SPEC.diapos) if(D.images&&D.images.length) return D.images[0];
+  return null;
+}
 function couverture(t){
-  const C=window.SPEC.couverture; const p=tampon(t,0.2);
-  const items=C.liste.map((l,i)=>{const u=ent(t,1.4+i*0.45,0.35);
-    return `<div class="cv-l" style="top:${720+i*92}px;opacity:${u};transform:rotate(-2deg) translateX(${(1-u)*60}px)"><i>✓</i>${l}</div>`}).join('');
-  return `<div class="cv-t" style="opacity:${p.o};transform:translateX(${p.dx}px) scale(${p.s})">${C.titre}</div>${items}`;
+  const C=window.SPEC.couverture; const v=vitrine();
+  const z=1+0.035*Math.min(1,t/D_COUV());
+  return `<div class="cv-t">${C.titre}</div>
+    ${v?`<div class="cv-img"><img src="${v}" style="transform:scale(${z})"></div>`:''}`;
 }
 function diapo(D,t){
   const k=ent(t,0,0.3), ti=ent(t,0.25), tx=ent(t,0.8), im=ent(t,1.3,0.5);

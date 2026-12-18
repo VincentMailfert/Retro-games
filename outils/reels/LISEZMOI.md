@@ -20,10 +20,16 @@ Règles de Vincent : aucun plan de moins de 0,5 s, pas de fondu entre plans, pas
 - quiz : Devine le joueur et Joueur flouté, construits à partir du visuel 1080x1350 du post (png, plaque de fond, morceaux révélés un par un). Voir faire_quiz.py et analyse.py.
 - ligne : La ligne cachée. contenu = n, titre, sous, unite, lignes [[rang, nom ou null, détail, valeur]], fin. Voir faire_ligne.py.
 - nouveautes : réel du jeudi.
-      {"couverture": {"titre": "3 nouveautés dans Multiplex cette semaine 🤩", "liste": ["…", "…"]},
+      {"couverture": {"titre": "3 nouveautés dans Multiplex cette semaine 🤩", "image": "file:///chemin/capture-la-plus-belle.png"},
        "diapos": [{"kick": "NOUVEAU", "titre": "…", "texte": "… **gras** …", "images": ["file:///chemin/capture.png"], "disposition": "ligne"}],
        "fin": {"quand": "Gratuit · PC et mobile"}}
 
 Champ fin, pour toutes les séries : quand (petite ligne au-dessus), titre (HTML, <b> en jaune), sous. Par défaut : « Prends les rênes de ton club » et « et réécris l'histoire. ».
 
 Les vidéos vont dans medias/videos/<serie>/ et sont servies par https://raw.githubusercontent.com/VincentMailfert/Retro-games/medias/videos/<serie>/<fichier>.mp4 (pour Buffer : upload_asset avec cette adresse, puis post Instagram type reel, shouldShareToFeed true).
+
+## Miniature (couverture dans la grille Instagram)
+
+Instagram prend la première image du réel si on ne lui dit rien. Pour toutes les séries, le post Buffer doit donc porter `thumbnailOffset` (en millisecondes) sur une image où le titre et le visuel sont complets.
+Nouveautés : la couverture (titre + capture du jeu en vitrine) est complète dès la première image et tient 2,4 s. Mettre `thumbnailOffset: 1000`. La vitrine est `couverture.image`, sinon la première capture des diapos : choisir la plus belle image du jeu de la semaine (match 3D, stade), pas un menu.
+Vérifier avant de programmer : `--stills 1` puis regarder la zone 3:4 du milieu (de 240 à 1680 pixels de haut), c'est ce que montre la grille du profil.
