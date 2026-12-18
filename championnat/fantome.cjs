@@ -313,9 +313,12 @@ function verifieFil(r) {
   if (!r || !r.res || !r.monMatch || !r.monMatch.ev) return;
   const G = api.getG(), ev = r.monMatch.ev, ou = `J${G.journee}`;
   if (!(ev[0] && ev[0].m === 0 && ev[0].t === "sys")) note("fil", `le fil ne commence pas par le coup d'envoi (${ou})`);
+  const jaunes = {}, an = parseInt(G.saison, 10);
   ev.forEach((l, i) => {
     if (l.ic === "sub" && l.uid) for (let k = i - 1; k >= 0 && ev[k].m === l.m; k--) { const x = ev[k];
       if ((x.g && (x.g.uid === l.uid || x.g.pasUid === l.uid)) || (x.c && x.c.uid === l.uid)) note("fil", `à la ${l.m}e, le remplaçant agit avant la ligne de son entrée : « ${String(x.x).slice(0, 70)}… » puis « ${String(l.x).slice(0, 70)} » (${ou})`); }
+    if (l.c && l.c.uid && !l.c.rouge) { jaunes[l.c.uid] = (jaunes[l.c.uid] || 0) + 1; if (jaunes[l.c.uid] === 2) note("fil", `${l.c.nom} (${l.c.cote}) prend un deuxième jaune à la ${l.m}e et reste sur le terrain (${ou})`); }
+    if (an >= 2000 && /années 90/.test(String(l.x))) note("fil", `une phrase des années 90 en ${G.saison} : « ${String(l.x).slice(0, 80)}… » (${ou})`);
     if (l.t === "but" && l.g) { const c = api.clubById(l.g.cote); if (c && String(l.x).includes("défenseur de " + c.nom)) note("fil", `la ligne de but nomme en défense le club du buteur : « ${String(l.x).slice(0, 90)}… » (${l.g.but}, ${l.g.cote}, ${ou})`); }
   });
 }
@@ -334,14 +337,28 @@ function verifieContre() {
   catch (err) { note("plantage", `verifieContre : ${err.message}`); }
   Math.random = sv;
 }
+/* LES DÉCISIONS DU 18/12/2026 (v3.73), gardées ici : (1) personne ne « honore sa première sélection » s'il avait déjà le
+   niveau de la sélection et 23 ans le jour où la carrière a commencé (Ibrahimović, Thiago Silva, Falcao) ; (2) un club ne
+   joue plus dans un stade qu'il a quitté (Lille à Grimonprez-Jooris en 2013-14). Les deux jaunes sans rouge et la phrase
+   des années 90 lue après 2000 sont dans verifieFil. */
+const STADES_QUITTES = { LIL: [2004, "Grimonprez-Jooris"], GRE: [2008, "Lesdiguières"], LMN: [2011, "Léon-Bollée"], VAN: [2011, "Nungesser"], LEH: [2012, "Jules-Deschaseaux"], NIC: [2014, "Stade du Ray"] };
+function verifieEpoque() {
+  const G = api.getG(), an = parseInt(G.saison, 10), moi = api.clubById(G.monClub);
+  // le stade : au premier jour de la carrière seulement. Le jeu pose le stade d'époque à la création de la partie et ne fait pas
+  // déménager un club en cours de carrière (pareil dans tous les pays) : le contrôler plus tard serait une fausse alerte.
+  if (!ctx.stadesVus) { ctx.stadesVus = true;
+  for (const c of G.clubs.concat(G.autre || [])) { const q = STADES_QUITTES[c.id]; if (q && an >= q[0] && c.stade === q[1]) note("époque", `${c.nom} joue à ${c.stade} en ${G.saison}, un stade quitté en ${q[0]}`); } }
+  if (!ctx.anciens) ctx.anciens = new Set(moi.joueurs.filter(j => j.note >= 84 && j.age >= 23 && !j.selA).map(j => j.nom));
+  for (const l of G.news || []) { const m = /^ÉQUIPE NATIONALE : (.+) honore sa première sélection/.exec(l); if (m && ctx.anciens.has(m[1])) { note("époque", `« première sélection » pour ${m[1]}, qui avait déjà le niveau et l'âge d'un international au début de la carrière (${G.saison})`); ctx.anciens.delete(m[1]); } }
+}
 function joueSaison() {
-  verifieContre();
+  verifieContre(); verifieEpoque();
   const G0 = api.getG(), max = (G0.calendrier ? G0.calendrier.length : 38) + 6;
   for (let k = 0; k < max && !api.getG().finie && !api.getG().vire; k++) {
     const G = api.getG(); ctx.journee = G.journee + 1;
     gestesDeLaSemaine();
     const avant = G.journee;
-    { const r = api.jouerJournee(); verifieAffluence(r); verifieFil(r); }
+    { const r = api.jouerJournee(); verifieAffluence(r); verifieFil(r); verifieEpoque(); }
     if (api.getG().journee === avant && !api.getG().finie && !api.getG().vire) { note("calendrier", `la journée ${avant + 1} ne passe pas`); return false; }
     if (R() < 0.12) rendEcrans([PICK(ECRANS)]);
     if (k % 6 === 5) { verifieEtat("journée " + ctx.journee); verifiePrets("journée " + ctx.journee); }

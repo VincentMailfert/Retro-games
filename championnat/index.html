@@ -6543,6 +6543,20 @@ const STADE_EPOQUE={
  AMI:[[1999,"La Licorne",12500]],
  SOC:[[2000,"Auguste-Bonal",20000]],
  SED:[[2000,"Louis-Dugauguez",24000]],
+ /* v3.73 (décision de l'auteur du 18/12/2026, après « Lille à Grimonprez-Jooris en 2013-14 ») : les déménagements français
+    de 2001 à 2013, datés sur la saison où le stade ouvre (stadiumdb.com et Wikipédia, vérifié le 18/12/2026). Lille quitte
+    Grimonprez-Jooris à l'été 2004 pour le Stadium Nord (18 154 places, rebaptisé Stadium Lille Métropole en 2006), puis
+    entre au Grand Stade le 17 août 2012 (50 186 places, Pierre-Mauroy depuis le 21 juin 2013) ; le stade des Alpes ouvre
+    le 15 février 2008 (20 068), le nouveau Delaune est livré pour 2008 (20 519), la MMArena le 29 janvier 2011 (25 064),
+    le Hainaut le 26 juillet 2011 (25 172), le stade Océane le 12 juillet 2012 (25 181), l'Allianz Riviera le 22 septembre
+    2013 (36 178). */
+ LIL:[[2004,"Stadium Nord",18000],[2006,"Stadium Lille Métropole",18000],[2012,"Grand Stade Lille Métropole",50000],[2013,"Pierre-Mauroy",50000]],
+ GRE:[[2007,"Stade des Alpes",20000]],
+ REI:[[2008,"Auguste-Delaune",20500]],
+ LMN:[[2010,"MMArena",25000]],
+ VAN:[[2011,"Stade du Hainaut",25000]],
+ LEH:[[2012,"Stade Océane",25000]],
+ NIC:[[2013,"Allianz Riviera",36000]],
  /* --- Angleterre (ANG-B) : les déménagements de 1990 à 2010, chacun daté sur l'année d'ouverture
     relevée dans l'infobox du stade (Wikipédia, vérifié le 08/10/2026). --- */
  ARS:[[2006,"Emirates Stadium",60400]],
@@ -18306,6 +18320,12 @@ const COMM={
   "{A} pousse le ballon dans le but vide, se retourne... et voit l'arbitre au milieu du terrain qui refuse tout. Le stade gronde.",
  ],
 };
+/* LES AMBIANCES D'ÉPOQUE (v3.73, décision de l'auteur du 18/12/2026 : « on enlève à partir des années 2000 »). Le fantôme a lu
+   « On est dans les années 90, et ça se voit » dans un Monaco-Reims de 2013. Les lignes rangées ici ne sortent qu'avant 2000.
+   Un seul tirage dans les deux cas : le fil des tirages du match ne bouge pas. */
+const AMB_AVANT_2000=new Set(["Un joueur remet ses protège-tibias en marchant, chaussettes à mi-mollet et short au ras du nombril. On est dans les années 90, et ça se voit."]);
+let AMB_MODERNE=null;
+function ambiances(){ if(!(G && anneeJeu()>=2000)) return COMM.amb; return AMB_MODERNE||(AMB_MODERNE=COMM.amb.filter(x=>!AMB_AVANT_2000.has(x))); }
 function quelconque(c, m){ return PICK(enJeu(c, m)); } // m : la minute racontée (défaut : l'horloge du match simulé)
 /* État du match : lignes d'ambiance CONDITIONNÉES par le score et la minute, au lieu d'être
    tirées au hasard. Calqué sur ce que fait un vrai live (~7 % de ses entrées). Ordre = priorité.
@@ -18740,6 +18760,19 @@ function designeHdm(h,a,sh,sa,faits,gk){
   e.j.hdm=(e.j.hdm||0)+1;
   return {uid:e.j.uid, nom:e.j.nom, club:e.j.club, motif:motifHdm(e)};
 }
+/* PAS DE DEUXIÈME JAUNE SANS ROUGE (v3.73, décision de l'auteur du 18/12/2026). Le fantôme lisait, dans 12 % des matchs, un
+   joueur averti deux ou trois fois qui restait sur la pelouse. Le rouge garde son tirage (et son « deuxième jaune » quand
+   il tombe sur un averti) : le nombre d'expulsions ne bouge pas. Mais un simple jaune ne retombe plus sur un homme déjà
+   averti : l'arbitre le donne à un coéquipier qui ne l'est pas, choisi SANS tirage au hasard (la minute fait le tri),
+   pour que le fil des tirages du match reste le même. Rend null si les onze sont déjà avertis. */
+let AVERTIS_AVANT=null;
+function autreAverti(c, j, booked, m){
+  if(!booked.has(j.uid)) return j;
+  const L=enJeu(c).filter(x=>!booked.has(x.uid));
+  if(!L.length) return null;
+  const champ=L.filter(x=>x.pos!=="G"), K=champ.length?champ:L;
+  return K[(m*7+K.length)%K.length];
+}
 function agressif(c){
   const xi=enJeu(c);
   const pond=xi.map(j=>1+((j.agress||5)-1)*0.55);
@@ -18910,11 +18943,13 @@ function simuleMatch(home,away,verbeux,opts){
         DERN_ATT={cote:away.id,m,but:false};
       }
     } else if(verbeux && Math.random()<0.028){
-      ev.push({m,t:"amb",x:pickNR(COMM.amb,vusC)});
+      ev.push({m,t:"amb",x:pickNR(ambiances(),vusC)});
     }
     if(verbeux && Math.random()<(derby?0.055:0.030)){ // discipline (le derby chauffe les esprits)
-      const cote=Math.random()<.5?home:away, j=agressif(cote), gardien=(j.pos==="G");
-      const rouge=Math.random()<Math.min(0.25, 0.025+0.014*((j.agress||5)-3));
+      const cote=Math.random()<.5?home:away, j0=agressif(cote);
+      const rouge=Math.random()<Math.min(0.25, 0.025+0.014*((j0.agress||5)-3));
+      const j=rouge?j0:autreAverti(cote, j0, booked, m), gardien=!!j&&(j.pos==="G"); // v3.73 : pas de deuxième jaune sans rouge (cf. autreAverti)
+      if(!j) continue; // tout le monde est déjà averti : l'arbitre range son carton
       let rel=null; // le rouge d'un gardien : qui garde les buts après lui (v1.13)
       if(rouge){
         j.susp=(j.susp||0)+3; // expulsion : 2 journées de suspension après celle-ci
@@ -18964,7 +18999,7 @@ function simuleMatch(home,away,verbeux,opts){
       mulH*=usureProlong(home); mulA*=usureProlong(away);
       if(verbeux){
         ev.push({m:90,t:"sys",x:"Rien n'a pu les départager. PROLONGATIONS : deux fois quinze minutes."});
-        ev.push({m:90,t:"amb",x:pickNR(COMM.amb,vusC)});
+        ev.push({m:90,t:"amb",x:pickNR(ambiances(),vusC)});
       }
     }
     if(verbeux&&prolong&&m===105) ev.push({m,t:"sys",x:"Fin de la première prolongation. "+home.id+" "+sh+" - "+sa+" "+away.id});
@@ -19009,7 +19044,7 @@ function simuleReste(home,away,mStart,sh,sa,mulH,mulA,vus,opts){
   if(home.beteNoire===away.id && !home.bnBattue) la*=1.12;
   if(away.beteNoire===home.id && !away.bnBattue) lh*=1.12;
   const derby=(RIVAL[home.id]===away.id);
-  const ev=[], vusC=vus||[], booked=new Set(); // anti-répétition (héritée du match en cours) + joueurs avertis (uid), propres au reste de match re-simulé
+  const ev=[], vusC=vus||[], booked=new Set((O&&O.avertis)||AVERTIS_AVANT||[]); // anti-répétition (héritée du match en cours) + joueurs avertis (uid), propres au reste de match re-simulé
   let prolong=!!(O&&O.enProlong), fin=prolong?120:90;
   if(prolong){ mulH*=usureProlong(home); mulA*=usureProlong(away); } // on recolle en pleine prolongation : l'usure est déjà là
   // recollé PILE à la 90e (le moment de la 90e d'un soir de coupe, v2.56) : la boucle commence à la 91e et ne verrait
@@ -19017,7 +19052,7 @@ function simuleReste(home,away,mStart,sh,sa,mulH,mulA,vus,opts){
   else if(O && mStart===90 && O.prolong && egalite(sh,sa)){
     prolong=true; fin=120; mulH*=usureProlong(home); mulA*=usureProlong(away);
     ev.push({m:90,t:"sys",x:"Rien n'a pu les départager. PROLONGATIONS : deux fois quinze minutes."});
-    ev.push({m:90,t:"amb",x:pickNR(COMM.amb,vusC)});
+    ev.push({m:90,t:"amb",x:pickNR(ambiances(),vusC)});
   }
   for(let m=mStart+1;m<=fin;m++){ MIN_JEU=m;
     const elh=lh*mulH, ela=la*mulA, r=Math.random();
@@ -19033,10 +19068,12 @@ function simuleReste(home,away,mStart,sh,sa,mulH,mulA,vus,opts){
       else if(Math.random()<.7){ const arr=Math.random()<.5, tir=tireur(away), lgn=pickNR(arr?(ct?COMM.arretContre:COMM.arret):(ct?COMM.rateContre:COMM.rate),vusC);
         ev.push({m,t:"occ",ic:arr?"arret":"rate",x:fmtC(lgn,tir,home),q:{but:tir.nom,cote:away.id,bu:ct||Math.random()<MONTEE_RATEE,contre:ct,ph:phaseTir(lgn)}});
         DERN_ATT={cote:away.id,m,but:false}; }
-    } else if(Math.random()<0.028){ ev.push({m,t:"amb",x:pickNR(COMM.amb,vusC)}); }
+    } else if(Math.random()<0.028){ ev.push({m,t:"amb",x:pickNR(ambiances(),vusC)}); }
     if(Math.random()<(derby?0.055:0.030)){
-      const cote=Math.random()<.5?home:away, j=agressif(cote), gardien=(j.pos==="G");
-      const rouge=Math.random()<Math.min(0.25, 0.025+0.014*((j.agress||5)-3));
+      const cote=Math.random()<.5?home:away, j0=agressif(cote);
+      const rouge=Math.random()<Math.min(0.25, 0.025+0.014*((j0.agress||5)-3));
+      const j=rouge?j0:autreAverti(cote, j0, booked, m), gardien=!!j&&(j.pos==="G"); // v3.73 : pas de deuxième jaune sans rouge
+      if(!j) continue;
       let rel=null;
       if(rouge){ j.susp=(j.susp||0)+3; rel=expulse(cote, j, m); const dDef=malusRouge(gardien, rel);
         if(cote===home){ mulH*=0.78; mulA*=dDef; } else { mulA*=0.78; mulH*=dDef; } }
@@ -19074,7 +19111,7 @@ function simuleReste(home,away,mStart,sh,sa,mulH,mulA,vus,opts){
       if(m===90 && O.prolong && egalite(sh,sa) && !prolong){
         prolong=true; fin=120; mulH*=usureProlong(home); mulA*=usureProlong(away);
         ev.push({m:90,t:"sys",x:"Rien n'a pu les départager. PROLONGATIONS : deux fois quinze minutes."});
-        ev.push({m:90,t:"amb",x:pickNR(COMM.amb,vusC)});
+        ev.push({m:90,t:"amb",x:pickNR(ambiances(),vusC)});
       }
       if(prolong && m===105) ev.push({m,t:"sys",x:"Fin de la première prolongation. "+home.id+" "+sh+" - "+sa+" "+away.id});
     }
@@ -19129,7 +19166,9 @@ function rejoueDepuis(r,h,a,fromIdx,mNow,mulH,mulA,opts){
   const enFeuille=l=>{ const p=CHANGEMENTS[l.cote]; return !p || p.banc.some((j,k)=>j.uid===l.uid && p.min[k]===l.m); };
   // la SCÈNE d'un pépin survit toujours au recollage (v1.18) : une consigne changée n'empêche personne de se blesser
   const changes=r.ev.slice(fromIdx).filter(l=>l.bl || (l.ic==="sub" && enFeuille(l))).concat(rendus).sort((x,y)=>x.m-y.m);
-  const out=simuleReste(h,a,mNow,sh,sa,mulH,mulA,memoireDe(r),opts?Object.assign({},opts,{enProlong}):undefined);
+  // v3.73 : les jaunes déjà lus restent des jaunes pour la suite (avant, le reste de match re-simulé repartait d'une feuille blanche)
+  AVERTIS_AVANT=r.ev.slice(0,fromIdx).filter(l=>l.c&&!l.c.rouge&&l.c.uid).map(l=>l.c.uid);
+  let out; try{ out=simuleReste(h,a,mNow,sh,sa,mulH,mulA,memoireDe(r),opts?Object.assign({},opts,{enProlong}):undefined); } finally{ AVERTIS_AVANT=null; }
   r.ev.length=fromIdx;
   const fil=out.ev.slice();
   for(const s of changes){
@@ -21146,6 +21185,14 @@ function selections(){
     if((j.nat||natPays())!==natPays()) continue; // la sélection nationale est celle du PAYS de la carrière
     // la trêve n'est une trêve que pour ceux qui restent : un international rentre de Clairefontaine
     // avec un match dans les jambes et une nuit de train. Le moral monte, la fraîcheur descend.
+    /* DÉJÀ INTERNATIONAL (v3.73, décision de l'auteur du 18/12/2026). Le jeu annonçait la « première sélection » d'Ibrahimović,
+       de Thiago Silva ou de Falcao : il ne sait rien des sélections d'avant la partie. La première fois qu'on voit un
+       joueur ici (début de carrière, recrue, retour de prêt), s'il a déjà le niveau de la sélection et au moins 23 ans, il
+       est tenu pour international de longue date, sans annonce ; à 25 ans et plus, il a aussi déjà marqué en sélection.
+       Celui qui franchit le niveau SOUS VOS ORDRES garde sa vraie première sélection. C'est une règle, pas un relevé :
+       le jeu n'a pas le nombre réel de sélections de chaque joueur. */
+    if(!j.selVu){ j.selVu=true;
+      if(j.note>=84 && !j.selA && j.age>=23){ j.selA=true; if(j.age>=25) j.butSel=true; } }
     if(j.selA || j.selEsp) useFraich(j, 8);
     if(j.note>=84 && !j.selA){
       j.selA=true; j.moral=Math.min(100,(j.moral||65)+8);

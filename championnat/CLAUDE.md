@@ -379,7 +379,32 @@ toujours « raconter quelque chose ».
   « Cannot set properties of null » venait de mon script de captures, qui ouvrait le classement en plein direct, ce
   qu'un joueur ne peut pas faire. (c) ma première mesure du bouton Confirmer regardait la largeur du texte voisin, qui
   est courte quand le texte est court.
-  **Un troisième harnais rougit par hasard** : `harness-formations.cjs` (« à Saint-Étienne, 3 clubs sur 18 ferment le jeu
+  **Les quatre décisions de l'auteur du même jour (18/12/2026, toujours v3.73)**, prises sur le compte rendu de la nuit :
+  (6) **pas de deuxième jaune sans rouge**. Dans 12 % des matchs un joueur prenait deux ou trois jaunes et restait sur la
+  pelouse (le « deuxième jaune » n'existait que si le rouge était tiré). `autreAverti` : le rouge garde son tirage, donc
+  le nombre d'expulsions ne bouge pas, mais un simple jaune qui retombe sur un averti va à un coéquipier qui ne l'est
+  pas, choisi sans tirage au hasard (la minute fait le tri). Les jaunes déjà lus voyagent aussi dans le reste de match
+  re-simulé (`AVERTIS_AVANT`, posé par `rejoueDepuis`), qui repartait d'une feuille blanche.
+  (7) **déjà international**. « Première sélection ! » pour Ibrahimović, Thiago Silva, Cavani, Falcao. Dans
+  `selections()`, la première fois qu'on voit un joueur (`j.selVu`), s'il a déjà 84 de note et 23 ans il est tenu pour
+  international sans annonce (`selA`), et pour buteur en sélection à 25 ans (`butSel`). Celui qui franchit 84 sous vos
+  ordres garde sa vraie première sélection. **C'est une règle, pas un relevé** : le jeu n'a pas le nombre réel de
+  sélections ; l'auteur aimerait « idéalement » les vraies sélections passées, ce serait un relevé par saison à ajouter
+  aux outils d'import.
+  (8) **les stades français de 2001 à 2013** dans `STADE_EPOQUE` : Lille (Stadium Nord 2004, Stadium Lille Métropole
+  2006, Grand Stade 2012, Pierre-Mauroy 2013), Grenoble (stade des Alpes), Reims (nouveau Delaune), Le Mans (MMArena),
+  Valenciennes (Hainaut), Le Havre (Océane), Nice (Allianz Riviera). Lille passe de 17 000 à 50 000 places en 2012 : ses
+  recettes suivent. **Limite connue, pas touchée** : le stade d'époque est posé à la création de la partie
+  (`metaSaison`), un club ne déménage pas en cours de carrière, dans aucun pays. Les capacités seules (Rennes, Lorient…)
+  n'ont pas été relevées.
+  (9) **« On est dans les années 90, et ça se voit »** ne sort plus à partir de la saison 2000-01 (`ambiances()`,
+  `AMB_AVANT_2000` : y ranger toute autre ligne d'ambiance datée). Un seul tirage dans les deux cas.
+  Vérifications ajoutées à `fantome.cjs`, prouvées sur la v3.72 : deux jaunes sans rouge et phrase des années 90 après
+  2000 dans `verifieFil` (311 et 94 alertes en 58 saisons), stade quitté et « première sélection » d'un joueur déjà au
+  niveau dans `verifieEpoque` (Lille, Valenciennes et Le Havre en 2013-14 ; Ginola en 1993-94, Barthez en 2004-05).
+  **Deux harnais de plus rougissent par hasard**, avant comme après : `harness-effectif.cjs` (« aucun club sous le
+  plancher », Toulouse à 17 joueurs : rouge sur `main` à graine 1) et
+  `harness-formations.cjs` (« à Saint-Étienne, 3 clubs sur 18 ferment le jeu
   en 5-3-2 ; Saint-Étienne chez lui ne le fait que 0 fois »), une comparaison statistique sans graine. À graine fixe
   (`node -r` un petit fichier qui remplace `Math.random`), la v3.72 et la v3.73 échouent aux mêmes graines (4, 7 et 16
   sur vingt) : rien à voir avec cette livraison.
