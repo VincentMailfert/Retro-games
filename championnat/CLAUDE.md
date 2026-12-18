@@ -7983,6 +7983,11 @@ Chelsea, Eriksen, Soldado, Lamela et Capoue à Tottenham, Götze au Bayern, Auba
 Higuaín à Naples, Kaká au Milan, Villa à l'Atlético) ; Cavani, Falcao, James Rodríguez, Moutinho, Kondogbia et Sakho, en France au coup
 d'envoi, n'y sont pas. 57 noms sur 104 repris de 2012 (55 %, à la limite de `harness-recruteur.cjs` : une première version en reprenait
 65 %). Écartés pour leur nom : Koke (un « Koke » joue en France en 04/05 et 05/06), et Yann M'Vila garde son nom entier.
+**Un patronyme fabriqué rattrapé par un vrai** : Mickaël Salamone, gardien d'Évian, entre au jeu avec cette saison, et
+`harness-textes-ita.cjs` a rougi sur « Salamone », un des soixante noms de `NOMS_ITA`. Règle de `NOMS_ANG` (on remplace le nom
+fabriqué, jamais le vrai) : **« Scamarcio »**, qu'aucun footballeur ne porte (Wikipédia anglaise et italienne, Wikidata : un acteur).
+Yann M'Vila, à la liste de l'été sous son nom entier, n'y porte pas de prénom à part (`harness-prenoms.cjs` refuse un nom long
+accompagné d'un prénom).
 **Sièges** : le Paris SG, Marseille et Lyon en C1 ; Bordeaux (Coupe de France 2013), Nice et Saint-Étienne (Coupe de la Ligue 2013) en
 Ligue Europa. **Étés** : le Mondial 2014 à la première intersaison, 2015 muet, l'Euro 2016 en France à la troisième.
   Validation dédiée : **`harness1314.cjs`**. Pour ajouter 14/15 : même méthode (`releves/FRA-2014-15`, `node releves/outils/assemble.cjs
