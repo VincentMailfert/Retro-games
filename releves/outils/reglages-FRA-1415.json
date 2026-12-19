@@ -1,0 +1,24 @@
+{
+ "an": 2014,
+ "pays": "FRA",
+ "version_avant": "3.74",
+ "version_apres": "3.75",
+ "nom": "Le grand chelem parisien",
+ "sous": "Le Paris SG de Laurent Blanc gagne tout en France : un troisième titre de suite, avec quatre-vingt-trois points, huit de plus que Lyon, la Coupe de la Ligue contre Bastia, quatre buts à zéro, et la Coupe de France contre Auxerre, club de Ligue 2, un but à zéro. Alexandre Lacazette, vingt-sept buts, est meilleur joueur et meilleur buteur ; Nabil Fekir, son coéquipier à Lyon, meilleur espoir ; Steve Mandanda meilleur gardien. Le Marseille de Marcelo Bielsa, longtemps en tête à l'automne, finit quatrième. Monaco sort Arsenal en huitièmes de finale de la Ligue des champions et tombe en quarts contre la Juventus. Évian Thonon Gaillard, Metz et Lens descendent. En Ligue 2, Troyes remonte avec le Gazélec Ajaccio et Angers, dont l'attaquant Jonathan Kodjia est meilleur joueur de la division. Orléans, champion du National, retrouve la deuxième division et redescend aussitôt.",
+ "euroC1": [
+  "PSG",
+  "MON",
+  "LIL"
+ ],
+ "euroC2": [],
+ "euroC3": [
+  "STE",
+  "LYO",
+  "GUI"
+ ],
+ "entete": "FRA 2014-15 (v3.75, tâche planifiée du 19/12/2026) : effectifs réels 2014-15 relevés sur Transfermarkt (saison_id/2014, releves/FRA-2014-15), assemblés par releves/outils/assemble.cjs. 20 par club en Ligue 1, 18 en Ligue 2.",
+ "reel": {
+  "d1": "PSG LYO MON OM STE BOR MTP LIL REN GUI NIC BAS CAE NAN REI LOR TOU ETG MET LEN",
+  "d2": "TRO GFC ANG DIJ NCY BRE LEH LAV AJA SOC NIO CLE NIM CRE TRS VAN ACA ORL CHA ARL"
+ }
+}
