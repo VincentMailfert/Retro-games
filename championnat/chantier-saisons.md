@@ -497,7 +497,7 @@ pays tombe sous vingt-cinq noms. La saison 2025-26 écrit en plus l'été 2026 d
 du monde en Amérique du Nord), que MOD-A a laissé hors de sa fenêtre.
 
 - [x] **FRA 2010-11** (v3.67, relevée le 14/12, livrée le 15/12/2026) · [x] **FRA 2011-12** (v3.68, relevée et livrée le 16/12/2026) · [x] **FRA 2012-13** (v3.71, relevée et livrée le 17/12/2026) · [x] **FRA 2013-14** (v3.72, relevée et livrée le 18/12/2026)
-- [ ] **FRA 2014-15** · [ ] **FRA 2015-16** · [ ] **FRA 2016-17** · [ ] **FRA 2017-18**
+- [x] **FRA 2014-15** (v3.75, relevée et livrée le 19/12/2026) · [ ] **FRA 2015-16** · [ ] **FRA 2016-17** · [ ] **FRA 2017-18**
 - [ ] **FRA 2018-19** · [ ] **FRA 2019-20** · [ ] **FRA 2020-21** · [ ] **FRA 2021-22**
 - [ ] **FRA 2022-23** · [ ] **FRA 2023-24** · [ ] **FRA 2024-25** · [ ] **FRA 2025-26**
 
