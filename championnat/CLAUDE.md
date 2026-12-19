@@ -8079,6 +8079,65 @@ Ligue Europa. **Étés** : le Mondial 2014 à la première intersaison, 2015 mue
 . 2014 <sortie> FRA`, `reglages-FRA-1415.json`), la liste de l'été 2014 (au plus 55 % de noms repris de 2013), harnais calqué sur
 `harness1314.cjs`. Le Marseille de Bielsa mène l'automne, le Paris SG garde le titre.
 
+### FRA 2014-15 — LE GRAND CHELEM PARISIEN (v3.75, relevée et livrée le 19/12/2026)
+Cinquième saison française de la suite « après 2010 », choisie par l'ordre de priorité de l'auteur (première case française vide),
+**relevée et assemblée la même nuit** sur `secours/2026-12-19`. Les outils d'assemblage et le vérificateur servent tels quels ; le
+script de relevé, hors dépôt, a été réécrit pour la nuit. **Transfermarkt a servi les 80 pages** (70 par `.com`, 7 par `.de`, une par
+`.co.uk`, après une vérification humaine de `.com`, un essai par domaine) et **461 historiques de transferts** ; **les fiches de
+joueur, elles, ont toutes répondu par une vérification humaine** (on ne la contourne pas) : les 49 dates de naissance absentes des
+pages d'effectif viennent des relevés 2010-11 à 2013-14 (même identifiant Transfermarkt, 37 hommes), de **Wikidata** par
+l'identifiant Transfermarkt (propriété P2446, neuf hommes, écrit dans leur `remarque`) et de la Wikipédia anglaise (Robert Maah) ;
+deux jeunes sans aucune date trouvable, jamais utilisés, sont sortis de la liste (Zalevschi à Clermont, Douich à Arles-Avignon).
+Coups d'envoi : **8 août 2014 en Ligue 1** (Wikipédia anglaise), **1er août en Ligue 2** (première journée sur Transfermarkt).
+**Le plateau tombe juste pour la treizième fois de suite** (vingt et vingt, aucun écarté, aucune pénalité : la rétrogradation de
+Nîmes, prononcée en mars 2015, a été levée le 20 mai et changée en points retirés la saison suivante). `CLASSEMENT_REEL["2014-15"]`
+écrit. **Un club neuf, l'US Orléans** (`ORL`), champion du National 2013-14, de retour en deuxième division plus de vingt ans après sa
+relégation administrative de 1991-92 : **stade de la Source, 7 533 places** (infobox de la Wikipédia anglaise ; la française dit
+8 200), **jaune et rouge** (maillot jaune à parements rouges, Wikipédia française), blason uni, et un mot du club qui dit la guêpe
+et le retour. Identifiant Transfermarkt (10868) dans `releves/clubs-tm.json`.
+**Le coup d'envoi.** Même règle que de 10/11 à 13/14. **Le piège du jour** : le rapprochement des réserves au mot entier ne
+reconnaissait ni « Ol. Nîmes B » (Nîmes tombait à un seul gardien présent, Gauthier Gallon étant compté arrivé en novembre) ni
+« Paris SG B » (Kimpembe) ; il se fait désormais par mot significatif commun avec un des noms de l'équipe première (« nimes », « lyon »,
+les sigles et les mots « stade », « olympique », « saint » écartés), le Paris SG ne reconnaissant que ses propres équipes, le Sporting
+et le CA Bastia, l'ACA et le Gazélec tenus séparés ; les 59 noms de réserve reconnus ont été relus. **Vingt-quatre jeunes rattrapés à
+la réserve ou chez les jeunes** : **Benjamin Pavard** et Adama Traoré (Lille), Yambéré (Bordeaux), Koziello et Rafetraniaina (Nice),
+Djiku (Bastia), Bodiger (Toulouse), **Marcus Thuram** (Sochaux, sept minutes), Gallon (Nîmes), Dompé, Niakhaté et Houri
+(Valenciennes)… Restent hors de leur club d'arrivée : Théophile-Catherine (Saint-Étienne, 19 août), **Pléa** (Nice, 28 août),
+Contento (Bordeaux), Barrios (Montpellier), **Malouda** (Metz), Sala (Caen), Boufal (à Angers au coup d'envoi, à Lille en janvier),
+**Ocampos** (à Monaco au coup d'envoi, prêté à Marseille le 2 février 2015), et onze hommes d'Arles-Avignon. Dix-neuf ailiers passent
+en `A` dans les douze clubs qui n'avaient pas quatre attaquants.
+**Notes** : 505 héritées de 2013-14, 79 de plus loin, 176 calculées ; élite 70,0 / 70, dessous 65,5 / 66 (collé à 13/14). Table
+`ajust-FRA-1415.json` : **Lacazette, meilleur joueur et meilleur buteur avec vingt-sept buts (85)**, **Fekir, meilleur espoir
+(79/90)**, **Mandanda, meilleur gardien (85)**, l'équipe type UNFP (Jallet, David Luiz, Thiago Silva, Maxwell, Verratti, Pastore,
+Payet, Ibrahimović), les buteurs derrière Lacazette (Gignac vingt et un, Beauvue et Gradel dix-sept, Rolán quinze), **Kanté** à Caen
+(76/90), **Martial** à Monaco (72/92) ; en Ligue 2 **Kodjia, meilleur joueur (74)**, **Petrić, meilleur gardien (73)**, **Le Bihan,
+meilleur buteur avec dix-huit buts (72)**, Seydou Koné, Toko Ekambi et l'équipe type (Carole, Rincón, Nivet, N'Doye, Diaw) ; les
+jeunes que rien ne trahit (**Pavard 63/88**, **Thuram 56/85**).
+**Trois pépites forcées**, chacune au club ou chez ses jeunes au coup d'envoi d'après l'historique : **Allan Saint-Maximin**
+(Saint-Étienne, 530 minutes), **Nicolas Pépé** (réserve d'Angers), **Ismaël Bennacer** (moins de 19 ans d'Arles-Avignon, seize ans).
+**Presnel Kimpembe** (réserve du Paris SG, quinze minutes) était la quatrième, retirée : l'outil l'aurait fait entrer à la place de
+Serge Aurier (1 315 minutes).
+**Les graphies du jeu.** « M. Diallo » (Mustapha, Guingamp), **« A. Camara »** (Abdoul, à Angers), **« A. Diallo »** (Abdoulaye,
+gardien prêté au Havre) et **« Fabinho Tavares »** (Monaco, décision de l'auteur du 18/12/2026) forcés par `_graphie`. Vrais homonymes
+qui portent leur nom entier : **Adama Traoré** (Lille, né en 1995, n'est pas Alain), **Antoine Conte** (Reims, « A. Conte » est
+Antonio), **Jean-Paul Mendy** (Orléans). `controle-graphies.cjs` : aucune paire neuve.
+**Le recruteur de l'été 2014** : `VIVIER_SAISON[2014]`, cent quatre noms à leur club de la fin du mercato, au lendemain du Mondial
+brésilien (James Rodríguez, Kroos et Navas au Real, Suárez, Rakitić, Bravo et Mathieu au Barça, Griezmann, Mandžukić et Oblak à
+l'Atlético, Alexis Sánchez, Debuchy et Welbeck à Arsenal, Di María, Herrera et Shaw à United, Mangala et Sagna à City, Fàbregas,
+Diego Costa, Rémy et Drogba à Chelsea, Balotelli et Lallana à Liverpool, Lewandowski, Xabi Alonso et Benatia au Bayern, Immobile et
+Kagawa à Dortmund, Evra et Morata à la Juventus, Ménez et Rami au Milan, M'Vila prêté à l'Inter, Brahimi à Porto, Valbuena au
+Dynamo Moscou) ; Cavani, David Luiz, Martial, Kondogbia et Thauvin, en France au coup d'envoi, n'y sont pas, ni Falcao (à Monaco au
+coup d'envoi, prêté à United le 1er septembre). 55 noms sur 104 repris de 2013 (53 %, sous les 55 % de `harness-recruteur.cjs`).
+Écartés pour leur nom, porté par un autre homme du jeu : Daley Blind (« D. Blind », son père), David Silva (« D. Silva », Darío) et
+Daniel Sturridge (« D. Sturridge », Dean).
+**Sièges** : le Paris SG, Monaco et Lille en C1 ; Saint-Étienne, Lyon (place du vainqueur de la Coupe de la Ligue, le Paris SG, déjà en
+C1) et Guingamp (Coupe de France 2014) en Ligue Europa ; Marseille, sixième, sans Europe. **Étés** : 2015 muet, l'Euro 2016 en France
+à la deuxième intersaison, 2017 muet.
+  Validation dédiée : **`harness1415.cjs`**. Pour ajouter 15/16 : même méthode (`releves/FRA-2015-16`, `node releves/outils/assemble.cjs
+. 2015 <sortie> FRA`, `reglages-FRA-1516.json`), la liste de l'été 2015 (au plus 55 % de noms repris de 2014), harnais calqué sur
+`harness1415.cjs`. Le Paris SG garde tout, avec Ibrahimović à trente-huit buts ; les fiches de joueur Transfermarkt peuvent de
+nouveau refuser : Wikidata (P2446) rend les dates de naissance.
+
 ### DIVERSIFIER LES SOURCES (consigne de l'auteur, 20/10/2026)
 
 **Transfermarkt reste la source de référence, mais elle n'est plus la seule, et une saison ne doit plus
