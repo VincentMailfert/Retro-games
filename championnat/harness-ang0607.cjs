@@ -98,14 +98,17 @@ console.log("\n3) Les hommes de la saison");
 console.log("\n4) Les corrections du relevé");
 {
   // arrivées non datées : absents de leur club en 2005-06 et utilisés moins d'une demi-saison
-  for (const n of ["Z. Zheng", "C. Dempsey", "J. Walters", "J. Mascherano", "T. Kuszczak", "A. Carroll", "D. Marshall", "G. Sawyer", "R. Fallon", "A. Mvuemba", "A. Bikey", "J. Evans", "C. Cole", "G. McCartney", "A. Valencia", "K. Bassett", "S. Cann"])
+  for (const n of ["Z. Zheng", "C. Dempsey", "J. Walters", "J. Mascherano", "A. Carroll", "D. Marshall", "G. Sawyer", "R. Fallon", "A. Mvuemba", "A. Bikey", "J. Evans", "A. Valencia", "K. Bassett", "S. Cann"])
     dit(!PAR_NOM.has(n), n + " n'est pas au plateau (arrivée non datée, absent du club en 2005-06)");
   dit(!PAR_NOM.has("J. Woodgate"), "Woodgate, au Real Madrid dans le recruteur de l'été 2006, n'est pas à Middlesbrough");
   dit(au("L. Camp", "DER") && au("M. Fernandes", "POR") && au("P. Chimbonda", "WIG"), "Lee Camp à Derby, Manuel Fernandes à Portsmouth, Chimbonda à Wigan : au club du coup d'envoi");
   dit(!PAR_NOM.has("L. Nyatanga") && !PAR_NOM.has("J. Parkin"), "Nyatanga (Derby) et Parkin (Hull) ne sont pas au club où ils arrivent en cours de saison");
   dit(au("D. Connolly", "SUN") && au("B. Jones", "MID") && au("A. Young", "WAT"), "Connolly à Sunderland, Brad Jones à Middlesbrough, Ashley Young à Watford, où le relevé les met");
-  dit(api.STARS_ANG0607.MUN.filter(t => t[1] === "G").length === 1 && au("D. Jones", "MUN"), "Manchester United n'a qu'un gardien sans Kuszczak ; David Jones prend la place");
   dit(au("C. Tévez", "WHU"), "Tévez à West Ham (v3.93, choix de l'auteur : signé fin août, il est dans son nouveau club)");
+  // contrôle du 19/12/2026 : arrivés AVANT le coup d'envoi de la Premier League (19/08/2006), preuves Wikipédia + Transfermarkt
+  dit(au("T. Kuszczak", "MUN") && api.STARS_ANG0607.MUN.filter(t => t[1] === "G").length === 2 && !PAR_NOM.has("D. Jones"), "Kuszczak (prêté le 10/08/2006) est le deuxième gardien de Manchester United, David Jones sort");
+  dit(au("R. Green", "WHU") && au("G. McCartney", "WHU") && au("C. Cole", "WHU") && !PAR_NOM.has("J. Walker") && !PAR_NOM.has("T. Mears") && !PAR_NOM.has("J. Paintsil"),
+    "Green (16/08/2006), McCartney (08/08/2006) et Carlton Cole (05/07/2006) à West Ham ; Walker, Mears et Paintsil sortent");
   for (const c of ["NEW"]) dit(api.STARS_ANG0607[c].filter(t => t[1] === "A").length === 3, c + " à trois attaquants : aucun autre n'a de preuve de présence au coup d'envoi");
   dit(api.STARS_D2_ANG0607.CAR.filter(t => t[1] === "A").length === 3, "CAR à trois attaquants");
   dit(au("A. Rooney", "STK") && au("A. Mason", "PLY") && au("M. Coulson", "BNS"), "Adam Rooney, Anthony Mason et Michael Coulson rendent à Stoke, Plymouth et Barnsley leur quatrième attaquant");
