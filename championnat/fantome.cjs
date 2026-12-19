@@ -70,7 +70,7 @@ const epilogue = "\n;return {monteeUn:(typeof monteeUn==='function'?monteeUn:nul
   "ecranBilan,ecranEte,fenetreOuverte,prixAchat,valeur,finaliseAchat,venteEclair,listerVente,empruntJoueur,preteJoueur,rappelPret,refusEmprunt,refusDepart," +
   "tarifPret,dureesPret,titulariser,mettreAuRepos,nommerCapitaine,ouvreRecrutement,embaucherCoach,remercierCoach,genCandidatsCoach,STAFF_POSTES," +
   "lanceProjet,STADE_PROJETS,lanceCentre,motifCentre,coutCentre,CENTRE3D,monteeCentre,transvaser,signeJoker,saisirFlash,choisirEquip," +
-  "prog,DEFIS,DEFIS_CLUB,BOUTIQUE,achete,achatPossible,soldePoints,prixArticle,LEGENDES_BOUT,acheteLegende,achatLegPossible,byUid," + ECRANS.join(",") + ",getG:function(){return G;},getPARTIE:function(){return PARTIE;}};";
+  "dispo,salaire,anneeJeu,classementAbstrait,echangesSaison,MM,prog,DEFIS,DEFIS_CLUB,BOUTIQUE,achete,achatPossible,soldePoints,prixArticle,LEGENDES_BOUT,acheteLegende,achatLegPossible,byUid," + ECRANS.join(",") + ",getG:function(){return G;},getPARTIE:function(){return PARTIE;}};";
 let api;
 function appareil() { const ls = nouveauLS(); global.localStorage = ls; global.window.localStorage = ls; return new Function(script + epilogue)(); }
 
@@ -114,6 +114,12 @@ function verifieFinSaison() {
   STATS.saisons++; STATS.buts += buts; STATS.matchs += G.clubs.length * joues / 2;
   const cl = api.classement();
   if (cl.length !== G.clubs.length) note("calendrier", `le classement compte ${cl.length} clubs pour ${G.clubs.length}`);
+  // invariants du foot (19/12/2026) : le premier est champion au palmarès et lui seul, et les coupes ont un vainqueur
+  const rang = cl.findIndex(c => c.id === G.monClub) + 1, titre = (G.palmares || []).some(p => p.includes(G.saison) && /^Champion/.test(p));
+  if (rang === 1 && !titre) note("fin de saison", `premier en ${G.saison}, mais aucun titre de champion au palmarès`);
+  if (rang !== 1 && titre) note("fin de saison", `un titre de champion ${G.saison} au palmarès en finissant ${rang}e`);
+  if (G.coupe && !G.coupe.vainqueur) note("fin de saison", `la coupe nationale ${G.saison} n'a pas de vainqueur`);
+  if (G.euro && G.euro.compet && !G.euro.vainqueur && !G.euro.elimine) note("fin de saison", `la coupe d'Europe ${G.saison} n'a pas de vainqueur`);
 }
 const SALE = /\bundefined\b|\bNaN\b|\[object Object\]/;
 function rendEcrans(liste) {
@@ -348,8 +354,114 @@ function verifieEpoque() {
   // déménager un club en cours de carrière (pareil dans tous les pays) : le contrôler plus tard serait une fausse alerte.
   if (!ctx.stadesVus) { ctx.stadesVus = true;
   for (const c of G.clubs.concat(G.autre || [])) { const q = STADES_QUITTES[c.id]; if (q && an >= q[0] && c.stade === q[1]) note("époque", `${c.nom} joue à ${c.stade} en ${G.saison}, un stade quitté en ${q[0]}`); } }
+  // v3.76 : hors de France, une dépêche ne parle pas de « Division 1 » (le mot d'accueil d'un club de deuxième division anglais
+  // ou italien disait « Cap sur la remontée en Division 1 » au lieu de « Premier League » ou « Serie A »)
+  if (G.pays && G.pays !== "FR") for (const l of G.news || []) if (/Division [12]\b/.test(l)) { note("époque", `une dépêche parle de division française dans une carrière ${G.pays} : « ${String(l).slice(0, 90)} »`); break; }
   if (!ctx.anciens) ctx.anciens = new Set(moi.joueurs.filter(j => j.note >= 84 && j.age >= 23 && !j.selA).map(j => j.nom));
   for (const l of G.news || []) { const m = /^ÉQUIPE NATIONALE : (.+) honore sa première sélection/.exec(l); if (m && ctx.anciens.has(m[1])) { note("époque", `« première sélection » pour ${m[1]}, qui avait déjà le niveau et l'âge d'un international au début de la carrière (${G.saison})`); ctx.anciens.delete(m[1]); } }
+}
+/* LES INVARIANTS DU FOOT (passés ici le 19/12/2026). Ce sont les règles qu'un vrai championnat ne viole jamais. Le ratissage
+   de nuit les a tenues trois nuits de suite (17, 18 et 19/12/2026) dans son script à part, sans une fausse alerte : elles
+   tournent maintenant ici, à chaque journée de chaque carrière. Ce qu'elles protègent :
+   - le classement : victoires + nuls + défaites = matchs joués, points = 3 victoires + nuls (hors retrait de points), autant
+     de buts marqués que de buts encaissés dans la division, autant de victoires que de défaites, un match d'écart au plus ;
+   - les matchs : le score du soir est celui qui entre au classement, les points suivent le score, les buteurs d'un club
+     marquent autant que lui, le fil du direct compte les mêmes buts que le score et se lit dans l'ordre des minutes ;
+   - les joueurs : un suspendu ou un blessé ne joue pas, la fiche d'un joueur dit le club où il est, onze hommes sur la
+     feuille avec un seul gardien, personne en double, aucun indisponible ; note, valeur, salaire et absences restent sensés ;
+   - l'argent : un absent vaut moins qu'en forme (v3.69), jamais moins de 40 %, et ne s'achète pas plus cher ; la trésorerie
+     des Finances et le budget du mercato affichent les vrais chiffres ;
+   - la fin de saison : le premier est champion au palmarès, les coupes ont un vainqueur, l'âge avance d'un an, les compteurs
+     et le classement repartent de zéro, les derniers descendent, le champion de D2 monte, le calendrier est complet.
+   Trois habitudes du jeu à ne pas prendre pour des bugs : le but d'un moment de match ou d'un match truqué s'ajoute après
+   le fil ; un effectif décimé aligne ce qu'il a, gardien dans le champ compris ; un calendrier à dix-huit garde des dates vides. */
+function photoFoot() {
+  const G = api.getG(), P = { tab: {}, jo: [] };
+  for (const c of G.clubs) { P.tab[c.id] = { bp: c.bp, bc: c.bc, pts: c.pts };
+    for (const j of c.joueurs) P.jo.push({ j, c: c.id, buts: j.buts || 0, matchs: j.matchs || 0, abs: (j.susp || 0) > 0 || (j.bless || 0) > 0 }); }
+  return P;
+}
+function verifieFoot(P, r, k) {
+  const G = api.getG(), ou = `J${G.journee}`;
+  // le classement
+  let sbp = 0, sbc = 0, sg = 0, sp = 0; const js = [];
+  for (const c of G.clubs) {
+    if (c.g + c.n + c.p !== c.j) note("classement", `${c.id} : ${c.g} victoires + ${c.n} nuls + ${c.p} défaites ne font pas ${c.j} matchs (${ou})`);
+    if (c.pts !== 3 * c.g + c.n && !(c.penalite || c.retrait)) note("classement", `${c.id} : ${c.pts} points pour ${c.g} victoires et ${c.n} nuls (${ou})`);
+    sbp += c.bp; sbc += c.bc; sg += c.g; sp += c.p; js.push(c.j);
+  }
+  if (sbp !== sbc) note("classement", `${sbp} buts marqués pour ${sbc} encaissés dans la division (${ou})`);
+  if (sg !== sp) note("classement", `${sg} victoires pour ${sp} défaites dans la division (${ou})`);
+  if (Math.max(...js) - Math.min(...js) > 1) note("classement", `plus d'un match d'écart entre deux clubs : ${Math.min(...js)} et ${Math.max(...js)} (${ou})`);
+  const cl = api.classement();
+  for (let i = 1; i < cl.length; i++) if (cl[i].pts > cl[i - 1].pts) { note("classement", `${cl[i].id} est classé derrière ${cl[i - 1].id} avec plus de points (${ou})`); break; }
+  // les matchs
+  if (r && r.res) for (const m of r.res) for (const [c, pour, contre] of [[m.h, m.sh, m.sa], [m.a, m.sa, m.sh]]) {
+    const a = P.tab[c.id]; if (!a) continue;
+    if (c.bp - a.bp !== pour || c.bc - a.bc !== contre) note("match", `${m.h.id} ${m.sh}-${m.sa} ${m.a.id}, mais ${c.id} prend +${c.bp - a.bp} et -${c.bc - a.bc} au classement (${ou})`);
+    if (c.pts - a.pts !== (pour > contre ? 3 : pour === contre ? 1 : 0)) note("match", `${c.id} prend ${c.pts - a.pts} point(s) pour un ${pour}-${contre} (${ou})`);
+    const db = P.jo.filter(x => x.c === c.id).reduce((t, x) => t + ((x.j.buts || 0) - x.buts), 0);
+    if (db !== pour) note("match", `${c.id} marque ${pour} but(s), ses joueurs en comptent ${db} (${m.h.id} ${m.sh}-${m.sa} ${m.a.id}, ${ou})`);
+  }
+  if (r && r.res && r.monMatch && r.monMatch.ev) { const mm = r.monMatch, e = r.res.find(x => x.mien);
+    if (e) { const buts = mm.ev.filter(x => x.t === "but" && x.g), nh = buts.filter(b => b.g.cote === e.h.id).length, na = buts.filter(b => b.g.cote === e.a.id).length, dern = buts[buts.length - 1];
+      if (!mm.moment && !mm._truque && (nh !== e.sh || na !== e.sa)) note("match", `${e.h.id} ${e.sh}-${e.sa} ${e.a.id}, mais le fil du direct compte ${nh}-${na} (${ou})`);
+      if (dern && !mm.moment && (dern.g.sh !== e.sh || dern.g.sa !== e.sa)) note("match", `le dernier but du fil annonce ${dern.g.sh}-${dern.g.sa}, le score final est ${e.sh}-${e.sa} (${ou})`);
+      for (let i = 1; i < mm.ev.length - 1; i++) if (mm.ev[i].m < mm.ev[i - 1].m) { note("fil", `le fil remonte le temps : la ${mm.ev[i - 1].m}e puis la ${mm.ev[i].m}e (${ou})`); break; } } }
+  // les joueurs
+  for (const x of P.jo) if (x.abs && (x.j.matchs || 0) > x.matchs) note("joueur", `${x.j.nom} (${x.c}) a joué alors qu'il était suspendu ou blessé (${ou})`);
+  for (const c of G.clubs.concat(G.autre || [])) for (const j of c.joueurs) {
+    if (j.club !== c.id) note("joueur", `la fiche de ${j.nom} dit ${j.club}, il est dans l'effectif de ${c.id} (${ou})`);
+    // la note va de 20 à 99. Seule exception, voulue par le jeu (v1.78) : le coach de VOTRE club pousse un joueur jusqu'à six
+    // points au-dessus de son potentiel. Une légende à 98 peut donc afficher 100 ou 101 (signalé à l'auteur le 19/12/2026).
+    if (!(j.note >= 20 && j.note <= (c.id === G.monClub ? Math.max(99, (j.pot || 0) + 6) : 99))) note("joueur", `${j.nom} (${c.id}) a une note de ${j.note} (${ou})`);
+    const v = api.valeur(j), sal = api.salaire(j);
+    if (!(v > 0) || v > 2e9) note("argent", `${j.nom} (${c.id}) vaut ${v} (${ou})`);
+    if (!(sal > 0) || sal > 5e6) note("argent", `${j.nom} (${c.id}) touche ${sal} (${ou})`);
+    if (j.susp < 0 || j.bless < 0 || (j.susp || 0) > 40 || (j.bless || 0) > 60) note("joueur", `${j.nom} (${c.id}) : suspension ${j.susp}, blessure ${j.bless} (${ou})`);
+    if ((j.matchs || 0) > G.journee + 1) note("joueur", `${j.nom} (${c.id}) a ${j.matchs} matchs à la journée ${G.journee}`);
+    if ((j.susp || 0) > 0 || (j.bless || 0) > 0) { const sain = Object.assign({}, j, { susp: 0, bless: 0 }), vs = api.valeur(sain);
+      if (!(v < vs) && vs > 2e5) note("argent", `${j.nom} (${c.id}), absent, vaut ${v} : autant qu'en forme (${vs}) (${ou})`);
+      if (v < vs * 0.39) note("argent", `${j.nom} (${c.id}), absent, perd plus de 60 % de sa valeur : ${v} pour ${vs} (${ou})`);
+      if (api.prixAchat(j) > api.prixAchat(sain)) note("argent", `${j.nom} (${c.id}) s'achète plus cher absent qu'en forme (${ou})`); }
+  }
+  for (const c of G.clubs) { const xi = api.onzeDe(c), g = xi.filter(j => j.pos === "G").length, libres = c.joueurs.filter(api.dispo);
+    if (xi.length !== 11) note("joueur", `${c.id} aligne ${xi.length} joueurs (${ou})`);
+    // un seul gardien, sauf effectif décimé : avec moins de dix joueurs de champ valides, le jeu bouche les trous avec ses gardiens
+    if (g !== 1 && (g > 1 ? libres.filter(j => j.pos !== "G").length >= 10 : libres.some(j => j.pos === "G"))) note("joueur", `${c.id} aligne ${g} gardien(s) dans son onze (${ou})`);
+    if (new Set(xi).size !== xi.length) note("joueur", `${c.id} aligne deux fois le même homme (${ou})`);
+    if (xi.some(j => !api.dispo(j)) && libres.length >= 11) note("joueur", `${c.id} aligne un indisponible : ${xi.filter(j => !api.dispo(j)).map(j => j.nom).join(", ")} (${ou})`); }
+  // l'argent à l'écran, une journée sur cinq
+  if (k % 5 === 0) { const lit = (e, somme, quoi) => { APP._h = ""; try { api[e](); } catch (err) { return; } const t = APP._h.replace(/<[^>]*>/g, " ");
+      if (t.length > 200 && ![0, 1, 2].some(d => t.includes(api.MM(somme, d)))) note("argent", `${e} n'affiche pas ${quoi} (${api.MM(somme, 1)}) (${ou})`); APP._h = ""; FICHE._h = ""; };
+    lit("ecranFinances", G.tresorerie, "la vraie trésorerie"); lit("ecranMercato", G.budget, "le vrai budget"); }
+}
+/* La fin de saison : la photo se prend avant l'intersaison, la vérification après. */
+function photoSaison() {
+  const G = api.getG(), cl = api.classement(), ages = new Map();
+  for (const c of G.clubs.concat(G.autre || [])) for (const j of c.joueurs) ages.set(j.uid, j.age);
+  return { ages, div: G.div, saison: G.saison, an: api.anneeJeu(), premier: cl[0].id, derniers: G.div === 1 ? cl.slice(-api.echangesSaison().desc).map(c => c.id) : [], moi: G.monClub };
+}
+function verifieIntersaison(A, classique) {
+  const G = api.getG();
+  for (const c of G.clubs.concat(G.autre || [])) for (const j of c.joueurs) { const a = A.ages.get(j.uid);
+    // l'âge : en carrière classique seulement. L'été d'un entraîneur recharge les vrais effectifs de la saison suivante, et un
+    // joueur inventé peut y porter le nom d'un vrai (C. Fleming à Middlesbrough, 28 ans en 1990-91, 23 ans en 1991-92).
+    if (classique && a != null && j.age !== a + 1) note("intersaison", `${j.nom} (${c.id}) passe de ${a} à ${j.age} ans d'une saison à l'autre`);
+    if ((j.buts || 0) !== 0 || (j.matchs || 0) !== 0) note("intersaison", `${j.nom} (${c.id}) commence la saison avec ${j.buts} but(s) et ${j.matchs} match(s)`); }
+  for (const c of G.clubs) if (c.j || c.pts || c.bp || c.bc || c.g || c.n || c.p) note("intersaison", `${c.id} commence la saison ${G.saison} avec un classement entamé`);
+  if (api.anneeJeu() !== A.an + 1) note("intersaison", `après ${A.saison} vient ${G.saison}`);
+  if (new Set(G.clubs.map(c => c.id)).size !== G.clubs.length || G.clubs.some(c => (G.autre || []).some(x => x.id === c.id))) note("intersaison", `un club est deux fois au plateau de ${G.saison}`);
+  const att = 2 * (G.clubs.length - 1), paires = new Set();
+  if (G.calendrier.filter(d => d.length).length !== att) note("intersaison", `${G.calendrier.filter(d => d.length).length} journées au calendrier pour ${G.clubs.length} clubs (${G.saison})`);
+  for (const d of G.calendrier) { const vusJ = new Set(); for (const [h, a] of d) {
+    if (vusJ.has(h) || vusJ.has(a)) note("intersaison", `un club joue deux fois dans la même journée (${h}/${a}, ${G.saison})`); vusJ.add(h); vusJ.add(a);
+    if (paires.has(h + ">" + a)) note("intersaison", `${h} reçoit ${a} deux fois (${G.saison})`); paires.add(h + ">" + a); } }
+  if (!classique) return; // un entraîneur change de club l'été : la montée et la descente se lisent dans la carrière classique
+  const d1 = (G.div === 1 ? G.clubs : (G.autre || [])).map(c => c.id);
+  if (A.div === 1) { for (const id of A.derniers) if (d1.includes(id)) note("intersaison", `${id}, relégable en ${A.saison}, est encore en première division en ${G.saison}`);
+    if (!d1.includes(A.premier)) note("intersaison", `${A.premier}, champion ${A.saison}, n'est plus en première division`); }
+  else if (!d1.includes(A.premier)) note("intersaison", `${A.premier}, champion de deuxième division en ${A.saison}, ne monte pas`);
 }
 function joueSaison() {
   verifieContre(); verifieEpoque();
@@ -358,7 +470,7 @@ function joueSaison() {
     const G = api.getG(); ctx.journee = G.journee + 1;
     gestesDeLaSemaine();
     const avant = G.journee;
-    { const r = api.jouerJournee(); verifieAffluence(r); verifieFil(r); verifieEpoque(); }
+    { const P = photoFoot(), r = api.jouerJournee(); verifieAffluence(r); verifieFil(r); verifieEpoque(); verifieFoot(P, r, k); }
     if (api.getG().journee === avant && !api.getG().finie && !api.getG().vire) { note("calendrier", `la journée ${avant + 1} ne passe pas`); return false; }
     if (R() < 0.12) rendEcrans([PICK(ECRANS)]);
     if (k % 6 === 5) { verifieEtat("journée " + ctx.journee); verifiePrets("journée " + ctx.journee); }
@@ -398,16 +510,25 @@ function carriere(n) {
     if (s === 1) verifieSauvegarde();
     if (s === NB_SAISONS) return;
     if (G.mode === "entraineur") {
-      api.preparerEte(); const E = api.getG().ete;
+      const AV = photoSaison(); api.preparerEte(); const E = api.getG().ete;
       rendEcrans(["ecranEte"]);
       if (!E || E.fin || !E.offres || !E.offres.length) { ctx.fin = E && E.fin ? "dernière saison du jeu" : "plus d'offre"; return; }
-      api.basculeSaison(PICK(E.offres));
+      api.basculeSaison(PICK(E.offres)); verifieIntersaison(AV, false);
     } else {
       if (G.vire) { ctx.fin = "renvoyé (" + G.vire + ")"; return; }
-      api.intersaison();
+      const AV = photoSaison(); api.intersaison(); verifieIntersaison(AV, true);
     }
     verifieEtat("intersaison");
   }
+}
+
+/* AUCUN TIRET LONG DANS LES TEXTES DES SAISONS (v3.76, nuit du 19/12/2026). La règle du jeu interdit le tiret long dans tout
+   ce qu'un joueur lit. Deux présentations de saison en portaient encore (2001-02 et 2003-04), à l'écran du choix du club. */
+function verifieTextes() {
+  const S = appareil().SAISONS;
+  for (const k of Object.keys(S)) for (const ch of ["sous", "nom", "titre"]) if (typeof S[k][ch] === "string" && S[k][ch].includes("\u2014")) {
+    const i = S[k][ch].indexOf("\u2014"); ctx = { n: 0, saison: k, mode: "textes", club: "-", saisonJouee: 0 };
+    note("texte", `un tiret long dans la présentation de la saison ${k} : « …${S[k][ch].slice(Math.max(0, i - 40), i + 30)}… »`); }
 }
 
 /* ---- la nuit ---- */
@@ -415,6 +536,7 @@ const t0 = Date.now(), parcours = [];
 let nb = NB_CARRIERES;
 if (TOUTES) nb = Object.keys(appareil().SAISONS).length;
 console.log(`LE JOUEUR FANTÔME · graine ${GRAINE} · ${TOUTES ? "toutes les saisons" : NB_CARRIERES + " carrières"} · ${NB_SAISONS} saisons chacune`);
+verifieTextes();
 for (let n = 0; n < nb; n++) {
   hasard = mulberry32(GRAINE + n * 7919); // chaque carrière a son propre fil : on la rejoue sans rejouer les précédentes
   api = appareil();

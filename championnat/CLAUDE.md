@@ -408,6 +408,35 @@ toujours « raconter quelque chose ».
   en 5-3-2 ; Saint-Étienne chez lui ne le fait que 0 fois »), une comparaison statistique sans graine. À graine fixe
   (`node -r` un petit fichier qui remplace `Math.random`), la v3.72 et la v3.73 échouent aux mêmes graines (4, 7 et 16
   sur vingt) : rien à voir avec cette livraison.
+  **LES INVARIANTS DU FOOT PASSENT DANS LE FANTÔME, ET DEUX TEXTES FAUX (v3.76, nuit du 19/12/2026, troisième ratissage)**.
+  Deux petits bugs de texte, corrigés au plus juste :
+  (1) **« Cap sur la remontée en Division 1 » en Angleterre et en Italie**. La dépêche d'accueil d'un club de deuxième
+  division disait « Division 1 » dans tous les pays (Wolverhampton en 2008-09, Cesena en 1992-93). Cause : le mot était
+  écrit en dur dans `nouvellePartie`, avant le cadre des pays. Correction : `libDiv(1,S.an)` (« Premier League », « First
+  Division » avant 1992, « Serie A »). En France rien ne bouge. L'article reste à voir (« Bienvenue au Wolverhampton
+  Wanderers ») : signalé à l'auteur, pas touché.
+  (2) **deux tirets longs dans les présentations de saison** (2001-02 et 2003-04, écran du choix du club), contre la règle
+  du jeu. Remplacés par un point et par des parenthèses, sans changer un mot.
+  **Les vérifications ajoutées à `fantome.cjs`**, prouvées sur l'`index.html` de la v3.75 (elles sonnent : 2 tirets longs, et
+  la dépêche dans chaque carrière de deuxième division anglaise ou italienne) puis sur la v3.76 (elles se taisent) :
+  `verifieTextes` (aucun tiret long dans `sous`, `nom` et `titre` de `SAISONS`) et, dans `verifieEpoque`, aucune dépêche ne
+  dit « Division 1 » ou « Division 2 » hors de France.
+  **Les invariants du foot tournent maintenant dans `fantome.cjs`** (`photoFoot` et `verifieFoot` à chaque journée,
+  `photoSaison` et `verifieIntersaison` à chaque été, quatre lignes de plus dans `verifieFinSaison`). Ce sont ceux du script
+  de ratissage qui ont tenu trois nuits (17, 18 et 19/12) : classement, matchs, joueurs, argent, fin de saison. Chaque
+  famille a été prouvée sur une partie abîmée exprès (un point en trop, un but en trop, une fiche au mauvais club, un
+  suspendu aligné, un fil dans le désordre, un âge qui saute, un calendrier doublé) : toutes sonnent. Le passage de 150
+  carrières prend 250 secondes au lieu de 200.
+  **Trois habitudes du jeu apprises en les branchant (fausses alertes du fantôme, corrigées chez lui, pas dans le jeu)** :
+  (a) le coach de VOTRE club pousse un joueur jusqu'à six points au-dessus de son potentiel (v1.78) : une légende à 98
+  affiche 100 puis 101 (Messi à Lille, Maradona à Brescia). La borne du fantôme est donc 99 pour les autres clubs et
+  potentiel + 6 pour le vôtre. Une note à trois chiffres sur une fiche qui dit « /100 » a été signalée à l'auteur.
+  (b) un effectif décimé bouche les trous avec ses gardiens : deux ou trois gardiens dans le onze ne sonnent que si le club
+  avait dix joueurs de champ valides. (c) l'été d'un entraîneur recharge les vrais effectifs de la saison suivante par le
+  nom : un joueur inventé peut porter le nom d'un vrai (C. Fleming à Middlesbrough, 28 ans en 1990-91, 23 ans en 1991-92).
+  « L'âge avance d'un an » ne se contrôle donc qu'en carrière classique. Et, dans mon script : le soir où un joueur quitte
+  le jeu, son compteur d'homme du match part avec lui ; la relégation d'une première division simulée (carrière en
+  deuxième division) ne se lit pas dans son classement abstrait.
 - **L'ACCUEIL EN DOUCEUR (v3.43, choix de l'auteur du 02/12/2026, « A pour chaque » sur la page « Accueil en douceur »)** :
   réponse aux onze fenêtres comptées par le fantôme. Pendant les **`ACCUEIL_J` = 5 premières journées de la PREMIÈRE
   carrière d'un navigateur** (`G.accueil`, posé par `nouvellePartie` d'après `accueilPremiere()` : jamais au harnais,
