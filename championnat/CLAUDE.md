@@ -8138,6 +8138,71 @@ C1) et Guingamp (Coupe de France 2014) en Ligue Europa ; Marseille, sixième, sa
 `harness1415.cjs`. Le Paris SG garde tout, avec Ibrahimović à trente-huit buts ; les fiches de joueur Transfermarkt peuvent de
 nouveau refuser : Wikidata (P2446) rend les dates de naissance.
 
+### FRA 2015-16 — LE BOUQUET FINAL D'IBRA (v3.76, relevée et livrée le 20/12/2026)
+Sixième saison française de la suite « après 2010 », choisie par l'ordre de priorité de l'auteur (première case française vide),
+**relevée et assemblée la même nuit** sur `secours/2026-12-20`. Les outils d'assemblage et le vérificateur servent tels quels ; le
+script de relevé, hors dépôt, a été réécrit pour la nuit. **Transfermarkt a servi les 80 pages** (60 par `.com`, 14 par `.de`, 6 par
+`.co.uk`, après une vérification humaine de `.com`, un essai par domaine ; le temps de jeu de Nice, refusé par les trois au premier
+passage, servi par `.de` au second). **Piège du jour** : le capitaine actuel porte une icône dans le lien de son nom sur la page
+d'effectif, et le premier script le perdait (Marquinhos, Rabiot, Tolisso… sans date de naissance) ; corrigé avant tout le reste. Les
+quatorze hommes listés au seul temps de jeu ont leur date de naissance dans les relevés 2010-11 à 2014-15 (neuf) ou sur **Wikidata**
+(P2446, cinq : Cavaleiro, Hélder Costa, Ndom, Đoković, Olsen). Coups d'envoi : **7 août 2015 en Ligue 1** (Wikipédia anglaise),
+**31 juillet 2015 en Ligue 2** (Wikipédia française).
+**Les historiques de transferts et l'anti-robot.** 435 hommes à interroger ; **la vérification humaine a répondu sur les trois
+domaines à quatre reprises** (pause de dix minutes chaque fois, reprise là où on en était, une requête toutes les six secondes, rien
+de contourné). Les historiques ont donc été lus **dans l'ordre de ce qui décide des effectifs** (les hommes assez utilisés pour entrer
+dans les vingt ou dix-huit d'abord) : **242 servis**, tous ceux qui pouvaient changer un retenu. Pour cinquante arrivées de la saison
+restées sans historique, la colonne « arrivé de » de la page d'effectif tranche : venu d'un autre club, l'homme compte arrivé en
+cours de saison (`arrivee` 0) ; venu de la réserve ou des jeunes de son club, il y était au coup d'envoi. Les cent quarante-sept
+autres, peu ou pas utilisés, gardent `arrivee` 1 et ne sont pas retenus (aucun n'avait le temps de jeu pour l'être).
+**Le plateau tombe juste pour la quatorzième fois de suite** (vingt et vingt, aucun écarté). **Nîmes part avec huit points de moins**
+(matchs arrangés de 2013-14, sanction du 20 mai 2015) : `penalite: 8` au relevé, quarante-trois points. `CLASSEMENT_REEL["2015-16"]`
+écrit. **Deux clubs neufs**, montés du National au dernier jour : **le Paris FC** (`PFC`), **stade Charléty, 20 000 places** (tableau
+des stades de « 2015–16 Ligue 2 », Wikipédia anglaise ; l'infobox du stade donne aujourd'hui 19 142), **bleu marine et blanc**
+(couleurs de 2002 à 2018, Wikipédia française), le club né en 1969 qui a fondé le Paris SG en 1970 ; et **Bourg-Péronnas** (`BGP`),
+**stade Marcel-Verchère, 11 400 places**, le stade du rugby de Bourg (Péronnas n'est pas homologué, les premiers matchs à Gueugnon),
+**bleu et blanc**, première saison en Ligue 2 de son histoire. Tous deux entrent dans `CLUBS_EXTRA`, `BLASONS` et `MALEDICTIONS`.
+**Le Red Star** revient seize ans après avec ses métadonnées des années 90 (deuxième division de 96/97 à 98/99, stade Bauer), comme Créteil en 13/14, bien que la saison se
+joue à Beauvais. Identifiants Transfermarkt de Red Star (1154), Bourg-Péronnas (2972) et du Paris FC (10004) dans `releves/clubs-tm.json`.
+**Le coup d'envoi.** Même règle que de 10/11 à 14/15. **Vingt-deux jeunes rattrapés à la réserve ou chez les jeunes** : **Kylian
+Mbappé** (moins de 19 ans de Monaco, 496 minutes, entré au temps de jeu sans être forcé), **Ousmane Dembélé** (réserve de Rennes),
+Adam Ounas (Bordeaux), **Issa Diop** (moins de 19 ans de Toulouse), Frank Anguissa (Marseille), Jérôme Onguéné et Jeando Fuchs
+(Sochaux), Gautier Larsonneur (Brest : sans lui, un seul gardien), Brahim Konaté (Auxerre), Junior Sambia (Niort)… ; trente-quatre
+noms de réserve reconnus, relus un par un. Restent hors de leur club d'arrivée : **Kurzawa** (Paris SG, 27 août : à Monaco au coup
+d'envoi), **Valbuena** (Lyon, 11 août), Yanga-Mbiwa et Darder (Lyon), Coentrão (Monaco), Ricardo Pereira et Wallyson (Nice), Cabella,
+Isla, Rolando et Lucas Silva (Marseille), Sabaly (Nantes), Pedretti (Nancy, le 1er août, le lendemain du coup d'envoi de la Ligue 2),
+Gimbert (Le Havre). **Thauvin est à Marseille au coup d'envoi** (vendu à Newcastle le 19 août, revenu en prêt le 31 janvier), Martial à
+Monaco, Le Bihan au Havre. Vingt-huit ailiers passent en `A` dans les vingt clubs qui n'avaient pas quatre attaquants, et **un milieu
+offensif, Jason Berthomier** (Bourg-Péronnas), faute de quatrième attaquant et d'ailier.
+**Notes** : 477 héritées de 2014-15, 89 de plus loin, 194 calculées ; élite 69,7 / 70, dessous 65,7 / 66 (collé à 14/15). Table
+`ajust-FRA-1516.json` : **Ibrahimović, meilleur joueur et meilleur buteur avec trente-huit buts (88)**, **Dembélé, meilleur espoir
+(74/92)**, **Mandanda, meilleur gardien (85)**, l'équipe type UNFP (Aurier, Thiago Silva, Maxwell, Lassana Diarra, Matuidi, **Di María**
+86, arrivé la veille du coup d'envoi, Ben Arfa 83), les buteurs derrière Ibrahimović (Batshuayi et Ben Yedder dix-sept, Germain
+quatorze), **Mbappé** (63/92, le plafond de l'outil) et **Issa Diop** (64/86) ; en Ligue 2 **Diédhiou, meilleur joueur et meilleur
+buteur avec vingt et un buts (75)**, **Reynet, meilleur gardien (74)**, l'équipe type (Cétout, Jullien, **Lenglet** 72/86, Falette,
+Sliti, Sammaritano, Ngbakoto, Diony, Bouazza), Mousset, Dalé et Dona Ndoh.
+**Aucune pépite forcée** : Mbappé et Dembélé entrent au temps de jeu ; Kimpembe (696 minutes) et Nkunku (réserve du Paris SG) ne
+sont pas forcés (l'outil ferait sortir un homme du titre).
+**Les graphies du jeu.** « M. Diallo » (Mustapha, Guingamp), « A. Camara » (Abdoul, Angers), « A. Diallo » (Abdoulaye, gardien de
+Rennes) et **« Fabinho Tavares »** (Monaco) forcés par `_graphie` ; **« Rafael da Silva »** (Lyon, arrivé de Manchester United en juillet
+2015) prend son prénom suivi de son nom de famille, « Rafael » étant à d'autres hommes (règle de l'auteur du 18/12/2026). Vrais
+homonymes en nom entier : Antoine Conte, Habib Diallo, Ferland Mendy, Samba Camara, et **deux Pierrick Cros au Red Star**, un
+défenseur né en 1992 (retenu, « Pierrick Cros ») et le gardien né en 1991, le « P. Cros » de Sochaux (non retenu) : seule paire
+neuve de `controle-graphies.cjs`, deux hommes distincts.
+**Le recruteur de l'été 2015** : `VIVIER_SAISON[2015]`, cent un noms à leur club de la fin du mercato (De Bruyne et Sterling à City,
+Schweinsteiger, Schneiderlin et Depay à United, Firmino et Benteke à Liverpool, Čech à Arsenal, Payet à West Ham, Cabaye à Crystal
+Palace, Kanté à Leicester, Vidal, Douglas Costa et Coman au Bayern, Draxler à Wolfsburg, Dybala, Khedira et Mandžukić à la Juventus,
+Kondogbia et Perišić à l'Inter, Jackson Martínez et Carrasco à l'Atlético, van Dijk à Southampton le dernier jour) ; 55 noms sur 101
+repris de 2014 (54 %). Écartés pour leur nom : Leroy Sané (« L. Sané » est Ludovic, de Bordeaux) et Mateo Kovačić (« M. Kovacic »
+est un autre homme du jeu) ; Thauvin, d'abord écrit à Newcastle, en est sorti quand l'historique l'a mis à Marseille au coup d'envoi.
+**Sièges** : le Paris SG, Lyon et Monaco en C1 ; Marseille, Saint-Étienne et Bordeaux (place du vainqueur des deux coupes, le Paris SG,
+déjà en C1) en Ligue Europa. **Étés** : l'Euro 2016 en France à la première intersaison, 2017 muet, le Mondial 2018 gagné par la France
+à la troisième.
+  Validation dédiée : **`harness1516.cjs`**. Pour ajouter 16/17 : même méthode (`releves/FRA-2016-17`, `node releves/outils/assemble.cjs
+. 2016 <sortie> FRA`, `reglages-FRA-1617.json`), la liste de l'été 2016 (au plus 55 % de noms repris de 2015), harnais calqué sur
+`harness1516.cjs`. Monaco champion ; l'anti-robot coupe les historiques : les lire d'abord pour les hommes qui décident des effectifs,
+à une requête toutes les six secondes.
+
 ### DIVERSIFIER LES SOURCES (consigne de l'auteur, 20/10/2026)
 
 **Transfermarkt reste la source de référence, mais elle n'est plus la seule, et une saison ne doit plus

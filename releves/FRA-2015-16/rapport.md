@@ -19,7 +19,7 @@ NCY, DIJ, MET, LEH, RST, LEN, CLE, AJA, TRS, BRE, BGP, VAN, LAV, NIM, SOC, NIO, 
 quarante-trois points sont 3 × 13 + 12 − 8, écrits en `penalite: 8`. Évian Thonon Gaillard, dix-huitième, est ensuite
 rétrogradé administrativement en CFA pour raisons financières.
 
-**Deux clubs neufs au registre du jeu** (Red Star y était, de 1990-91 et 1991-92 : il garde ses métadonnées, le stade
+**Deux clubs neufs au registre du jeu** (Red Star y était, en deuxième division de 1996-97 à 1998-99 : il garde ses métadonnées, le stade
 Bauer, même si la saison se joue à Beauvais, au stade Pierre-Brisson, Bauer n'étant pas homologué) :
 - **le Paris FC** (`PFC`), monté du National au dernier jour (0-0 contre le CA Bastia) : **stade Charléty, 20 000
   places** (tableau des stades de « 2015–16 Ligue 2 », Wikipédia anglaise ; l'infobox du stade donne aujourd'hui
@@ -53,8 +53,8 @@ d'envoi ou absents, les « not in squad » et les doublons). **L'anti-robot de T
 vérification humaine sur les trois domaines à plusieurs reprises** (vers 1 h 18, 1 h 32, 1 h 36 et 1 h 54) : chaque
 fois, pause de dix minutes et reprise là où on en était, sans rien contourner, au rythme d'une requête toutes les six
 secondes. Les historiques ont été lus **dans l'ordre de ce qui décide des effectifs** (les hommes assez utilisés pour
-entrer dans les vingt ou dix-huit, puis le reste) : **240 servis**, dont tous ceux qui pouvaient changer un retenu.
-Pour huit arrivées de la saison dont l'historique n'a pas été servi, la page d'effectif dit d'où venait l'homme
+entrer dans les vingt ou dix-huit, puis le reste) : **242 servis**, dont tous ceux qui pouvaient changer un retenu.
+Pour les cinquante arrivées de la saison dont l'historique n'a pas été servi, la page d'effectif dit d'où venait l'homme
 (colonne « arrivé de ») : venu d'un autre club, il compte arrivé en cours de saison (Selemani à Niort, Appindangoyé à
 Évian, Pellenard et Mohsni au Paris FC…) ; venu de la réserve de son club, il y était au coup d'envoi. Les hommes
 restés sans historique ni preuve gardent `arrivee` 1 et ne sont pas retenus (aucun n'avait le temps de jeu pour l'être).
@@ -77,7 +77,7 @@ coup d'envoi (vendu à Newcastle le 19 août 2015, revenu en prêt le 31 janvier
 **Doublons** (47 hommes listés dans deux clubs) : chacun va au club du coup d'envoi d'après l'historique ; aucun n'est
 retenu deux fois.
 
-**Postes** : vingt-sept ailiers passés en `A` dans les clubs qui n'avaient pas quatre attaquants présents au coup
+**Postes** : vingt-huit ailiers passés en `A` dans les vingt clubs qui n'avaient pas quatre attaquants présents au coup
 d'envoi (Ghezzal et Cornet à Lyon, Boufal à Lille, Hamouma et Monnet-Paquet à Saint-Étienne, N'Koudou et Alessandrini à
 Marseille, Sliti et Bouazza au Red Star…), et **un milieu offensif, Jason Berthomier** (Bourg-Péronnas), qui n'avait
 ni quatrième attaquant ni ailier : c'est écrit dans la `remarque` de chacun.
@@ -109,10 +109,10 @@ Caen le 1er février 2016, l'historique le prête à Bourg tout l'été) et Juli
 
 ## Doutes
 
-- **Les historiques non servis** (environ deux cents hommes peu ou pas utilisés, et huit arrivées de la saison lues à
+- **Les historiques non servis** (cent quarante-sept hommes peu ou pas utilisés laissés à `arrivee` 1, et cinquante arrivées de la saison lues à
   la colonne « arrivé de ») : l'anti-robot a coupé la lecture plusieurs fois. Aucun n'avait le temps de jeu pour entrer
   dans les retenus ; un jeune de réserve resté sans historique a pu être compté absent à tort, sans effet sur le plateau.
-- **Trente-trois retenus sans prénom** : les mononymes (Marquinhos, Maxwell, David Luiz, Lucas Moura, Fabinho, Rafael,
+- **Dix-sept retenus sans prénom** : les mononymes (Marquinhos, Maxwell, David Luiz, Lucas Moura, Fabinho, Rafael,
   Wallace…) et des hommes que Transfermarkt nomme en toutes lettres ; le prénom s'écrit à l'assemblage quand le nom du
   jeu prend une initiale.
 - **Le script de relevé a été réécrit pour la nuit** ; ses règles sont celles des cinq relevés précédents, et les cas
