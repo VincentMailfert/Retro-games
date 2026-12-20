@@ -408,7 +408,7 @@ toujours « raconter quelque chose ».
   en 5-3-2 ; Saint-Étienne chez lui ne le fait que 0 fois »), une comparaison statistique sans graine. À graine fixe
   (`node -r` un petit fichier qui remplace `Math.random`), la v3.72 et la v3.73 échouent aux mêmes graines (4, 7 et 16
   sur vingt) : rien à voir avec cette livraison.
-  **LES INVARIANTS DU FOOT PASSENT DANS LE FANTÔME, ET DEUX TEXTES FAUX (v3.76, nuit du 19/12/2026, troisième ratissage)**.
+  **LES INVARIANTS DU FOOT PASSENT DANS LE FANTÔME, ET DEUX TEXTES FAUX (nuit du 19/12/2026, troisième ratissage ; préparé sous le numéro 3.76, livré avec la v3.77 parce que la saison 2015-16 a pris le 3.76 entre-temps)**.
   Deux petits bugs de texte, corrigés au plus juste :
   (1) **« Cap sur la remontée en Division 1 » en Angleterre et en Italie**. La dépêche d'accueil d'un club de deuxième
   division disait « Division 1 » dans tous les pays (Wolverhampton en 2008-09, Cesena en 1992-93). Cause : le mot était
@@ -418,7 +418,7 @@ toujours « raconter quelque chose ».
   (2) **deux tirets longs dans les présentations de saison** (2001-02 et 2003-04, écran du choix du club), contre la règle
   du jeu. Remplacés par un point et par des parenthèses, sans changer un mot.
   **Les vérifications ajoutées à `fantome.cjs`**, prouvées sur l'`index.html` de la v3.75 (elles sonnent : 2 tirets longs, et
-  la dépêche dans chaque carrière de deuxième division anglaise ou italienne) puis sur la v3.76 (elles se taisent) :
+  la dépêche dans chaque carrière de deuxième division anglaise ou italienne) puis sur la version corrigée (elles se taisent) :
   `verifieTextes` (aucun tiret long dans `sous`, `nom` et `titre` de `SAISONS`) et, dans `verifieEpoque`, aucune dépêche ne
   dit « Division 1 » ou « Division 2 » hors de France.
   **Les invariants du foot tournent maintenant dans `fantome.cjs`** (`photoFoot` et `verifieFoot` à chaque journée,
@@ -437,6 +437,46 @@ toujours « raconter quelque chose ».
   « L'âge avance d'un an » ne se contrôle donc qu'en carrière classique. Et, dans mon script : le soir où un joueur quitte
   le jeu, son compteur d'homme du match part avec lui ; la relégation d'une première division simulée (carrière en
   deuxième division) ne se lit pas dans son classement abstrait.
+  **UN RECORD N'EN EST PAS UN APRÈS UN SEUL MATCH (v3.77, nuit du 20/12/2026, quatrième ratissage, le premier avec la
+  vérité d'époque, les phrases du jeu, le regard neuf, le décrochage des vrais joueurs et les caractères)**.
+  Le bug : le soir du tout premier match d'une carrière, le débrief criait « 👶 RECORD DEPUIS VOTRE ARRIVÉE : plus jeune
+  buteur : P. Loko, 25 ans » et la revue de presse « du jamais-vu depuis l'arrivée de l'entraîneur ». Une carrière sur sept
+  (9 sur 66 à la graine 20261220). La cause : la règle « le premier record se pose en silence » regardait record par record ;
+  quand deux de vos joueurs marquaient le premier soir, le premier posait le record en silence et le second, plus jeune, le
+  « battait » dans la même boucle de `momentsDuMatch`. La correction : on note avant la boucle si le record existait
+  (`jeuneAvant`) ; s'il n'existait pas, tous les buteurs du soir passent par `poseRecord`, sans cri. Le vrai record
+  historique (`histoJeune`, « HISTOIRE DU CLUB ») crie toujours, même le premier soir. Aucun tirage au hasard ne bouge.
+  **La vérification ajoutée à `fantome.cjs`** : `verifieRecords` (aucun « RECORD DEPUIS VOTRE ARRIVÉE » dans le débrief
+  quand un seul match a été joué). Prouvée : 9 alertes en 66 carrières sur l'`index.html` de `main`, aucune ensuite.
+  **Deuxième bug de la nuit : le direct coupé sous 390 px de large** (première nuit jouée en 320 x 568, et mesuré aussi en
+  360 et 375, les largeurs de la plupart des téléphones Android et des petits iPhone). La rangée de commandes du direct
+  (vitesse, pause, voix, consigne, Banc, Compos) demandait 366 px. Elle élargissait la grille `.panelDirect` (colonnes
+  `auto 1fr`, et un `1fr` ne descend pas sous le contenu) : le fil du match était coupé à droite et « Compos » sortait de
+  l'écran. La correction : un bloc `@media(max-width:389px)` dans la feuille du téléphone (colonne `minmax(0,1fr)`, boutons
+  resserrés, la consigne qui peut rétrécir). À 390 px et plus, pas une règle ne change. **La vérification ajoutée** :
+  `controle_petit_ecran` dans `fantome-navigateur.py` (ligne de bilan « Direct sur petit écran »), en 320 puis en 360 :
+  rien ne dépasse le bord droit pendant le direct. Prouvée : sur `main` elle sonne deux fois (« bCompos jusqu'à 381 px »),
+  sur la v3.77 elle se tait. Leçon : le fantôme ne jouait qu'en 390 px, la largeur d'un iPhone récent.
+  **Les invariants de la feuille de match passent dans `fantome.cjs`** (`verifieFeuille`, après trois nuits vertes dans le
+  script du ratissage : 18, 19 et 20/12) : buteur et passeur sur le terrain, passeur différent du buteur, remplacé présent
+  et remplaçant absent, averti et expulsé sur le terrain, jamais plus de onze, homme du match qui a joué, expulsé
+  suspendu. Le jeu vide `CHANGEMENTS` au coup de sifflet : le décor du fantôme range donc le onze de départ dans le
+  résultat du match (`ANCRE_XI`, `R._xi`), sans toucher au jeu en ligne. Si l'ancre disparaît du jeu, le contrôle le dit
+  (« feuille de match illisible ») au lieu de se taire. Prouvé sur l'`index.html` de la v3.72 : 10 alertes en 12 carrières
+  (le remplaçant qui marque avant d'entrer), aucune sur la v3.77.
+  **Ce que le ratissage a appris cette nuit, et qui n'a PAS été touché (textes, données, équilibre : à l'auteur)** :
+  la grande gueule adverse dit faux (« La dernière fois, on leur en a passé quatre » : fausse 156 fois sur 156 ; « la Coupe
+  d'Europe de mercredi » : fausse 65 fois, Créteil et Niort compris) ; « de Le Havre AC » dans le direct et la presse ;
+  « 0 FRANC » et « Zéro franc de transfert » en Angleterre et en 2015 ; Saint-Étienne présenté « Encore la Ligue 2 » dans
+  douze saisons de première division (2004-05 à 2015-16) ; les stades et capacités de 2014-15 et 2015-16 (Bordeaux à
+  Chaban-Delmas, Rennes à 16 000 places). Les fiches de vérité vivent dans `claude/verite-epoque.md` du projet Claude.
+  **Fausses alertes du fantôme cette nuit, corrigées chez lui (scripts de captures du ratissage, pas le jeu)** : (a) ma
+  sonde « toile noire » lisait une toile 3D après coup, ce qu'un navigateur rend vide : la capture montre bien le stade ;
+  (b) mon joueur pressé cliquait le premier bouton de la fenêtre de parrainage du huitième match (« Créer mon compte »),
+  puis « Créer mon compte » sans adresse, en boucle : un humain ferme la fenêtre, le jeu ne bloque pas ; (c) j'ai cru lire
+  « HOPA » et « BECHENBAUER » sur les maillots des légendes : agrandie, la police écrit bien KOPA et BECKENBAUER ;
+  (d) un potentiel de 81 pour un défenseur de 35 ans noté 70 (S. Armand en 2015-16) n'est pas un bug : c'est son sommet
+  de carrière, il ne pèse ni sur sa valeur ni sur sa progression (aucun joueur de 31 ans et plus ne progresse).
 - **L'ACCUEIL EN DOUCEUR (v3.43, choix de l'auteur du 02/12/2026, « A pour chaque » sur la page « Accueil en douceur »)** :
   réponse aux onze fenêtres comptées par le fantôme. Pendant les **`ACCUEIL_J` = 5 premières journées de la PREMIÈRE
   carrière d'un navigateur** (`G.accueil`, posé par `nouvellePartie` d'après `accueilPremiere()` : jamais au harnais,

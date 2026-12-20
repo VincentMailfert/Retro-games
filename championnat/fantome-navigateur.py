@@ -203,6 +203,33 @@ def controle_ecrans(p):
         b.close()
     return soucis
 
+def controle_petit_ecran(p):
+    """LE DIRECT SUR UN PETIT TÉLÉPHONE (v3.77, ratissage du 20/12/2026, première nuit jouée en 320 x 568). Sous 390 px de large,
+    la rangée de commandes du direct (vitesse, pause, voix, consigne, Banc, Compos) demandait 366 px : elle élargissait la grille,
+    le fil du match était coupé à droite et le bouton « Compos » sortait de l'écran. 360 px, c'est la largeur de la plupart des
+    téléphones Android ; le fantôme ne jouait qu'en 390. Une fois par nuit, en 320 puis en 360 : une partie neuve, le coup
+    d'envoi, et rien de visible ne doit dépasser le bord droit de l'écran pendant le direct."""
+    soucis = []
+    for larg, haut in ((320, 568), (360, 740)):
+        b = p.chromium.launch(args=["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"])
+        ctx = b.new_context(viewport={"width": larg, "height": haut}, device_scale_factor=1, is_mobile=True, has_touch=True, locale="fr-FR")
+        ctx.route("**/*", lambda r: r.fulfill(path=THREE, content_type="application/javascript") if "three.module.js" in r.request.url and os.path.exists(THREE)
+                  else (r.continue_() if r.request.url.startswith(("file:", "data:", "blob:")) else r.abort()))
+        pg = ctx.new_page(); pg.on("dialog", lambda d: d.accept())
+        pg.goto(URL); pg.wait_for_timeout(1500)
+        pg.evaluate("()=>{ const S=SAISONS['1995-96']; nouvellePartie(S.d1[0], '1995-96'); }"); pg.wait_for_timeout(800)
+        for _ in range(10):
+            if pg.evaluate("document.body.classList.contains('mode-direct')"): break
+            if not clique(pg, "bIntro"): clique(pg, "bJouer")
+            pg.wait_for_timeout(900)
+        if not pg.evaluate("document.body.classList.contains('mode-direct')"): soucis.append(f"en {larg} px, le direct ne s'ouvre pas"); b.close(); continue
+        pg.wait_for_timeout(2000)
+        hors = pg.evaluate("""()=>{ const W=innerWidth, out=[]; for(const e of document.querySelectorAll('#ticker, #ctlTactique, #ctlTactique button, #ctlVitesse button')){
+          if(!e.offsetParent) continue; const r=e.getBoundingClientRect(); if(r.width>0 && r.right>W+1) out.push((e.id||e.textContent.trim().slice(0,12))+' jusqu\u2019à '+Math.round(r.right)+' px'); } return out.slice(0,4); }""")
+        if hors: soucis.append(f"en {larg} px, le direct dépasse de l'écran : " + ", ".join(hors))
+        b.close()
+    return soucis
+
 resultats = []
 with sync_playwright() as p:
     soucis_3d, mesures_3d = controle_3d(p)
@@ -210,6 +237,8 @@ with sync_playwright() as p:
           + (" · ✗ " + " ; ".join(soucis_3d) if soucis_3d else " · rien à signaler"), flush=True)
     soucis_ecrans = controle_ecrans(p)
     print("Tour des écrans : " + ("✗ " + " ; ".join(soucis_ecrans) if soucis_ecrans else "rien à signaler"), flush=True)
+    soucis_petit = controle_petit_ecran(p)
+    print("Direct sur petit écran : " + ("✗ " + " ; ".join(soucis_petit) if soucis_petit else "rien à signaler"), flush=True)
     for n in range(ESSAIS):
         profil = "pressé" if n % 2 == 0 else "passionné"
         r = essai(p, n, profil, random.Random(GRAINE + n))
@@ -223,8 +252,9 @@ with sync_playwright() as p:
 anomalies = [r for r in resultats if r["erreurs"] or r["bloque"] or not ({"cinq_matchs", "renvoye"} & set(r["reperes"]))]
 anomalies += [{"controle_3d": s} for s in soucis_3d if "absent" not in s]
 anomalies += [{"tour_des_ecrans": s} for s in soucis_ecrans]
+anomalies += [{"petit_ecran": s} for s in soucis_petit]
 verbeux = sorted({(e["ecran"], e["mots"]) for r in resultats for e in r["ecrans"]}, key=lambda x: -x[1])[:6]
 print("\nÉcrans les plus bavards : " + " · ".join(f"{m} mots ({s.split('|')[0]} {s.split('|')[1][:30]})" for s, m in verbeux))
-if SORTIE: json.dump({"graine": GRAINE, "controle_3d": {"mesures": mesures_3d, "soucis": soucis_3d}, "tour_des_ecrans": soucis_ecrans, "essais": resultats}, open(SORTIE, "w"), ensure_ascii=False, indent=1)
+if SORTIE: json.dump({"graine": GRAINE, "controle_3d": {"mesures": mesures_3d, "soucis": soucis_3d}, "tour_des_ecrans": soucis_ecrans, "petit_ecran": soucis_petit, "essais": resultats}, open(SORTIE, "w"), ensure_ascii=False, indent=1)
 print("TOUT EST VERT" if not anomalies else f"✗ {len(anomalies)} PARCOURS À REGARDER (captures dans {CAPT})")
 sys.exit(1 if anomalies else 0)

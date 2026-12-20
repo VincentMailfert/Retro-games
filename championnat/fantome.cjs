@@ -72,7 +72,13 @@ const epilogue = "\n;return {monteeUn:(typeof monteeUn==='function'?monteeUn:nul
   "lanceProjet,STADE_PROJETS,lanceCentre,motifCentre,coutCentre,CENTRE3D,monteeCentre,transvaser,signeJoker,saisirFlash,choisirEquip," +
   "dispo,salaire,anneeJeu,classementAbstrait,echangesSaison,MM,prog,DEFIS,DEFIS_CLUB,BOUTIQUE,achete,achatPossible,soldePoints,prixArticle,LEGENDES_BOUT,acheteLegende,achatLegPossible,byUid," + ECRANS.join(",") + ",getG:function(){return G;},getPARTIE:function(){return PARTIE;}};";
 let api;
-function appareil() { const ls = nouveauLS(); global.localStorage = ls; global.window.localStorage = ls; return new Function(script + epilogue)(); }
+/* LA FEUILLE DE MATCH VOYAGE AVEC LE RÉSULTAT (20/12/2026). Le jeu vide sa table des changements au coup de sifflet final : pour
+   savoir qui était sur la pelouse, le décor range le onze de départ des deux clubs dans le résultat du match (R._xi), au moment
+   où le moteur le construit. Le jeu en ligne n'est pas touché : la ligne n'est ajoutée qu'ici. Si l'ancre disparaît un jour du
+   jeu, verifieFeuille le dit (« feuille de match illisible ») au lieu de se taire. */
+const ANCRE_XI = "const R={sh,sa,ev,aff,prolong,tab,faits:FAITS,gk:{h:gkH?gkH.uid:null,a:gkA?gkA.uid:null}};";
+const scriptXI = script.split(ANCRE_XI).join(ANCRE_XI + " R._xi={};for(const c of [home,away]){const p=CHANGEMENTS[c.id];if(p)R._xi[c.id]=p.xi.map(j=>j.uid);}");
+function appareil() { const ls = nouveauLS(); global.localStorage = ls; global.window.localStorage = ls; return new Function(scriptXI + epilogue)(); }
 
 /* ---- le carnet des anomalies ---- */
 const anomalies = [], STATS = { saisons: 0, matchs: 0, buts: 0 };
@@ -354,7 +360,7 @@ function verifieEpoque() {
   // déménager un club en cours de carrière (pareil dans tous les pays) : le contrôler plus tard serait une fausse alerte.
   if (!ctx.stadesVus) { ctx.stadesVus = true;
   for (const c of G.clubs.concat(G.autre || [])) { const q = STADES_QUITTES[c.id]; if (q && an >= q[0] && c.stade === q[1]) note("époque", `${c.nom} joue à ${c.stade} en ${G.saison}, un stade quitté en ${q[0]}`); } }
-  // v3.76 : hors de France, une dépêche ne parle pas de « Division 1 » (le mot d'accueil d'un club de deuxième division anglais
+  // v3.77 : hors de France, une dépêche ne parle pas de « Division 1 » (le mot d'accueil d'un club de deuxième division anglais
   // ou italien disait « Cap sur la remontée en Division 1 » au lieu de « Premier League » ou « Serie A »)
   if (G.pays && G.pays !== "FR") for (const l of G.news || []) if (/Division [12]\b/.test(l)) { note("époque", `une dépêche parle de division française dans une carrière ${G.pays} : « ${String(l).slice(0, 90)} »`); break; }
   if (!ctx.anciens) ctx.anciens = new Set(moi.joueurs.filter(j => j.note >= 84 && j.age >= 23 && !j.selA).map(j => j.nom));
@@ -463,6 +469,45 @@ function verifieIntersaison(A, classique) {
     if (!d1.includes(A.premier)) note("intersaison", `${A.premier}, champion ${A.saison}, n'est plus en première division`); }
   else if (!d1.includes(A.premier)) note("intersaison", `${A.premier}, champion de deuxième division en ${A.saison}, ne monte pas`);
 }
+/* QUI EST SUR LA PELOUSE (passé ici le 20/12/2026, après trois nuits vertes dans le script du ratissage : 18, 19 et 20/12).
+   On relit le fil du match avec la feuille : onze de départ, changements, expulsions. Ce que ça protège : le buteur et le
+   passeur sont sur le terrain au moment du but, le passeur n'est pas le buteur, celui qui sort y était et celui qui entre n'y
+   était pas, l'averti et l'expulsé y étaient, jamais plus de onze par équipe, l'homme du match a joué, et un expulsé est
+   suspendu ensuite. C'est en écrivant ces contrôles que deux bugs de la v3.72 sont sortis (le remplaçant qui marque avant
+   d'entrer, la ligne de but qui nomme le mauvais club). */
+function verifieFeuille(r) {
+  if (!r || !r.res || !r.monMatch || !r.monMatch.ev) return;
+  const G = api.getG(), mm = r.monMatch, e = r.res.find(x => x.mien), ou = `J${G.journee}`; if (!e) return;
+  const XI = mm._xi || {};
+  if (!XI[e.h.id] || !XI[e.a.id]) { note("feuille", `feuille de match illisible : le décor ne trouve plus le onze de départ (${ou})`); return; }
+  const terrain = {}, joue = new Set(), rouges = [];
+  for (const c of [e.h, e.a]) { terrain[c.id] = new Set(XI[c.id]); XI[c.id].forEach(u => joue.add(u)); }
+  for (const l of mm.ev) {
+    if (l.ic === "sub" && terrain[l.cote]) {
+      if (!terrain[l.cote].has(l.out)) note("feuille", `le remplacé n'était pas sur le terrain : « ${String(l.x).slice(0, 80)} » (${ou})`);
+      terrain[l.cote].delete(l.out);
+      if (terrain[l.cote].has(l.uid)) note("feuille", `le remplaçant était déjà sur le terrain : « ${String(l.x).slice(0, 80)} » (${ou})`);
+      terrain[l.cote].add(l.uid); joue.add(l.uid); }
+    if (l.c && l.c.rouge && l.c.uid && terrain[l.c.cote]) { if (!terrain[l.c.cote].has(l.c.uid) && !l.c.gardien) note("feuille", `${l.c.nom} (${l.c.cote}) est expulsé à la ${l.m}e sans être sur le terrain (${ou})`); terrain[l.c.cote].delete(l.c.uid); rouges.push(l.c); }
+    if (l.c && !l.c.rouge && l.c.uid && terrain[l.c.cote] && !terrain[l.c.cote].has(l.c.uid)) note("feuille", `${l.c.nom} (${l.c.cote}) est averti à la ${l.m}e sans être sur le terrain (${ou})`);
+    if (l.t === "but" && l.g && terrain[l.g.cote]) {
+      if (l.g.uid && !terrain[l.g.cote].has(l.g.uid)) note("feuille", `${l.g.but} (${l.g.cote}) marque à la ${l.m}e sans être sur le terrain${joue.has(l.g.uid) ? ", il était déjà sorti" : ", il n'est pas sur la feuille"} (${ou})`);
+      if (l.g.pas && (l.g.pasUid === l.g.uid || l.g.pas === l.g.but)) note("feuille", `${l.g.but} se fait la passe à lui-même à la ${l.m}e (${ou})`);
+      if (l.g.pas && l.g.pasUid && !terrain[l.g.cote].has(l.g.pasUid)) note("feuille", `${l.g.pas} (${l.g.cote}) donne une passe décisive à la ${l.m}e sans être sur le terrain (${ou})`); }
+  }
+  for (const c of [e.h, e.a]) if (terrain[c.id].size > 11) note("feuille", `${c.id} finit le match à ${terrain[c.id].size} sur le terrain (${ou})`);
+  if (G.hdm && G.hdm.uid != null && !joue.has(G.hdm.uid)) note("feuille", `l'homme du match, ${G.hdm.nom}, n'a pas joué le match (${ou})`);
+  for (const c of rouges) { const j = api.byUid(c.uid); if (j && !(j.susp > 0)) note("feuille", `${c.nom} (${c.cote}) est expulsé et n'est pas suspendu ensuite (${ou})`); }
+}
+/* v3.77 : un record n'en est pas un après un seul match. Le premier record d'une carrière se pose en silence (c'est la règle du
+   jeu), mais le soir du premier match, quand deux de vos joueurs marquaient, le plus jeune « battait » l'autre et le débrief
+   criait « RECORD DEPUIS VOTRE ARRIVÉE : plus jeune buteur ». On ne veut aucun record crié tant qu'un seul match a été joué.
+   (« HISTOIRE DU CLUB » reste permis : celui-là se compare au vrai record du club, pas à votre premier match.) */
+function verifieRecords() {
+  const G = api.getG(); if (ctx.saisonJouee !== 1 || G.journee !== 1) return;
+  const l = (G.notifs || []).find(x => /RECORD DEPUIS VOTRE ARRIVÉE/.test(x));
+  if (l) note("phrase", `un record crié après un seul match : « ${String(l).slice(0, 110)} »`);
+}
 function joueSaison() {
   verifieContre(); verifieEpoque();
   const G0 = api.getG(), max = (G0.calendrier ? G0.calendrier.length : 38) + 6;
@@ -470,7 +515,7 @@ function joueSaison() {
     const G = api.getG(); ctx.journee = G.journee + 1;
     gestesDeLaSemaine();
     const avant = G.journee;
-    { const P = photoFoot(), r = api.jouerJournee(); verifieAffluence(r); verifieFil(r); verifieEpoque(); verifieFoot(P, r, k); }
+    { const P = photoFoot(), r = api.jouerJournee(); verifieAffluence(r); verifieFil(r); verifieEpoque(); verifieFoot(P, r, k); verifieRecords(); verifieFeuille(r); }
     if (api.getG().journee === avant && !api.getG().finie && !api.getG().vire) { note("calendrier", `la journée ${avant + 1} ne passe pas`); return false; }
     if (R() < 0.12) rendEcrans([PICK(ECRANS)]);
     if (k % 6 === 5) { verifieEtat("journée " + ctx.journee); verifiePrets("journée " + ctx.journee); }
@@ -522,7 +567,7 @@ function carriere(n) {
   }
 }
 
-/* AUCUN TIRET LONG DANS LES TEXTES DES SAISONS (v3.76, nuit du 19/12/2026). La règle du jeu interdit le tiret long dans tout
+/* AUCUN TIRET LONG DANS LES TEXTES DES SAISONS (v3.77, nuit du 19/12/2026). La règle du jeu interdit le tiret long dans tout
    ce qu'un joueur lit. Deux présentations de saison en portaient encore (2001-02 et 2003-04), à l'écran du choix du club. */
 function verifieTextes() {
   const S = appareil().SAISONS;
