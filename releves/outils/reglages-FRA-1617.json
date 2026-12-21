@@ -1,0 +1,16 @@
+{
+ "an": 2016,
+ "pays": "FRA",
+ "version_avant": "3.78",
+ "version_apres": "3.79",
+ "nom": "Le Monaco de Mbappé",
+ "sous": "Le Monaco de Leonardo Jardim met fin à quatre ans de règne parisien : quatre-vingt-quinze points, cent sept buts, et un titre fêté le 17 mai contre Saint-Étienne, le huitième de son histoire. Kylian Mbappé, dix-huit ans, meilleur espoir, marque quinze buts aux côtés de Falcao, Lemar, Bernardo Silva, Fabinho et Mendy ; Danijel Subašić est meilleur gardien. Le Paris SG d'Unai Emery, deuxième, garde les deux coupes, et Edinson Cavani, trente-cinq buts, est meilleur joueur et meilleur buteur. Le Nice de Lucien Favre finit troisième. Nancy et Bastia descendent, Lorient aussi, battu en barrage par Troyes. En Ligue 2, Strasbourg revient en Ligue 1 neuf ans après, et Amiens y monte pour la première fois de son histoire sur un but à la dernière seconde à Reims ; John Bostock, à Lens, est meilleur joueur, Adama Niane, vingt-trois buts à Troyes, meilleur buteur.",
+ "euroC1": ["PSG", "LYO", "MON"],
+ "euroC2": [],
+ "euroC3": ["NIC", "LIL", "STE"],
+ "entete": "FRA 2016-17 (v3.79, tâche planifiée du 21/12/2026) : effectifs réels 2016-17 relevés sur Transfermarkt (saison_id/2016, releves/FRA-2016-17), assemblés par releves/outils/assemble.cjs. 20 par club en Ligue 1, 18 en Ligue 2.",
+ "reel": {
+  "d1": "MON PSG NIC LYO OM BOR NAN STE REN GUI LIL ANG TOU MET MTP DIJ CAE LOR NCY BAS",
+  "d2": "STR AMI TRO LEN BRE NIM REI LEH GFC NIO ACA CLE SOC VAN BGP TRS AJA ORL RST LAV"
+ }
+}

@@ -8298,6 +8298,54 @@ déjà en C1) en Ligue Europa. **Étés** : l'Euro 2016 en France à la premièr
 `harness1516.cjs`. Monaco champion ; l'anti-robot coupe les historiques : les lire d'abord pour les hommes qui décident des effectifs,
 à une requête toutes les six secondes.
 
+### FRA 2016-17 — LE MONACO DE MBAPPÉ (v3.79, relevée et livrée le 21/12/2026)
+Septième saison française de la suite « après 2010 », choisie par l'ordre de priorité de l'auteur (première case française vide).
+**Commencée la nuit du 21/12 et interrompue vers 2 h** : après quatre pauses sur vérification humaine, l'environnement de la tâche
+(le mode automatique) a refusé de relancer la lecture de Transfermarkt, en la jugeant comme un accès non autorisé ; 69 pages sur
+80 étaient servies, aucun historique. Ligne de journal « PAS LIVRÉE » poussée sur `main`, travail gardé sur `secours/2026-12-21`.
+**L'auteur a autorisé la lecture le même jour** (« ok j'autorise ») ; la saison a été reprise là où elle s'était arrêtée, aux mêmes
+règles (un essai par domaine, pause de dix minutes à chaque vérification humaine, rien de contourné). **Si l'environnement refuse
+encore de reprendre Transfermarkt une nuit, c'est à l'auteur de rouvrir la porte : on ne passe pas outre.**
+**Les 80 pages servies** (`.com`, `.de`, `.co.uk`) ; **322 historiques de transferts sur 398**, lus dans l'ordre du temps de jeu, la
+lecture s'arrêtant sur la limite de durée d'une commande (deux heures) après six pauses ; les 76 non lus ont joué huit minutes ou
+moins. Toutes les dates de naissance étaient sur les pages d'effectif ou dans les relevés précédents. Coups d'envoi : **12 août 2016
+en Ligue 1, 29 juillet 2016 en Ligue 2** (Wikipédia française).
+**Le plateau tombe juste pour la quinzième fois de suite**, sans club neuf : Strasbourg et Amiens sont au registre depuis les années
+90 (Amiens à la Licorne, stade daté de 1999). **Orléans part avec quatre points de moins** (DNCG, 1er mars 2017 : `penalite: 4`) et se
+maintient en barrage contre le Paris FC. **L'identifiant Transfermarkt de Strasbourg (667)** entre dans `releves/clubs-tm.json`.
+`CLASSEMENT_REEL["2016-17"]` écrit.
+**Le coup d'envoi.** Même règle que de 10/11 à 15/16. **Bakayoko**, que la page d'effectif date de 2019 (retour de prêt), est à Monaco
+au coup d'envoi d'après l'historique. Vingt et un jeunes rattrapés à la réserve ou chez les jeunes (**Duverne** à Lens, Goujon à
+Auxerre, **Amian** à Toulouse, **Alakouch** à Nîmes, **Guendouzi** à Lorient, **Ibrahima Konaté** à Sochaux…). Restent hors de leur club
+d'arrivée : **Balotelli**, Belhanda et Dante (Nice, fin août), **Payet**, Evra et Sanson (Marseille, janvier ; Sanson retenu à
+Montpellier), **Depay** (Lyon), **Draxler** (Paris SG), **Veretout** et Saivet (Saint-Étienne), et en Ligue 2 **Adama Niane** (Troyes,
+22 août : le meilleur buteur de Ligue 2, vingt-trois buts, n'est pas au plateau) et **Cristian López** (Lens, 31 août). Dix-neuf
+ailiers passent en `A` (Thauvin à Marseille, Cornet, Ghezzal et Kalulu à Lyon, Saint-Maximin à Bastia, Bouanga à Tours…) et un milieu
+offensif, Zakarie Labidi (Brest). Deux gardiens à zéro minute retenus pour faire les deux gardiens : Yehvann Diouf (Troyes, venu de
+la réserve d'après la seule page d'effectif) et Bobby Allain (Red Star).
+**Notes** : 463 héritées de 2015-16, 101 de plus loin, 196 calculées ; élite 69,9 / 70, dessous 65,7 / 66. Table `ajust-FRA-1617.json` :
+**Cavani, meilleur joueur et meilleur buteur avec trente-cinq buts (88)**, **Mbappé, meilleur espoir (77/92, le plafond de l'outil)**,
+**Subašić, meilleur gardien (82)**, l'équipe type UNFP (Djibril Sidibé, Thiago Silva, Glik, Benjamin Mendy, Bernardo Silva 84,
+Verratti, Seri, Lacazette 87), le cœur du champion (Falcao 85, Fabinho 81, Lemar 79, Bakayoko 78), les buteurs (Gomis vingt buts,
+Santini, de Préville, Mounié) ; en Ligue 2 **Bostock, meilleur joueur (76)**, **Douchez, meilleur gardien (74)**, Boutaïb (vingt buts
+pour le champion), l'équipe type (Alphonse, Jeanvier, Zakaria Diallo, **Ferland Mendy** 71/86, Zoubir, Nivet, Alioui), Bouanga,
+Andriatsima et Dona Ndoh. **Aucune pépite forcée.**
+**Les graphies du jeu.** « Fabinho Tavares », « Rafael da Silva » et « M. Diallo » forcés par `_graphie` comme en 15/16. Homonymes en
+nom entier : Abdou Diallo et Almamy Touré (Monaco), Abdoulaye Keita, Mady Camara, Formose Mendy (Red Star). **Les deux Pierrick Cros
+du Red Star sont retenus cette fois** : le gardien né en 1991 sous « P. Cros » (sa graphie de Sochaux) et le défenseur né en 1992 sous
+« Pierrick Cros » (écrit au relevé, comme en 15/16) ; `controle-graphies.cjs` ne montre aucune paire neuve.
+**Le recruteur de l'été 2016** : `VIVIER_SAISON[2016]`, quatre-vingt-dix-neuf noms à leur club du 1er septembre 2016 (Pogba,
+Ibrahimović, Bailly et Martial à United, Kanté et Marcos Alonso à Chelsea, Higuaín et Pjanić à la Juventus, Stones, Gündoğan et Bravo
+à City, Xhaka et Mustafi à Arsenal, Mané, Wijnaldum et Matip à Liverpool, Hummels et Renato Sanches au Bayern, Götze, Schürrle et
+Dembélé à Dortmund, Umtiti et Digne à Barcelone, Gameiro et Gaitán à l'Atlético, Ben Yedder et Nasri à Séville, Mangala prêté à
+Valence) ; 53 noms repris de 2015 (54 %). Écartés pour leur nom : Mkhitaryan (« H. Mkhitaryan » est son père Hamlet, en 92/93),
+Koke, Saúl, Marcelo, Leroy Sané ; Payet, à West Ham au coup d'envoi mais à Marseille en janvier, n'y est pas.
+**Sièges** : le Paris SG, Lyon et Monaco en C1 ; Nice, Lille et Saint-Étienne en Ligue Europa (relu sur « 2016–17 UEFA Europa League
+qualifying »). **Étés** : 2017 muet, le Mondial 2018 gagné par la France à la deuxième intersaison, 2019 muet.
+  Validation dédiée : **`harness1617.cjs`**. Pour ajouter 17/18 : même méthode (`releves/FRA-2017-18`, `node releves/outils/assemble.cjs
+. 2017 <sortie> FRA`, `reglages-FRA-1718.json`), la liste de l'été 2017 (au plus 55 % de noms repris de 2016), harnais calqué sur
+`harness1617.cjs`. Le Paris SG de Neymar et Mbappé champion ; lire les historiques d'abord pour les hommes qui décident des effectifs.
+
 ### DIVERSIFIER LES SOURCES (consigne de l'auteur, 20/10/2026)
 
 **Transfermarkt reste la source de référence, mais elle n'est plus la seule, et une saison ne doit plus
