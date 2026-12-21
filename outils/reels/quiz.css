@@ -4,3 +4,14 @@
 #qz .c{position:absolute;background-repeat:no-repeat;background-size:1080px 1350px}
 #qz .q{position:absolute;font-family:VCR,monospace;color:#ffd24a;text-shadow:0 6px 0 #b8001f;text-align:center}
 #qz .halo{position:absolute;border:5px solid #ffd24a;border-radius:16px;box-shadow:0 0 40px rgba(255,210,74,.7)}
+/* Tableau redessiné en grand (Joueur flouté, depuis le 21 déc. 2026) */
+#qz .tab{position:absolute;background:#1b3156;border:3px solid #4d74ad;border-radius:10px;overflow:hidden;box-shadow:0 10px 0 #0a1424}
+#qz .tab .l{display:flex;align-items:center;font-family:"Plex";color:#f2f5fa}
+#qz .tab .l:nth-child(odd){background:#213a64}
+#qz .tab .l.t{background:#2b4a7c;color:#c4d3ec;font-weight:400}
+#qz .tab .xi{width:70px;text-align:center;color:#ffd24a;font-weight:600}
+#qz .tab .nom{flex:1;font-weight:600;white-space:nowrap}
+#qz .tab .p{width:70px;text-align:center;color:#a9bcdc;border-left:2px solid #4d74ad}
+#qz .tab .age{width:90px;text-align:center;color:#dfe7f3}
+#qz .tab .note{width:100px;text-align:center;font-weight:600;color:#fff}
+#qz .tab .flou{display:inline-block;width:240px;vertical-align:middle;border-radius:8px;background:linear-gradient(90deg,#6b7486,#8d95a3,#6b7486);filter:blur(5px)}

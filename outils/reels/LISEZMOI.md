@@ -18,6 +18,7 @@ Règles de Vincent : aucun plan de moins de 0,5 s, pas de fondu entre plans, pas
 
 - avis : Avis de recherche. contenu = une entrée de serie.json (n, qui, quoi, pour, case) + blasonSvg + fin {quand, titre}. Voir faire_avis.py.
 - quiz : Devine le joueur et Joueur flouté, construits à partir du visuel 1080x1350 du post (png, plaque de fond, morceaux révélés un par un). Voir faire_quiz.py et analyse.py.
+- floute (Joueur flouté, depuis le 21 déc. 2026) : le tableau n'est plus découpé dans le visuel, il est redessiné en grand et clair depuis floute-donnees.json (relevé des visuels, vérifié à l'œil). `python3 faire_floute.py quiz-floute-NN.png floute-donnees.json NN spec.json`, puis `filmer.py quiz spec.json …`.
 - ligne : La ligne cachée. contenu = n, titre, sous, unite, lignes [[rang, nom ou null, détail, valeur]], fin. Voir faire_ligne.py.
 - nouveautes : réel du jeudi.
       {"couverture": {"titre": "3 nouveautés dans Multiplex cette semaine 🤩", "image": "file:///chemin/capture-la-plus-belle.png"},
