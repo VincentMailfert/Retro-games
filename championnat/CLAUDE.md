@@ -477,6 +477,32 @@ toujours « raconter quelque chose ».
   « HOPA » et « BECHENBAUER » sur les maillots des légendes : agrandie, la police écrit bien KOPA et BECKENBAUER ;
   (d) un potentiel de 81 pour un défenseur de 35 ans noté 70 (S. Armand en 2015-16) n'est pas un bug : c'est son sommet
   de carrière, il ne pèse ni sur sa valeur ni sur sa progression (aucun joueur de 31 ans et plus ne progresse).
+  **LE MÊME JOUEUR SIGNÉ DEUX FOIS (v3.78, nuit du 21/12/2026, cinquième ratissage : les coupes, l'Europe, la fin de
+  saison)**. Le bug, sorti par le moteur lui-même (le contrôle « se fait la passe à lui-même » de la veille) : deux
+  Rivaldo à Chelsea, deux Gullit à Parme, même âge, même note. Cause : le joueur libre de l'affaire flash est fabriqué à
+  l'annonce (`genFlashLibre`), la veille. Entre-temps on peut signer le même homme comme recrue joker (`signeJoker` le
+  retire du vivier, pas de `G.flash`). `saisirFlash` le faisait alors signer une seconde fois, et `flashRafle` l'envoyait
+  en double chez un rival. Un humain peut le faire : les deux panneaux sont à l'écran la même semaine. La correction :
+  `flashDejaPris(f)` (un homme du même nom déjà sous contrat dans le jeu), lu par `flashJ` : l'affaire n'existe plus, le
+  panneau disparaît, rien ne se signe. **La vérification ajoutée à `fantome.cjs`** : `verifieClones` (aucun vrai joueur
+  venu du vivier en deux exemplaires, même nom, même âge, même poste). Prouvée : sur l'`index.html` de `main`, elle sonne
+  dans les 57 premières carrières de la graine 20261221 (Gullit à Parme et à l'Atalanta) ; sur la v3.78, elle se tait.
+  **Deuxième bug de la nuit : « 1 titulaire cuit : K. Trapp, D. Luiz, S. Aurier, Marquinhos… »** (vu sur la capture du
+  rendez-vous de Coupe de France du Paris SG). Le compte était celui des hommes cuits (fraîcheur sous 65), la liste celle
+  de tous les entamés du onze (sous 90). On nomme maintenant ceux qu'on compte (`cites`), aux deux endroits (avant-match
+  de championnat et rendez-vous de coupe). **La vérification ajoutée** : dans `rendEcrans`, « N titulaires cuits : … »
+  nomme autant d'hommes qu'il en compte (quatre au plus, puis « … »). Prouvée : deux alertes en 30 carrières sur `main`,
+  aucune sur la v3.78. Fausse alerte du fantôme en chemin, corrigée chez lui : ma première lecture s'arrêtait au premier
+  point, or un nom en porte un (« S. Falette »).
+  **Ce que le ratissage a appris cette nuit, et qui n'a PAS été touché (données, textes, équilibre : à l'auteur)** : le
+  plateau des coupes d'Europe est celui de 1995-96 à toutes les époques (en 2015-16, le Paris SG tombe contre le Spartak
+  d'Onopko et Tsymbalar, Blackburn joue la Ligue des champions et Aalborg la finale ; en 2000-01, Leeds affronte l'Ajax de
+  Litmanen, Kluivert et Overmars) ; « Ligue des Champions » en 1990-91 et 1991-92 (le nom date de 1992-93) ; « Stade de
+  Division 1 » comme palier de stade en Italie, en Angleterre et après 2002 (`PALIERS`, trois tables dont deux dans les
+  moteurs 3D) ; l'été 2016 fait « raccrocher les crampons » à Evra et Buffon ; « ce qu'on disait de vous » et « la phrase
+  de la saison » citent un exploit de Guingamp face à Monaco dans une carrière au Paris SG ; l'objectif du champion en
+  titre reste « Accrocher l'Europe (top 5) » ; Nantes paie Lacazette 109 M. Trente-quatre invariants posés dans le script
+  du ratissage (coupe nationale, Europe, fin de saison, saison suivante) : tous verts, sauf le nom de la coupe d'Europe.
 - **L'ACCUEIL EN DOUCEUR (v3.43, choix de l'auteur du 02/12/2026, « A pour chaque » sur la page « Accueil en douceur »)** :
   réponse aux onze fenêtres comptées par le fantôme. Pendant les **`ACCUEIL_J` = 5 premières journées de la PREMIÈRE
   carrière d'un navigateur** (`G.accueil`, posé par `nouvellePartie` d'après `accueilPremiere()` : jamais au harnais,

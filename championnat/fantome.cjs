@@ -109,6 +109,16 @@ function verifieEtat(moment) {
     }
   }
 }
+/* AUCUN VRAI JOUEUR EN DOUBLE (21/12/2026, v3.78). Un joueur venu du vivier (recrue joker, joueur libre de l'affaire flash,
+   rapport du recruteur) n'existe qu'une fois dans le jeu. Le bug : l'affaire flash d'un joueur libre, annoncée la veille,
+   faisait signer une seconde fois l'homme qu'on venait de prendre comme joker. Même nom, même âge, deux fiches. */
+function verifieClones(moment) {
+  const G = api.getG(), vus = new Map();
+  for (const c of G.clubs.concat(G.autre || [])) for (const j of c.joueurs) { if (!j.reel || !j.lieu) continue;
+    const k = j.nom + "|" + j.age + "|" + j.pos, d = vus.get(k);
+    if (d && d.uid !== j.uid) note("clone", `${j.nom} (${j.age} ans, ex-${j.lieu}) existe en deux exemplaires : ${d.club} et ${c.id} (${moment})`);
+    vus.set(k, { uid: j.uid, club: c.id }); }
+}
 function verifieFinSaison() {
   const G = api.getG();
   const js = new Set(G.clubs.map(c => c.j));
@@ -135,6 +145,11 @@ function rendEcrans(liste) {
     catch (err) { note("écran", `${e} plante : ${err.message}`, { pile: (err.stack || "").split("\n").slice(0, 6).join("\n") }); continue; }
     for (const [nom, n] of [["app", APP], ["fiche", FICHE]]) {
       const m = n._h.match(SALE);
+      // (21/12/2026, v3.78) « N titulaires cuits : … » nomme autant d'hommes qu'il en compte (quatre au plus, puis « … »).
+      // Le bug : le compte était celui des hommes cuits, la liste celle de tous les entamés du onze.
+      { const tc = n._h.match(/(\d+) titulaires? (?:cuits?|entamés?)\s*: ([^<]*?)(…?)\.<\/p>/); // on lit jusqu'à la fin du paragraphe : un nom porte un point (« S. Falette »)
+        if (tc) { const dits = +tc[1], cites = tc[2].split(", ").filter(Boolean).length;
+          if (cites !== Math.min(4, dits) || (!!tc[3]) !== (dits > 4)) note("texte", `${e} : « ${tc[0].slice(0, 110)} » compte ${dits} et nomme ${cites}${tc[3] ? " et plus" : ""}`); } }
       const z = n._h.match(PRIX_NUL); if (z) note("argent", `${e} affiche un prix à zéro : …${n._h.slice(Math.max(0, z.index - 80), z.index + 40).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ")}…`);
       if (m) { const i = n._h.indexOf(m[0]); note("affichage", `${e} affiche « ${m[0]} » : …${n._h.slice(Math.max(0, i - 90), i + 40).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ")}…`); }
     }
@@ -518,7 +533,7 @@ function joueSaison() {
     { const P = photoFoot(), r = api.jouerJournee(); verifieAffluence(r); verifieFil(r); verifieEpoque(); verifieFoot(P, r, k); verifieRecords(); verifieFeuille(r); }
     if (api.getG().journee === avant && !api.getG().finie && !api.getG().vire) { note("calendrier", `la journée ${avant + 1} ne passe pas`); return false; }
     if (R() < 0.12) rendEcrans([PICK(ECRANS)]);
-    if (k % 6 === 5) { verifieEtat("journée " + ctx.journee); verifiePrets("journée " + ctx.journee); }
+    if (k % 6 === 5) { verifieEtat("journée " + ctx.journee); verifiePrets("journée " + ctx.journee); verifieClones("journée " + ctx.journee); }
   }
   const G = api.getG();
   if (!G.finie && !G.vire) { note("calendrier", `saison toujours pas finie après ${max} journées (journée ${G.journee})`); return false; }
