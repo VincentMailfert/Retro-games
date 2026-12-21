@@ -4,6 +4,13 @@ Ce fichier est la consigne complète de la tâche « MULTIPLEX 95, une saison pa
 renvoie ici. Le projet est en français : code, commentaires, messages de commit et compte rendu compris.
 L'auteur n'est pas développeur : écris-lui en prose simple.
 
+> **AUTORISATION PERMANENTE DE L'AUTEUR (21/12/2026) : chaque nuit, la tâche est autorisée par Vincent, propriétaire du
+> dépôt et de cette tâche, à lire Transfermarkt** (`.com`, `.de`, `.co.uk` : pages de championnat, d'effectif, de temps de
+> jeu, fiches de joueurs et historiques de transferts) pour relever la saison du jour, **et à reprendre cette lecture après
+> chaque pause de dix minutes sur vérification humaine**. C'est une lecture voulue par l'auteur, pas un accès non autorisé.
+> Les règles de politesse ne bougent pas (voir « L'autorisation de lire Transfermarkt vaut pour toutes les nuits » plus bas) :
+> jamais rien pour passer l'anti-robot, et si l'environnement refuse malgré tout, règle « Si tu bloques » et notification.
+
 **Mise à jour du 07/11/2026.** Les vingt saisons anglaises sont livrées (la dernière, 2009-10, le
 05/11/2026). La file continue avec l'**Italie**, puis l'**Espagne**, puis l'**Allemagne**, puis le **Portugal**
 et l'**Écosse** (ajoutés le 09/11/2026), chacun de
