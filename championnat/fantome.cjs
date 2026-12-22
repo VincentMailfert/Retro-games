@@ -70,7 +70,7 @@ const epilogue = "\n;return {monteeUn:(typeof monteeUn==='function'?monteeUn:nul
   "ecranBilan,ecranEte,fenetreOuverte,prixAchat,valeur,finaliseAchat,venteEclair,listerVente,empruntJoueur,preteJoueur,rappelPret,refusEmprunt,refusDepart," +
   "tarifPret,dureesPret,titulariser,mettreAuRepos,nommerCapitaine,ouvreRecrutement,embaucherCoach,remercierCoach,genCandidatsCoach,STAFF_POSTES," +
   "lanceProjet,STADE_PROJETS,lanceCentre,motifCentre,coutCentre,CENTRE3D,monteeCentre,transvaser,signeJoker,saisirFlash,choisirEquip," +
-  "dispo,salaire,anneeJeu,classementAbstrait,echangesSaison,MM,prog,DEFIS,DEFIS_CLUB,BOUTIQUE,achete,achatPossible,soldePoints,prixArticle,LEGENDES_BOUT,acheteLegende,achatLegPossible,byUid," + ECRANS.join(",") + ",getG:function(){return G;},getPARTIE:function(){return PARTIE;},panneauCarrieres,ficheDe,divCarte};";
+  "dispo,manqueEffectif,salaire,anneeJeu,classementAbstrait,echangesSaison,MM,prog,DEFIS,DEFIS_CLUB,BOUTIQUE,achete,achatPossible,soldePoints,prixArticle,LEGENDES_BOUT,acheteLegende,achatLegPossible,byUid," + ECRANS.join(",") + ",getG:function(){return G;},getPARTIE:function(){return PARTIE;},panneauCarrieres,ficheDe,divCarte};";
 let api;
 /* LA FEUILLE DE MATCH VOYAGE AVEC LE RÉSULTAT (20/12/2026). Le jeu vide sa table des changements au coup de sifflet final : pour
    savoir qui était sur la pelouse, le décor range le onze de départ des deux clubs dans le résultat du match (R._xi), au moment
@@ -403,6 +403,14 @@ function photoFoot() {
   P.news = new Set(G.news || []); P.presse = new Set(G.presse || []);
   return P;
 }
+/* PERSONNE SOUS LE PLANCHER (22/12/2026) : après une journée, chaque club des deux divisions garde seize joueurs, deux gardiens et de quoi
+   aligner un 4-4-2. Le marché des autres clubs passait après le contrôle du jeu : Metz vendait Songo'o et restait à un gardien. */
+function verifiePlancher() {
+  const G = api.getG();
+  for (const c of G.clubs.concat(G.autre || [])) { if (c.id === G.monClub) continue; // le vôtre peut finir un prêt : vous avez la semaine pour recruter, le jeu comble avant le match
+    const m = api.manqueEffectif(c);
+    if (Object.keys(m).length) note("plancher", `${c.nom} : ${c.joueurs.length} joueurs, il manque ${JSON.stringify(m)} (J${G.journee})`); }
+}
 function verifieFoot(P, r, k) {
   const G = api.getG(), ou = `J${G.journee}`;
   // le classement
@@ -592,7 +600,7 @@ function joueSaison() {
     const G = api.getG(); ctx.journee = G.journee + 1;
     gestesDeLaSemaine();
     const avant = G.journee;
-    { const P = photoFoot(), r = api.jouerJournee(); verifieAffluence(r); verifieFil(r); verifieEpoque(); verifieFoot(P, r, k); verifieTableaux(P, r, k); verifieRecords(); verifieFeuille(r); }
+    { const P = photoFoot(), r = api.jouerJournee(); verifieAffluence(r); verifieFil(r); verifieEpoque(); verifieFoot(P, r, k); verifiePlancher(); verifieTableaux(P, r, k); verifieRecords(); verifieFeuille(r); }
     if (api.getG().journee === avant && !api.getG().finie && !api.getG().vire) { note("calendrier", `la journée ${avant + 1} ne passe pas`); return false; }
     if (R() < 0.12) rendEcrans([PICK(ECRANS)]);
     if (k % 6 === 5) { verifieEtat("journée " + ctx.journee); verifiePrets("journée " + ctx.journee); verifieClones("journée " + ctx.journee); }

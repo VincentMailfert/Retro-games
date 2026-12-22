@@ -503,6 +503,10 @@ toujours « raconter quelque chose ».
   de la saison » citent un exploit de Guingamp face à Monaco dans une carrière au Paris SG ; l'objectif du champion en
   titre reste « Accrocher l'Europe (top 5) » ; Nantes paie Lacazette 109 M. Trente-quatre invariants posés dans le script
   du ratissage (coupe nationale, Europe, fin de saison, saison suivante) : tous verts, sauf le nom de la coupe d'Europe.
+  **LE MARCHÉ DES AUTRES RESPECTE LE PLANCHER (v3.85, 22/12/2026).** `transfertIA` et `coupDeTonnerre` passent APRÈS le contrôle
+  `veilleEffectif` de la journée : un club pouvait vendre son deuxième gardien (Metz et Songo'o) ou tomber à quinze, puis se dépanner
+  avec une pige avant le match suivant. Les deux demandent désormais `cessionFlashOK(vendeur, joueur)`. C'est l'explication du rouge
+  « par hasard » de `harness-effectif.cjs` (section D), noté le 18/12. Gardé aussi par `verifiePlancher` dans `fantome.cjs`.
   **L'AVIS DU RECRUTEUR DIT LE PLAFOND (v3.83, retour de l'auteur du 22/12/2026 : Tévez et Luyindula lisaient la même phrase).**
   Les étoiles suivaient la MARGE (`pot - note`) : Messi à 22 ans était « modeste ». Elles suivent désormais le PLAFOND, sur cinq
   niveaux (`AVIS_NIVEAUX` : 92, 88, 85, 80, 72), et la note seule à partir de 27 ans. La phrase dit le chemin qui reste et, de 24 à
