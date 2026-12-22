@@ -90,7 +90,7 @@ console.log("B) Un cap franchi à la maison");
 razCanaux(); auBordDuCap(maison);
 const av = maison.note; api.progression();
 ok(maison.note === av + 1, "il a bien gagné son point (" + av + " → " + maison.note + ")");
-ok(dit(maison.nom + " progresse !").length === 1, "UNE notification au Debrief, et une seule");
+ok(dit(maison.nom).filter(n => n.startsWith("📈") && n.includes(String(maison.note))).length === 1, "UNE notification au Debrief, et une seule");
 ok(depeches("progresse").length === 0, "plus rien dans les dépêches : le panneau à six lignes ne l'avalera plus");
 
 /* ============ C) le prêté envoie sa carte postale ============ */

@@ -492,8 +492,8 @@ function verifieTableaux(P, r, k) {
       if (top > 0 && (!prem || +prem[1] !== top)) note("tableau", `le tableau des buteurs ouvre sur ${prem ? prem[1] : "rien"} but(s), le meilleur buteur en a ${top} (${ou})`); } }
   // ce que le joueur lit ce soir-là : dépêches et revue de presse
   const lus = (G.news || []).filter(x => !P.news.has(x)).concat((G.presse || []).filter(x => !P.presse.has(x))).map(x => String(x).replace(/<[^>]*>/g, ""));
-  for (const x of lus) { const m = /^« (.+) en tête avec (\d+) points/.exec(x);
-    if (m) { const c0 = api.classement()[0]; if (c0.nom !== m[1] || c0.pts !== +m[2]) note("phrase", `la presse écrit « ${x.slice(0, 70)} », le premier est ${c0.nom} avec ${c0.pts} points (${ou})`); }
+  for (const x of lus) { const m = /^« .*(en tête avec|fauteuil de leader|rattrapera|mène la danse|d'en haut)/.exec(x) && /(\d+) points/.exec(x); // cinq tournures depuis la v3.87
+    if (m) { const c0 = api.classement()[0]; if (!x.includes(c0.nom.replace(/^Le /, "")) || c0.pts !== +m[1]) note("phrase", `la presse écrit « ${x.slice(0, 70)} », le premier est ${c0.nom} avec ${c0.pts} points (${ou})`); }
     if (/undefined|NaN|\[object|\bnull\b/.test(x)) note("phrase", `une phrase cassée : « ${x.slice(0, 110)} » (${ou})`); }
 }
 /* v3.81 : sur l'accueil, la petite carte d'une carrière (« Vos autres carrières ») dit la division comme la grande. Elle écrivait
@@ -540,7 +540,7 @@ function verifieMenage(P, r) {
     if (an < 1992 && /Ligue des Champions/i.test(x)) note("époque", `la Ligue des Champions en ${G.saison} : « ${x.slice(0, 90)} »`);
     if (/▲ \+0 /.test(x)) note("phrase", `une hausse de zéro : « ${x.slice(0, 90)} » (${ou})`); }
   const ph = G.alm && G.alm.phrase && String(G.alm.phrase.t), moi = api.clubById(G.monClub);
-  if (ph && !ph.includes(moi.nom.replace(/^Le /, "")) && /^« (Correction|Sensation|Exploit) |en tête avec|buteur que toute/.test(ph)) { const o = G.clubs.find(c => c.id !== G.monClub && ph.includes(c.nom)); if (o) note("phrase", `« Ce qu'on disait de vous » parle de ${o.nom} : « ${ph.slice(0, 90)} »`); }
+  if (ph && !ph.includes(moi.nom.replace(/^Le /, "")) && ((G.presseAil || []).includes(ph) || /^« (Correction|Sensation|Exploit) |en tête avec|buteur que toute/.test(ph))) { const o = G.clubs.find(c => c.id !== G.monClub && ph.includes(c.nom)); if (o) note("phrase", `« Ce qu'on disait de vous » parle de ${o.nom} : « ${ph.slice(0, 90)} »`); }
   const res = r && r.res ? r.res : (G.histo || []).slice(-1)[0] || [];
   for (const m of res.concat(r && r.monMatch ? [r.monMatch] : [])) for (const id of Object.keys(m._xi || {})) { const c = api.clubById(id); if (!c) continue;
     const g = m._xi[id].map(u => c.joueurs.find(j => j.uid === u)).filter(j => j && j.pos === "G"); if (g.length > 1) note("feuille", `${c.nom} aligne ${g.length} gardiens (${ou})`); }

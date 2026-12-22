@@ -970,7 +970,7 @@ body.mode-direct.direct-fini .stDirect:not(.plein){width:min(100%, 64vh);margin:
    ~97% de vrais noms ; complétés à la marge par génération procédurale).
    ===================================================================== */
 
-const VERSION = "3.86"; // numéro de version — affiché en pied de page (accueil ET jeu)
+const VERSION = "3.87"; // numéro de version — affiché en pied de page (accueil ET jeu)
 const FMT = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");
 const MF  = n => Number.isFinite(n) ? (Math.round(n/1e5)/10).toLocaleString("fr-FR")+" M" : "-"; // repli : un montant absent s'écrit —, jamais « NaN M »
 /* ---------- LES PAYS (ANG-A, v1.80) ----------
@@ -18197,7 +18197,7 @@ function construitDivision(listeClubs, starsMap){
    étapes déjà comptées chez GoatCounter avant la v3.41 sont rattrapées au démarrage suivant. Deux étapes
    nouvelles : `cinq-matchs` (le carnet compte les matchs joués, `o.matchs`) et `invitation-partagee`. */
 const MESURE_KEY="d1manager_mesure_v1";
-const MESURE_EVTS=["premiere-visite","partie-lancee","premier-match","cinq-matchs","saison-finie","compte-cree","retour-j1","retour-j7","retour-j30","invitation-partagee"];
+const MESURE_EVTS=["premiere-visite","partie-lancee","coup-envoi","mi-temps","premier-match","cinq-matchs","saison-finie","compte-cree","retour-j1","retour-j7","retour-j30","invitation-partagee"];
 function mesurePublic(){ return typeof location!=="undefined" && location.protocol==="https:" &&
   !/^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/.test(location.hostname||""); }
 function mesureLit(){ try{ const o=JSON.parse(localStorage.getItem(MESURE_KEY)||"{}"); return (o&&typeof o==="object")?o:{}; }catch(e){ return {}; } }
@@ -18222,6 +18222,11 @@ function mesureId(){
   const h=()=>Math.floor(Math.random()*65536).toString(16).padStart(4,"0");
   return h()+h()+"-"+h()+"-4"+h().slice(1)+"-"+(8+Math.floor(Math.random()*4)).toString(16)+h().slice(1)+"-"+h()+h()+h();
 }
+/* L'APPAREIL ET LES DEUX ÉTAPES DU PREMIER MATCH (v3.87) : « coup-envoi » (le direct commence) et « mi-temps » (il atteint la
+   45e) disent si l'on part avant, pendant ou après la première période. L'appareil : téléphone, tablette ou ordinateur, rien
+   d'autre. PUR (testable au harnais). Si la base refuse la colonne (400), l'étape repart sans elle. */
+function mesureAppareil(doigt, l, h){ return !doigt ? "ordinateur" : Math.min(+l||0,+h||0)<600 ? "telephone" : "tablette"; }
+function mesureAppareilIci(){ try{ return mesureAppareil(window.matchMedia("(pointer: coarse)").matches, screen.width, screen.height); }catch(e){ return "ordinateur"; } }
 let MESURE_NUAGE_EN_COURS={};
 function mesureNuage(evt){ // le miroir dans la base : une fois par étape, retenté au prochain passage s'il échoue
   if(!MESURE_EVTS.includes(evt) || EN_TEST() || !mesurePublic() || !NUAGE.url || typeof fetch!=="function") return false;
@@ -18229,10 +18234,11 @@ function mesureNuage(evt){ // le miroir dans la base : une fois par étape, rete
   if(!o.premier) o.premier=mesureJour();
   if(!o.id){ o.id=mesureId(); }
   mesureEcrit(o); MESURE_NUAGE_EN_COURS[evt]=1;
-  const corps={visiteur:o.id, evt, premier:o.premier, source:o.source||"direct", version:String(VERSION).slice(0,20)};
-  fetch(NUAGE.url+"/rest/v1/parcours", {method:"POST", keepalive:true, // un doublon revient en 409 : déjà fait
+  const corps={visiteur:o.id, evt, premier:o.premier, source:o.source||"direct", version:String(VERSION).slice(0,20), appareil:mesureAppareilIci()};
+  const envoie=()=>fetch(NUAGE.url+"/rest/v1/parcours", {method:"POST", keepalive:true, // un doublon revient en 409 : déjà fait
     headers:{apikey:NUAGE.cle, "Content-Type":"application/json", Prefer:"return=minimal"},
-    body:JSON.stringify(corps)})
+    body:JSON.stringify(corps)});
+  envoie().then(r=>{ if(r.status===400 && corps.appareil){ delete corps.appareil; return envoie(); } return r; })
     .then(r=>{ if(r.ok || r.status===409){ const p=mesureLit(); p.nv=p.nv||{}; p.nv[evt]=1; mesureEcrit(p); } })
     .catch(()=>{}).finally(()=>{ delete MESURE_NUAGE_EN_COURS[evt]; });
   return true;
@@ -20604,6 +20610,11 @@ function arretsDuMatch(o){
   };
 }
 
+/* LES TOURNURES (v3.87) : une nouvelle qui revient chaque semaine ne se dit pas toujours pareil. `cle` : la famille ; la même
+   tournure ne sort jamais deux fois de suite. Et ce qui arrive à plusieurs hommes le même soir tient sur UNE ligne. */
+const TOURNURE_DER={};
+function tournure(cle, l){ let i=Math.floor(Math.random()*l.length); if(l.length>1 && i===TOURNURE_DER[cle]) i=(i+1)%l.length; TOURNURE_DER[cle]=i; return l[i]; }
+function listeNoms(l){ return l.length<2?l.join(""):l.slice(0,-1).join(", ")+" et "+l[l.length-1]; }
 function notif(t){ (G.notifs=G.notifs||[]).push(accorde(t)); }
 function majReput(delta, raison){
   G.reput=Math.max(0,Math.min(100,(G.reput==null?75:G.reput)+delta));
@@ -22066,6 +22077,7 @@ function majMoral(res){
     const dom=monRes.h.id===G.monClub;
     resultat=(dom?monRes.sh-monRes.sa:monRes.sa-monRes.sh);
   }
+  const banc=[], cuits=[]; // les nouvelles du vestiaire se groupent : une ligne pour le banc, une pour les jambes (v3.87)
   for(const j of moi.joueurs){
     let d=(65-(j.moral==null?65:j.moral))*0.10; // tout s'estompe, l'euphorie comme la déprime
     if(j._joue){ d+=1.5; j.sansJouer=0; }
@@ -22074,7 +22086,7 @@ function majMoral(res){
     // lourdes ET moral en berne — et la décision que la fraîcheur rend nécessaire devenait une faute.
     else if(j.repos || fraich(j)<80 || !monRes){ /* au vert, ou week-end de trêve (v3.00) : ni gain, ni rancune */ }
     else { j.sansJouer=(j.sansJouer||0)+1;
-      if(j.sansJouer===3) notif("😞 "+j.nom+" cire le banc depuis 3 matchs, son moral décroche.");
+      if(j.sansJouer===3) banc.push(j.nom);
       if(j.sansJouer>=3) d-=((j.ego||5)>=7?5:3); }
     if(monRes) d += resultat>0?2:(resultat<0?-3:0.5);
     /* QUATRIÈME PALIER (sous 65) : l'épuisement ne se contente plus de peser sur les jambes, il ronge la
@@ -22084,10 +22096,18 @@ function majMoral(res){
     if(fr<65){
       d-=0.08*(65-fr);
       if(!j._cuit){ j._cuit=true;
-        notif("🥵 "+j.nom+" est cuit ("+Math.round(fr)+"/100), jambes ET moral. Il lui faut du repos, pas un match de plus."); }
+        cuits.push(j.nom+" ("+Math.round(fr)+"/100)"); }
     } else if(j._cuit && fr>=75) j._cuit=false; // il est sorti de l'ornière : on pourra le crier à nouveau
     j.moral=Math.max(5,Math.min(100,(j.moral==null?65:j.moral)+d));
   }
+  if(banc.length===1) notif("😞 "+tournure("banc",[b=>b+" cire le banc depuis 3 matchs, son moral décroche.", b=>"Troisième match sans jouer pour "+b+" : il commence à bouder.",
+    b=>b+" n'a plus vu la pelouse depuis 3 matchs, et ça se lit sur son visage.", b=>"3 matchs en survêtement pour "+b+". Le vestiaire l'entend soupirer."])(banc[0]));
+  else if(banc.length) notif("😞 "+tournure("bancs",[b=>b+" cirent le banc depuis 3 matchs, leur moral décroche.", b=>"3 matchs sans jouer pour "+b+" : ça grogne au fond du car.",
+    b=>b+" n'ont plus vu la pelouse depuis 3 matchs, et ils le font savoir."])(listeNoms(banc)));
+  if(cuits.length===1) notif("🥵 "+tournure("cuit",[b=>b+" est cuit, jambes ET moral. Il lui faut du repos, pas un match de plus.", b=>b+" finit ses matchs en marchant. Au repos, et vite.",
+    b=>"Plus rien dans les jambes : "+b+". Un week-end au vert ne serait pas un luxe.", b=>b+" tire la langue, et la tête suit. Il faut le ménager."])(cuits[0]));
+  else if(cuits.length) notif("🥵 "+tournure("cuits",[b=>b+" sont cuits, jambes ET moral. Il leur faut du repos, pas un match de plus.", b=>"Plus rien dans les jambes : "+b+". Il faut les ménager.",
+    b=>b+" finissent leurs matchs en marchant. Au repos, et vite."])(listeNoms(cuits)));
 }
 function selections(){
   const moi=clubById(G.monClub);
@@ -22132,11 +22152,17 @@ function genPresse(res){
   const t=[], cl=classement();
   for(const r of res){
     const d=Math.abs(r.sh-r.sa);
-    if(d>=4) t.push("Correction "+aStade(r.h.stade)+" : "+(r.sh>r.sa?r.h.nom:r.a.nom)+" écrase son adversaire ("+r.sh+"-"+r.sa+").");
+    const V=(r.sh>r.sa?r.h:r.a).nom, L=(r.sh>r.sa?r.a:r.h).nom, sc=" ("+r.sh+"-"+r.sa+").";
+    if(d>=4) t.push(tournure("correction",["Correction "+aStade(r.h.stade)+" : "+V+" écrase "+L+sc, V+" passe "+L+" à la moulinette"+sc, "Soirée cauchemar pour "+L+", "+V+" n'a pas eu pitié"+sc,
+      L+" prend l'eau face à "+V+sc, V+" "+(r.sh>r.sa?"se promène chez soi contre ":"se promène chez ")+L+sc]));
     else if(r.sh<r.sa && r.h.pres-r.a.pres>=4) t.push("Sensation ! "+r.a.nom+" fait tomber "+r.h.nom+" chez lui.");
-    else if(r.sh>r.sa && r.a.pres-r.h.pres>=4) t.push("Exploit de "+r.h.nom+" face au grand "+r.a.nom+" !");
+    else if(r.sh>r.sa && r.a.pres-r.h.pres>=4) t.push(tournure("exploit",["Exploit de "+r.h.nom+" face au grand "+r.a.nom+" !", r.h.nom+" fait plier "+r.a.nom+" !", "Qui l'eût cru ? "+r.h.nom+" bat "+r.a.nom+".",
+      r.h.nom+" renverse la hiérarchie, et "+r.a.nom+" avec."]));
   }
-  if(G.journee>=5) t.push(cl[0].nom+" en tête avec "+cl[0].pts+" points, pour combien de temps ?");
+  // le leader : quand il change, puis une semaine sur trois environ (il revenait trente-deux fois par saison)
+  if(G.journee>=5 && (G.presseLead!==cl[0].id || Math.random()<0.3)){ const n=cl[0].nom, p=cl[0].pts+" points"; G.presseLead=cl[0].id;
+    t.push(tournure("leader",[n+" en tête avec "+p+", pour combien de temps ?", "Le fauteuil de leader est pour "+n+" : "+p+".", "Qui rattrapera "+n+" ? Déjà "+p+".",
+      p[0].toUpperCase()+p.slice(1)+", et "+n+" regarde tout le monde d'en haut.", n+" mène la danse, avec "+p+"."])); }
   const meil=G.clubs.flatMap(c=>c.joueurs).sort((a,b)=>b.buts-a.buts)[0];
   if(meil && meil.buts>=Math.max(5,G.journee*0.5)) t.push(meil.nom+" ("+clubById(meil.club).nom+"), le serial buteur que toute l'Europe surveille.");
   const moi=clubById(G.monClub);
@@ -22941,6 +22967,7 @@ function aMoi(j){
 
 /* ---------- Progression des jeunes / déclin ---------- */
 function progression(){
+  const montent=[]; // tous ceux de la maison qui franchissent un cap cette semaine, sur une seule ligne (v3.87)
   for(const c of G.clubs) for(const j of c.joueurs){
     const part=j._joue||0; delete j._joue;
     if(j.age<=23 && j.pot>j.note){
@@ -22953,9 +22980,8 @@ function progression(){
         // Un cap franchi, ça se dit au DEBRIEF et plus dans les dépêches : le panneau n'en affiche que
         // six, et la nouvelle en sortait avant d'avoir été lue. Le prêté envoie sa carte postale —
         // sans elle il progressait en silence, dans un vestiaire qui n'est pas le vôtre.
-        if(aMoi(j)) notif(j.pretOut
-          ? "📈 "+j.nom+" progresse à "+((clubById(j.club)||{}).nom||"son club hôte")+" : note "+j.note+". La pige paie."
-          : "📈 "+j.nom+" progresse ! Note : "+j.note+".");
+        if(aMoi(j)){ if(j.pretOut) notif("📈 "+j.nom+" progresse à "+((clubById(j.club)||{}).nom||"son club hôte")+" : note "+j.note+". La pige paie.");
+          else montent.push(j); }
       }
     } else if(c.id===G.monClub && j.age<=30 && coachSecteur(j.pos)>0){
       // LE COACH FAIT AUSSI PROGRESSER LES CONFIRMÉS (v1.74, demande de l'auteur : « un entraîneur doit faire
@@ -22967,10 +22993,14 @@ function progression(){
       if(j.note<plafond){
         j.prog=(j.prog||0)+0.02*t*Math.max(part,0.3)*(j.age<=27?1:0.5);
         if(j.prog>=1){ j.note=Math.min(plafond, j.note+Math.floor(j.prog)); j.prog%=1;
-          if(aMoi(j)) notif("📈 "+j.nom+" progresse encore à "+j.age+" ans ! Note : "+j.note+"."); }
+          if(aMoi(j)) montent.push(j); }
       }
     } else if(j.age>=31 && Math.random()<0.05*(c.id===G.monClub ? 1-0.2*coachSecteur(j.pos) : 1)){ j.note=Math.max(50,j.note-1); } // le coach retarde le déclin
   }
+  if(montent.length===1){ const j=montent[0];
+    notif("📈 "+(j.age>23 ? j.nom+" progresse encore à "+j.age+" ans ! Note : "+j.note+"."
+      : tournure("cap",[()=>j.nom+" progresse ! Note : "+j.note+".", ()=>"Un cap de plus pour "+j.nom+" : le voilà à "+j.note+".", ()=>"Le travail paie : "+j.nom+" passe à "+j.note+".", ()=>j.nom+" grandit à vue d'œil. Note : "+j.note+"."])())); }
+  else if(montent.length) notif("📈 "+tournure("caps",["Ils progressent : ","Un cap de plus pour ","Bonne semaine à l'entraînement pour "])+listeNoms(montent.map(j=>j.nom+" ("+j.note+")"))+".");
 }
 
 /* ---------- Mercato ---------- */
@@ -28227,6 +28257,8 @@ function coupeResoutTour(interactif, forced){ // résout les affiches de co.aJou
     gagnants.push(r.win); faits.push(r);
   }
   co.dernierTour={nom:tour.nom, court:tour.court, faits};
+  carnetDuTour(co, tour, gagnants, surprisesTour(faits.map(f=>({f, g:f.win, p:f.win===f.hid?f.aid:f.hid})), (g,p)=>
+    (niveauCoupe(p)-niveauCoupe(g))*10 || ((clubById(p)||{}).pres||0)-((clubById(g)||{}).pres||0), 4, f=>f.sh>f.sa||(f.sh===f.sa&&f.win===f.hid)?[f.sh,f.sa]:[f.sa,f.sh]));
   // 1) VOTRE match (si vous êtes encore en lice)
   if(!co.elimine){
     const f=faits.find(x=>x.hid===G.monClub||x.aid===G.monClub);
@@ -28282,6 +28314,23 @@ function coupeResoutTour(interactif, forced){ // résout les affiches de co.aJou
   co.aJouer=null; // le tour est joué
   if(gagnants.length===1) coupeSacre(gagnants[0]);
 }
+/* LA COUPE SANS VOUS (v3.87) : à chaque tour, qui reste et les trois plus grosses surprises. Une fois éliminé, les onglets
+   Coupe et Europe racontent la suite au lieu de rester figés de l'automne à mai. Rangé dans `tours`, quelques octets par tour. */
+function surprisesTour(l, ecart, seuil, score){
+  return l.map(x=>({x, e:ecart(x.g,x.p)})).filter(o=>o.e>=seuil && o.x.g!==G.monClub && o.x.p!==G.monClub).sort((a,b)=>b.e-a.e).slice(0,3)
+    .map(({x})=>({g:x.g, p:x.p, sc:score(x.f).join("-"), tab:x.f.tab?1:0}));
+}
+function carnetDuTour(o, tour, gagnants, sur){ (o.tours=o.tours||[]).push({t:tour.court, n:gagnants.length, q:gagnants.length<=8?gagnants.slice():null, s:sur}); }
+function carnetHTML(o, nom, dehors){ // dehors : éliminé ou pas qualifié → une ligne par tour ; en course : les surprises du dernier tour seulement
+  const T=(o.tours||[]).slice().reverse(); if(!T.length) return "";
+  const ligneS=x=>`<p style="margin:3px 0;font-size:13px">😮 ${esc(nom(x.g))} sort ${esc(nom(x.p))} <span class="dim">${x.sc}${x.tab?" tab":""}</span></p>`;
+  if(!dehors) return T[0].s.length?`<div class="panel"><h2>Les surprises · ${esc(T[0].t)}</h2>${T[0].s.map(ligneS).join("")}</div>`:"";
+  return `<div class="panel"><h2>Pendant ce temps</h2>${T.map((x,i)=>`<div style="margin:8px 0"><p style="margin:0"><b class="fort">${esc(x.t)}</b> · ${
+    x.n===1?`<span class="jaune">🏆 ${esc(nom(x.q[0]))}</span>`:x.q?`<span class="${i?"dim":""}">restent ${esc(listeNoms(x.q.map(nom)))}</span>`:`<span class="dim">${x.n} clubs encore en course</span>`}</p>${x.s.map(ligneS).join("")}</div>`).join("")}</div>`;
+}
+/* Les résultats du dernier tour : dépliés s'ils tiennent en quatre lignes, sinon repliés sous leur titre. */
+function resultatsTour(titre, n, corps){ return n<=4 ? `<div class="panel"><h2>${titre}</h2>${corps}</div>`
+  : `<div class="panel"><details><summary style="cursor:pointer;min-height:40px;display:flex;align-items:center">▸ ${titre} (${n} matchs)</summary>${corps}</details></div>`; }
 function coupeSacre(id){
   const co=G.coupe; co.vainqueur=id;
   if(id===G.monClub){
@@ -28470,20 +28519,21 @@ function ecranCoupe(){
      <p><b>${esc(nomCoupe(pId))}</b> <span class="dim">${esc(villeCoupe(pId))}</span></p>
      ${co.poucetParcours.length ? `<p class="dim" style="font-size:13px">A déjà sorti : ${co.poucetParcours.map(p=>esc(nomCoupe(p.adv))+" ("+p.sh+"-"+p.sa+(p.tab?" tab":"")+")").join(" · ")}</p>` : (co.poucetVivant ? `<p class="dim" style="font-size:13px">L'aventure ne fait que commencer…</p>` : `<p class="dim" style="font-size:13px">Sorti d'entrée, sans faire de vagues.</p>`)}
      <p class="${co.poucetVivant?"vert":"rouge"}" style="font-size:13px">${co.poucetVivant?(co.vainqueur===pId?"A REMPORTÉ LA COUPE !":"Encore en lice, le rêve continue."):"Éliminé en "+esc(co.poucetSortie||"?")+"."}</p></div>`;
-  const dt = co.dernierTour ? `<div class="panel"><h2>${esc(co.dernierTour.nom)} · résultats</h2>
-     <table class="fit"><tr><th>Hôte</th><th class="num">Score</th><th>Visiteur</th></tr>
+  const dt = co.dernierTour ? resultatsTour(`${esc(co.dernierTour.nom)} · résultats`, co.dernierTour.faits.length, `<table class="fit"><tr><th>Hôte</th><th class="num">Score</th><th>Visiteur</th></tr>
      ${co.dernierTour.faits.map(f=>`<tr class="${(f.hid===G.monClub||f.aid===G.monClub)?"me":""}">
        <td>${f.win===f.hid?"<b>":""}${esc(nomCoupe(f.hid))}${f.hid===pId?" 🐭":""}${f.win===f.hid?"</b>":""}</td>
        <td class="num">${f.sh}-${f.sa}${f.tab?" <span class=dim>tab</span>":""}</td>
        <td>${f.win===f.aid?"<b>":""}${esc(nomCoupe(f.aid))}${f.aid===pId?" 🐭":""}${f.win===f.aid?"</b>":""}</td></tr>`).join("")}
-     </table></div>` : "";
+     </table>`) : "";
   chrome("coupe",`
     <div class="panel"><h2>🏆 ${esc(libCoupeNat())} ${esc(co.saison)}</h2>
       ${statut}
       <p class="dim" style="font-size:13px">${esc(tourLabel)}</p>
     </div>
     ${rota}
+    ${co.elimine?carnetHTML(co, nomCoupe, true):""}
     <div class="panel"><h2>Votre parcours</h2>${parc}</div>
+    ${co.elimine?"":carnetHTML(co, nomCoupe, false)}
     ${pouc}
     ${dt}`);
   if(peutRegler) app.querySelectorAll(".bRot").forEach(b=>b.onclick=()=>{ G.coupe.rotation=b.dataset.k; montre("coupe"); });
@@ -28518,8 +28568,7 @@ function ecranEurope(){
      </table>` : (eu.enLice?`<p class="dim">Votre entrée en lice se fera en ${esc(EURO_TOURS[0].nom)}.</p>`:`<p class="dim">-</p>`);
   const dtF = eu.dernierTour && eu.dernierTour.finale;
   const dtA = eu.dernierTour && eu.dernierTour.manche===1; // la dernière soirée était une manche aller
-  const dt = eu.dernierTour ? `<div class="panel"><h2>${esc(eu.dernierTour.nom)} · ${dtA?"matchs aller":"résultats"}</h2>
-     ${dtF?'<p class="dim" style="font-size:13px">Match sec sur terrain neutre.</p>':""}
+  const dt = eu.dernierTour ? resultatsTour(`${esc(eu.dernierTour.nom)} · ${dtA?"matchs aller":"résultats"}`, eu.dernierTour.faits.length, `${dtF?'<p class="dim" style="font-size:13px">Match sec sur terrain neutre.</p>':""}
      <table class="fit"><tr><th>Équipe</th><th class="num">${dtF?"Score":(dtA?"Aller":"Cumul")}</th><th>Équipe</th></tr>
      ${eu.dernierTour.faits.map(f=>{ const a=f.aid,b=f.bid,
         sa=dtA?f.l1[0]:(f.neutre?f.s[0]:f.agg[0]), sb=dtA?f.l1[1]:(f.neutre?f.s[1]:f.agg[1]),
@@ -28529,13 +28578,15 @@ function ecranEurope(){
          <td>${gras(a)?"<b>":""}${esc(nomEuro(a))}${gras(a)?"</b>":""}</td>
          <td class="num">${sa}-${sb}${f.tab?" <span class=dim>tab</span>":""}</td>
          <td>${gras(b)?"<b>":""}${esc(nomEuro(b))}${gras(b)?"</b>":""}${legs}</td></tr>`;}).join("")}
-     </table></div>` : "";
+     </table>`) : "";
   chrome("europe",`
     <div class="panel"><h2>${competActif().emoji} ${esc(competActif().nom)} ${esc(eu.saison)}</h2>
       ${statut}
       <p class="dim" style="font-size:13px">${esc(tourLabel)}</p>
     </div>
-    <div class="panel"><h2>Votre parcours</h2>${parc}</div>
+    ${(eu.elimine||!eu.enLice)?carnetHTML(eu, nomEuro, true):""}
+    ${eu.enLice?`<div class="panel"><h2>Votre parcours</h2>${parc}</div>`:""}
+    ${(eu.elimine||!eu.enLice)?"":carnetHTML(eu, nomEuro, false)}
     ${dt}`);
 }
 
@@ -29065,6 +29116,8 @@ function euroResoutTour(interactif, forced){ // résout la manche posée dans eu
   });
   eu.attente=null;
   eu.dernierTour={nom:tour.nom, court:tour.court, finale, manche:2, faits};
+  carnetDuTour(eu, tour, gagnants, surprisesTour(faits.map(f=>({f, g:f.win, p:f.win===f.aid?f.bid:f.aid})), (g,p)=>forceEuro(p)-forceEuro(g), 5,
+    f=>{ const c=f.neutre?f.s:f.agg; return f.win===f.aid?[c[0],c[1]]:[c[1],c[0]]; }));
   // VOTRE affiche
   if(eu.enLice && !eu.elimine){
     const f=faits.find(x=>x.aid===G.monClub||x.bid===G.monClub);
@@ -29848,7 +29901,7 @@ function placeDispo(){ // reste-t-il de la place pour une carrière de plus ?
   if(partiesListe().length<MAX_PARTIES) return true;
   if(nuageLibere()) return true; // connecté : la plus ancienne, à jour en ligne, quitte le navigateur (elle reste en ligne)
   const txt="Vous avez déjà "+MAX_PARTIES+" carrières en cours : c'est tout ce que le navigateur peut retenir.\n\nSupprimez-en une sur l'accueil pour en commencer une nouvelle.";
-  if(NUAGE.url && !compteLit()) confirme({titre:"💾 L'ÉTAGÈRE EST PLEINE", coul:"#ffd24a", texte:txt+"\n\nAvec un compte, tu peux garder jusqu'à "+NUAGE_MAX+" carrières en ligne.",
+  if(NUAGE.url && !compteLit()) confirme({titre:"💾 L'ÉTAGÈRE EST PLEINE", coul:"#ffd24a", texte:txt+"\n\nAvec un compte, vous pouvez garder jusqu'à "+NUAGE_MAX+" carrières en ligne.",
     oui:"Créer mon compte", non:"Compris", onOui:()=>{ COMPTE_ONGLET="inscription"; fenetreCompte(); }}); // v2.38 : sans compte, la sortie
   else message(txt, {titre:"💾 L'ÉTAGÈRE EST PLEINE"});
   return false;
@@ -30698,8 +30751,8 @@ function parrainageAnnonce(){ // un nouveau filleul, dit une fois, jamais en ple
   const pts=Math.max(0, gainsTotal(ap)-gainsTotal(av));
   const pa=palierParrain(ap), franchi=pa && pa.n>av ? pa : null;
   d.vu=d.n; parrainEcrit(o);
-  message((neufs>1?neufs+" amis ont":"Un ami a")+" rejoint Multiplex grâce à toi."+(pts?" +"+FMT(pts)+" ⭐":"")
-    +(franchi&&franchi.mult>1?"\n\n"+franchi.ico+" "+franchi.nom.toUpperCase()+" : le total de tes points est multiplié par "+multTxt(franchi.mult)+".":""),
+  message((neufs>1?neufs+" amis ont":"Un ami a")+" rejoint Multiplex grâce à vous."+(pts?" +"+FMT(pts)+" ⭐":"")
+    +(franchi&&franchi.mult>1?"\n\n"+franchi.ico+" "+franchi.nom.toUpperCase()+" : le total de vos points est multiplié par "+multTxt(franchi.mult)+".":""),
     {titre:franchi?franchi.ico+" "+franchi.nom.toUpperCase():"🤝 PARRAINAGE"});
   return true;
 }
@@ -30717,14 +30770,14 @@ function grilleParrainHTML(n){ // la grille des paliers : franchis en or, le pro
 }
 function parrainageHTML(){ // le panneau de la salle des trophées (et de la fenêtre)
   const s=compteLit(), d=s&&parrainDe(s.uid), n=d?Math.min(Math.max(0,+d.n||0), PARRAIN_MAX):0;
-  const base=`<p>Chaque ami qui s'inscrit avec ton lien : <b>+${FMT(PARRAIN_PTS)} ⭐</b>.</p>${grilleParrainHTML(n)}`;
+  const base=`<p>Chaque ami qui s'inscrit avec votre lien : <b>+${FMT(PARRAIN_PTS)} ⭐</b>.</p>${grilleParrainHTML(n)}`;
   if(!s) return `${base}<p style="margin-top:10px"><button class="big" id="bParrainCompte" style="width:100%">Créer mon compte et avoir mon lien</button></p>`;
-  if(!d || !d.code) return `${base}<p class="dim">Ton lien arrive…</p>`;
+  if(!d || !d.code) return `${base}<p class="dim">Votre lien arrive…</p>`;
   const l=lienParrainage(d.code);
   return `${base}
     <p style="margin:10px 0 8px"><input id="parrainLien" readonly value="${esc(l)}" style="width:100%;box-sizing:border-box;font:15px VT323,monospace;letter-spacing:.5px;padding:6px 8px;background:#0b1626;color:#ffd24a;border:1px solid #27466e"></p>
     <p><button class="big" id="bParrainPartage" style="width:100%">Partager mon lien</button></p>
-    ${bonusDefisParrain()>0?`<p class="dim" style="font-size:13px;margin-top:6px">Total des points ×${multTxt(multParrain(n))} : +${FMT(bonusDefisParrain())} ⭐ déjà gagnés grâce à tes amis</p>`:""}`;
+    ${bonusDefisParrain()>0?`<p class="dim" style="font-size:13px;margin-top:6px">Total des points ×${multTxt(multParrain(n))} : +${FMT(bonusDefisParrain())} ⭐ déjà gagnés grâce à vos amis</p>`:""}`;
 }
 function cableParrainage(redessine){
   const $=id=>typeof document!=="undefined"&&document.getElementById?document.getElementById(id):null;
@@ -30768,7 +30821,7 @@ function ouvreInvitation(suite){
   const rend=()=>{
     fiche.innerHTML=`<div class="fbox" style="max-width:460px;width:100%;max-height:92vh;overflow:auto;background:#0b1626;border:2px solid #ffd24a;box-shadow:0 0 40px rgba(0,0,0,.85);padding:14px">
       <h2>🤝 ${FMT(+o.mj||0)} MATCHS SUR LE BANC</h2>
-      <p class="dim" style="margin-bottom:8px">Tes potes aussi ont un club de cœur.</p>
+      <p class="dim" style="margin-bottom:8px">Vos amis aussi ont un club de cœur.</p>
       ${parrainageHTML()}
       <p style="margin-top:12px;text-align:center"><button class="lien" id="bInvFerme">Plus tard</button></p></div>`;
     fiche.querySelector("#bInvFerme").onclick=ferme;
@@ -32660,7 +32713,7 @@ function ecranApropos(){
    </div>
    <div class="panel">
      <h2>La sauvegarde</h2>
-     <p class="dim" style="font-size:13px;line-height:1.5">Elle se fait toute seule, sur cet appareil. Avec un compte, tes carrières te suivent en ligne sur tous tes appareils.</p>
+     <p class="dim" style="font-size:13px;line-height:1.5">Elle se fait toute seule, sur cet appareil. Avec un compte, vos carrières vous suivent en ligne sur tous vos appareils.</p>
    </div>
    <div class="panel">
      <h2>Offrir un café</h2>
@@ -32809,9 +32862,9 @@ function propAMontrer(quand){
 }
 function propCompte(quand){ // le HTML de la ligne ; "" s'il n'y a rien à proposer
   if(!propAMontrer(quand)) return "";
-  const txt=quand!=="saison" ? "☁️ Crée ton compte pour retrouver ta carrière sur tous tes appareils."
-    : cleDuBilan() ? "☁️ Ce titre, garde-le à l'abri. Crée ton compte pour retrouver ta carrière sur tous tes appareils."
-    : "☁️ Une saison de plus au compteur. Crée ton compte pour la mettre à l'abri.";
+  const txt=quand!=="saison" ? "☁️ Créez votre compte pour retrouver votre carrière sur tous vos appareils."
+    : cleDuBilan() ? "☁️ Ce titre, gardez-le à l'abri. Créez votre compte pour retrouver votre carrière sur tous vos appareils."
+    : "☁️ Une saison de plus au compteur. Créez votre compte pour la mettre à l'abri.";
   return `<p id="propCompte" data-quand="${quand==="saison"?"saison":"debrief"}" class="dim" style="font-size:13px;margin-top:12px;padding-top:10px;border-top:1px solid #27466e">${txt}<br>
     <button class="lien" id="bPropOui" style="padding-left:0">Créer mon compte</button> · <button class="lien" id="bPropNon">Non merci</button></p>`;
 }
@@ -32819,7 +32872,7 @@ function propCompte(quand){ // le HTML de la ligne ; "" s'il n'y a rien à propo
    information, pas une relance : elle reste tant qu'on n'est pas connecté, et « Non merci » ne la touche pas. */
 function ligneAppareil(){
   if(!NUAGE.url || compteLit()) return "";
-  return `<p id="ligneAppareil" class="dim" style="font-size:13px;margin-top:10px">💾 Tes carrières sont rangées sur cet appareil. Crée un compte pour les retrouver partout.
+  return `<p id="ligneAppareil" class="dim" style="font-size:13px;margin-top:10px">💾 Vos carrières sont rangées sur cet appareil. Créez un compte pour les retrouver partout.
     <button class="lien" id="bAppCompte">Créer mon compte</button></p>`;
 }
 function cablePropCompte(racine, fermer){
@@ -34499,6 +34552,7 @@ function rendMultiplex(hote, carte, fini){
 }
 
 function lanceMatch(instant){
+  MESURE_DIRECT=!instant; if(!instant) mesure("coup-envoi"); // une fois par navigateur (cf. LA MESURE DU PARCOURS)
   // le coup d'envoi est donné : on passe en mode direct plein écran (le match prend tout l'écran), retiré au sifflet par abandonneDirect
   if(document.body){ document.body.classList.add("mode-direct"); document.body.classList.remove("direct-fini"); }
   // le coup d'envoi est donné : on retire les boutons d'avant-match (ils reviendront en « Prochaine journée 📆 » au sifflet)
@@ -34821,8 +34875,10 @@ function ajouteLigne(tk,l){
 }
 /* La minute du tableau d'affichage suit la dernière ligne du téléscripteur. Purement cosmétique : sans tableau
    (harnais sans DOM, écran qui n'en a pas), elle ne fait rien et ne lève jamais. */
+let MESURE_DIRECT=false;
 function majMinute(m){
   if(m==null || typeof document==="undefined") return;
+  if(MESURE_DIRECT && m>=45){ MESURE_DIRECT=false; mesure("mi-temps"); }
   COMPOS.min=m; if(COMPOS.ouvert) try{ rendCompos(); }catch(e){} // les compos ouvertes suivent la pelouse, minute par minute
   try{
     const ts=document.getElementById("tabScore");

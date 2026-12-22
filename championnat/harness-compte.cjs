@@ -655,7 +655,7 @@ const ok = (c, m) => { if (c) console.log("  ✓ " + m); else fail(m); };
   };
   const vues = () => io.propLit().vues || 0, saisons = () => io.propLit().saisons || 0;
   let h = io.propCompte();
-  ok(/Crée ton compte/.test(h) && vues() === 0, "le debrief : produire la ligne ne compte plus une vue");
+  ok(/Créez votre compte/.test(h) && vues() === 0, "le debrief : produire la ligne ne compte plus une vue");
   io.cablePropCompte(ecran(h, true), () => {});
   ok(vues() === 0, "une ligne posée dans un écran caché ne compte pas");
   io.cablePropCompte(ecran(h, false), () => {});
@@ -666,7 +666,7 @@ const ok = (c, m) => { if (c) console.log("  ✓ " + m); else fail(m); };
   io.cablePropCompte(ecran(h), () => {}); io.cablePropCompte(ecran(h), () => {});
   ok(saisons() === 1 && vues() === 1, "l'almanach redessiné ne compte qu'une fois, et pas sur le compteur du debrief");
   io.progGagne(io.cleDepart(g), g.pid, g.saisonIdx || 1);
-  ok(/Ce titre, garde-le à l'abri/.test(io.propCompte("saison")), "fin de saison avec le titre : « Ce titre, garde-le à l'abri »");
+  ok(/Ce titre, gardez-le à l'abri/.test(io.propCompte("saison")), "fin de saison avec le titre : « Ce titre, gardez-le à l'abri »");
   for (const an of [2, 3]) { g.saisonIdx = an; io.cablePropCompte(ecran(io.propCompte("saison")), () => {}); }
   ok(saisons() === 3 && io.propCompte("saison") !== "", "trois saisons, trois vues ; la troisième reste affichée tant qu'on est sur sa page");
   g.saisonIdx = 4;
@@ -679,7 +679,7 @@ const ok = (c, m) => { if (c) console.log("  ✓ " + m); else fail(m); };
   for (let i = 0; i < 4; i++) { io.nouvellePartie(io.CLUBS[i + 1].id); joue(io, 1); }
   const avM = io.MSG_JOURNAL.length;
   ok(!io.placeDispo() && io.MSG_JOURNAL.length > avM && /jusqu'à 10 carrières en ligne/.test(io.MSG_JOURNAL[io.MSG_JOURNAL.length - 1]),
-    "l'étagère pleine, sans compte : « Avec un compte, tu peux garder jusqu'à 10 carrières en ligne »");
+    "l'étagère pleine, sans compte : « Avec un compte, vous pouvez garder jusqu'à 10 carrières en ligne »");
   ok(SRV.appels === appelsO, "tout cela sans une seule requête");
   await io.compteInscription("incite@exemple.fr", "motdepasse"); await io.nuageSynchronise();
   ok(io.libIndicateur() !== "☁️ Sauvegarder en ligne" && /Sauvegardé en ligne|En attente de connexion/.test(io.libIndicateur()), "connecté, le bouton redevient l'indicateur (" + io.libIndicateur() + ")");

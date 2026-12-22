@@ -584,6 +584,15 @@ toujours « raconter quelque chose ».
   et `totalJ()` : à l'écran, le vrai numéro de journée (« J13/34 » en Serie A à dix-huit) ; le moteur garde ses 38 dates. Tout
   nouvel affichage d'une journée passe par `numJ`. Contrôles : `verifieMenage` et `verifiePrenoms` dans `fantome.cjs`, l'article
   relu aussi dans les écrans rendus. Preuve : ils sonnent sur la v3.85 et se taisent sur la v3.86.
+  **LES PHRASES, LE VOUS, LES ONGLETS, LA MESURE (v3.87, 22/12/2026, décisions 6, 12, 15 et 16)**. (6) `tournure(cle, liste)` :
+  quatre ou cinq façons de dire les nouvelles qui reviennent, jamais deux fois de suite la même ; le banc, les cuits et les
+  progrès de la semaine tiennent chacun sur UNE ligne (`majMoral`, `progression`) ; le leader ne revient que s'il change, puis
+  une semaine sur trois. (12) Le jeu dit « vous » PARTOUT, compte et parrainage compris (annule le tutoiement du 29/09) ; « tu »
+  ne reste que sur l'affiche d'accueil et le message que le joueur envoie à ses amis. (15) `co.tours` et `eu.tours` rangent, à
+  chaque tour, qui reste et trois surprises au plus ; éliminé, l'onglet montre « Pendant ce temps » (`carnetHTML`), et les
+  résultats se replient au-delà de quatre matchs. (16) Étapes `coup-envoi` et `mi-temps` (direct seulement), et `appareil`.
+  La table `parcours` doit accepter les deux étapes et la colonne `appareil` ; sans elle, les autres étapes repartent sans la
+  colonne (400), rien n'est perdu.
 - **L'ACCUEIL EN DOUCEUR (v3.43, choix de l'auteur du 02/12/2026, « A pour chaque » sur la page « Accueil en douceur »)** :
   réponse aux onze fenêtres comptées par le fantôme. Pendant les **`ACCUEIL_J` = 5 premières journées de la PREMIÈRE
   carrière d'un navigateur** (`G.accueil`, posé par `nouvellePartie` d'après `accueilPremiere()` : jamais au harnais,
