@@ -567,6 +567,23 @@ toujours « raconter quelque chose ».
   « premier-match » (8 sur 22 avant). (5) **Une carrière illisible se retire** (`carriereAbimee`), seulement si le fichier est abîmé ;
   la copie en ligne n'est pas touchée. **Vérifications ajoutées au fantôme** : `verifieDits`, `verifieAges`, et la vitesse du
   premier direct dans `fantome-navigateur.py`. Preuve : les deux premières sonnent sur la v3.84 et se taisent sur la v3.85.
+  **LE GRAND MÉNAGE (v3.86, 22/12/2026, « tout A », décisions 9, 10, 11, 13, 14, 17 et 18)**. (9) Sur téléphone, les tableaux
+  du marché, de l'effectif et d'un club adverse tiennent dans l'écran à 360 px : la colonne du nom prend la place qui reste et
+  se coupe par « … », les pictos de caractère passent sous le nom ; chez un club adverse (`.vueTab`), progression, buts et
+  boutons s'effacent (`.vueDet`) et « Acheter » vit dans la fiche (`#bAchF`). (10) Les prénoms du recruteur : orthographes
+  d'origine, et quatre homonymes en toutes lettres dans les listes (David Silva, Daniel Sturridge, Antonio Nocerino, Míchel
+  Salgado). (11) `accorde(t)` met l'article devant le nom du club (« du Havre AC », « au SM Caen », « de l'AS Monaco ») :
+  appelé par `esc()` et `notif()`, et sur les dépêches et la presse dans `retientAlmanach`. Le FIL DU MATCH reste brut (les
+  gabarits s'y reconnaissent) : c'est `ajouteLigne` qui l'accorde. **Piège : `esc(nom)` seul ne voit pas la préposition écrite
+  devant ; écrire `esc("à "+nom)`.** Un nouveau club dont le nom commence par un sigle inédit s'ajoute à `ART_LE`/`ART_L`.
+  Aussi : `aStade` dit « au Parc des Princes », `ordinalF` dit « 1ʳᵉ place », C1 = « Coupe des clubs champions » avant 1992,
+  `G.presseAil` écarte de « Ce qu'on disait de vous » les titres sur les autres clubs. (13) Boutons de 40 px au pouce hors
+  direct ; `confirme({danger:true})` met le geste sans retour en contour rouge et en second ; `demandeTransvaser` ; l'alerte
+  de mémoire pleine en haut de l'écran. (14) Un seul gardien par onze (`onzeBancal`), aucun gardien boucher, aucune note
+  au-dessus de 99, trois ans de sursis aux vétérans du recruteur (`ageJoker(t,3)`), colas de région (`clubs:`). (17) `numJ(date)`
+  et `totalJ()` : à l'écran, le vrai numéro de journée (« J13/34 » en Serie A à dix-huit) ; le moteur garde ses 38 dates. Tout
+  nouvel affichage d'une journée passe par `numJ`. Contrôles : `verifieMenage` et `verifiePrenoms` dans `fantome.cjs`, l'article
+  relu aussi dans les écrans rendus. Preuve : ils sonnent sur la v3.85 et se taisent sur la v3.86.
 - **L'ACCUEIL EN DOUCEUR (v3.43, choix de l'auteur du 02/12/2026, « A pour chaque » sur la page « Accueil en douceur »)** :
   réponse aux onze fenêtres comptées par le fantôme. Pendant les **`ACCUEIL_J` = 5 premières journées de la PREMIÈRE
   carrière d'un navigateur** (`G.accueil`, posé par `nouvellePartie` d'après `accueilPremiere()` : jamais au harnais,

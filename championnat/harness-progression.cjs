@@ -98,7 +98,7 @@ console.log("C) Un cap franchi en prêt");
 razCanaux(); auBordDuCap(aPreter);
 const avP = aPreter.note; api.progression();
 ok(aPreter.note === avP + 1, "le prêté a gagné son point (" + avP + " → " + aPreter.note + ")");
-const carte = dit(aPreter.nom + " progresse à");
+const carte = dit(aPreter.nom + " progresse ") /* « à Troyes », « au FC Gueugnon » (v3.86) */;
 ok(carte.length === 1, "la carte postale est arrivée");
 ok(carte.length === 1 && carte[0].includes(hote.nom), "elle nomme son club hôte (" + hote.nom + ")");
 ok(carte.length === 1 && carte[0].includes("note " + aPreter.note), "elle donne la note atteinte");

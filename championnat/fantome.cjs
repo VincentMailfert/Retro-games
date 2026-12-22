@@ -65,7 +65,7 @@ global.setTimeout = () => 0; global.setInterval = () => 0; // aucune minuterie d
 
 const ECRANS = ["ecranCalendrier", "ecranClassement", "ecranCoupe", "ecranEurope", "ecranEffectif", "ecranMercato",
   "ecranFinances", "ecranClub", "ecranBoutique", "ecranTrophees"];
-const epilogue = "\n;return {monteeUn:(typeof monteeUn==='function'?monteeUn:null),onzeDe:onze,nouvellePartie,jouerJournee,intersaison,offresDebut,preparerEte,basculeSaison,classement,clubById," +
+const epilogue = "\n;return {nomLong,accorde:(typeof accorde==='function'?accorde:null),numJ:(typeof numJ==='function'?numJ:null),VIVIERS_TOUS:[VIVIER_SAISON,VIVIER_SAISON_ANG,VIVIER_SAISON_ITA,VIVIER_PEPITES_ITA],monteeUn:(typeof monteeUn==='function'?monteeUn:null),onzeDe:onze,nouvellePartie,jouerJournee,intersaison,offresDebut,preparerEte,basculeSaison,classement,clubById," +
   "sauvegardeLocale,chargeLocale,partiesListe,SAISONS,choisirSponsor,accepterOffreExt,refuserOffreExt,accepterOffrePret,refuserOffrePret," +
   "ecranBilan,ecranEte,fenetreOuverte,prixAchat,valeur,finaliseAchat,venteEclair,listerVente,empruntJoueur,preteJoueur,rappelPret,refusEmprunt,refusDepart," +
   "tarifPret,dureesPret,titulariser,mettreAuRepos,nommerCapitaine,ouvreRecrutement,embaucherCoach,remercierCoach,genCandidatsCoach,STAFF_POSTES," +
@@ -151,6 +151,8 @@ function rendEcrans(liste) {
         if (tc) { const dits = +tc[1], cites = tc[2].split(", ").filter(Boolean).length;
           if (cites !== Math.min(4, dits) || (!!tc[3]) !== (dits > 4)) note("texte", `${e} : « ${tc[0].slice(0, 110)} » compte ${dits} et nomme ${cites}${tc[3] ? " et plus" : ""}`); } }
       const z = n._h.match(PRIX_NUL); if (z) note("argent", `${e} affiche un prix à zéro : …${n._h.slice(Math.max(0, z.index - 80), z.index + 40).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ")}…`);
+      // v3.86 : l'article devant le nom du club, dans le texte tel qu'il est affiché
+      { const x = n._h.replace(/<[^>]*>/g, " ").replace(/\s+/g, " "), a = ARTICLE_FAUX.exec(x); if (a) note("article", `${e} affiche : …${x.slice(Math.max(0, a.index - 60), a.index + 50)}…`); }
       if (m) { const i = n._h.indexOf(m[0]); note("affichage", `${e} affiche « ${m[0]} » : …${n._h.slice(Math.max(0, i - 90), i + 40).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ")}…`); }
     }
   }
@@ -327,7 +329,7 @@ const SPECT = /([\d\s\u00a0\u202f]+) spectateurs/;
 function verifieAffluence(r) {
   if (!r || !r.res || !r.monMatch || !r.monMatch.ev) return;
   const G = api.getG(), e = r.res.find(x => x.mien); if (!e || e.h.id !== G.monClub) return;
-  const l0 = r.monMatch.ev.find(x => x.m === 0 && SPECT.test(x.x || "")), nb = (G.news || []).find(x => /Billetterie/.test(x) && x.startsWith("J" + G.journee + " "));
+  const l0 = r.monMatch.ev.find(x => x.m === 0 && SPECT.test(x.x || "")), nb = (G.news || []).find(x => /Billetterie/.test(x) && x.startsWith("J" + (api.numJ ? api.numJ(G.journee) : G.journee) + " "));
   if (!l0 || !nb) return;
   const dit = +SPECT.exec(l0.x)[1].replace(/\D/g, ""), caisse = +SPECT.exec(nb.slice(nb.indexOf(" : ")))[1].replace(/\D/g, "");
   if (dit !== caisse) note("affluence", `${FMTN(dit)} spectateurs annoncés au coup d'envoi, ${FMTN(caisse)} à la billetterie (J${G.journee}, ${e.h.id} reçoit ${e.a.id})`);
@@ -523,6 +525,37 @@ function verifieDits(P) {
       if (!E.includes(adv.id) && !(G.euro && (G.euro.vivants || []).includes(adv.id))) note("phrase", `${adv.nom} parle de sa Coupe d'Europe sans la jouer (${ou})`); } }
   if ((G.pays || "FR") === "FR") { const an = parseInt(G.saison, 10); if (api.libDiv(1, an) !== (an >= 2002 ? "Ligue 1" : "Division 1")) note("époque", `la première division s'appelle « ${api.libDiv(1, an)} » en ${G.saison}`); }
 }
+/* v3.86 : LE MÉNAGE (décisions 10, 11, 14 et 17 de l'auteur, 22/12/2026). L'article suit le nom du club, on ne dit pas « 1ᵉ place »
+   ni « Ligue des Champions » avant 1992 ; la phrase de la saison parle de votre club ; un seul gardien par onze, aucun gardien
+   boucher, aucune note au-dessus de 99 ; un cola de région ne sort pas de sa région ; la carte d'une carrière dit le vrai nombre
+   de journées ; le prénom du recruteur est celui qu'on affiche. */
+const ARTICLE_FAUX = /(^|[^\p{L}])(de|à|De|À) (Le (Havre|Mans)|Girondins|(SM|SC|FC|RC|LB|CS|AS|AJ|OGC|AC|US) \p{Lu}|Stade \p{Lu}|Olympique|Juventus|Inter\b)|(^|[^\p{L}])[Dd]e Arsenal/u;
+const COLAS = { "Breizh Cola": ["REN", "GUI", "LOR", "BRE", "BRI", "VNS"], "Corsica Cola": ["BAS", "CAB", "ACA", "GFC"], "Elsass Cola": ["STR", "MUL"] };
+function verifieMenage(P, r) {
+  const G = api.getG(), ou = `J${G.journee}`, an = parseInt(G.saison, 10);
+  const lus = (G.news || []).filter(x => !P.news.has(x)).concat(G.notifs || [], G.presse || [], r && r.monMatch && r.monMatch.ev ? r.monMatch.ev.map(l => l.x || "") : []).map(x => (api.accorde || String)(String(x).replace(/<[^>]*>/g, ""))); // tout passe par esc() à l'écran, qui accorde
+  for (const x of lus) {
+    if (ARTICLE_FAUX.test(x)) note("article", `« ${ARTICLE_FAUX.exec(x)[0].trim()} » : « ${x.slice(0, 90)} » (${ou})`);
+    if (/\b1ᵉ(?!ʳ)/.test(x)) note("phrase", `« 1ᵉ » : « ${x.slice(0, 90)} » (${ou})`);
+    if (an < 1992 && /Ligue des Champions/i.test(x)) note("époque", `la Ligue des Champions en ${G.saison} : « ${x.slice(0, 90)} »`);
+    if (/▲ \+0 /.test(x)) note("phrase", `une hausse de zéro : « ${x.slice(0, 90)} » (${ou})`); }
+  const ph = G.alm && G.alm.phrase && String(G.alm.phrase.t), moi = api.clubById(G.monClub);
+  if (ph && !ph.includes(moi.nom.replace(/^Le /, "")) && /^« (Correction|Sensation|Exploit) |en tête avec|buteur que toute/.test(ph)) { const o = G.clubs.find(c => c.id !== G.monClub && ph.includes(c.nom)); if (o) note("phrase", `« Ce qu'on disait de vous » parle de ${o.nom} : « ${ph.slice(0, 90)} »`); }
+  const res = r && r.res ? r.res : (G.histo || []).slice(-1)[0] || [];
+  for (const m of res.concat(r && r.monMatch ? [r.monMatch] : [])) for (const id of Object.keys(m._xi || {})) { const c = api.clubById(id); if (!c) continue;
+    const g = m._xi[id].map(u => c.joueurs.find(j => j.uid === u)).filter(j => j && j.pos === "G"); if (g.length > 1) note("feuille", `${c.nom} aligne ${g.length} gardiens (${ou})`); }
+  for (const c of G.clubs) for (const j of c.joueurs) { if (j.note > 99) note("chiffre", `${j.nom} (${c.nom}) est noté ${j.note} sur 100 (${ou})`);
+    if (j.pos === "G" && j.agress > 7) note("caractère", `${j.nom}, gardien de ${c.nom}, est un « boucher notoire »`); }
+  for (const o of (G.offresSponsor || []).concat(G.sponsor ? [G.sponsor] : [])) if (COLAS[o.nom] && !COLAS[o.nom].includes(G.monClub)) note("sponsor", `${o.nom} s'affiche à ${moi.nom}`);
+  const f = api.ficheDe(G), vrai = 2 * (G.clubs.length - 1);
+  if (f.tot !== vrai || f.journee > vrai) note("calendrier", `la carte dit J${f.journee}/${f.tot || 38} dans une division qui joue ${vrai} journées`);
+}
+function verifiePrenoms() {
+  if (!api.VIVIERS_TOUS || !api.nomLong) { note("données", "listes du recruteur illisibles"); return; }
+  const tous = L => Array.isArray(L) ? (typeof L[0] === "string" ? [L] : [].concat(...L.map(tous))) : L && typeof L === "object" ? [].concat(...Object.values(L).map(tous)) : [];
+  const ko = new Set(); for (const e of tous(api.VIVIERS_TOUS)) if (e[7] && /^\p{Lu}\.[ -]/u.test(e[0]) && !api.nomLong(e[0]).startsWith(e[7] + " ")) ko.add(`${e[0]} s'affiche « ${api.nomLong(e[0])} », le recruteur dit ${e[7]}`);
+  for (const x of ko) note("prénom", x);
+}
 /* v3.85 : un vrai joueur prend un an d'une saison de départ à la suivante. 293 hommes de 1996-97 avaient un an de retard. On tolère
    quelques homonymes et dates incertaines (moins de 3 % d'une saison), pas une table entière décalée. Une fois par nuit, sur les données. */
 function verifieAges() {
@@ -532,7 +565,7 @@ function verifieAges() {
     if (n > 30 && ko.length > n * 0.03) note("données", `${ko.length} joueurs sur ${n} n'ont pas pris un an entre ${av} et ${k} : ${ko.slice(0, 3).join(", ")}`); }
 }
 function verifieDepart() {
-  if (!verifieDepart.ages) { verifieDepart.ages = true; verifieAges(); }
+  if (!verifieDepart.ages) { verifieDepart.ages = true; verifieAges(); verifiePrenoms(); }
   if (ctx.departVu) return; ctx.departVu = true; verifieCartes();
   const G = api.getG();
   for (const c of G.clubs.concat(G.autre || [])) { const nb = (p) => c.joueurs.filter(j => j.pos === p).length;
@@ -618,7 +651,7 @@ function joueSaison() {
     const G = api.getG(); ctx.journee = G.journee + 1;
     gestesDeLaSemaine();
     const avant = G.journee;
-    { const P = photoFoot(), r = api.jouerJournee(); verifieAffluence(r); verifieFil(r); verifieEpoque(); verifieFoot(P, r, k); verifieTableaux(P, r, k); verifieDits(P); verifieRecords(); verifieFeuille(r); }
+    { const P = photoFoot(), r = api.jouerJournee(); verifieAffluence(r); verifieFil(r); verifieEpoque(); verifieFoot(P, r, k); verifieTableaux(P, r, k); verifieDits(P); verifieMenage(P, r); verifieRecords(); verifieFeuille(r); }
     if (api.getG().journee === avant && !api.getG().finie && !api.getG().vire) { note("calendrier", `la journée ${avant + 1} ne passe pas`); return false; }
     if (R() < 0.12) rendEcrans([PICK(ECRANS)]);
     if (k % 6 === 5) { verifieEtat("journée " + ctx.journee); verifiePrets("journée " + ctx.journee); verifieClones("journée " + ctx.journee); }

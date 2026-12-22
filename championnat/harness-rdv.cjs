@@ -295,7 +295,7 @@ console.log("\nG) Le Calendrier montre le rendez-vous à préparer, sans rien ve
     const p = G.euro.aJouer.paires.find(x => x[0] === G.monClub || x[1] === G.monClub);
     api.euroResoutTour(true, { aid: p[0], bid: p[1], l1: [1, 1] });
     G.euro.aJouer = { tourIdx: G.euro.attente.tourIdx, nom: "Huitièmes", court: "8es", finale: false, manche: 2, paires: G.euro.attente.paires, allers: G.euro.attente.allers };
-  }, /MATCH RETOUR[\s\S]*Aller : <b>1-1<\/b>/);
+  }, /MATCH RETOUR[\s\S]*Match nul à l'aller, <b>1-1<\/b>/);
   essaie("Europe, finale : terrain neutre", () => {
     G.euro.attente = null;
     G.euro.aJouer = { tourIdx: 3, nom: "Finale", court: "Finale", finale: true, manche: 2, paires: [[G.monClub, G.europe[2].id]], allers: null };

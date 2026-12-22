@@ -91,7 +91,7 @@ ok(nomCompet("C3", 1995) === "Coupe UEFA" && nomCompet("C3", 2008) === "Coupe UE
   "C3 : Coupe UEFA jusqu'en 2008-09, Ligue Europa dès 2009-10");
 ok(nomCompet("C2", 1995) === "Coupe des Coupes" && nomCompet("C2", 2020) === "Coupe des Coupes" && nomCompet("C2", 2021) === "Ligue Europa Conférence",
   "C2 : Coupe des Coupes (jusqu'en 1998-99, puis vide), Ligue Europa Conférence dès 2021-22");
-ok([1990, 2009, 2024, 2025].every(a => nomCompet("C1", a) === "Ligue des Champions"), "C1 : Ligue des Champions sur toute la fenêtre");
+ok([1992, 2009, 2024, 2025].every(a => nomCompet("C1", a) === "Ligue des Champions") && [1990, 1991].every(a => nomCompet("C1", a) === "Coupe des clubs champions"), "C1 : Coupe des clubs champions jusqu'en 1991-92, Ligue des Champions ensuite (v3.86)");
 voitPays("FR", 2008, false);
 const c3a = COMPETS.C3.nom;
 voitPays("FR", 2009, false);

@@ -126,6 +126,8 @@
   button.act:disabled{opacity:.4; cursor:default;}
   button.big{font-size:16px; padding:9px 20px; background:var(--jaune); color:#16243c; font-weight:bold; border:2px solid transparent; cursor:pointer;}
   button.big:not(:disabled):hover{filter:brightness(1.08);}
+  /* LE GESTE SANS RETOUR (v3.86) : supprimer une carrière, un compte. Contour rouge, jamais jaune plein, et toujours en second */
+  button.big.danger{background:transparent; color:var(--rouge); border-color:var(--rouge);}
   /* RÈGLE D'AFFICHAGE DES BOUTONS (v1.02) : le JAUNE PLEIN ne se porte que sur une action ENCORE
      OFFERTE. Dès qu'un bouton s'éteint — indisponible faute d'argent ou de fenêtre, ou choix déjà
      tranché — il s'INVERSE : fond bleu nuit, cadre et typo jaune. On lit toujours ce qu'il dit, on
@@ -824,7 +826,19 @@ body.mode-direct.direct-fini .stDirect:not(.plein){width:min(100%, 64vh);margin:
   .grpHead{margin:18px 0 8px;}
   /* Effectif : cibles de 40 px au doigt, et le nom qui reste collé au bord gauche quand on fait défiler
      le tableau jusqu'aux boutons */
-  .effBtns button.ico{width:40px; height:38px; padding:0; font-size:17px;}
+  .effBtns button.ico{width:40px; height:40px; padding:0; font-size:17px;}
+  .saveKo{border-color:var(--rouge); padding:8px 12px; margin-bottom:8px;}
+  /* LE POUCE (v3.86) : tout bouton du jeu fait au moins 40 px de haut, sauf au direct, où la place est au texte */
+  body:not(.mode-direct) button.act, body:not(.mode-direct) select{min-height:40px;}
+  /* LES TABLEAUX TIENNENT DANS L'ÉCRAN (v3.86) : la colonne du nom prend la place qui reste et se coupe par « … » ;
+     le nom entier est dans la fiche, à un toucher. Les pictos de caractère passent sous le nom. */
+  #listeM table, .effTab, .vueTab{width:100%;}
+  #listeM td:nth-child(2):not([colspan]), .effTab td.effNom, .vueTab td:first-child{width:99%; max-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .effTab .effCar{display:block; font-size:12px; line-height:1.2;}
+  #listeM td, #listeM th{padding:2px 3px;} #listeM th{font-size:11px; letter-spacing:0; white-space:nowrap;}
+  #listeM td:first-child{padding:0 2px 0 0;} #listeM .bF{padding:5px 4px; min-width:30px;}
+  #listeM .mcCourt{font-size:11px; white-space:nowrap;} #listeM .mPrix{white-space:nowrap;}
+  .vueTab{min-width:0;} .vueTab .vueDet{display:none;} .vueTab td{padding:9px 4px;}
   /* left:-8px = la marge intérieure du panneau : collée à 0, la cellule laissait une bande de 8 px où les
      chiffres défilaient encore. Le filet est un pseudo-élément, pas une bordure ni une ombre : en tableau
      à bordures fusionnées, ni l'une ni l'autre ne suit une cellule collante. */
@@ -956,7 +970,7 @@ body.mode-direct.direct-fini .stDirect:not(.plein){width:min(100%, 64vh);margin:
    ~97% de vrais noms ; complétés à la marge par génération procédurale).
    ===================================================================== */
 
-const VERSION = "3.85"; // numéro de version — affiché en pied de page (accueil ET jeu)
+const VERSION = "3.86"; // numéro de version — affiché en pied de page (accueil ET jeu)
 const FMT = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");
 const MF  = n => Number.isFinite(n) ? (Math.round(n/1e5)/10).toLocaleString("fr-FR")+" M" : "-"; // repli : un montant absent s'écrit —, jamais « NaN M »
 /* ---------- LES PAYS (ANG-A, v1.80) ----------
@@ -2001,7 +2015,7 @@ const PRENOMS_VRAIS={
  "N. Donazzan":"Nicola", "N. Giani":"Nicolas", "N. Gorobsov":"Nicolas", "N. Guidi":"Nicholas",
  "N. Navarro":"Nicolas", "O. El Kaddouri":"Omar", "P. Frattali":"Pierluigi", "P. Ledesma":"Pablo",
  "P. Ricchi":"Paolo", "P. Schiattarella":"Pasquale", "R. Bianco":"Raffaele", "R. Dossena":"Renato",
- "R. Meggiorini":"Riccardo", "R. Musso":"Roberto", "R. Nainggolan":"", "R. Perticone":"Romano",
+ "R. Meggiorini":"Riccardo", "R. Musso":"Roberto", "R. Nainggolan":"Radja", "R. Perticone":"Romano",
  "S. Avogadri":"Stefano", "S. Jovetić":"Stevan", "S. Kjær":"Simon", "S. Laner":"Simon",
  "S. Morero":"Santiago", "S. Pagani":"Stefano", "S. Papastathopoulos":"Sokratis",
  "S. Radu":"Stefan", "S. Rocco":"Stefano", "S. Sirigu":"Salvatore", "S. Ujkani":"Samir",
@@ -2635,7 +2649,7 @@ const PRENOMS_VRAIS={
  "C. Lunini":"Claudio", "C. Muro":"Ciro", "C. Nitti":"Claudio", "C. Nunziata":"Carmine",
  "C. Ottoni":"Claudio", "C. Parlato":"Carmine", "C. Parpiglia":"Carmelo", "C. Pascucci":"Carlo",
  "C. Perrone":"Carlo", "C. Pin":"Celeste", "C. Polidori":"Cristian", "C. Polonia":"Cleto",
- "C. Puglisi":"Carmelo", "C. Scazzola":"Cristiano", "C. Sclosa":"Claudio", "C. Taffarel":"Claudio",
+ "C. Puglisi":"Carmelo", "C. Scazzola":"Cristiano", "C. Sclosa":"Claudio", "C. Taffarel":"Cláudio",
  "C. Verdelli":"Corrado", "C. Vertova":"Claudio", "D. Bernazzani":"Daniele",
  "D. Bolognesi":"Davide", "D. Bonetti":"Dario", "D. Carnasciali":"Daniele", "D. Donadon":"Diego",
  "D. Fiorentini":"David", "D. Fortunato":"Daniele", "D. Jozic":"Davor", "D. Lampugnani":"Davide",
@@ -2763,7 +2777,7 @@ const PRENOMS_VRAIS={
  "S. Sottili":"Stefano", "S. Strappa":"Stefano", "S. Tacconi":"Stefano", "S. Tovalieri":"Sandro",
  "S. Turchi":"Stefano", "S. Vecchiola":"Sebastiano", "S. Vignini":"Sandro", "T. Berthold":"Thomas",
  "T. Bigliardi":"Tebaldo", "T. Catanese":"Tarcisio", "T. De Patre":"Tiziano", "T. Gritti":"Tullio",
- "T. Napoli":"Tommaso", "T. Skuhravý":"Tomas", "T. Tatti":"Tomaso", "U. Bronzini":"Ugo",
+ "T. Napoli":"Tommaso", "T. Skuhravý":"Tomáš", "T. Tatti":"Tomaso", "U. Bronzini":"Ugo",
  "U. Calcagno":"Umberto", "U. Marino":"Umberto", "U. Napolitano":"Ugo", "U. Righetti":"Ubaldo",
  "V. Attrice":"Vincenzo", "V. Bonacina":"Valter", "V. Esposito":"Vincenzo", "V. Fiori":"Valerio",
  "V. Fiorin":"Valeriano", "V. Insanguine":"Vittorio", "V. Lanotte":"Vincenzo",
@@ -2771,7 +2785,7 @@ const PRENOMS_VRAIS={
  "V. Torrente":"Vincenzo", "V. Vignoli":"Viero", "V. Vivarini":"Vincenzo", "W. De Vecchi":"Walter",
  "W. Monaco":"Walter", "W. Zenga":"Walter",
  /* ANG 2009-10 (v2.45) : 117 prénoms neufs, aucun vide */
- "A. Arshavin":"Andrey", "A. Basinas":"Angelos", "A. Butler":"Andy", "A. Eastham":"Ashley",
+ "A. Arshavin":"Andreï", "A. Basinas":"Angelos", "A. Butler":"Andy", "A. Eastham":"Ashley",
  "A. Faurlín":"Alejandro", "A. German":"Antonio", "A. Gerrard":"Anthony", "A. Lee-Barrett":"Arran",
  "A. Matthews":"Adam", "A. Orlandi":"Andrea", "B. H. Riise":"Bjørn", "B. Hamer":"Ben",
  "B. Murphy":"Brian", "C. Benítez":"Christian", "C. Berra":"Christophe", "C. Burke":"Chris",
@@ -2912,7 +2926,7 @@ const PRENOMS_VRAIS={
  /* ANG 2005-06 (v2.35) : 144 prénoms neufs, aucun vide */
  "A. Bangura":"Al", "A. Brkovic":"Ahmet", "A. Bruce":"Alex", "Á. Buzsáky":"Ákos",
  "A. Dawson":"Andy", "A. del Horno":"Asier", "A. Federici":"Adam", "A. Ferretti":"Andrea",
- "A. Hleb":"Aleksandr", "A. Johansson":"Andreas", "A. Karadas":"Azar", "A. Luque":"Albert",
+ "A. Hleb":"Alexander", "A. Johansson":"Andreas", "A. Karadas":"Azar", "A. Luque":"Albert",
  "A. McNamee":"Anthony", "A. Mokoena":"Aaron", "A. Taylor":"Andrew", "A. van der Meyde":"Andy",
  "A. Welsh":"Andy", "A. Wilkinson":"Andy", "B. Alnwick":"Ben", "B. Burgess":"Ben",
  "B. Corr":"Barry", "B. Djordjic":"Bojan", "B. Foster":"Ben", "B. Gudjónsson":"Bjarni",
@@ -3141,7 +3155,7 @@ const PRENOMS_VRAIS={
  "C. Llewellyn":"Chris", "C. Morrison":"Clinton", "C. Wijnhard":"Clyde", "D. Butterfield":"Danny",
  "D. Clare":"Daryl", "D. Connolly":"David", "D. Dunn":"David", "D. Facey":"Delroy",
  "D. Francis":"Damien", "D. Kenton":"Darren", "D. Russell":"Darel", "D. Vassell":"Darius",
- "D. Walton":"David", "D. Wright":"David", "E. Gudjohnsen":"Eidur", "F. Ferraresi":"Fabio",
+ "D. Walton":"David", "D. Wright":"David", "E. Gudjohnsen":"Eiður", "F. Ferraresi":"Fabio",
  "F. Jeffers":"Francis", "F. M. Ngonge":"Felix", "F. Sanetti":"Francesco", "G. Monk":"Garry",
  "G. Noel-Williams":"Gifton", "H. Carbonari":"Horacio", "H. Mullins":"Hayden",
  "I. Baraclough":"Ian", "I. Rankin":"Isaiah", "J. Achterberg":"John", "J. Blomqvist":"Jesper",
@@ -3619,7 +3633,7 @@ const PRENOMS_VRAIS={
  "J. Bayle":"","J. Bellanger":"Josip","J. Belman":"José","J. Belpaire":"Jürgen","J. Blanchard":"Jocelyn","J. Blažek":"Jaromír",
  "J. Bocandé":"Jules","J. Bochert":"Jens","J. Bonnevay":"Jacky","J. Bonnissel":"Jérôme","J. Borgstrand":"Joel","J. Borrelli":"Juan",
  "J. Bossis":"Joël","J. Bottelin":"Jérôme","J. Branger":"Jean-Marc","J. Bray":"José","J. Bréchet":"Jérémie","J. Brocard":"Jérôme",
- "J. Burruchaga":"Jorge","J. C. Unzué":"Juan Carlos","J. Cadete":"Jorge","J. Caminero":"José","J. Canales":"Juan","J. Canosi":"Jacques",
+ "J. Burruchaga":"Jorge","J. C. Unzué":"Juan Carlos","J. Cadete":"Jorge","J. Caminero":"José Luis","J. Canales":"Juan","J. Canosi":"Jacques",
  "J. Cantona":"Joël","J. Chamot":"José","J. Charpenet":"Johann","J. Charrier":"Jacky","J. Cintas":"Jérôme","J. Cloarec":"Joël",
  "J. Cobos":"José","J. Colin":"Jacky","J. Collins":"John","J. Converso":"","J. Corminboeuf":"Joel","J. Cruyff":"Jordi",
  "J. Cuciuffo":"José","J. Cyprien":"Jean-Pierre","J. Dalmao":"José","J. Darcheville":"Jean-Claude","J. Debbah":"","J. Dely Valdés":"",
@@ -3637,11 +3651,11 @@ const PRENOMS_VRAIS={
  "J. Maillard":"Jimmy","J. Manjarín":"Javier","J. Mari":"José","J. Martinez":"Juan","J. Mattsson":"Jesper","J. Mayélé":"Jason",
  "J. McAteer":"Jason","J. McNamara":"Jackie","J. Merino":"Juan","J. Micoud":"Johan","J. Modestin":"","J. Mølby":"Johnny",
  "J. Molinier":"Jérôme","J. Monate":"","J. Monier":"Jérôme","J. Monnier":"","J. Morales":"","J. N'Doram":"Japhet",
- "J. Nagbe":"Joe","J. Ndo":"Joseph","J. O. Hjelde":"Jon Olav","J. Okocha":"Jay","J. Olsen":"Jesper","J. Paillard":"Jacky",
+ "J. Nagbe":"Joe","J. Ndo":"Joseph","J. O. Hjelde":"Jon Olav","J. Okocha":"Jay-Jay","J. Olsen":"Jesper","J. Paillard":"Jacky",
  "J. Palatsi":"Jérôme","J. Paniagua":"","J. Parkinson":"Joe","J. Pastinelli":"José","J. Pedersen":"Jan","J. Pettersson":"Jörgen",
  "J. Peuget":"Jean","J. Philippon":"Jean-Marc","J. Pierre-Fanfan":"José","J. Pineda":"Javi","J. Pinot":"José","J. Pinto":"",
  "J. Podbrożny":"Jerzy","J. Pradier":"Jacques","J. Radet":"Johan","J. Redknapp":"Jamie","J. Remy":"Jacques","J. Rico":"Jocelyn",
- "J. Riise":"John Arne","J. Riquelme":"Juan","J. Rivière":"Jean-François","J. Rothen":"Jérôme","J. S. Verón":"Juan Sebastián","J. Sabas":"Juan",
+ "J. Riise":"John Arne","J. Riquelme":"Juan Román","J. Rivière":"Jean-François","J. Rothen":"Jérôme","J. S. Verón":"Juan Sebastián","J. Sabas":"Juan",
  "J. Sablé":"Julien","J. Sanchez":"","J. Savine":"Jessy","J. Scales":"John","J. Singla":"","J. Sivebaek":"John",
  "J. Songné":"","J. Songo'o":"Jacques","J. Sørensen":"","J. Soriano":"","J. Sorín":"Juan Pablo","J. Stadler":"Joachim",
  "J. Štajner":"Jiří","J. Stam":"Jaap","J. Stejskal":"Jan","J. Strasser":"Jeff","J. Suchoparek":"Jan","J. Suchopárek":"Jan",
@@ -3763,7 +3777,7 @@ const PRENOMS_VRAIS={
  "O. Moullac":"","O. Özke":"Okan","O. Özköylü":"Osman","O. Pantaloni":"Olivier","O. Pédemas":"","O. Pédémas":"Olivier",
  "O. Pérès":"Olivier","O. Petitjean":"","O. Pichard":"Olivier","O. Pickeu":"Olivier","O. Pignolet":"Olivier","O. Potet":"",
  "O. Quint":"Olivier","O. Rambo":"Olivier","O. Reck":"Oliver","O. Salenko":"Oleg","O. Samatov":"Oleg","O. Sané":"Oumar",
- "O. Saragaglia":"Olivier","O. Schäfer":"Oliver","O. Sène":"Oumar","O. Solskjær":"Ole","O. Sorlin":"Olivier","O. Soumah":"Ousmane",
+ "O. Saragaglia":"Olivier","O. Schäfer":"Oliver","O. Sène":"Oumar","O. Solskjær":"Ole Gunnar","O. Sorlin":"Olivier","O. Soumah":"Ousmane",
  "O. Tébily":"Olivier","O. Temizkanoğlu":"Ogün","O. Terekhin":"Oleg","O. Tingry":"Olivier","O. Trustfull":"Orlando","O. Vandevoorde":"Olivier",
  "O. Vincze":"Ottó","O. Zavarov":"Oleksandr","P. Alves":"Paulo","P. Amours":"Pascal","P. Andersson":"Patrik","P. Anziani":"Philippe",
  "P. Arphexad":"Pegguy","P. Aubameyang":"Pierre","P. Auréjac":"Pascal","P. Avenet":"Philippe","P. Babb":"Phil","P. Baills":"Pascal",
@@ -4088,7 +4102,7 @@ const PRENOMS_VRAIS={
  "A. Bühler":"Arnaud", "M. Meghni":"Mourad", "M. Erdinç":"Mevlüt", "M. Basa":"Marko", "G. Cerdan":"Grégory", "D. Chiumiento":"Davide",
  "T. de Melo":"Túlio", "M. Douillard":"Martin", "A. Bonnet":"Alexandre", "J.-L. Akpa Akpro":"Jean-Louis", "A. Sarkisian":"Adrián", "L. N'Guemo":"Landry",
  "G. Rudolf":"Gergely", "É. Enza-Yamissi":"Éloge", "Z. Jaziri":"Zied", "J.-J. Mandrichi":"Jean-Jacques", "H. Bellaïd":"Habib", "R. Faty":"Ricardo",
- "H. Abd Rabo":"Hosny", "A. Abou-Mosalem":"Ahmed", "K. Gameiro":"Kévin", "J. Alioui":"Jamal", "S. Bassong":"Sébastien", "H. Mihoubi":"Hemza",
+ "H. Abd Rabo":"Hosny", "A. Abou-Mosalem":"Ahmed", "K. Gameiro":"Kevin", "J. Alioui":"Jamal", "S. Bassong":"Sébastien", "H. Mihoubi":"Hemza",
  "G. Bong":"Gaëtan", "S. Huszti":"Szabolcs", "S. Youla":"Souleymane", "J.-H. Ahn":"Jung-Hwan", "R. Mater":"Rudy", "G. Rippert":"Guillaume",
  "Y. Bezzaz":"Yacine", "K. Kharroubi":"Khaled", "M. Ciani":"Michaël", "L. Mendy":"Laurent", "R. Salin":"Romain", "J. Marveaux":"Joris",
  "R. Barry":"Rahmane", "V. Reset":"Virgile", "B. Costil":"Benoît", "I. Matic":"Igor", "E. Grandin":"Elliot", "F. Perraud":"Florent",
@@ -5048,6 +5062,7 @@ function initTraits(j){
   const t=TRAITS[j.nom];
   if(t){ j.ego=t.ego; j.agress=t.agress; j.fragile=t.fragile; j.venal=t.venal; }
   if(BOUCHERS[j.nom]!=null) j.agress=BOUCHERS[j.nom]; // boucher notoire : agressivité au maximum
+  else if(j.pos==="G" && j.agress>7) j.agress=7;      // un gardien peut être rugueux, pas « la terreur des ailiers » (v3.86)
   j.ego=Math.min(10,j.ego); j.agress=Math.min(10,j.agress); j.fragile=Math.min(10,j.fragile); j.venal=Math.min(10,j.venal);
   // don RARE des coups de pied arrêtés (penaltys + coups francs) : réservé aux bons milieux/attaquants, peu fréquent ;
   // un vrai roi du coup franc (TIREURS_CF) l'a d'office, quelle que soit sa note
@@ -5122,6 +5137,7 @@ function pige(c, pos){
    se présente avec un onze incomplet. Ce qui manque est comblé par des joueurs libres. Votre club paie
    et est prévenu ; les clubs IA se dépannent en silence — c'est ce qui fait qu'un adversaire à qui on
    prend son gardien en rachète un autre au lieu de jouer sans portier. */
+function onzeBancal(c){ const x=onze(c); return x.length<11 || x.filter(j=>j.pos==="G").length>1; }
 function veilleEffectif(){
   if(!G || !G.clubs) return;
   for(const c of (G.clubs||[]).concat(G.autre||[])){
@@ -5132,8 +5148,9 @@ function veilleEffectif(){
       if(!poste && !m.total) break;
       venus.push(pige(c, poste || PICK(["D","M","M","A"])));
     }
-    // le onze doit rester alignable : une cascade de blessures peut vider l'effectif DISPONIBLE
-    for(let garde=0; garde<12 && onze(c).length<11; garde++) venus.push(pige(c, PICK(["D","D","M","M","A"])));
+    // le onze doit rester alignable : une cascade de blessures peut vider l'effectif DISPONIBLE. Et un seul gardien sur la
+    // pelouse (v3.86) : avec dix joueurs de champ valides manquants, onze() alignait deux ou trois portiers
+    for(let garde=0; garde<12 && onzeBancal(c); garde++) venus.push(pige(c, PICK(["D","D","M","M","A"])));
     if(mien && venus.length){
       const cout=venus.length*250000; // indemnité de signature d'un joueur libre en cours de saison
       G.tresorerie-=cout;
@@ -18369,6 +18386,12 @@ function berger(ids){
   return cal;
 }
 const TREVES_ORDRE=[8,17,18,28,4,23,33,13]; // la journée (indice) de chaque trêve, dans l'ordre où on les pose
+/* LE VRAI NUMÉRO DE LA JOURNÉE (v3.86) : le moteur compte trente-huit dates partout, mais une division de dix-huit n'en
+   joue que trente-quatre. À l'écran on compte les journées jouées : « J13/34 », et le mercato d'hiver y ferme à la J21.
+   `n` est une date (de 1 à 38) ; une date de trêve porte le numéro de la dernière journée jouée. */
+function numJ(n, o){ const cal=(o||G||{}).calendrier; if(!cal||!cal.length) return n;
+  let k=0; for(let i=0;i<n && i<cal.length;i++) if(!cal[i] || cal[i].length) k++; return Math.max(1,k); }
+function totalJ(o){ const cal=(o||G||{}).calendrier; return cal&&cal.length ? cal.filter(d=>!d||d.length).length : 38; }
 function estTreve(o){ const d=(o&&o.calendrier||[])[(o&&o.journee)||0]; return !!d && !d.some(x=>x[0]===o.monClub||x[1]===o.monClub); }
 
 /* ---------- Sélection du XI et forces ---------- */
@@ -20025,9 +20048,28 @@ function rejoueDepuis(r,h,a,fromIdx,mNow,mulH,mulA,opts){
   return out;
 }
 function fmtC(t,j,opp){ return t.replace("{A}",j.nom).replace("{G}","le gardien").replace("{D}",opp.nom); }
+/* L'ARTICLE SUIT LE NOM DU CLUB (v3.86) : « du Havre AC », « au SM Caen », « de l'AS Monaco », « des Girondins », « d'Arsenal ».
+   Les phrases du jeu collent « de » ou « à » devant un nom tiré au sort ; plutôt que de les reprendre une à une, la phrase
+   finie passe ici, à l'affichage (esc) et à l'écriture des notifications, des dépêches et de la presse. Le fil du match, lui,
+   garde ses phrases brutes : le direct y reconnaît ses gabarits. Seuls des débuts de noms de clubs sont touchés, jamais un nom de joueur. */
+const ART_LE="SM|SC|FC|RC|LB|CS|CA|FCO|LOSC|PSV|Stade|Red Star|Real|Sporting|Celtic|Borussia|Werder|Bayern|Spartak|Dynamo|Rapid|Slavia|Steaua|Club|Torino|Milan AC";
+const ART_L="AC|AS|AJ|ASOA|ES|EA|OGC|US|USL|AEK|Olympique|Inter|Ajax";
+const ART_D="Amiens SC|Angers SCO|Évian|Arsenal|Aston Villa|Everton|Ipswich|Oldham|Oxford|Acireale|AlbinoLeffe|Alzano|Ancona|Arezzo|Ascoli|Avellino|Empoli|Aalborg";
+const ART_LA="Juventus|Fiorentina|Sampdoria|Lazio|SPAL|Reggina|Salernitana|Triestina|Cremonese|Reggiana|Lucchese|Pistoiese|Casertana|Ternana";
+const ART_RE=[
+  [new RegExp("(^|[\\s(«»'’,:])([Dd])e (?:Le (?=Havre|Mans)|(?=(?:"+ART_LE+")\\s))","g"), (m,a,d)=>a+d+"u "],
+  [new RegExp("(^|[\\s(«»'’,:])([Àà]) (?:Le (?=Havre|Mans)|(?=(?:"+ART_LE+")\\s))","g"), (m,a,d)=>a+(d==="À"?"Au ":"au ")],
+  [/(^|[\s(«»'’,:])([Dd])e (?=Girondins )/g, (m,a,d)=>a+d+"es "],
+  [/(^|[\s(«»'’,:])([Àà]) (?=Girondins )/g, (m,a,d)=>a+(d==="À"?"Aux ":"aux ")],
+  [new RegExp("(^|[\\s(«»'’,:])([DdÀà]e?) (?=(?:"+ART_L+")(?:\\s|$|[.,!?;:»)]))","g"), (m,a,d)=>a+d+" l'"],
+  [new RegExp("(^|[\\s(«»'’,:])([DdÀà]e?) (?=(?:"+ART_LA+")(?:\\s|$|[.,!?;:»)]))","g"), (m,a,d)=>a+d+" la "],
+  [new RegExp("(^|[\\s(«»'’,:])([Dd])e (?=(?:"+ART_D+"))","g"), (m,a,d)=>a+d+"'"],
+];
+function accorde(t){ t=String(t); if(!/(?:^|[^\p{L}])(?:[Dd]e|[Àà]) [\p{Lu}]/u.test(t)) return t;
+  for(const [re,f] of ART_RE) t=t.replace(re,f); return t; }
 /* « à » + le nom d'un stade : les stades européens portent leur article (« le Stadio delle Alpi »), les
    français non (« Roudourou ») — « à le » se contracte en « au », « à les » en « aux ». */
-function aStade(s){ s=String(s||"le stade"); return /^le /i.test(s)?"au "+s.slice(3):(/^les /i.test(s)?"aux "+s.slice(4):(/^stade /.test(s)?"au "+s:"à "+s)); }
+function aStade(s){ s=String(s||"le stade"); return /^le /i.test(s)?"au "+s.slice(3):(/^les /i.test(s)?"aux "+s.slice(4):(/^(stade|stadium|parc|vélodrome)\b/i.test(s)?"au "+s:"à "+s)); }
 
 function affluence(home,away,sansPromo){
   const forme=home.forme.slice(-5).reduce((a,b)=>a+b,0); // -5..+5
@@ -20562,7 +20604,7 @@ function arretsDuMatch(o){
   };
 }
 
-function notif(t){ (G.notifs=G.notifs||[]).push(t); }
+function notif(t){ (G.notifs=G.notifs||[]).push(accorde(t)); }
 function majReput(delta, raison){
   G.reput=Math.max(0,Math.min(100,(G.reput==null?75:G.reput)+delta));
   if(delta) notif((delta>0?"🕊️ Réputation +":"⚠️ Réputation ")+delta+(raison?" ("+raison+")":"")+" → "+Math.round(G.reput)+"/100");
@@ -21353,8 +21395,8 @@ function finirJournee(delta){
       // LE BAROMÈTRE DES TRIBUNES (v1.08) : la dépêche de billetterie dit désormais le SENS. On ne sait
       // qu'il faut agrandir le stade ou toucher au tarif qu'en voyant l'affluence BOUGER.
       { const prec=(G.affJ&&G.affJ.length)?G.affJ[G.affJ.length-1]:null;
-        if(prec){ const d=aff-prec.n; libBill+=" "+(d>=0?"▲ +":"▼ ")+FMT(Math.abs(d))+" par rapport au dernier match à domicile."; } }
-      G.news.unshift("J"+(G.journee+1)+" · "+libBill);
+        if(prec){ const d=aff-prec.n; libBill+=d===0?" Autant de monde qu'au dernier match à domicile.":" "+(d>0?"▲ +":"▼ ")+FMT(Math.abs(d))+" par rapport au dernier match à domicile."; } }
+      G.news.unshift("J"+numJ(G.journee+1)+" · "+libBill);
       // l'image du club glisse selon le tarif (cher = râleries, bradé = ferveur) — discret, mais cumulatif sur la saison
       if(pb.rep) G.reput=Math.max(0,Math.min(100,(G.reput==null?75:G.reput)+pb.rep));
       // le moral du vestiaire suit le tarif ET le remplissage : un stade plein porte, un stade vide plombe
@@ -21362,7 +21404,7 @@ function finirJournee(delta){
       const auVert=effStade("hotel","moral"); // l'hôtel du club : la mise au vert se fait sur place
       if(nudge||auVert) clubById(G.monClub).joueurs.forEach(j=>j.moral=Math.max(0,Math.min(100,(j.moral==null?65:j.moral)+nudge+auVert)));
       G.affHist=(G.affHist||[]).concat(fill).slice(-8); // mémoire glissante du remplissage à domicile (jauge + gradins de l'écran Club)
-      G.affJ=(G.affJ||[]).concat({j:Math.min(G.journee+1,38), n:aff, f:fill}); // le détail du baromètre, match par match
+      G.affJ=(G.affJ||[]).concat({j:numJ(Math.min(G.journee+1,38)), n:aff, f:fill}); // le détail du baromètre, match par match
       crieRecord("aff", aff, FMT(aff)+" spectateurs contre "+a.nom);
       veilleAffluence(h); // et on prévient quand la tendance dit quelque chose
     }
@@ -22090,7 +22132,7 @@ function genPresse(res){
   const t=[], cl=classement();
   for(const r of res){
     const d=Math.abs(r.sh-r.sa);
-    if(d>=4) t.push("Correction au stade "+r.h.stade+" : "+(r.sh>r.sa?r.h.nom:r.a.nom)+" écrase son adversaire ("+r.sh+"-"+r.sa+").");
+    if(d>=4) t.push("Correction "+aStade(r.h.stade)+" : "+(r.sh>r.sa?r.h.nom:r.a.nom)+" écrase son adversaire ("+r.sh+"-"+r.sa+").");
     else if(r.sh<r.sa && r.h.pres-r.a.pres>=4) t.push("Sensation ! "+r.a.nom+" fait tomber "+r.h.nom+" chez lui.");
     else if(r.sh>r.sa && r.a.pres-r.h.pres>=4) t.push("Exploit de "+r.h.nom+" face au grand "+r.a.nom+" !");
   }
@@ -22101,7 +22143,8 @@ function genPresse(res){
   if(G.confiance<25 && !G.vire) t.push("À "+moi.nom+", le président ne dément plus les rumeurs de limogeage...");
   else if(moi.forme.length>=3 && moi.forme.slice(-3).every(x=>x===1)) t.push(moi.nom+" enchaîne les victoires, les supporters rêvent à voix haute.");
   t.sort(()=>Math.random()-.5);
-  G.presse=t.slice(0,3).map(x=>"« "+x+" »").concat(G.presse).filter((x,i,a)=>a.indexOf(x)===i).slice(0,6);
+  G.presseAil=t.filter(x=>!x.includes(moi.nom)).map(x=>accorde("« "+x+" »")).concat(G.presseAil||[]).slice(0,24); // ceux qui ne parlent pas de vous
+  G.presse=t.slice(0,3).map(x=>accorde("« "+x+" »")).concat(G.presse).filter((x,i,a)=>a.indexOf(x)===i).slice(0,6);
 }
 
 /* ---------- L'ALMANACH DE LA SAISON (v1.06) ----------
@@ -22121,14 +22164,18 @@ function eclatLigne(t, lexique){
   return (lexique.test(t)?3:0) + Math.min(4,caps) + Math.min(2,bang);
 }
 function retientAlmanach(){
+  // l'article devant les noms de clubs, une fois pour toutes, dans ce que la semaine a écrit (v3.86)
+  G.presse=(G.presse||[]).map(accorde); G.news=(G.news||[]).map((t,i)=>i<40?accorde(t):t);
   const A=G.alm=G.alm||{phrase:null,depeche:null};
   const garde=(cle,liste,lexique)=>{
     for(const t of liste||[]){
       const s=eclatLigne(t,lexique);
-      if(s>0 && (!A[cle] || s>A[cle].s)) A[cle]={t:String(t), j:Math.min(G.journee,38), s};
+      if(s>0 && (!A[cle] || s>A[cle].s)) A[cle]={t:String(t), j:numJ(Math.min(G.journee,38)), s};
     }
   };
-  garde("phrase", (G.presse||[]).slice(0,6), MOTS_ECLAT);   // la revue de presse est rebattue chaque semaine…
+  // « Ce qu'on disait de VOUS » (v3.86) : les titres de genPresse sur les autres clubs (G.presseAil) n'y entrent plus
+  const nous=t=>!(G.presseAil||[]).includes(t);
+  garde("phrase", (G.presse||[]).slice(0,6).filter(t=>nous(String(t))), MOTS_ECLAT);   // la revue de presse est rebattue chaque semaine…
   garde("depeche",(G.news||[]).slice(0,10), MOTS_SOUFRE);   // …et les dépêches empilées en tête de pile
 }
 
@@ -22168,7 +22215,7 @@ function panneauActe(){
   return `<div class="panel" style="padding:10px 18px">
     <p style="margin:0;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline">
       <b style="color:${a.coul};letter-spacing:1px">ACTE ${ROMAIN[a.n]} · ${esc(a.nom)}</b>
-      <span class="dim" style="font-size:13px">journée ${Math.min(G.journee+1,38)} sur 38</span>
+      <span class="dim" style="font-size:13px">journée ${numJ(Math.min(G.journee+1,38))} sur ${totalJ()}</span>
       ${e?`<b class="fort" style="font-size:15px">${esc(e.txt)}</b>`:""}
       <button class="act" id="bOuEn" style="margin-left:auto">📖 Où en étions-nous ?</button>
     </p>
@@ -22191,6 +22238,7 @@ const PALIERS_D2=()=>[
   {r:-3, court:"le maintien",            ch:"du maintien",            ga:"d'avance sur la zone rouge"},
 ];
 function ordinal(r){ return r+(r===1?"ᵉʳ":"ᵉ"); }
+function ordinalF(r){ return r+(r===1?"ʳᵉ":"ᵉ"); } // « 1ʳᵉ place »
 function rangDe(o){ // le classement d'un objet de partie, sans passer par classement() qui lit G
   const cl=(o.clubs||[]).slice().sort((a,b)=>b.pts-a.pts || (b.bp-b.bc)-(a.bp-a.bc) || b.bp-a.bp);
   return {cl, rang:cl.findIndex(c=>c.id===o.monClub)+1};
@@ -22271,7 +22319,7 @@ function blocProchains(o, rdv){
   if(!l.length) return "";
   return `<div class="panel" style="padding:8px 10px;margin-top:0">
      <p class="ctr" style="margin:0;font-size:13px"><span class="dim">${(!rdv && estTreve(o))?"APRÈS LA TRÊVE":"APRÈS CE MATCH"}</span>${
-       l.map(x=>`<br>${x.ico} <b>J${Math.min(38,x.j+1)}</b>${x.semaine?' <span class="dim">(en semaine)</span>':""} · ${esc(x.txt)}`).join("")}</p>
+       l.map(x=>`<br>${x.ico} <b>J${numJ(Math.min(38,x.j+1), o)}</b>${x.semaine?' <span class="dim">(en semaine)</span>':""} · ${esc(x.txt)}`).join("")}</p>
    </div>`;
 }
 /* « Ce match compte parce que… » — la ligne qui manquait à l'avant-match. Tout est déjà en mémoire :
@@ -22312,7 +22360,7 @@ function ligneEnjeu(o){
     const pm=prochainMatchDe(o);
     if(!pm) return e.txt;
     const rs=raisonsMatch(o);
-    return e.txt+" · samedi, "+(rs.length ? rs[0].court : (pm.dom?"réception de ":"déplacement à ")+pm.nom);
+    return e.txt+" · samedi, "+(rs.length ? rs[0].court : accorde((pm.dom?"réception de ":"déplacement à ")+pm.nom));
   }catch(err){ return ""; }
 }
 
@@ -22432,7 +22480,7 @@ function poseRecord(id, v, txt, plusPetit){
   const R=G.records=G.records||{};
   const anc=R[id];
   if(anc && !(plusPetit ? v<anc.v : v>anc.v)) return null;
-  R[id]={v, t:String(txt), s:G.saison, j:Math.min((G.journee||0)+1,38), anc:anc?anc.v:null};
+  R[id]={v, t:String(txt), s:G.saison, j:numJ(Math.min((G.journee||0)+1,38)), anc:anc?anc.v:null};
   return anc?"battu":"neuf";
 }
 /* histo : la ligne « de l'histoire du club » quand le vrai record tombe (sinon null). */
@@ -22501,7 +22549,7 @@ function ajouteMoment(j, txt, poids){
   const b=j&&j.bio; if(!b) return;
   b.mom=b.mom||[];
   if(b.mom.some(m=>m.t===txt)) return;
-  b.mom.push({t:String(txt), s:G.saison, j:Math.min((G.journee||0)+1,38), w:+poids||5});
+  b.mom.push({t:String(txt), s:G.saison, j:numJ(Math.min((G.journee||0)+1,38)), w:+poids||5});
   while(b.mom.length>3){
     let k=0; for(let i=1;i<b.mom.length;i++) if(b.mom[i].w<b.mom[k].w) k=i;
     b.mom.splice(k,1);
@@ -22711,10 +22759,10 @@ function pointDeSituation(){
 }
 function ecranReprise(){
   const S=pointDeSituation(), moi=S.moi;
-  const pastille=x=>`<b class="${x.iss>0?"vert":(x.iss<0?"rouge":"jaune")}" title="J${x.j}">${x.iss>0?"V":(x.iss<0?"D":"N")}</b>`;
+  const pastille=x=>`<b class="${x.iss>0?"vert":(x.iss<0?"rouge":"jaune")}" title="J${numJ(x.j)}">${x.iss>0?"V":(x.iss<0?"D":"N")}</b>`;
   chrome("calendrier",`
    <div class="panel">
-     <p class="dim" style="letter-spacing:2px;margin:0">${esc(moi?moi.nom.toUpperCase():"")} · SAISON ${esc(G.saison)} · JOURNÉE ${Math.min(G.journee+1,38)}/38</p>
+     <p class="dim" style="letter-spacing:2px;margin:0">${esc(moi?moi.nom.toUpperCase():"")} · SAISON ${esc(G.saison)} · JOURNÉE ${numJ(Math.min(G.journee+1,38))}/${totalJ()}</p>
      <h2 style="font-size:26px;line-height:1.1;margin:6px 0 4px">OÙ EN ÉTIONS-NOUS&nbsp;?</h2>
      <p class="dim">Dernière partie ${esc(ilYA(G._maj))}.</p>
    </div>
@@ -22724,7 +22772,7 @@ function ecranReprise(){
          `
         :`<p class="dim">Le classement n'a pas encore de sens : la saison vient de commencer.</p>`}
        ${S.der.length?`<p style="margin-top:8px"><span class="dim">Vos ${S.der.length} derniers matchs :</span> ${S.der.map(pastille).join(" ")}</p>
-         ${S.der.slice(-3).reverse().map(x=>`<p class="dim" style="font-size:13px">J${x.j} · ${x.dom?"":"à "}${esc(x.adv)} ${x.mes}-${x.ses}</p>`).join("")}`
+         ${S.der.slice(-3).reverse().map(x=>`<p class="dim" style="font-size:13px">J${numJ(x.j)} · ${esc((x.dom?"":"à ")+x.adv)} ${x.mes}-${x.ses}</p>`).join("")}`
         :`<p class="dim" style="margin-top:8px">Pas encore un match joué cette saison.</p>`}
      </div>
      <div class="panel"><h2>🗞️ CE QU'ON DISAIT DE VOUS</h2>
@@ -22734,8 +22782,8 @@ function ecranReprise(){
      </div>
    </div>
    <div class="panel"><h2>📌 CE QUI ATTEND VOTRE RÉPONSE</h2>
-     ${S.arc?`<p>📖 <b style="color:${esc(S.arc.couleur||"#f2f5fa")}">${esc(S.arc.titre)}</b>, le feuilleton est en cours : un chapitre vous attend${G.arc.prochaine>G.journee?" à la J"+(G.arc.prochaine+1):" dès cette journée"}.</p>`:""}
-     ${S.pret?`<p>📤 <b>${esc(S.pret.j.nom)}</b> est en prêt à ${esc((clubById(S.pret.j.club)||{}).nom||"l'extérieur")}, il rentre à la J${S.pret.p.fin}${S.pret.p.fin>G.journee?" (dans "+(S.pret.p.fin-G.journee)+" journée"+((S.pret.p.fin-G.journee)>1?"s":"")+")":""}.</p>`:""}
+     ${S.arc?`<p>📖 <b style="color:${esc(S.arc.couleur||"#f2f5fa")}">${esc(S.arc.titre)}</b>, le feuilleton est en cours : un chapitre vous attend${G.arc.prochaine>G.journee?" à la J"+numJ(G.arc.prochaine+1):" dès cette journée"}.</p>`:""}
+     ${S.pret?`<p>📤 <b>${esc(S.pret.j.nom)}</b> est en prêt ${esc("à "+((clubById(S.pret.j.club)||{}).nom||"l'extérieur"))}, il rentre à la J${numJ(S.pret.p.fin)}${S.pret.p.fin>G.journee?" (dans "+(S.pret.p.fin-G.journee)+" journée"+((S.pret.p.fin-G.journee)>1?"s":"")+")":""}.</p>`:""}
      ${S.chantier?`<p>🏗 Le chantier « ${esc(S.chantier.nom)} » tourne encore, livraison dans ${S.chantier.reste} journée${S.chantier.reste>1?"s":""}.</p>`:""}
      ${G.flash?`<p>⚡ Le coup de la semaine est encore sur la table, et il ne vaut que cette journée.</p>`:""}
      ${(G.offreExt||G.offrePret||G.affaire)?`<p>📩 Une offre attend votre réponse sur l'écran du match.</p>`:""}
@@ -22743,7 +22791,7 @@ function ecranReprise(){
    </div>
    <div class="panel" style="border-color:#ffd24a"><h2 class="jaune">⚽ LE PROCHAIN MATCH</h2>
      ${S.pm?`<p class="scoreline ctr" style="font-size:18px">${esc(S.pm.dom?(moi?moi.nom:""):S.pm.nom)} - ${esc(S.pm.dom?S.pm.nom:(moi?moi.nom:""))}</p>
-       <p class="ctr dim">Journée ${Math.min(G.journee+1,38)} · ${S.pm.dom?"à domicile":"à l'extérieur"}</p>
+       <p class="ctr dim">Journée ${numJ(Math.min(G.journee+1,38))} · ${S.pm.dom?"à domicile":"à l'extérieur"}</p>
        ${S.raisons.length?`<p style="margin-top:8px"><span class="dim">Ce match compte parce que…</span></p>
          ${S.raisons.slice(0,3).map(x=>`<p style="margin:3px 0">${x.ico} ${esc(x.txt)}</p>`).join("")}`
         :""}
@@ -22915,7 +22963,7 @@ function progression(){
       // son secteur, il grappille lentement, et l'étoile du coach lui fait même dépasser son plafond (★ +2 …
       // ★★★ +6, choix auteur v1.78) : l'entraîneur qui tire d'un joueur plus que ce qu'on croyait possible. Plus lent après 27 ans,
       // plus rapide pour un titulaire. Votre club seul (l'IA n'a pas de staff) : calibrage des autres intact.
-      const t=coachSecteur(j.pos), plafond=Math.max(j.note, (j.pot||j.note)+2*t);
+      const t=coachSecteur(j.pos), plafond=Math.max(j.note, Math.min(99, (j.pot||j.note)+2*t));
       if(j.note<plafond){
         j.prog=(j.prog||0)+0.02*t*Math.max(part,0.3)*(j.age<=27?1:0.5);
         if(j.prog>=1){ j.note=Math.min(plafond, j.note+Math.floor(j.prog)); j.prog%=1;
@@ -22929,15 +22977,15 @@ function progression(){
 function fenetreOuverte(){ return G.journee<5 || (G.journee>=19 && G.journee<=23); }
 function msgMercato(){
   if(G.journee<5) return "MERCATO D'ÉTÉ OUVERT : fermeture après la J5 ("+(5-G.journee)+" journée"+(5-G.journee>1?"s":"")+" restante"+(5-G.journee>1?"s":"")+")";
-  if(G.journee>=19&&G.journee<=23) return "MERCATO D'HIVER OUVERT : fermeture après la J24 ("+(24-G.journee)+" journée"+(24-G.journee>1?"s":"")+" restante"+(24-G.journee>1?"s":"")+")";
-  if(G.journee<19) return "Mercato fermé, réouverture en janvier (J20 à J24)";
+  if(G.journee>=19&&G.journee<=23) return "MERCATO D'HIVER OUVERT : fermeture après la J"+numJ(24)+" ("+(n=>n+" journée"+(n>1?"s":"")+" restante"+(n>1?"s":""))(24-G.journee)+")";
+  if(G.journee<19) return "Mercato fermé, réouverture en janvier (J"+numJ(20)+" à J"+numJ(24)+")";
   return "Mercato fermé jusqu'à la fin de la saison";
 }
 function prixAchat(j){ const v=valeur(j); return Math.round(v*(j.note>=85?1.6:1.3)); }
 function acheter(j){
   const prix=prixAchat(j), vendeur=clubById(j.club);
   if(j.pretIn||j.pretOut) return message("Ce joueur est en cours de prêt : intransférable tant que la pige n'est pas finie.", {titre:"🔒 JOUEUR INDISPONIBLE"});
-  if(!fenetreOuverte()) return message("Le mercato est fermé. Prochaine fenêtre : janvier (J20 à J24).", {titre:"🔒 MERCATO FERMÉ"});
+  if(!fenetreOuverte()) return message("Le mercato est fermé. Prochaine fenêtre : janvier (J"+numJ(20)+" à J"+numJ(24)+").", {titre:"🔒 MERCATO FERMÉ"});
   // on ne dévalise pas un adversaire : deux joueurs par saison et par club, et jamais ses deux gardiens
   if(vendeur){
     if(j.pos==="G" && (vendeur._cedesG||0)>=QUOTA_CESSIONS_G)
@@ -23236,14 +23284,14 @@ function rappelPret(uid){
   if(!p) return;
   const j=byUid(uid), hote=clubById(p.hote); if(!j||!hote) return;
   const reste=p.fin-G.journee;
-  if(reste<=1) return message(j.nom+" rentre de toute façon à la J"+p.fin+". Inutile de payer une indemnité pour une seule journée.", {titre:"📞 RAPPEL INUTILE"});
+  if(reste<=1) return message(j.nom+" rentre de toute façon à la J"+numJ(p.fin)+". Inutile de payer une indemnité pour une seule journée.", {titre:"📞 RAPPEL INUTILE"});
   const cout=coutRappel(p, j);
   if(G.tresorerie<cout) return message(hote.nom+" réclame "+MM(cout,2)+" d'indemnité de rupture, et votre caisse n'en contient que "+MM(G.tresorerie,1)+".", {titre:"💰 TRÉSORERIE INSUFFISANTE"});
   const d0=debutPret(p), part=Math.max(0, Math.min(1, (G.journee-d0)/Math.max(1, p.fin-d0)));
   modalSignature({
     titre:"📞 Rappeler "+nomLong(j.nom)+" ?",
-    corps:`<p><span class="pos-${j.pos}">${j.pos}</span> · ${j.age} ans · note <b class="fort">${j.note}</b> · <span class="dim">prêté à ${esc(hote.nom)}</span></p>
-      <p style="margin-top:6px">Il devait y rester jusqu'à la <b>J${p.fin}</b>, encore <b>${reste} journées</b> de pige.</p>
+    corps:`<p><span class="pos-${j.pos}">${j.pos}</span> · ${j.age} ans · note <b class="fort">${j.note}</b> · <span class="dim">prêté ${esc("à "+hote.nom)}</span></p>
+      <p style="margin-top:6px">Il devait y rester jusqu'à la <b>J${numJ(p.fin)}</b>, encore <b>${reste} journées</b> de pige.</p>
       <p style="margin-top:6px">${esc(hote.nom)} réclame <b class="fort">${MM(cout,2)}</b> d'indemnité de rupture, payable en liquide.</p>
       <p class="dim">Trésorerie : ${MM(G.tresorerie,1)}, il resterait ${MM((G.tresorerie-cout),1)} en caisse.</p>
       <p class="rouge" style="margin-top:6px">Une pige écourtée ne vaut pas une pige menée à terme : il ne ramènera qu'environ ${Math.round(part*100)} % du bénéfice espéré${part<0.75?", et il vous en voudra d'avoir coupé court":""}.</p>`,
@@ -23504,7 +23552,7 @@ function ouvreTonnerre(suite){
     <p style="text-align:center;font-size:18px;margin-top:8px"><b class="fort">${esc(nomLong(t.nom))}</b> <span class="pos-${t.pos}">${t.pos}</span></p>
     <p class="dim" style="text-align:center">${t.age} ans · note <b>${t.note}</b> · <b class="fort">${MM(t.prix,1)}</b></p>
     <p style="margin-top:12px;font-style:italic">${esc(t.dit)}</p>
-    ${croise?`<p style="margin-top:10px">${croise.p.dom?"Vous recevez":"Vous allez à"} <b class="fort">${esc(croise.c.nom)}</b> à la J${croise.p.j}.</p>`:""}
+    ${croise?`<p style="margin-top:10px">${croise.p.dom?"Vous recevez":"Vous allez à"} <b class="fort">${esc(croise.c.nom)}</b> à la J${numJ(croise.p.j)}.</p>`:""}
     <p style="margin-top:14px"><button class="big" id="bTonOk" style="width:100%">Continuer</button></p></div>`;
   fiche.querySelector("#bTonOk").onclick=ferme;
   fiche.style.display="flex"; window._penEnCours=true;
@@ -23699,10 +23747,18 @@ function jeuneDuCru(moi){
    mais on peut transvaser de l'une à l'autre pour débloquer un projet — au prix d'une commission, pour
    que ce soit un vrai arbitrage et pas un jonglage gratuit. FRAIS_VIRE est un réglage tunable. */
 const FRAIS_VIRE=0.10; // commission de conversion : transvaser n'est jamais à 100 %
+function demandeTransvaser(sens, montant){ // le même geste, après un oui (v3.86) : les frais ne se rendent pas
+  if(!(montant>0) || montant>(sens==="caisse"?G.budget:G.tresorerie)) return transvaser(sens, montant); // il dira lui-même pourquoi c'est non
+  const recu=Math.round(montant*(1-FRAIS_VIRE));
+  confirme({titre:"💰 DÉPLACER "+MMC(montant)+" ?", coul:"#ffd24a",
+    texte:"Il en arrivera "+MM(recu,1)+" "+(sens==="caisse"?"dans la caisse":"au budget transferts")+", le reste part en frais.",
+    oui:"Déplacer l'argent", non:"Annuler", onOui:()=>transvaser(sens, montant)});
+}
 function transvaser(sens, montant){
   // sens "caisse" : budget transferts → trésorerie ; sens "mercato" : trésorerie → budget transferts
   if(!(montant>0)) return;
   const source = sens==="caisse" ? G.budget : G.tresorerie;
+  if(source<=0) return message((sens==="caisse"?"Le budget transferts":"La trésorerie")+" est à sec : rien à déplacer.", {titre:"💰 POCHE VIDE"});
   if(montant>source) return message("Il n'y a que "+MM(source,1)+" dans la poche de départ.", {titre:"💰 MONTANT TROP ÉLEVÉ"});
   const recu=Math.round(montant*(1-FRAIS_VIRE)), perte=montant-recu;
   if(sens==="caisse"){ G.budget-=montant; G.tresorerie+=recu; }
@@ -24214,7 +24270,7 @@ const VIVIER_SAISON={
   ["C. Seedorf","M",1976,72,91,"Ajax Amsterdam","","Clarence"],
   ["P. Kluivert","A",1976,70,93,"Ajax Amsterdam","","Patrick"],
   ["J. Okocha","M",1973,76,87,"Eintracht Francfort","","Jay-Jay"],
-  ["T. Yeboah","A",1966,82,82,"Eintracht Francfort","","Anthony"],
+  ["T. Yeboah","A",1966,82,82,"Eintracht Francfort","","Tony"],
   ["H. Larsson","A",1971,78,86,"Feyenoord","","Henrik"],
  ],
  1995:[
@@ -24423,7 +24479,7 @@ const VIVIER_SAISON={
   ["G. Mendieta","M",1974,85,86,"Valence CF","","Gaizka"],
   ["C. López","A",1974,84,85,"Valence CF","","Claudio"],
   ["M. Pochettino","D",1972,80,80,"Espanyol Barcelone","","Mauricio"],
-  ["M. Salgado","D",1975,80,84,"Real Madrid","","Míchel"],
+  ["Míchel Salgado","D",1975,80,84,"Real Madrid","",""],
   ["Djalminha","M",1970,84,84,"Deportivo La Corogne","",""],
   ["H. Kewell","A",1978,80,87,"Leeds United","","Harry"],
   ["M. Viduka","A",1975,80,83,"Celtic Glasgow","","Mark"],
@@ -24711,7 +24767,7 @@ const VIVIER_SAISON={
   ["L. Podolski","A",1985,82,87,"Bayern Munich","","Lukas"],
   ["F. Torres","A",1984,84,90,"Atlético Madrid","","Fernando"],
   ["S. Agüero","A",1988,76,92,"Atlético Madrid","","Sergio"],
-  ["D. Silva","M",1986,78,88,"Valence CF","","David"],
+  ["David Silva","M",1986,78,88,"Valence CF","",""],
   ["F. Gago","M",1986,76,86,"Boca Juniors","","Fernando"],
   ["R. Quaresma","A",1983,83,86,"FC Porto","","Ricardo"],
   ["Nani","A",1986,76,87,"Sporting Portugal","",""],
@@ -24755,7 +24811,7 @@ const VIVIER_SAISON={
   ["Diego","M",1985,85,88,"Werder Brême","",""],
   ["M. Özil","M",1988,72,88,"Schalke 04","","Mesut"],
   ["D. Villa","A",1981,87,88,"Valence CF","","David"],
-  ["D. Silva","M",1986,82,88,"Valence CF","","David"],
+  ["David Silva","M",1986,82,88,"Valence CF","",""],
   ["S. Agüero","A",1988,82,92,"Atlético Madrid","","Sergio"],
   ["D. Forlán","A",1979,84,84,"Atlético Madrid","","Diego"],
   ["J. Moutinho","M",1986,80,86,"Sporting Portugal","","João"],
@@ -24795,7 +24851,7 @@ const VIVIER_SAISON={
   ["M. Gómez","A",1985,83,87,"VfB Stuttgart","","Mario"],
   ["E. Džeko","A",1986,78,87,"VfL Wolfsburg","","Edin"],
   ["D. Villa","A",1981,88,88,"Valence CF","","David"],
-  ["D. Silva","M",1986,84,88,"Valence CF","","David"],
+  ["David Silva","M",1986,84,88,"Valence CF","",""],
   ["J. Mata","M",1988,76,87,"Valence CF","","Juan"],
   ["S. Agüero","A",1988,85,92,"Atlético Madrid","","Sergio"],
   ["D. Forlán","A",1979,85,85,"Atlético Madrid","","Diego"],
@@ -24890,7 +24946,7 @@ const VIVIER_SAISON={
   ["D. Drogba","A",1978,88,88,"Chelsea","","Didier"],
   ["C. Fàbregas","M",1987,89,90,"Arsenal","","Cesc"],
   ["C. Tévez","A",1984,87,87,"Manchester City","","Carlos"],
-  ["D. Silva","M",1986,85,88,"Manchester City","","David"],
+  ["David Silva","M",1986,85,88,"Manchester City","",""],
   ["Y. Touré","M",1983,85,86,"Manchester City","","Yaya"],
   ["L. Modrić","M",1985,86,88,"Tottenham","","Luka"],
   ["G. Bale","D",1989,78,90,"Tottenham","","Gareth"],
@@ -24958,7 +25014,7 @@ const VIVIER_SAISON={
   ["L. Suárez","A",1987,87,89,"Liverpool","","Luis"],
   ["D. Drogba","A",1978,86,86,"Chelsea","","Didier"],
   ["J. Mata","M",1988,84,87,"Chelsea","","Juan"],
-  ["D. Silva","M",1986,87,88,"Manchester City","","David"],
+  ["David Silva","M",1986,87,88,"Manchester City","",""],
   ["Y. Touré","M",1983,86,86,"Manchester City","","Yaya"],
   ["S. Agüero","A",1988,88,92,"Manchester City","","Sergio"],
   ["L. Modrić","M",1985,87,88,"Tottenham","","Luka"],
@@ -25058,7 +25114,7 @@ const VIVIER_SAISON={
   ["F. Torres","A",1984,83,84,"Chelsea","","Fernando"],
   ["P. Čech","G",1982,87,87,"Chelsea","","Petr"],
   ["R. Lukaku","A",1993,78,90,"West Bromwich","","Romelu"],
-  ["D. Silva","M",1986,88,88,"Manchester City","","David"],
+  ["David Silva","M",1986,88,88,"Manchester City","",""],
   ["Y. Touré","M",1983,87,87,"Manchester City","","Yaya"],
   ["S. Agüero","A",1988,89,92,"Manchester City","","Sergio"],
   ["C. Tevez","A",1984,85,85,"Manchester City","","Carlos"],
@@ -25102,7 +25158,7 @@ const VIVIER_SAISON={
   ["M. Benatia","D",1987,81,84,"Udinese","","Medhi"],
   ["K. Strootman","M",1990,80,87,"PSV Eindhoven","","Kevin"],
   ["M. Pjanić","M",1990,82,87,"AS Rome","","Miralem"],
-  ["D. Sturridge","A",1989,80,86,"Chelsea","","Daniel"],
+  ["Daniel Sturridge","A",1989,80,86,"Chelsea","",""],
   ["S. Jovetić","A",1989,81,87,"Fiorentina","","Stevan"],
  ],
  /* l'été 2013 (FRA 2013-14, tâche planifiée du 18/12/2026) : chaque club est celui de l'homme à la fin du mercato d'été
@@ -25130,7 +25186,7 @@ const VIVIER_SAISON={
   ["A. Griezmann","A",1991,81,89,"Real Sociedad","FR","Antoine"],
   ["H. Lloris","G",1986,85,87,"Tottenham","FR","Hugo"],
   ["É. Capoue","M",1988,79,82,"Tottenham","FR","Étienne"],
-  ["K. Gameiro","A",1987,80,81,"Séville FC","FR","Kévin"],
+  ["K. Gameiro","A",1987,80,81,"Séville FC","FR","Kevin"],
   ["Yann M'Vila","M",1990,78,83,"Rubin Kazan","FR",""],
   ["E. Mangala","D",1991,79,86,"FC Porto","FR","Eliaquim"],
   ["L. Diarra","M",1985,80,80,"Lokomotiv Moscou","FR","Lassana"],
@@ -26014,21 +26070,21 @@ const VIVIER_PEPITES_ITA={
   ["G. Chiellini","D",1984,66,90,"Livorno (Serie B)","ITA","Giorgio"],
   ["G. Pazzini","A",1984,64,84,"Atalanta (Serie B)","ITA","Giampaolo"],
   ["R. Montolivo","M",1985,62,84,"Atalanta (Serie B)","ITA","Riccardo"],
-  ["A. Nocerino","M",1985,58,80,"Avellino (Serie B)","ITA","Antonio"],
+  ["Antonio Nocerino","M",1985,58,80,"Avellino (Serie B)","ITA",""],
  ],
  2004:[
   ["F. Quagliarella","A",1983,66,84,"Torino (Serie B)","ITA","Fabio"],
   ["S. Pepe","M",1983,66,80,"Piacenza (Serie B)","ITA","Simone"],
  ],
  2005:[
-  ["A. Nocerino","M",1985,64,80,"Crotone (Serie B)","ITA","Antonio"],
+  ["Antonio Nocerino","M",1985,64,80,"Crotone (Serie B)","ITA",""],
  ],
  2006:[
   ["C. Marchisio","M",1986,62,86,"Juventus (Serie B)","ITA","Claudio"],
   ["D. Criscito","D",1986,66,85,"Genoa (Serie B)","ITA","Domenico"],
   ["A. Ranocchia","D",1988,58,85,"Arezzo (Serie B)","ITA","Andrea"],
   ["F. Marchetti","G",1983,64,82,"AlbinoLeffe (Serie B)","ITA","Federico"],
-  ["A. Nocerino","M",1985,70,80,"Piacenza (Serie B)","ITA","Antonio"],
+  ["Antonio Nocerino","M",1985,70,80,"Piacenza (Serie B)","ITA",""],
   ["A. Poli","M",1989,55,82,"Treviso (Serie B)","ITA","Andrea"],
  ],
  2007:[
@@ -26097,10 +26153,11 @@ function vivierDeSaison(an){
    projette à l'année en cours. Les gamins éclosent vers leur potentiel, les trentenaires déclinent, et
    passé l'âge de raison ils raccrochent — donc le vivier se renouvelle tout seul, saison après saison. */
 const JOKER_AN_REF=1995;
-function ageJoker(t){ // fait prendre UN an à un tuple [nom,pos,age,note,pot,lieu] ; false = il raccroche
+function ageJoker(t, sursis){ // fait prendre UN an à un tuple [nom,pos,age,note,pot,lieu] ; false = il raccroche
   t[2]++;
   const age=t[2], pot=t[4];
-  if(age >= (t[1]==="G"?38:35)) return false;
+  // le sursis (v3.86) : un homme DÉJÀ sur la liste du recruteur joue trois ans de plus. Buffon et Evra étaient à la retraite dès 2016
+  if(age >= (t[1]==="G"?38:35)+(sursis||0)) return false;
   if(age<=22)      t[3]=Math.min(pot, t[3]+RNDI(2,4)); // il éclot
   else if(age<=25) t[3]=Math.min(pot, t[3]+RNDI(1,3)); // il s'installe
   else if(age<=29) t[3]=Math.min(pot, t[3]+RNDI(0,1)); // il tient son rang
@@ -26635,9 +26692,9 @@ const SPONSORS_RINGARDS=[
  {nom:"Fleury Michon", rep:+6, ere:"Le jambon de Vendée, rose et sérieux. Une maison qui inspire confiance."},
  {nom:"Amora", rep:+6, ere:"La moutarde qui monte au nez. Un maillot qui pique."},
  {nom:"Teisseire", rep:+6, ere:"Le sirop du goûter et des après-matchs au bord du terrain."},
- {nom:"Breizh Cola", rep:+7, de:2002, ere:"Le cola du phare ouest. La Bretagne entière boit à la santé du club."},
- {nom:"Corsica Cola", rep:+7, de:2003, ere:"Le cola de l'île de Beauté. Fierté locale garantie."},
- {nom:"Elsass Cola", rep:+7, de:2010, ere:"Le cola alsacien, la cigogne sur la canette. On le sert même à la mi-temps."},
+ {nom:"Breizh Cola", clubs:["REN","GUI","LOR","BRE","BRI","VNS"], rep:+7, de:2002, ere:"Le cola du phare ouest. La Bretagne entière boit à la santé du club."},
+ {nom:"Corsica Cola", clubs:["BAS","CAB","ACA","GFC"], rep:+7, de:2003, ere:"Le cola de l'île de Beauté. Fierté locale garantie."},
+ {nom:"Elsass Cola", clubs:["STR","MUL"], rep:+7, de:2010, ere:"Le cola alsacien, la cigogne sur la canette. On le sert même à la mi-temps."},
 ];
 // Les marques nationales : équilibrées, image saine.
 const SPONSORS_PROPRES=[
@@ -26756,7 +26813,7 @@ function sponsorsDe(fr, ang, ita, esp){
 }
 function datedDispo(liste){
   const an=anneeJeu();
-  const ok=liste.filter(s=>(!s.de||an>=s.de) && (!s.a||an<=s.a));
+  const ok=liste.filter(s=>(!s.de||an>=s.de) && (!s.a||an<=s.a) && (!s.clubs||s.clubs.includes(G.monClub))); // un cola breton ne va pas à Troyes (v3.86)
   return ok.length?ok:liste; // filet : jamais d'offre vide, même dans une année creuse
 }
 function sponsorsDispo(){ return datedDispo(sponsorsDe(SPONSORS_SULFUREUX, SPONSORS_SULFUREUX_ANG, SPONSORS_SULFUREUX_ITA, SPONSORS_SULFUREUX_ESP)); }
@@ -27074,7 +27131,7 @@ function lanceProjet(id, style){
   // un chantier immobilise la caisse ET le seul créneau de travaux disponible : on confirme avant
   modalSignature({
     titre:"🏗️ Lancer les travaux ?",
-    corps:`<p><b class="fort">${esc(label)}</b> à ${esc(c.stade)}.</p>
+    corps:`<p><b class="fort">${esc(label)}</b> ${esc(aStade(c.stade))}.</p>
       <p class="dim" style="margin-top:4px">${esc(EFFET_PROJ[p.id]||"")}</p>
       ${p.id==="legende"?choixStyleHTML(style):""}
       <p style="margin-top:6px">Coût : <b class="fort">${MM(cout,1)}</b> pris sur la trésorerie · livraison dans ${duree} journées.</p>
@@ -27085,7 +27142,7 @@ function lanceProjet(id, style){
       G.tresorerie-=cout;
       G.chantier={reste:duree, id:id, niv:n};
       if(id==="legende") G.chantier.style=STYLES_STADE[style]?style:lireStyleChoisi();
-      G.news.unshift("TRAVAUX : "+label+", chantier lancé à "+c.stade+". Livraison dans "+duree+" journées.");
+      G.news.unshift("TRAVAUX : "+label+", chantier lancé "+aStade(c.stade)+". Livraison dans "+duree+" journées.");
       montre("club");
     }
   });
@@ -28399,7 +28456,7 @@ function ecranCoupe(){
   else statut=`<p class="vert">Toujours en lice : ${co.vivants.length} clubs encore en course.</p>`;
   if(co.gains) statut += `<p class="dim" style="font-size:13px">Recettes de coupe : <span class="fort">${MM(co.gains,1)}</span></p>`;
   const tourLabel = co.vainqueur ? "Épreuve terminée" :
-    (co.tourIdx<COUPE_TOURS.length ? "Prochain tour : "+COUPE_TOURS[co.tourIdx].nom+" (en semaine, vers la J"+COUPE_TOURS[co.tourIdx].j+")" : "-");
+    (co.tourIdx<COUPE_TOURS.length ? "Prochain tour : "+COUPE_TOURS[co.tourIdx].nom+" (en semaine, vers la J"+numJ(COUPE_TOURS[co.tourIdx].j)+")" : "-");
   const peutRegler = !co.elimine && !co.vainqueur && co.tourIdx<COUPE_TOURS.length;
   const rota = peutRegler ? `<div class="panel"><h2>Votre approche pour le prochain tour</h2>
      <div class="ctr" style="margin-top:6px">
@@ -28434,7 +28491,7 @@ function ecranCoupe(){
 
 function ecranEurope(){
   const eu=G.euro;
-  if(!eu){ chrome("europe",`<div class="panel"><h2>⭐ Ligue des Champions</h2><p class="dim">Le tirage n'est pas encore connu.</p></div>`); return; }
+  if(!eu){ chrome("europe",`<div class="panel"><h2>⭐ ${esc(nomCompet("C1", anVu()))}</h2><p class="dim">Le tirage n'est pas encore connu.</p></div>`); return; }
   const dr=id=>`<span class="dim" style="font-size:13px">(${esc(paysEuro(id))})</span>`;
   let statut;
   if(!eu.enLice){
@@ -28452,9 +28509,9 @@ function ecranEurope(){
   if(eu.gains) statut+=`<p class="dim" style="font-size:13px">Recettes européennes : <span class="fort">${MM(eu.gains,1)}</span></p>`;
   const tc = eu.tourIdx<EURO_TOURS.length ? EURO_TOURS[eu.tourIdx] : null;
   const tourLabel = eu.vainqueur ? "Épreuve terminée" : !tc ? "-" :
-     (eu.attente ? "Match RETOUR des "+tc.nom.toLowerCase()+" en milieu de semaine, après la J"+tc.jr
-                 : "Prochain tour : "+tc.nom+(tc.jr?", aller en milieu de semaine après la J"+tc.j+", retour après la J"+tc.jr
-                                                     :" (match sec, en milieu de semaine après la J"+tc.j+")"));
+     (eu.attente ? "Match RETOUR des "+tc.nom.toLowerCase()+" en milieu de semaine, après la J"+numJ(tc.jr)
+                 : "Prochain tour : "+tc.nom+(tc.jr?", aller en milieu de semaine après la J"+numJ(tc.j)+", retour après la J"+numJ(tc.jr)
+                                                     :" (match sec, en milieu de semaine après la J"+numJ(tc.j)+")"));
   const enCours = (eu.enLice && eu.attente && eu.attente.mien) ? (m=>`<tr><td>${esc(tc?tc.court:"-")}</td><td>${esc(nomEuro(m.advId))} ${dr(m.advId)}</td><td class="num">${esc(m.sc)}</td><td><span>aller</span></td></tr>`)(eu.attente.mien) : "";
   const parc = (eu.enLice && (eu.monParcours.length||enCours)) ? `<table class="fit"><tr><th>Tour</th><th>Adversaire</th><th class="num">Résultat</th><th></th></tr>
      ${eu.monParcours.map(p=>`<tr><td>${esc(p.tour)}</td><td>${esc(nomEuro(p.advId))} ${dr(p.advId)}${p.finale?' <span class="dim">(finale)</span>':''}</td><td class="num">${esc(p.sc)}</td><td>${p.gagne?'<span class="vert">✓</span>':'<span class="rouge">✗</span>'}</td></tr>`).join("")}${enCours}
@@ -28527,7 +28584,7 @@ const EURO_PRIME_C2=[1e6, 1.75e6, 3e6, 5e6];      // Coupe des Coupes (la plus m
 function nomCompet(k, an){
   if(k==="C3") return an>=2009?"Ligue Europa":"Coupe UEFA";
   if(k==="C2") return an>=2021?"Ligue Europa Conférence":"Coupe des Coupes";
-  return "Ligue des Champions";
+  return an>=1992?"Ligue des Champions":"Coupe des clubs champions"; // le nom a changé à l'été 1992 (v3.86)
 }
 const COMPETS={
   C1:{get nom(){ return nomCompet("C1", anVu()); }, court:"C1", emoji:"⭐", pool:CLUBS_EUROPE.map(c=>c.id),    siege:"NAN", prime:EURO_PRIME_C1, dotV:EURO_DOTATION_VAINQUEUR, recette:EURO_RECETTE},
@@ -29058,7 +29115,7 @@ function finDeSaison(){
   const rang=cl.findIndex(c=>c.id===G.monClub)+1;
   const prime=[40,30,24,20,17,15,13,12,11,10,9,8,7,6,5,4,3,2,1,0][rang-1]*1e6*(G.div===1?1:0.5);
   G.tresorerie+=prime; G.budget+=prime*0.7;
-  G.news.unshift("FIN DE SAISON ("+tagDiv(G.div)+"), "+rang+"ᵉ place. Prime de classement : "+MM(prime,1)+" (70 % au budget transferts).");
+  G.news.unshift("FIN DE SAISON ("+tagDiv(G.div)+"), "+ordinalF(rang)+" place. Prime de classement : "+MM(prime,1)+" (70 % au budget transferts).");
   if(rang===1){
     if(G.div===1){
       const premier=jamaisChampion(G.monClub, G.anBase||1995) && !G.palmares.some(p=>p.startsWith(titreChampion()));
@@ -29070,7 +29127,7 @@ function finDeSaison(){
      titres ; il retient désormais la montée, la finale de Coupe et le maintien arraché — un club de
      milieu de tableau a lui aussi des saisons dont on reparle vingt ans après. */
   { const n=G.clubs.length, moi=clubById(G.monClub);
-    crieRecord("rang", (G.div===1?100:50)-rang, rang+"ᵉ de "+libDiv(G.div));
+    crieRecord("rang", (G.div===1?100:50)-rang, ordinal(rang)+" de "+libDiv(G.div));
     const meil=moi?moi.joueurs.filter(j=>(j.buts||0)>0).sort((x,y)=>(y.buts||0)-(x.buts||0))[0]:null;
     if(meil) crieRecord("buteur", meil.buts, meil.nom+", "+meil.buts+" buts en une saison");
     const nd=echangesSaison().desc; // 3 relégués, 4 dans la Serie A à dix-huit (v3.00)
@@ -29358,7 +29415,7 @@ function ecranBilan(){
      <p class="dim" style="letter-spacing:2px;margin:0">${esc(moi?moi.nom.toUpperCase():"")} · ${esc(libDiv(B.div).toUpperCase())}</p>
      <h2 style="font-size:26px;line-height:1.1;margin:6px 0 4px">ALMANACH ${esc(B.saison)}</h2>
      ${imgBilan?`<img class="momImg" style="max-height:240px;margin-top:6px" src="${imgBilan}" alt="">`:""}
-     <p style="font-size:17px">Vous terminez à la <b class="jaune">${B.rang}ᵉ place</b>. ${esc(verdict)}</p>
+     <p style="font-size:17px">Vous terminez à la <b class="jaune">${ordinalF(B.rang)} place</b>. ${esc(verdict)}</p>
      ${G.mode==="entraineur"&&G.coach&&G.coach.bilan?ligneVerdict(G.coach.bilan):""}
      ${cleDuBilan()?`<p class="fort" style="margin-top:4px">🔑 Champion : une clé de plus au trousseau.</p>`:""}
      ${moi?`<p class="dim" style="margin-top:4px">${moi.g} victoires · ${moi.n} nuls · ${moi.p} défaites, ${moi.bp} buts marqués, ${moi.bc} encaissés (${moi.bp-moi.bc>0?"+":""}${moi.bp-moi.bc}).</p>`:""}
@@ -29391,7 +29448,7 @@ function ecranBilan(){
     })()}
    <div class="panel"><h2>🔥 LE MATCH DE L'ANNÉE</h2>
      ${M?`<p class="scoreline" style="text-align:center;font-size:18px">${esc(nomC(M.h))} <span class="jaune">${M.sh}</span> - <span class="jaune">${M.sa}</span> ${esc(nomC(M.a))}</p>
-       <p class="ctr dim">Journée ${M.j}</p>`
+       <p class="ctr dim">Journée ${numJ(M.j)}</p>`
       :`<p class="dim">Pas un match ne s'est détaché du lot.</p>`}
    </div>
    <div class="grid2">
@@ -29534,7 +29591,7 @@ function intersaison(){
     const papables=moi.joueurs.filter(j=>"MA".includes(j.pos) && j.age>=22 && j.age<=31 && j.note>=66 && j.note<=82);
     if(papables.length){
       const heros=PICK(papables);
-      heros.graceBonus=RNDI(7,12); heros.note+=heros.graceBonus; heros.grace=true;
+      heros.graceBonus=Math.max(0, Math.min(RNDI(7,12), 99-heros.note)); heros.note+=heros.graceBonus; heros.grace=true;
       heros.moral=Math.min(100,(heros.moral||65)+12);
       rec.push("EN ÉTAT DE GRÂCE : "+heros.nom+" semble métamorphosé à l'entraînement. Et si c'était SA saison ?");
     }
@@ -29549,7 +29606,7 @@ function intersaison(){
   else if(G.vivier){
     const restant={}, raccroche=[];
     for(const t in G.vivier) for(const e of G.vivier[t]){
-      if(!ageJoker(e)){ raccroche.push(e[0]); continue; }  // l'âge a parlé : il sort définitivement du vivier
+      if(!ageJoker(e,3)){ raccroche.push(e[0]); continue; }  // l'âge a parlé : il sort définitivement du vivier
       if(Math.random()>=0.45) continue;                     // rotation : une piste sur deux se périme
       const nt=profilJoker(t, e[2]);                        // le profil suit l'âge (un « jeune espoir » de 26 ans n'en est plus un)
       (restant[nt]=restant[nt]||[]).push(e);
@@ -29759,7 +29816,7 @@ function ficheDe(o){ // carte d'identité d'une carrière, lue dans la sauvegard
   // `enjeu` (v1.08) : la ligne « 5ᵉ, à 2 points de l'Europe · samedi, le derby », calculée ICI et rangée
   // dans l'index — l'accueil la lit sans rouvrir les 500 Ko de la sauvegarde.
   return {clubId:o.monClub, club:c?c.nom:"Club inconnu", saison:o.saison||"?",
-          journee:Math.min((o.journee||0)+1,38), div:o.div||1, titres:(o.palmares||[]).length, pays:o.pays||"FR",
+          journee:numJ(Math.min((o.journee||0)+1,38), o), tot:totalJ(o), div:o.div||1, titres:(o.palmares||[]).length, pays:o.pays||"FR",
           enjeu:ligneEnjeu(o), entr:(o.mode==="entraineur"&&o.coach)?o.coach.rep:null}; // entr : la réputation d'une carrière d'entraîneur
 }
 function clesParties(){ // balayage des clés du navigateur (pour récupérer une carrière absente de l'index)
@@ -29850,7 +29907,7 @@ function chargeLocale(id){ // reprendre une carrière (sans argument : la plus r
 function carriereAbimee(p){
   if(EN_TEST()) return false;
   confirme({titre:"💾 CARRIÈRE ILLISIBLE", texte:"« "+(p.nom||p.club)+" » est abîmée : le jeu ne peut plus la relire.",
-    oui:"La retirer de la liste", non:"La garder",
+    oui:"La retirer de la liste", non:"La garder", danger:true,
     onOui:()=>{ lsEfface(p.k); idxEcrit(idxLit().filter(e=>e&&e.id!==p.id)); ecranAccueil(); }});
   return false;
 }
@@ -29876,10 +29933,10 @@ function supprimePartie(id){
   // le nom de carrière vient du joueur (saisie libre) : corpsMessage l'échappe avant de l'écrire
   confirme({
     titre:"🗑️ SUPPRIMER CETTE CARRIÈRE ?",
-    texte:"\u00ab "+(p.nom||p.club)+" \u00bb, "+p.saison+", J"+p.journee+"/38.\n"+(enLigne
+    texte:"\u00ab "+(p.nom||p.club)+" \u00bb, "+p.saison+", J"+p.journee+"/"+(p.tot||38)+".\n"+(enLigne
       ?(p.enLigne?"Elle sera effacée en ligne, pour de bon.":"Elle sera effacée de ce navigateur et en ligne, pour de bon.")
       :"Elle sera perdue pour de bon."),
-    oui:"Supprimer définitivement", non:"La garder",
+    oui:"Supprimer définitivement", non:"La garder", danger:true,
     onOui:()=>{
       if(p.k) lsEfface(p.k);
       idxEcrit(idxLit().filter(e=>e&&e.id!==id));
@@ -30674,7 +30731,7 @@ function cableParrainage(redessine){
   const bc=$("bParrainCompte"); if(bc) bc.onclick=()=>{ COMPTE_ONGLET="inscription"; fenetreCompte(); };
   const bp=$("bParrainPartage"), ch=$("parrainLien");
   if(bp && ch) bp.onclick=async()=>{
-    const l=ch.value, t="Prends un club des années 90 et réécris l'histoire. Viens jouer à Multiplex avec moi, c'est gratuit :";
+    const l=ch.value, t="Prends un club de légende et réécris l'histoire. Viens jouer à Multiplex avec moi, c'est gratuit :";
     mesure("invitation-partagee");
     try{ if(navigator.share) return await navigator.share({text:t, url:l}); }catch(e){ if(e && e.name==="AbortError") return; }
     try{ await navigator.clipboard.writeText(l); bp.textContent="Lien copié ✓"; }
@@ -31547,7 +31604,7 @@ function ecranTrophees(){
    ===================================================================== */
 const app=document.getElementById("app");
 const fiche=document.getElementById("fiche");
-function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function esc(s){return accorde(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 /* =====================================================================
    FENÊTRES MAISON — plus une seule boîte du navigateur (v1.05)
    =====================================================================
@@ -31607,8 +31664,8 @@ function confirme(o){ // remplace confirm()
     <h2 style="color:${coul}">${esc(o.titre)}</h2>
     ${corpsMessage(o.texte||"")}
     <div style="margin-top:12px">
-      <button class="big" id="bMsgOui" style="display:block;width:100%;margin:6px 0">${esc(o.oui||"Confirmer")}</button>
-      <button class="big" id="bMsgNon" style="display:block;width:100%;margin:6px 0">${esc(o.non||"Annuler")}</button>
+      ${(b=>o.danger?b.reverse():b)([`<button class="big${o.danger?" danger":""}" id="bMsgOui" style="display:block;width:100%;margin:6px 0">${esc(o.oui||"Confirmer")}</button>`,
+        `<button class="big" id="bMsgNon" style="display:block;width:100%;margin:6px 0">${esc(o.non||"Annuler")}</button>`]).join("")}
     </div></div>`, o.onNon);
   msgbox.querySelector("#bMsgOui").onclick=()=>{ videMessage(); o.onOui(); };
   const b=msgbox.querySelector("#bMsgNon"); b.onclick=fermeMessage; if(b.focus) b.focus();
@@ -31873,7 +31930,7 @@ function surveillePresident(rang, obj, n){ // appelée par finirJournee, à chaq
   }
   if(G.journee-C.avert.j>=AVERT.delai){
     C.vire={j:G.journee, rang}; C.avert=null;
-    G.news.unshift("LIMOGEAGE : le président vous remercie, "+rang+"ᵉ après "+G.journee+" journées.");
+    G.news.unshift("LIMOGEAGE : le président vous remercie, "+ordinal(rang)+" après "+numJ(G.journee)+" journées.");
     G.presse.unshift("« L'entraîneur est remercié. L'adjoint assure l'intérim jusqu'à l'été. »");
   }
 }
@@ -31886,7 +31943,7 @@ function ecranLimoge(){
   const C=G.coach, moi=clubById(G.monClub);
   chrome("calendrier", `<div class="panel ctr">${IMG_MOMENT.vire?`<img class="momImg" style="max-height:240px" src="${PICK(IMG_MOMENT.vire)}" alt="">`:""}
     <h2 class="rouge">LIMOGÉ</h2>
-    <p>${esc(moi?moi.nom:"")} · ${C.vire.rang}ᵉ après ${C.vire.j} journées.</p>
+    <p>${esc(moi?moi.nom:"")} · ${ordinal(C.vire.rang)} après ${numJ(C.vire.j)} journées.</p>
     <p style="margin-top:12px"><button class="big" id="bSansVous">La fin de saison sans vous →</button></p></div>`);
   document.getElementById("bSansVous").onclick=()=>{ finitSansVous(); montre("calendrier"); };
 }
@@ -31911,7 +31968,7 @@ function ligneVerdict(b){ // une ligne sous le verdict de l'almanach
 function ligneHistoire(b){ // la vraie place du club cette saison-là, quand on la connaît
   if(b.reel==null) return "";
   const d=b.reel-b.rang;
-  return `<p class="dim" style="margin-top:2px">Le vrai club avait fini ${b.reel}ᵉ${d>0?`, vous faites <b class="fort">${d} place${d>1?"s":""} mieux</b>`:d<0?`, vous faites ${-d} place${d<-1?"s":""} moins bien`:", comme vous"}.${b.histoire?" Le président s'en souviendra.":""}</p>`;
+  return `<p class="dim" style="margin-top:2px">Le vrai club avait fini ${ordinal(b.reel)}${d>0?`, vous faites <b class="fort">${d} place${d>1?"s":""} mieux</b>`:d<0?`, vous faites ${-d} place${d<-1?"s":""} moins bien`:", comme vous"}.${b.histoire?" Le président s'en souviendra.":""}</p>`;
 }
 function echelle(S){
   return S.d1.map(id=>({id,div:1})).concat(S.d2.map(id=>({id,div:2})))
@@ -32004,7 +32061,7 @@ function ecranEte(){
       <p style="margin-top:8px"><button class="big bEteSigne" data-i="${i}" style="width:100%">${esc(bouton)}</button></p></div>`; };
   chrome("calendrier", `<div class="panel ctr">
       <h2 class="${b&&(b.v==="rate"||b.v==="vire")?"rouge":""}">${b?LIB_VERDICT[b.v]:"L'ÉTÉ"}</h2>
-      ${b?`<p>${b.rang}ᵉ place · <span class="dim">${esc(b.obj)}</span></p>${ligneHistoire(b)}<p style="font-size:18px;letter-spacing:1px;margin-top:4px">${ligneEtoiles(b)}</p>`:""}
+      ${b?`<p>${ordinalF(b.rang)} place · <span class="dim">${esc(b.obj)}</span></p>${ligneHistoire(b)}<p style="font-size:18px;letter-spacing:1px;margin-top:4px">${ligneEtoiles(b)}</p>`:""}
       <p style="margin-top:8px">${esc(tete)}</p></div>`+E.offres.map(carte).join(""));
   app.querySelectorAll(".bEteSigne").forEach(x=>x.onclick=()=>basculeSaison(E.offres[+x.dataset.i]));
 }
@@ -32021,7 +32078,7 @@ function livreDorHTML(){
   if(!C.saisons.length) return `<p class="dim" style="font-size:13px">La première page s'écrit cette saison.</p>`;
   const lignes=C.saisons.map(s=>{ const P=PAYS[s.pays||"FR"]||PAYS.FR, an=+String(s.s).slice(0,4), t=trophees(s.pal).length;
     return `<tr><td class="dim">${esc(s.s)}</td><td>${P.drapeau} ${esc(s.nom)}</td><td class="dim">${esc(P[s.div===1?"tag1":"tag2"](an))}</td>
-      <td class="num"><b>${s.rang}ᵉ</b>${s.reel!=null?`<span class="dim" title="La vraie place du club"> /${s.reel}</span>`:""}</td><td class="${(s.v==="rate"||s.v==="vire")?"rouge":"fort"}">${esc(LIB_COURT[s.v]||"")}${s.vireJ?" J"+s.vireJ:""}</td><td>${"🏆".repeat(t)}</td></tr>`; }).join("");
+      <td class="num"><b>${ordinal(s.rang)}</b>${s.reel!=null?`<span class="dim" title="La vraie place du club"> /${s.reel}</span>`:""}</td><td class="${(s.v==="rate"||s.v==="vire")?"rouge":"fort"}">${esc(LIB_COURT[s.v]||"")}${s.vireJ?" J"+s.vireJ:""}</td><td>${"🏆".repeat(t)}</td></tr>`; }).join("");
   return `<table class="fit" style="font-size:13px;margin-top:4px">${lignes}</table>`;
 }
 function panneauLivreDor(){ // en tête de « Direction & mémoire », pour une carrière d'entraîneur
@@ -32202,7 +32259,7 @@ function panneauCarrieres(parties){ // l'étagère des carrières en cours, la d
      <h2>Reprendre une carrière</h2>
      <p class="dim" style="font-size:13px">Aucune carrière sauvegardée dans ce navigateur, choisissez un club plus bas.</p>
    </div>`;
-  const sous=p=>`${esc(p.saison)} · J${p.journee}/38 · ${esc(divCarte(p))}${p.titres?" · 🏆"+p.titres:""}${p.entr!=null?" · "+etoiles(p.entr):""}${p.enLigne?" · ☁️ en ligne":""}`;
+  const sous=p=>`${esc(p.saison)} · J${p.journee}/${p.tot||38} · ${esc(divCarte(p))}${p.titres?" · 🏆"+p.titres:""}${p.entr!=null?" · "+etoiles(p.entr):""}${p.enLigne?" · ☁️ en ligne":""}`;
   const p0=parties[0], reste=parties.slice(1);
   /* LE BANDEAU DE REPRISE (25/09/2026, « c'est la première chose qu'on voit quand on reprend une partie ») : le blason
      en grand, le club, où en est la saison, l'enjeu du moment, et l'action en jaune. Toute la carte se clique. */
@@ -32212,7 +32269,7 @@ function panneauCarrieres(parties){ // l'étagère des carrières en cours, la d
        <span class="repBlason">${blason(metaClub(p0.clubId)||{id:p0.clubId},56)}</span>
        <span class="repCorps">
          <span class="repClub">${esc(p0.nom||p0.club)}</span>
-         <span class="repMeta">${p0.nom&&p0.nom!==p0.club?esc(p0.club)+" · ":""}${esc(p0.saison)} · ${esc(divCarte(p0))} · Journée ${p0.journee}/38${p0.titres?" · 🏆 "+p0.titres:""}${p0.entr!=null?" · "+etoiles(p0.entr):""}${p0.enLigne?" · ☁️ en ligne":""}</span>
+         <span class="repMeta">${p0.nom&&p0.nom!==p0.club?esc(p0.club)+" · ":""}${esc(p0.saison)} · ${esc(divCarte(p0))} · Journée ${p0.journee}/${p0.tot||38}${p0.titres?" · 🏆 "+p0.titres:""}${p0.entr!=null?" · "+etoiles(p0.entr):""}${p0.enLigne?" · ☁️ en ligne":""}</span>
          ${p0.enjeu?`<span class="repEnjeu">${esc(p0.enjeu)}</span>`:""}
        </span>
        <span class="repGo">▶ Reprendre</span>
@@ -32244,7 +32301,7 @@ const ACCROCHE_ACCUEIL="Revivez le foot français des années 90, de Bollaert �
    match qui se joue dessus, une phrase, et un seul bouton. « Jouer » ouvre l'accueil habituel (pays, saison, club).
    Elle ne s'affiche qu'au démarrage, et seulement à qui n'a ni carrière ni compte : un joueur qui revient retombe sur
    « Vos carrières », un joueur connecté sur sa liste en ligne. Rien n'entre dans la sauvegarde. */
-const ACCROCHE_VITRINE="Prends un club des années 90 et réécris l'histoire.";
+const ACCROCHE_VITRINE="Prends un club de légende et réécris l'histoire.";
 const STADE_VITRINE={cap:22000, aff:.92, virages:0, eclairage:2, toit:1, loges:0, ecran:0, chauffante:0, led:0, boutique:1, buvette:1,
   restaurant:0, musee:0, hotel:0, transport:0, kop:0, retract:0, ferme:0, legende:0, style:"lumiere", chantier:0, cible:null, mois:8, jour:3};
 function vitrineVoulue(){ return !carrieresAffichees().length && !compteLit(); }
@@ -32310,7 +32367,7 @@ const ACCUEIL_STADES=[
   {stade:"Parc des Princes", id:"PSG", maillot:"#1d2f6f", short:"#c8231f", q:"Et si <em>Weah</em> n'avait jamais quitté Paris ?"},
   {stade:"San Siro", id:"MIL", maillot:"#c8231f", short:"#1b1b1b", q:"Et si le <em>Scudetto</em> ne quittait plus Milan ?"},
   {stade:"Saint-Symphorien", id:"MET", maillot:"#8a1c2b", short:"#f4edd8", q:"Et si <em>Metz</em> était champion en 1998 ?"},
-  {stade:"Old Trafford", id:"MUN", maillot:"#c8231f", short:"#f4f4f2", q:"Et si <em>Cantona</em> était resté à Leeds ?"},
+  {stade:"Old Trafford", id:"MUN", maillot:"#c8231f", short:"#f4f4f2", q:"Et si <em>Cantona</em> n'avait pas raccroché en 1997 ?"},
   {stade:"Geoffroy-Guichard", id:"STE", maillot:"#1f8a45", short:"#f4f4f0", q:"Et si les <em>Verts</em> ne descendaient pas en 1996 ?"},
   {stade:"Anfield", id:"LIV", maillot:"#c8231f", short:"#c8231f", q:"Et si <em>Liverpool</em> n'attendait pas trente ans ?"},
   {stade:"Félix-Bollaert", id:"LEN", maillot:"#c8231f", short:"#e8c21a", q:"Et si <em>Lens</em> gardait son titre ?"},
@@ -32409,7 +32466,7 @@ function ecranRetour(){
   app.innerHTML=accueil3dCadre(true, `
      <div class="a3Plaque"><b>${esc(c.stade||"")}</b><span>${esc(ilYA(p.maj))}</span></div>
      <div class="a3Club"><span class="a3Bl">${blason(c,44)}</span><span><b>${esc(p.nom||p.club)}</b>
-       <span class="a3Ou">${p.nom&&p.nom!==p.club?esc(p.club)+" · ":""}${esc(p.saison)} · ${esc(divCarte(p))} · Journée ${p.journee}/38${p.titres?" · 🏆 "+p.titres:""}</span></span></div>
+       <span class="a3Ou">${p.nom&&p.nom!==p.club?esc(p.club)+" · ":""}${esc(p.saison)} · ${esc(divCarte(p))} · Journée ${p.journee}/${p.tot||38}${p.titres?" · 🏆 "+p.titres:""}</span></span></div>
      <button class="a3Jouer" id="bReprendre" data-id="${esc(p.id)}">▶ REPRENDRE${p.enjeu?`<small>${esc(p.enjeu)}</small>`:""}</button>
      <div class="a3Second"><button id="bA3Nouv">Nouvelle carrière</button><button id="bA3Car">Mes carrières${parties.length>1?" ("+parties.length+")":""}</button><button class="a3Solde" id="bA3Tr">🏆 ⭐ ${FMT(soldePoints())}</button></div>`);
   const va=f=>()=>{ accueil3dQuitte(); f(); };
@@ -32459,7 +32516,7 @@ function ecranAccueil(){
       ${g.clubs.map(carte).join("")}`).join("");
   const tous=cD1.concat(cD2);
   app.innerHTML=`
-   <div class="topbar accBar"><span style="display:flex;align-items:center;gap:8px">${logoMultiplex(20)}MULTIPLEX</span><span class="r">Rétro football management</span></div>
+   <div class="topbar accBar"><span style="display:flex;align-items:center;gap:8px">${logoMultiplex(20)}MULTIPLEX</span><span class="r">Gestion de football rétro</span></div>
    ${parties.length ? `<div class="accLogoMini">${logoGenerique(true)}</div>`+panneauCarrieres(parties) : `<div class="accLogoMini">${logoGenerique(true)}</div><div class="panel accHero">
      <div class="accPortes" style="margin-top:0">
        <button class="big" id="bMagie">✨ Laisser la magie opérer</button>
@@ -32564,9 +32621,10 @@ function chrome(actif, corps){
   app.innerHTML=`
    <div class="topbar">
      <span style="display:flex;align-items:center;gap:8px"><button class="tbAccueil" id="bAccueil" title="Retour à l'accueil (la carrière est sauvegardée)" aria-label="Retour à l'accueil">${logoMultiplex(26)} Accueil</button>${blason(c,20)}${esc(c.nom).toUpperCase()}${G.mode==="entraineur"&&G.coach?`<span class="tbEtoiles" style="font-size:13px;letter-spacing:1px" title="Réputation de l'entraîneur">${etoiles(G.coach.rep)}</span>`:""}</span>
-     <span class="r">${esc(G.saison)} · <b class="divTag${G.div===2?' d2':''}">${esc(tagDiv(G.div||1))}</b> · J${Math.min(G.journee+1,38)}/38 · Transferts ${MM(G.budget,1)}<span class="tbTreso"> · Trésorerie ${MM(G.tresorerie,1)}</span></span>
+     <span class="r">${esc(G.saison)} · <b class="divTag${G.div===2?' d2':''}">${esc(tagDiv(G.div||1))}</b> · J${numJ(Math.min(G.journee+1,38))}/${totalJ()} · Transferts ${MM(G.budget,1)}<span class="tbTreso"> · Trésorerie ${MM(G.tresorerie,1)}</span></span>
    </div>
    ${barreNav(actif)}
+   ${SAVE_KO?`<div class="panel saveKo" role="alert"><b class="rouge">⚠️ Partie non sauvegardée : la mémoire du navigateur est pleine.</b> Supprimez une vieille carrière depuis l'accueil.</div>`:""}
    ${bandeauAvert()}
    <div id="corps">${corps}</div>
    <p class="footer">MULTIPLEX · v${VERSION} ·
@@ -32576,7 +32634,6 @@ function chrome(actif, corps){
      <button class="act" id="bApropos">À propos</button>
      <button class="act" id="bParrain">🤝 Parrainage</button>
      · ${liensReseaux()}
-     ${SAVE_KO?`<br><b class="rouge">⚠️ Sauvegarde bloquée : mémoire du navigateur pleine. Supprimez une vieille carrière depuis l'accueil.</b>`:""}
    </p>`;
   // la sauvegarde est automatique à chaque changement d'écran : plus de bouton, et plus de fichier
   app.querySelectorAll("nav button, .sousNav button").forEach(b=>b.onclick=()=>montre(b.dataset.s));
@@ -32642,7 +32699,7 @@ function ecranApropos(){
       const r=await fetch(CONTACT_FN,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
         objet:document.getElementById("ctcObjet").value, message:msg,
         email:document.getElementById("ctcMail").value, piege:document.getElementById("ctcPiege").value,
-        contexte:G?(c.nom||"")+" · "+(G.saison||"")+" · J"+Math.min((G.journee||0)+1,38)+"/38":"", version:VERSION})});
+        contexte:G?(c.nom||"")+" · "+(G.saison||"")+" · J"+numJ(Math.min((G.journee||0)+1,38))+"/"+totalJ():"", version:VERSION})});
       if(!r.ok) throw new Error(r.status);
       bouton.textContent="✅ Message envoyé, merci !"; zone.value="";
     }catch(e){
@@ -32684,7 +32741,7 @@ function fenetreCompte(){
     msgbox.querySelector("#cSuppr").onclick=()=>confirme({
       titre:"🗑️ SUPPRIMER VOTRE COMPTE ?",
       texte:"Votre compte et toutes vos carrières en ligne seront effacés pour de bon.\nLes carrières de ce navigateur restent jouables.",
-      oui:"Supprimer mon compte", non:"Garder mon compte",
+      oui:"Supprimer mon compte", non:"Garder mon compte", danger:true,
       onNon:fenetreCompte,
       onOui:async()=>{ const r=await compteSupprime();
         if(r.ok) message("Votre compte et ses carrières en ligne sont effacés.", {titre:"🗑️ COMPTE SUPPRIMÉ", onOk:apresCompte});
@@ -32921,7 +32978,7 @@ function ecranCalendrier(){
    ${offrePret}
    ${affaire}
    ${rdv?panneauRdv(rdv,h,a):!paireJ?panneauTreve():`<div class="panel">
-     <h2>Saison ${esc(G.saison)} · Journée ${G.journee+1} · votre match</h2>
+     <h2>Saison ${esc(G.saison)} · Journée ${numJ(G.journee+1)} · votre match</h2>
      <p class="scoreline" style="display:flex;align-items:center;justify-content:center;gap:12px">${blason(h,30)}${esc(h.nom)} - ${esc(a.nom)}${blason(a,30)}</p>
      <p class="ctr dim">${esc(h.stade)} · ${dom?"À DOMICILE":"À L'EXTÉRIEUR"}</p>
      ${(()=>{ /* « CE MATCH COMPTE PARCE QUE… » (v1.08) : le derby, la bête noire, l'adversaire direct,
@@ -33391,7 +33448,7 @@ function etatOnzeHTML(xi){
 function libTreve(j){ return (j===17||j===18)?"Trêve de Noël":"Trêve internationale"; }
 function panneauTreve(){
   return `<div class="panel">
-     <h2>Saison ${esc(G.saison)} · Journée ${G.journee+1} · ${esc(libTreve(G.journee))}</h2>
+     <h2>Saison ${esc(G.saison)} · après la journée ${numJ(G.journee+1)} · ${esc(libTreve(G.journee))}</h2>
      <p class="scoreline ctr">PAS DE MATCH CE WEEK-END</p>
      <p class="ctr dim">${esc(libDiv(G.div))} au repos</p>
      <p class="ctr"><span class="${fenetreOuverte()?"vert":"dim"}">${esc(msgMercato())}</span></p>
@@ -33429,7 +33486,7 @@ function panneauRdv(rdv, h, a){
       :`${aller?"MATCH ALLER":"MATCH RETOUR"} · ${chezMoi?"À DOMICILE":"À L'EXTÉRIEUR"} · ${esc(paysEuro(advId))}`;
     contexte=aj.finale?"Tout se joue en quatre-vingt-dix minutes."
       :(aller?`Le retour se jouera ${chezMoi?"là-bas":"chez vous"} dans une semaine : rien n'est décidé ce soir.`
-             :`Aller : <b>${esc(scAller)}</b> pour vous. Cumul des buts, le but marqué à l'extérieur compte double.`);
+             :`${l1?((a,b)=>a>b?"Vous avez gagné l'aller":a<b?"Vous avez perdu l'aller":"Match nul à l'aller")(...scAller.split("-").map(Number)):"Aller"}, <b>${esc(scAller)}</b>. Cumul des buts, le but marqué à l'extérieur compte double.`);
     rot=G.euro.rotation; quand=aj.finale?"en cas de victoire":(aller?"si vous gagnez ce match aller":"en cas de qualification");
     const adv=euroClub(advId), moiC=clubById(G.monClub);
     brief=adv ? briefAdverse(adv, {bl:blasonAff, form:formationMatch(adv, moiC, hote===advId, !!aj.finale),
@@ -33443,7 +33500,7 @@ function panneauRdv(rdv, h, a){
   return `<div class="panel rdvSemaine" style="border-color:var(--jaune)">
      ${finale?`<img class="momImg" style="max-height:240px" src="${PICK(IMG_MOMENT.finale)}" alt="">`:poucet?`<img class="momImg" style="max-height:240px" src="${PICK(IMG_MOMENT.poucet)}" alt="">`:""}
      <h2>${titre}</h2>
-     <p class="ctr dim" style="font-size:13px">Rendez-vous de milieu de semaine, avant la J${G.journee+1} de championnat</p>
+     <p class="ctr dim" style="font-size:13px">Rendez-vous de milieu de semaine, avant la J${numJ(G.journee+1)} de championnat</p>
      <p class="scoreline" style="display:flex;align-items:center;justify-content:center;gap:12px">${blasonAff(H,30)}${esc(H.nom)} - ${esc(A.nom)}${blasonAff(A,30)}</p>
      <p class="ctr dim">${lieu}</p>
      <p class="ctr" style="font-size:13px;margin-top:4px">${contexte}</p>
@@ -33458,7 +33515,7 @@ function panneauRdv(rdv, h, a){
        <button class="big" id="bRdvGo">JOUER LE MATCH</button>
        <button class="lien" id="bRdvVite" style="margin-left:8px">Résultat instantané</button>
      </p>
-     <p class="ctr dim" style="font-size:13px;margin-top:8px">Ensuite, samedi : ${h&&a?esc(h.nom)+" - "+esc(a.nom):esc(libTreve(G.journee).toLowerCase())+", pas de match"} (J${G.journee+1})</p>
+     <p class="ctr dim" style="font-size:13px;margin-top:8px">Ensuite, samedi : ${h&&a?esc(h.nom)+" - "+esc(a.nom):esc(libTreve(G.journee).toLowerCase())+", pas de match"} (J${numJ(G.journee+1)})</p>
    </div>`;
 }
 /* Le coup d'envoi d'un tour de Coupe de France, depuis le panneau : résultat instantané (verdict + résultats du
@@ -33537,7 +33594,7 @@ function euroFenetreAller(advId, suite){ // 2 bis) fin de VOTRE match aller : ri
   fiche.innerHTML=`<div class="fbox" style="max-width:480px;background:#0b1626;border:2px solid ${coul};box-shadow:0 0 40px rgba(0,0,0,.85);padding:16px">
     <h2 style="color:${coul}">${CP.emoji} MATCH ALLER : ${esc(m.sc)}</h2>
     <p style="margin:8px 0">${m.dom?"Vous receviez":"Vous vous déplaciez chez"} <b>${esc(nomEuro(advId))}</b> <span class="dim">(${esc(paysEuro(advId))})</span>. ${esc(humeur)}</p>
-    <p class="dim" style="font-size:13px">Match retour <b>${m.dom?"à l'extérieur":"à domicile"}</b> la semaine prochaine, en milieu de semaine${jr?`, après la J${jr}`:""}.</p>
+    <p class="dim" style="font-size:13px">Match retour <b>${m.dom?"à l'extérieur":"à domicile"}</b> la semaine prochaine, en milieu de semaine${jr?`, après la J${numJ(jr)}`:""}.</p>
     <p style="margin-top:10px"><button class="big" id="bERes">Voir les autres matchs aller →</button></p></div>`;
   fiche.style.display="flex"; window._penEnCours=true;
   fiche.querySelector("#bERes").onclick=()=>euroFenetreResultats(suite);
@@ -33659,7 +33716,7 @@ function directSemaine(o){
       g={cote, but:(j&&j.nom)||butNom||"?", uid:j?j.uid:null, pas:null, sh, sa,
         pen:mo.type==="pen_pour"||mo.type==="pen_contre", cf:mo.type==="coupfranc"};
     }
-    const ligne={m:lignes[k].m, t:delta?"but":"occ", ic:lic, x:String(lx||"").replace("{SCORE}","("+H.id+" "+sh+"-"+sa+")"), g};
+    const ligne={m:lignes[k].m, t:delta?"but":"occ", ic:lic, x:String(lx||"").replace("{SCORE}","("+tagAff(H)+" "+sh+"-"+sa+")"), g};
     lignes.splice(k+1, 0, ligne);
     if(delta){ rejoue(k+2, 90, liveMul.h, liveMul.a); o.verdict();
       // sans prolongations, le temps additionnel était déjà annoncé avant le moment : le recollage ne le redit pas
@@ -33922,7 +33979,7 @@ function lanceEuroLeg(H, A, ed, legScore){
       const pa=document.getElementById("preMatchAct"); if(!pa) return;
       if(aller){ // fin de l'aller : on enregistre la manche, le retour est dans une semaine
         const tour=EURO_TOURS[ed.tourIdx], jr=tour?tour.jr:null;
-        tk.insertAdjacentHTML("afterbegin",`<p class="sys" style="text-align:center;margin-top:4px">Fin de l'aller.${jr?` Retour après la J${jr}.`:""}</p>`);
+        tk.insertAdjacentHTML("afterbegin",`<p class="sys" style="text-align:center;margin-top:4px">Fin de l'aller.${jr?` Retour après la J${numJ(jr)}.`:""}</p>`);
         remonteFil(tk);
         const advId=ed.advId;
         euroResoutTour(true, {aid:ed.aid, bid:ed.bid, l1:legScore}); // VOTRE aller réinjecté ; les 7 autres au modèle
@@ -34294,7 +34351,7 @@ function mpxStades(M){
   // data-c = le code du club, qui remplace un nom trop long pour sa colonne (mpxRaccourcit, v1.90)
   const ligne=x=>`<div class="mpxL"><span class="mpxIc">${pastille(x)}</span><span class="mpxN mpxH${x.sh>x.sa?" jaune":""}" data-c="${esc(x.h)}">${esc(x.hn)}</span>`+
     `<span class="mpxS">${x.sh} - ${x.sa}</span><span class="mpxN${x.sa>x.sh?" jaune":""}" data-c="${esc(x.a)}">${esc(x.an)}</span></div>`;
-  return `<div class="mpx"><h3>📻 TOUS LES STADES · J${M.j}</h3>
+  return `<div class="mpx"><h3>📻 TOUS LES STADES · J${numJ(M.j)}</h3>
     ${M.m.filter(x=>!x.mien).map(ligne).join("")}
     ${mpxUne(M)}
     <p class="ctr" style="margin-top:9px"><button class="big" id="bMpxNext">Le classement ▸</button></p></div>`;
@@ -34332,7 +34389,7 @@ function mpxTable(M){
   }
   const d=moiT?((moiT.av||moiT.r)-moiT.r):0;
   const places=d?`<span class="${d>0?"vert":"rouge"}">${d>0?"▲":"▼"}${Math.abs(d)} place${Math.abs(d)>1?"s":""}</span>`:`<span class="dim">sur place</span>`;
-  return `<div class="mpx"><h3>📊 LE CLASSEMENT · J${M.j}</h3>
+  return `<div class="mpx"><h3>📊 LE CLASSEMENT · J${numJ(M.j)}</h3>
     ${moiT?`<p class="ctr" style="margin-bottom:6px"><b class="jaune">${esc(M.enjeu||ordinal(moiT.r))}</b> · ${places}</p>`:""}
     <table class="mpxT">${corps}</table>
     <p class="ctr" style="margin-top:9px"><button class="big" id="bMpxNext">Prochaine journée 📆</button></p></div>`;
@@ -34414,7 +34471,7 @@ function partageMatch(M){
     await ligneScore(x,450,clubById(m.h),m.hn,m.sh,m.sh>m.sa);
     await ligneScore(x,620,clubById(m.a),m.an,m.sa,m.sa>m.sh);
     if(M.enjeu){ x.fillStyle="#f2f5fa"; x.font='600 36px "IBM Plex Sans", sans-serif'; x.textAlign="center"; x.fillText(M.enjeu.replace(/ᵉ/g,"e").replace(/ʳ/g,"r"),540,760); }
-  }, m.hn+" "+m.sh+"-"+m.sa+" "+m.an+" ("+G.saison+", journée "+M.j+").", "multiplex-"+m.h+"-"+m.a);
+  }, m.hn+" "+m.sh+"-"+m.sa+" "+m.an+" ("+G.saison+", journée "+numJ(M.j)+").", "multiplex-"+m.h+"-"+m.a);
 }
 function partageSaison(B, verdict){
   const moi=B.moi; if(!moi) return;
@@ -35194,14 +35251,14 @@ function ecranClubVue(id){
    <h2>${esc(c.nom)}</h2>
    <p class="dim">${esc(c.stade)} (${FMT(c.cap)} places) · prestige ${c.pres}/10 ·
      <span class="${fenetreOuverte()?"vert":"rouge"}">${esc(msgMercato())}</span></p>
-   <table style="margin-top:6px"><tr><th>Joueur</th><th>P</th><th class="num">Âge</th><th class="num">Note</th><th class="num">Prog.</th><th class="num">Buts</th><th class="num">P.déc.</th><th class="num">Prix</th><th></th></tr>
+   <table class="vueTab" style="margin-top:6px"><tr><th>Joueur</th><th>P</th><th class="num">Âge</th><th class="num">Note</th><th class="num vueDet">Prog.</th><th class="num vueDet">Buts</th><th class="num vueDet">P.déc.</th><th class="num">Prix</th><th class="vueDet"></th></tr>
    ${js.map((j,i)=>`<tr class="click" data-i="${c.joueurs.indexOf(j)}">
      <td>${esc(j.nom)}${j.pretIn?' <span class="dim">[en prêt ici]</span>':""}${j.pretOut?' <span class="dim">[prêté]</span>':""}${(a=>a?`<span class="absNom">${a}</span>`:"")(absCourt(j))}</td><td class="pos-${j.pos}">${j.pos}</td>
      <td class="num">${j.age}</td><td class="num"><b>${j.note}</b></td>
-     <td class="num">${j.note>(j.note0||j.note)?'<span class="vert">▲+'+(j.note-j.note0)+'</span>':'<span class="dim">-</span>'}</td>
-     <td class="num">${j.buts}</td><td class="num">${j.passes||0}</td>
-     <td class="num">${MM(prixAchat(j),1)}</td>
-     <td>${j.pretIn||j.pretOut?"":`<button class="act bA" data-i="${c.joueurs.indexOf(j)}" ${fenetreOuverte()?"":"disabled"}>Acheter</button>
+     <td class="num vueDet">${j.note>(j.note0||j.note)?'<span class="vert">▲+'+(j.note-j.note0)+'</span>':'<span class="dim">-</span>'}</td>
+     <td class="num vueDet">${j.buts}</td><td class="num vueDet">${j.passes||0}</td>
+     <td class="num" style="white-space:nowrap">${MM(prixAchat(j),1)}</td>
+     <td class="vueDet">${j.pretIn||j.pretOut?"":`<button class="act bA" data-i="${c.joueurs.indexOf(j)}" ${fenetreOuverte()?"":"disabled"}>Acheter</button>
        ${(rE=>`<button class="act bP" data-i="${c.joueurs.indexOf(j)}"${rE?` disabled title="${esc(rE)}"`:""}>Prêt</button>`)(refusEmprunt(j))}`}</td></tr>`).join("")}
    </table>
    <p style="margin-top:8px"><button class="act" id="bRet">← Retour au classement</button></p></div>`);
@@ -35292,7 +35349,7 @@ function ecranEffectif(){
    ${js.map(j=>{ const i=c.joueurs.indexOf(j), lf=libFraich(j), f=Math.round(fraich(j));
      const etats=[
        absCourt(j),
-       j.pretIn?`<span>prêt, retour J${(G.prets.find(p=>p.uid===j.uid)||{fin:"?"}).fin}</span>`:""].filter(Boolean);
+       j.pretIn?`<span>prêt, retour J${(p=>p?numJ(p.fin):"?")(G.prets.find(p=>p.uid===j.uid))}</span>`:""].filter(Boolean);
      return `<tr class="click" data-i="${i}">
      <td class="effEtat">${xi.includes(j)?'<span class="jaune">XI</span>':""}${j.titu?'<span title="Titularisé de force">★</span>':""}${j.repos?'<span title="Mis au repos, il récupère">🛌</span>':""}${j.avendre?'<span title="Sur la liste des transferts">🏷️</span>':""}</td>
      <td class="effNom">${esc(j.nom)}${j.capitaine?' <span class="jaune" title="Capitaine de l\'équipe">©️</span>':""}${j.tireurElite?' <span title="'+(j.maitreCF?"Maître du coup franc":"Tireur d\'élite, coups francs et penaltys")+'">🎯</span>':""}${(p=>p.includes("class=\"dim\"")?"":` <span class="effCar">${p}</span>`)(pictos(j))}${etats.length?`<span class="effSt">${etats.join(" · ")}</span>`:""}</td>
@@ -35333,16 +35390,16 @@ function ecranEffectif(){
       <td class="dim">${esc(clubById(j.club).nom)}</td>
       <td class="num">note <b>${j.note}</b>${j.note>j.note0?' <span class="vert">▲+'+(j.note-j.note0)+'</span>':""}</td>
       <td class="num vert">+${UU(p.tarif)}/j</td>
-      <td class="dim">J${p.fin}</td></tr>`;}).join("")}</table>
+      <td class="dim">J${numJ(p.fin)}</td></tr>`;}).join("")}</table>
     ${/* les boutons de rappel vivent SOUS le tableau, pas dedans : une table large scrolle
           horizontalement en mobile (min-width:540px) et une dernière colonne y serait hors de l'écran */""}
     <p style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px">${G.prets.filter(p=>p.sens==="out").map(p=>{
       const j=byUid(p.uid); if(!j) return "";
       const reste=p.fin-G.journee, cout=coutRappel(p,j), cher=G.tresorerie<cout;
-      if(reste<=1) return `<span class="dim" style="font-size:13px">${esc(j.nom)} rentre de toute façon à la J${p.fin}.</span>`;
+      if(reste<=1) return `<span class="dim" style="font-size:13px">${esc(j.nom)} rentre de toute façon à la J${numJ(p.fin)}.</span>`;
       return `<button class="act bRap" data-u="${p.uid}"${cher
         ? ` disabled title="Trésorerie insuffisante : il faudrait ${MM(cout,2)} en caisse"`
-        : ` title="Indemnité de rupture versée à ${esc(clubById(j.club).nom)}"`}>📞 Rappeler ${esc(j.nom)} · ${MM(cout,2)}</button>`;}).join("")}</p>`:""}</div>`);
+        : ` title="Indemnité de rupture versée ${esc("à "+clubById(j.club).nom)}"`}>📞 Rappeler ${esc(j.nom)} · ${MM(cout,2)}</button>`;}).join("")}</p>`:""}</div>`);
   app.querySelectorAll("tr.click").forEach(tr=>tr.onclick=e=>{
     // closest et non classList : le clic tombe souvent sur le picto ou le libellé DANS le bouton — et un
     // bouton grisé ne doit pas non plus ouvrir la fiche par ricochet
@@ -35415,7 +35472,7 @@ function ouvreFiche(j){
     <p>Saison : ${j.matchs||0} match${(j.matchs||0)>1?"s":""} · ${j.buts||0} but${(j.buts||0)>1?"s":""} · ${j.passes||0} passe${(j.passes||0)>1?"s":""} décisive${(j.passes||0)>1?"s":""}</p>
     ${(j.matchsC||0)||(j.butsC||0)||(j.passesC||0)?`<p class="dim">En coupe : ${j.matchsC||0} match${(j.matchsC||0)>1?"s":""} · ${j.butsC||0} but${(j.butsC||0)>1?"s":""} · ${j.passesC||0} passe${(j.passesC||0)>1?"s":""} décisive${(j.passesC||0)>1?"s":""}</p>`:""}
     ${blocBio(j)}
-    ${pOut?`<p>📤 Prêté à ${esc(clubById(j.club)?clubById(j.club).nom:"")} jusqu'à la J${pOut.fin}, il y joue titulaire.</p>`:""}
+    ${pOut?`<p>📤 Prêté ${esc(clubById(j.club)?"à "+clubById(j.club).nom:"")} jusqu'à la J${numJ(pOut.fin)}, il y joue titulaire.</p>`:""}
     ${j.avendre?`<p class="rouge">🏷️ Sur la liste des transferts${fenetreOuverte()?"":" · mercato fermé"}</p>`:""}
     <p style="margin-top:8px">Caractère :</p>
     <p>Ego ${j.ego||5}/10 · ${esc(egoLib(j.ego||5))}<br>
@@ -35436,6 +35493,7 @@ function ouvreFiche(j){
       ${j.club===G.monClub&&!j.pretIn?`<button class="act" id="bListe"${blocL?` disabled title="${esc(blocL)}"`:""}>${j.avendre?"Retirer de la liste":"Vendre, liste des transferts"}</button>
         <button class="act" id="bEclair" title="Départ immédiat, 40 % de décote">Vente éclair ${MM(valeur(j)*0.6,1)}</button>
         <button class="act" id="bPretOut">Prêter</button>`:""}
+      ${j.club!==G.monClub&&j.club!=="EXT"&&clubById(j.club)&&!j.pretOut&&!j.pretIn&&fenetreOuverte()?`<button class="act" id="bAchF">Acheter ${MM(prixAchat(j),1)}</button>`:""}
       ${j.club!==G.monClub&&j.club!=="EXT"&&!j.pretOut&&!j.pretIn?`<button class="act" id="bPretIn"${(rE=>rE?` disabled title="${esc(rE)}"`:"")(refusEmprunt(j))}>Emprunter (${UU(tarifPret(j))}/j)</button>`:""}
       ${pOut&&pOut.fin-G.journee>1?`<button class="act" id="bRappel"${G.tresorerie<coutRappel(pOut,j)?` disabled title="Trésorerie insuffisante"`:""}>📞 Rappeler du prêt (${MM(coutRappel(pOut,j),2)})</button>`:""}
       <button class="act" id="bF">Fermer</button></p>
@@ -35443,6 +35501,7 @@ function ouvreFiche(j){
   const bLi=document.getElementById("bListe"); if(bLi) bLi.onclick=()=>{ listerVente(j); ouvreFiche(j); }; // listerVente rafraîchit l'écran derrière : on rejoue la fiche pour que le libellé bascule
   const bE=document.getElementById("bEclair"); if(bE) bE.onclick=()=>venteEclair(j);
   const bO=document.getElementById("bPretOut"); if(bO) bO.onclick=()=>modalPret(j,"out");
+  const bA=document.getElementById("bAchF"); if(bA) bA.onclick=()=>{ fermeFiche(); acheter(j); };
   const bI=document.getElementById("bPretIn"); if(bI) bI.onclick=()=>modalPret(j,"in");
   const bRp=document.getElementById("bRappel"); if(bRp) bRp.onclick=()=>rappelPret(j.uid);
   const bC=document.getElementById("bCap"); if(bC) bC.onclick=()=>nommerCapitaine(j);
@@ -35617,7 +35676,7 @@ function ecranFinances(){
     <tr><td>Équipementier</td><td class="num">${G.equip?'<span class="vert">'+esc(G.equip.nom)+" : +"+UU(G.equip.fixe)+"/j</span>":'<span class="dim">-</span>'}</td></tr>
     <tr><td>Sponsor maillot</td><td class="num">${G.sponsor?'<span class="vert">'+esc(G.sponsor.nom)+" : +"+UU(G.sponsor.fixe)+"/j"+(G.sponsor.prime?" +"+UU(G.sponsor.prime)+"/victoire":"")+"</span>":'<span class="dim">aucun contrat</span>'}</td></tr>
     <tr><td>Billet moyen</td><td class="num">${UU(pb.prix)} <span class="dim">(${esc(pb.nom.toLowerCase())})</span></td></tr>
-    <tr><td>Capacité de ${esc(c.stade)}</td><td class="num">${FMT(c.cap)} places</td></tr>
+    <tr><td>Capacité du stade</td><td class="num">${FMT(c.cap)} places</td></tr>
    </table></div>
    <div class="panel"><h2>Vases communicants · budget ↔ caisse</h2>
     <p class="dim">Frais de transvasement : <b class="rouge">${Math.round(FRAIS_VIRE*100)} %</b>.</p>
@@ -35643,8 +35702,8 @@ function ecranFinances(){
   const sP=document.getElementById("selPrix"); if(sP) sP.onchange=e=>{ G.prixBillet=+e.target.value; montre("finances"); };
   const sV=document.getElementById("selVire");
   const bVc=document.getElementById("bVcaisse"), bVm=document.getElementById("bVmercato");
-  if(sV&&bVc) bVc.onclick=()=>transvaser("caisse", (+sV.value)*1e6);
-  if(sV&&bVm) bVm.onclick=()=>transvaser("mercato", (+sV.value)*1e6);
+  if(sV&&bVc) bVc.onclick=()=>demandeTransvaser("caisse", (+sV.value)*1e6);
+  if(sV&&bVm) bVm.onclick=()=>demandeTransvaser("mercato", (+sV.value)*1e6);
 }
 
 /* ---- STADEPIX : DÉBUT (v2.63) ----
