@@ -508,6 +508,14 @@ toujours « raconter quelque chose ».
   niveaux (`AVIS_NIVEAUX` : 92, 88, 85, 80, 72), et la note seule à partir de 27 ans. La phrase dit le chemin qui reste et, de 24 à
   26 ans, le besoin d'un coach (sans lui, `progression` ne fait plus grandir). Aucun effet sur le moteur ni sur les prix, qui
   ignorent toujours le potentiel (choix de l'auteur : on n'y touche pas). Gardé par `harness-avis.cjs`.
+  **LE DIRECT SUR ORDINATEUR, ET LE STADE QU'ON MASQUE (v3.84, retour de l'auteur du 22/12/2026 : « ils ne font qu'une ligne
+  en bas, je ne peux pas lire »)**. À partir de 1000 px, `body.mode-direct #corps` est une grille : score et stade à gauche, fil
+  du match sur toute la hauteur à droite (la fenêtre du but, `#butFlash.haut`, reste côté stade). Sous 1000 px, rien ne change.
+  Bouton « Masquer le stade » dans la bande, « Voir le stade » sous le score, à toutes les tailles : `stadeMasque(oui)`, choix
+  retenu dans `STADE_MASQUE_KEY`. Masqué, rien ne tourne (3D fermée, dessins arrêtés) mais `STD` garde score et cartons ;
+  `STD.monte({sc,m})` rouvre la 3D en plein match avec le score (`o.score` du moteur) et le onze de la minute. Une 3D refusée
+  est retentée à chaque match (sauf deux plantages dans la session) et `stade3dRefusee()` dit au joueur de relancer son
+  navigateur : Chrome coupe la carte graphique pour toute la session, le jeu n'y peut rien. Gardé par `harness-match3d.cjs` (E).
   **UN ABSENT SE VOIT AVANT DE SIGNER (v3.82, retour de l'auteur du 22/12/2026 : une recrue achetée blessée pour sept
   journées sans le savoir).** Seul l'écran Effectif disait blessé ou suspendu. `absCourt(j)` (sous le nom, dans un tableau :
   marché, club adverse, effectif, marché de la semaine) et `absLong(j)` (une phrase : fiche du mercato, fiche générale,

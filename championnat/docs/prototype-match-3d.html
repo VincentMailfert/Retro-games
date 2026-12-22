@@ -1101,7 +1101,7 @@ function fabriqueMatch3D(THREE, o){
   /* ================================================================================================
      L'ÉTAT DU MATCH
      ================================================================================================ */
-  const etat = { phase:'avant', buteur:null, decision:1, corner:null, sc:[0,0], celebration:0, attente:0, replace:0, envoi:null };
+  const etat = { phase:'avant', buteur:null, decision:1, corner:null, sc:(o.score||[0,0]).slice(), celebration:0, attente:0, replace:0, envoi:null };
   const CELEBRATION=5, REPLACEMENT=3;   // 13/12/2026 : cinq secondes de fête (choix de l'auteur), le buteur a le temps d'arriver au drapeau
   function dessinerEcran(){
     if(!ecranCanvas) return;

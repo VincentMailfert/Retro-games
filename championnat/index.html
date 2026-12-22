@@ -398,7 +398,7 @@
   .stDirect{position:relative; aspect-ratio:2 / 1; overflow:hidden; margin:8px 0 2px; border:2px solid #1d2633; border-radius:4px; background:#070b1a;}
   .stDirect canvas{display:block; width:100%; height:100%; object-fit:cover; object-position:50% 22%; image-rendering:pixelated; image-rendering:crisp-edges;}
   .stDirect.en3d canvas:not(.st3d){display:none;}
-  .stDirect .stNom{position:absolute; left:10px; top:9px; z-index:2; pointer-events:none; max-width:70%; font-family:"Silkscreen","Courier New",monospace; font-size:15px; line-height:1.1; letter-spacing:.06em; text-transform:uppercase; color:#fff; text-shadow:0 2px 0 rgba(0,0,0,.75), 0 0 6px rgba(0,0,0,.5); opacity:0; transform:translateY(-6px); transition:opacity .7s, transform .7s;}
+  .stDirect .stNom{position:absolute; left:10px; top:9px; z-index:2; pointer-events:none; max-width:52%; font-family:"Silkscreen","Courier New",monospace; font-size:15px; line-height:1.1; letter-spacing:.06em; text-transform:uppercase; color:#fff; text-shadow:0 2px 0 rgba(0,0,0,.75), 0 0 6px rgba(0,0,0,.5); opacity:0; transform:translateY(-6px); transition:opacity .7s, transform .7s;}
   .stDirect .stNom.on{opacity:1; transform:none;}
   .stDirect.attente3d canvas:not(.st3d){visibility:hidden;}
   .stDirect.attente3d::after{content:"Les équipes entrent sur la pelouse"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:0 16px; font-family:var(--font-led); font-size:20px; color:#8a93a6; letter-spacing:.04em; animation:attente3d 1.2s ease-in-out infinite alternate;}
@@ -410,6 +410,15 @@
   .stDirect.en3d .stPlein{display:block;}
   .stPlein svg{display:block; width:100%; height:100%;}
   .stBarre, .stFil{display:none;}
+  /* v3.84 : masquer le stade pour ne garder que les commentaires, et le faire revenir */
+  .stCache{position:absolute; right:6px; top:6px; z-index:3; min-height:40px; padding:6px 12px; font:inherit; font-size:14px; color:#f2f5fa; background:rgba(7,11,26,.78); border:2px solid #1d2633; border-radius:4px; cursor:pointer;}
+  .stCache:hover{border-color:var(--clair);}
+  .stDirect.en3d .stCache{right:52px;}
+  .stDirect.plein .stCache{display:none;}
+  .stVoir{display:none; margin:6px auto 0; min-height:36px; padding:4px 14px;}
+  body.stadeMasque .stDirect{display:none;}
+  body.stadeMasque .stVoir{display:block;}
+  .stSans{position:absolute; left:8px; right:8px; bottom:8px; z-index:2; margin:0; padding:7px 10px; font-size:15px; line-height:1.3; color:var(--clair); background:rgba(7,11,26,.88); border:2px solid #1d2633;}
   .stDirect.plein{position:fixed; inset:0; z-index:9999; margin:0; border:0; border-radius:0; aspect-ratio:auto; width:100vw; height:100vh; height:100dvh;}
   .stDirect.plein canvas.st3d{touch-action:none;}
   .stDirect.plein .stBarre{display:flex; position:absolute; left:8px; top:8px; right:56px; z-index:2; gap:10px; align-items:center; pointer-events:none; font-family:var(--font-led); font-size:22px; color:var(--clair); text-shadow:0 1px 0 rgba(0,0,0,.7);}
@@ -679,6 +688,36 @@ body.mode-direct.direct-fini .stDirect:not(.plein){width:min(100%, 64vh);margin:
 /* et le bouton de la carte reste collé au bas du fil, même quand la carte est plus haute que lui */
 #mpxHote .mpx>p.ctr:last-child{position:sticky;bottom:-10px;z-index:1;margin:9px -10px -10px !important;padding:9px 10px 10px;background:#060d18;border-top:1px solid var(--line)}
 
+/* LE DIRECT SUR ORDINATEUR (v3.84, retour de l'auteur du 22/12/2026 : « ils ne font qu'une ligne en bas, je ne peux pas lire »).
+   Le stade en 2:1 sur toute la largeur mangeait la hauteur. Le score et le stade se rangent à gauche, le fil prend toute la
+   hauteur à droite. Stade masqué : une seule colonne centrée, le fil occupe l'écran. */
+@media(min-width:1000px){
+  body.mode-direct #app{max-width:1720px;padding:12px 16px}
+  body.mode-direct #corps{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(430px,1fr);grid-template-rows:minmax(0,1fr) auto;gap:0 12px}
+  body.mode-direct #corps>#pTableau{grid-column:1;grid-row:1;display:flex;flex-direction:column;min-height:0;margin-bottom:0}
+  body.mode-direct #corps>.panelDirect{grid-column:2;grid-row:1;margin-bottom:0}
+  body.mode-direct #corps>#preMatchAct{grid-column:1/-1;grid-row:2}
+  body.mode-direct #tabScore{flex:0 0 auto}
+  body.mode-direct .stDirect:not(.plein), body.mode-direct.direct-fini .stDirect:not(.plein){flex:1 1 auto;min-height:0;width:auto;aspect-ratio:auto;margin:10px 0 0}
+  body.mode-direct #ticker{padding:14px 16px;line-height:1.35}
+  body.mode-direct #ticker>p.evt{margin-bottom:10px}
+  body.mode-direct #ticker>p.evt:first-child{font-size:23px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  body.mode-direct:not(.stPleinOuvert):not(.stadeMasque) #butFlash.haut{right:42.5%} /* la fenêtre du but reste côté stade, le fil se lit */
+  body.mode-direct.stadeMasque #app{max-width:960px}
+  /* stade masqué : les deux équipes côte à côte, tout le reste de la hauteur pour le fil */
+  body.mode-direct.stadeMasque #corps>#pTableau{display:block;position:relative}
+  body.mode-direct.stadeMasque #tabScore{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 36px}
+  body.mode-direct.stadeMasque #tabScore>.tLig{grid-row:1}
+  body.mode-direct.stadeMasque #tabScore>.tBu{grid-row:2;margin-top:0}
+  body.mode-direct.stadeMasque #tBuH{grid-column:1}
+  body.mode-direct.stadeMasque #tBuA{grid-column:2}
+  body.mode-direct.stadeMasque #tabScore>.tMin{grid-row:3;grid-column:1/-1;line-height:36px}
+  body.mode-direct.stadeMasque .stVoir{position:absolute;right:28px;bottom:22px;margin:0}
+  body.mode-direct.stadeMasque #corps{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:10px 0}
+  body.mode-direct.stadeMasque #corps>.panelDirect{grid-column:1;grid-row:2}
+  body.mode-direct.stadeMasque #corps>#preMatchAct{grid-row:3;margin:0}
+}
+
 #vCycle, #tacOuvre{display:none}
 .tacTiroir{display:inline}
 /* ---------- mobile ---------- */
@@ -757,7 +796,7 @@ body.mode-direct.direct-fini .stDirect:not(.plein){width:min(100%, 64vh);margin:
     body.mode-direct #ctlTactique .ctlOutils{gap:3px}
     body.mode-direct #ctlTactique .ctlOutils .act{padding:4px 5px}
   }
-  body.mode-direct .libCoach, body.mode-direct .icoM{display:none}
+  body.mode-direct .libCoach, body.mode-direct .icoM, .libStade{display:none}
   body.mode-direct .tacTiroir{display:none;position:absolute;left:6px;right:6px;bottom:58px;z-index:6;gap:6px;padding:8px;
     background:#0b1626;border:1px solid var(--clair);border-radius:6px;box-shadow:0 -6px 20px rgba(0,0,0,.5)}
   body.mode-direct #ctlTactique.tiroir .tacTiroir{display:flex}
@@ -917,7 +956,7 @@ body.mode-direct.direct-fini .stDirect:not(.plein){width:min(100%, 64vh);margin:
    ~97% de vrais noms ; complétés à la marge par génération procédurale).
    ===================================================================== */
 
-const VERSION = "3.83"; // numéro de version — affiché en pied de page (accueil ET jeu)
+const VERSION = "3.84"; // numéro de version — affiché en pied de page (accueil ET jeu)
 const FMT = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");
 const MF  = n => Number.isFinite(n) ? (Math.round(n/1e5)/10).toLocaleString("fr-FR")+" M" : "-"; // repli : un montant absent s'écrit —, jamais « NaN M »
 /* ---------- LES PAYS (ANG-A, v1.80) ----------
@@ -38919,7 +38958,7 @@ function fabriqueMatch3D(THREE, o){
   /* ================================================================================================
      L'ÉTAT DU MATCH
      ================================================================================================ */
-  const etat = { phase:'avant', buteur:null, decision:1, corner:null, sc:[0,0], celebration:0, attente:0, replace:0, envoi:null };
+  const etat = { phase:'avant', buteur:null, decision:1, corner:null, sc:(o.score||[0,0]).slice(), celebration:0, attente:0, replace:0, envoi:null };
   const CELEBRATION=5, REPLACEMENT=3;   // 13/12/2026 : cinq secondes de fête (choix de l'auteur), le buteur a le temps d'arriver au drapeau
   function dessinerEcran(){
     if(!ecranCanvas) return;
@@ -41047,8 +41086,8 @@ function match3dCharge(){
 function heureDuMatch(o){ if(o && o.semaine) return "nuit"; const j=(G && G.journee)||1; return (j<=6 || j>=33) ? "jour" : "soir"; }
 function meteoDuMatch(){ const c=METEO_MATCH && METEO_MATCH.cle;
   return c==="neige"?"neige" : c==="pluie"?"pluie" : c==="boue"?"boue" : c==="brouillard"?"brouillard" : c==="froid"?"gel" : "sec"; }
-function xiDuMatch(c, fn){
-  let xi=null; try{ xi=fn ? fn(c) : enJeu(c, 1); }catch(e){}
+function xiDuMatch(c, fn, m){
+  let xi=null; try{ xi=fn ? fn(c) : enJeu(c, m||1); }catch(e){}
   if(!xi || xi.length<7){ try{ xi=onze(c); }catch(e){ xi=[]; } }
   return (xi||[]).filter(Boolean).map(j=>({nom:j.nom, pos:j.pos}));
 }
@@ -41097,16 +41136,17 @@ function stadeNomAnnonce(H, o){
     requestAnimationFrame(()=>el.classList.add("on")); setTimeout(()=>{ el.classList.remove("on"); setTimeout(()=>el.remove(), 900); }, 8000);
   }catch(e){}
 }
-function match3dOuvre(H, A, o, dom, ext, R){
+function match3dOuvre(H, A, o, dom, ext, R, reprise){ // reprise {sc, m} : le stade rouvert en plein match (v3.84)
   match3dFerme(); stadeVitrineFerme(); campusVitrineFerme(); // une seule scène 3D à la fois : la vitrine se refera au retour sur l'écran Club
   if(!match3dPossible()) return;
   const jeton={}; M3D={jeton, sc:null, cv:null, file:[], veille:null};
+  if(reprise && reprise.m) M3D.file.push(["ligne", [{m:reprise.m, t:"sys", x:"Coup d'envoi"}]]); // les équipes sont déjà en jeu : on n'attend plus l'engagement
   const heure=heureDuMatch(o), eteIndien=!!(METEO_MATCH && METEO_MATCH.cle==="eteIndien"), cap=(R && R.cap)||H.cap||20000;
   const reglages={ pixels:RENDU_3D.pixels, lisse:RENDU_3D.lisse, etiquette:RENDU_3D.etiquette, camera:"auto", heure: eteIndien && heure==="jour" ? "soir" : heure, meteo:meteoDuMatch(),
     stade:Object.assign({}, R||{}, {cap}), // tout l'état du stade, comme la maquette de l'écran Club : chez vous le vôtre, ailleurs celui du club qui reçoit
-    dom:{id:H.id, maillot:dom[0], short:dom[1], motif:motif3D(H, dom), xi:xiDuMatch(H, o && o.onzeFn)},
-    ext:{id:A.id, maillot:ext[0], short:ext[1], motif:motif3D(A, ext), xi:xiDuMatch(A, o && o.onzeFn)},
-    decor:decorDuMatch(H, o),
+    dom:{id:H.id, maillot:dom[0], short:dom[1], motif:motif3D(H, dom), xi:xiDuMatch(H, o && o.onzeFn, reprise && reprise.m)},
+    ext:{id:A.id, maillot:ext[0], short:ext[1], motif:motif3D(A, ext), xi:xiDuMatch(A, o && o.onzeFn, reprise && reprise.m)},
+    decor:decorDuMatch(H, o), score:reprise ? reprise.sc : undefined,
     enPause:()=>PAUSE_DIRECT };
   match3dCharge().then(THREE=>{
     if(!M3D || M3D.jeton!==jeton) return;
@@ -41147,7 +41187,7 @@ function stadeDirectOuvre(H, A, o){
   if(typeof document==="undefined") return;
   try{
     const pT=document.getElementById("pTableau"); if(!pT || typeof pT.insertAdjacentHTML!=="function") return;
-    const vieux=document.getElementById("stDirect"); if(vieux) vieux.remove();
+    ["stDirect","stVoir"].forEach(id=>{ const v=document.getElementById(id); if(v) v.remove(); });
     const moi=!o.neutre && H.id===G.monClub, c=moi?clubById(G.monClub):null;
     const R=auFilDesMois(moi ? vraiStade(etatStade3D(c, .85), c, G.stade||stadeDefaut()) : o.neutre ? stadeAutre(60000) : vraiStade(stadeAutre(H.cap), H, null));   // chez vous le vôtre, ailleurs celui du club qui reçoit ; le vrai stade s'il a sa fiche (v3.37)
     const coul=x=>{ const B=BLASONS[x.amateur?x.court:x.id]||{a:"#9aa3b2",b:"#3a4252"}; return [B.a, B.b]; };
@@ -41155,18 +41195,46 @@ function stadeDirectOuvre(H, A, o){
     const proche=(u,v)=>{ const q=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)); const a=q(u), b=q(v); return Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2])<120; };
     try{ if(proche(dom[0],ext[0])) ext=[ext[1],ext[0]]; }catch(e){}
     const [W,Ht]=pxTaille(STADEPIX), tS=document.getElementById("tabScore");
-    const html=`<div class="stDirect" id="stDirect"><canvas width="${W}" height="${Ht}" role="img" aria-label="${esc("Le stade : "+(H.stade||H.nom))}"></canvas></div>`;
+    const html=`<div class="stDirect" id="stDirect"><canvas width="${W}" height="${Ht}" role="img" aria-label="${esc("Le stade : "+(H.stade||H.nom))}"></canvas><button class="stCache" type="button">Masquer<span class="libStade"> le stade</span></button></div><button class="act stVoir" id="stVoir" type="button">Voir le stade</button>`;
     if(tS && typeof tS.insertAdjacentHTML==="function") tS.insertAdjacentHTML("afterend", html); else pT.insertAdjacentHTML("beforeend", html);
     const cv=document.querySelector("#stDirect canvas"); if(!cv || !cv.getContext) return;
     STD={cv, R, img:0, tic:null, sc:[0,0], rouges:[0,0], evt:null, dom, ext, hid:H.id, ids:[(H.amateur?H.court:H.id)||"", (A.amateur?A.court:A.id)||""], der:null};
-    /* L'IMAGE FANTÔME (v3.08, retour de l'auteur du 18/11/2026 : « une image qui précédait, une version précédente de la
-       modélisation ») : la bande 2D ne se montre plus pendant que la maquette 3D charge. La bande attend dans le noir
-       (« Les équipes entrent »), et ne se peint qu'en secours : pas de 3D possible, échec, ou rien au bout de 8 s. */
-    if(match3dPossible()){ STD.attente=true; const b=document.getElementById("stDirect"); if(b) b.classList.add("attente3d");
-      STD.secours=setTimeout(()=>{ if(STD && STD.attente && !match3dActif()) stadeDirect2D(); }, 8000); }
-    else stadeDirect2D();
-    match3dOuvre(H, A, o, dom, ext, R); // la maquette 3D prend la place de la bande dès qu'elle est prête
+    if(WEBGL_OK===false && PERTES_3D<2) WEBGL_OK=null;   // v3.84 : une 3D refusée tout à l'heure a droit à un nouvel essai à chaque match
+    STD.monte=reprise=>{
+      if(STD.fini){ stadeDirect2D(); return; }
+      /* L'IMAGE FANTÔME (v3.08, retour de l'auteur du 18/11/2026 : « une image qui précédait, une version précédente de la
+         modélisation ») : la bande 2D ne se montre plus pendant que la maquette 3D charge. La bande attend dans le noir
+         (« Les équipes entrent »), et ne se peint qu'en secours : pas de 3D possible, échec, ou rien au bout de 8 s. */
+      if(match3dPossible()){ STD.attente=true; const b=document.getElementById("stDirect"); if(b) b.classList.add("attente3d");
+        STD.secours=setTimeout(()=>{ if(STD && STD.attente && !match3dActif()) stadeDirect2D(); }, 8000); }
+      else { stadeDirect2D(); stade3dRefusee(); }
+      match3dOuvre(H, A, o, dom, ext, R, reprise); // la maquette 3D prend la place de la bande dès qu'elle est prête
+    };
+    const bC=document.querySelector("#stDirect .stCache"), bV=document.getElementById("stVoir");
+    if(bC) bC.onclick=e=>{ e.stopPropagation(); stadeMasque(true); };
+    if(bV) bV.onclick=()=>stadeMasque(false);
+    const masque=lsLit(STADE_MASQUE_KEY)==="1"; document.body.classList.toggle("stadeMasque", masque);
+    if(!masque) STD.monte();
   }catch(e){ STD=null; }
+}
+/* MASQUER LE STADE (v3.84, retour de l'auteur du 22/12/2026 : « j'aimerais enlever l'animation du stade pour voir les commentaires »).
+   Le choix est retenu dans le navigateur. Masqué, rien ne tourne : ni 3D ni dessin, et le fil ne s'attend plus à l'image. STD reste
+   en vie (score, cartons) pour que le stade revienne à jour, avec le onze de la minute. */
+const STADE_MASQUE_KEY="d1manager_stade_masque_v1";
+function stadeMasque(oui){
+  try{ localStorage.setItem(STADE_MASQUE_KEY, oui?"1":"0"); }catch(e){}
+  document.body.classList.toggle("stadeMasque", oui);
+  if(!STD) return;
+  if(oui){ stadeDirectPlein(false); match3dFerme();
+    if(STD.tic){ clearInterval(STD.tic); STD.tic=null; } if(STD.secours){ clearTimeout(STD.secours); STD.secours=null; } STD.attente=false;
+    const b=document.getElementById("stDirect"); if(b) b.classList.remove("en3d","attente3d"); }
+  else if(STD.monte) STD.monte({sc:STD.sc.slice(), m:STD.der?STD.der.m:0});
+}
+/* le navigateur refuse la 3D (carte graphique coupée après un plantage) : on dit au joueur quoi faire, douze secondes */
+function stade3dRefusee(){
+  if(WEBGL_OK!==false || EN_TEST() || REDUIT) return; const b=document.getElementById("stDirect"); if(!b || b.querySelector(".stSans")) return;
+  const p=document.createElement("p"); p.className="stSans"; p.textContent="Votre navigateur a coupé la 3D. Fermez-le complètement puis rouvrez-le pour la retrouver.";
+  b.appendChild(p); setTimeout(()=>p.remove(), 12000);
 }
 /* la bande 2D de toujours, en secours de la maquette 3D */
 function stadeDirect2D(){
@@ -41241,7 +41309,7 @@ function stadeDirectScore(sh, sa){
 function stadeDirectLigne(l){
   match3dLigne(l);
   if(!STD || !l) return;
-  if(l.x){ STD.der={m:l.m, x:l.x}; stadeDirectBarre(); }
+  if(l.x){ STD.der={m:l.m, x:l.x}; stadeDirectBarre(); if(/^COUP DE SIFFLET FINAL/.test(l.x)) STD.fini=true; }
   if(l.c && l.c.rouge){ const k=l.c.cote===STD.hid?0:1; STD.rouges[k]=Math.min(4,STD.rouges[k]+1); STD.evt={type:"rouge", cote:k?"ext":"dom", t:0}; }
   if(l.m===0 && l.t==="sys"){ const m=/devant ([\d\s ]+) spectateurs/.exec(l.x||""); // l'affluence du soir remplit les tribunes
     if(m){ const n=parseInt(m[1].replace(/\D/g,""),10); if(n>0 && STD.R.cap) STD.R.aff=Math.max(.1,Math.min(1,Math.round(n/STD.R.cap*20)/20)); } }

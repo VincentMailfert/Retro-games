@@ -56,5 +56,10 @@ ok((html.match(/match3dSuite\(lignes\[i\], d\); apres\(courante,d\);/g) || []).l
 ok(/function stadeDirectLigne\(l\)\{\n  match3dLigne\(l\);/.test(html), "chaque ligne lue passe par la maquette");
 ok(/function stadeDirectFerme\(\)\{ match3dFerme\(\);/.test(html), "quitter le direct ferme la maquette");
 
+console.log("E) Le stade se masque et revient (v3.84)");
+{ ok(/function stadeMasque\(oui\)[\s\S]{0,500}match3dFerme\(\)/.test(html), "masquer ferme la maquette");
+  ok(/if\(!masque\) STD\.monte\(\)/.test(html), "stade masqué : le match suivant n'ouvre pas la 3D");
+  ok(/score:reprise \? reprise\.sc/.test(html) && /sc:\(o\.score\|\|\[0,0\]\)/.test(proto), "rouvert en plein match, le stade reprend le score"); }
+
 console.log(F ? "\n❌ HARNAIS MATCH 3D : " + F + " ÉCHEC(S)" : "\n✅ HARNAIS MATCH 3D : TOUT EST VERT");
 process.exit(F ? 1 : 0);
