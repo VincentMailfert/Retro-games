@@ -917,7 +917,7 @@ body.mode-direct.direct-fini .stDirect:not(.plein){width:min(100%, 64vh);margin:
    ~97% de vrais noms ; complétés à la marge par génération procédurale).
    ===================================================================== */
 
-const VERSION = "3.79"; // numéro de version — affiché en pied de page (accueil ET jeu)
+const VERSION = "3.80"; // numéro de version — affiché en pied de page (accueil ET jeu)
 const FMT = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");
 const MF  = n => Number.isFinite(n) ? (Math.round(n/1e5)/10).toLocaleString("fr-FR")+" M" : "-"; // repli : un montant absent s'écrit —, jamais « NaN M »
 /* ---------- LES PAYS (ANG-A, v1.80) ----------
@@ -973,6 +973,18 @@ const PAYS={
     nat:"ITA", titre:"Champion d'Italie", triomphe:"L'ITALIE SACRÉE", drapeau:'<svg class="drap" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/></svg>',
     div1:()=>"Serie A", div2:()=>"Serie B", tag1:()=>"SA", tag2:()=>"SB",
     coupe:"Coppa Italia", coupeLigue:"Supercoppa", champion:"champion d'Italie",
+    taux:1, unite:"", millions:"M", monNom:"millions", piece:"" },
+  /* L'ALLEMAGNE ENTRE DANS LA TABLE AVEC SON CADRE (DEU-B, v3.80, tâche de nuit du 22/12/2026), avant ses
+     saisons, selon la règle de la v2.68 : drapeau grisé et « bientôt » à l'accueil tant qu'aucune saison
+     DEU- n'est dans SAISONS. Bundesliga et 2. Bundesliga portent ces noms sur toute la fenêtre 1990-2026
+     (la 2. Bundesliga existe depuis 1974 ; elle joue en deux poules en 1991-92, l'année de la
+     réunification, ce qui ne change pas son nom). « 2BL » et non « BL2 » : le chiffre vient d'abord, comme
+     dans le nom. La coupe est la DFB-Pokal ; la coupe de la ligue (DFB-Ligapokal, 1997 à 2007) n'est lue
+     par aucun écran. Montants en « M », sans devise, comme partout (v2.73) : ni marks ni euros. */
+  DEU:{ code:"DEU", nom:"Allemagne", adj:"allemande", adjM:"allemand", le:"l'Allemagne", du:"d'Allemagne",
+    nat:"DEU", titre:"Champion d'Allemagne", triomphe:"L'ALLEMAGNE SACRÉE", drapeau:'<svg class="drap" viewBox="0 0 5 3" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#dd0000"/><rect y="2" width="5" height="1" fill="#ffce00"/></svg>',
+    div1:()=>"Bundesliga", div2:()=>"2. Bundesliga", tag1:()=>"BL", tag2:()=>"2BL",
+    coupe:"DFB-Pokal", coupeLigue:"Ligapokal", champion:"champion d'Allemagne",
     taux:1, unite:"", millions:"M", monNom:"millions", piece:"" },
 };
 /* LE PAYS REGARDÉ, et non le pays joué. L'accueil affiche des libellés et des montants avant qu'aucune
@@ -1082,6 +1094,31 @@ const HONNEURS_PAYS={
     2021:"ÉTÉ 2021 · EURO 2020 : L'ITALIE SACRÉE À WEMBLEY ! Un an de retard pour cause de pandémie, un 1-1 contre l'Angleterre chez elle, et Donnarumma arrête le dernier tir au but, celui de Saka. Le deuxième titre européen du pays, cinquante-trois ans après 1968.",
     2023:"HIVER 2022 · Coupe du monde au Qatar, jouée en décembre en pleine saison : l'Argentine de Messi sacrée aux tirs au but contre la France, après un 3-3 et un triplé de Mbappé. L'Italie, championne d'Europe, regardait encore à la télévision : la Macédoine du Nord l'avait éliminée en barrage à Palerme, un but de Trajkovski dans le temps additionnel.",
     2024:"ÉTÉ 2024 · Euro en Allemagne : l'Espagne sacrée pour la quatrième fois, un record, 2-1 contre l'Angleterre à Berlin. L'Italie, tenante du titre, sort en huitièmes dans ce même stade olympique de Berlin, battue 2-0 par la Suisse.",
+  },
+  /* L'Allemagne de 1992 à 2024 (DEU-B, v3.80), dix-sept étés vérifiés le 22/12/2026 sur la Wikipédia allemande
+     (« Deutsche Fußballnationalmannschaft/Weltmeisterschaften » et « …/Europameisterschaften » : récits et tableau
+     de chaque match, date, score, lieu), les vainqueurs étant ceux que les autres pays racontent déjà. DEUX SACRES,
+     et ce sont les seuls étés qui portent « L'ALLEMAGNE SACRÉE » : l'Euro 1996 (le but en or de Bierhoff) et la
+     Coupe du monde 2014 (Götze au Maracanã). Les trois finales perdues (1992, 2002, 2008) ne le portent pas. Le
+     titre mondial de 1990 n'a pas de clé : la table commence à l'été 1992, comme celle des autres pays. */
+  DEU:{
+    1992:"ÉTÉ 92 · Euro en Suède : le Danemark, repêché quinze jours avant le coup d'envoi, soulève le trophée, et c'est l'Allemagne qu'il bat en finale à Göteborg, 2-0. La première équipe de l'Allemagne réunifiée avait pourtant sorti la Suède, pays hôte, en demi-finale.",
+    1994:"ÉTÉ 94 · Coupe du monde aux États-Unis : le Brésil sacré aux tirs au but contre l'Italie. L'Allemagne, tenante du titre, mène en quarts contre la Bulgarie sur un penalty de Matthäus, puis prend deux buts à East Rutherford : 1-2, et pour la première fois depuis 1978, pas de dernier carré.",
+    1996:"ÉTÉ 96 · EURO EN ANGLETERRE : L'ALLEMAGNE SACRÉE À WEMBLEY ! Bierhoff marque le premier but en or de l'histoire de l'Euro, 2-1 contre la République tchèque, après une demi-finale gagnée aux tirs au but contre les Anglais chez eux. Le troisième titre européen du pays.",
+    1998:"ÉTÉ 98 · Coupe du monde en France : la France championne du monde chez elle. L'Allemagne tombe en quarts à Lyon, 3-0 contre la Croatie, à dix après l'expulsion de Wörns. C'est le dernier match de Klinsmann, de Kohler et de Köpke.",
+    2000:"ÉTÉ 2000 · Euro en Belgique et aux Pays-Bas : la France réalise le doublé. L'Allemagne, tenante du titre, rentre dès le premier tour avec un seul point : battue par l'Angleterre sur un but de Shearer, puis 3-0 à Rotterdam par les remplaçants du Portugal. Ribbeck s'en va.",
+    2002:"ÉTÉ 2002 · Coupe du monde en Asie : le Brésil de Ronaldo sacré, et c'est l'Allemagne qu'il bat en finale à Yokohama, 2-0, deux buts de Ronaldo, le premier sur une erreur de Kahn. Le gardien allemand est pourtant élu meilleur joueur du tournoi.",
+    2004:"ÉTÉ 2004 · Euro au Portugal : la Grèce stupéfie l'Europe entière. L'Allemagne rentre au premier tour sans une victoire : un nul contre les Pays-Bas, un 0-0 contre la Lettonie, puis 2-1 à Lisbonne contre les remplaçants tchèques. Völler démissionne.",
+    2006:"ÉTÉ 2006 · Coupe du monde en Allemagne : l'Italie sacrée à Berlin. L'Allemagne de Klinsmann, qui a fait vibrer tout le pays, tombe en demi-finale à Dortmund sur deux buts italiens dans les deux dernières minutes de la prolongation, puis finit troisième contre le Portugal. Klose termine meilleur buteur avec cinq buts.",
+    2008:"ÉTÉ 2008 · Euro en Autriche et en Suisse : l'Espagne met fin à quarante-quatre ans d'attente, et c'est l'Allemagne qu'elle bat en finale à Vienne, une frappe de Torres. Löw avait sorti le Portugal, puis la Turquie sur un but de Lahm à la dernière minute.",
+    2010:"ÉTÉ 2010 · Coupe du monde en Afrique du Sud : l'Espagne sacrée pour la première fois. L'Allemagne de Müller met quatre buts à l'Angleterre à Bloemfontein et quatre à l'Argentine au Cap, puis tombe contre l'Espagne en demi-finale à Durban. Troisième place contre l'Uruguay, et Müller meilleur buteur.",
+    2012:"ÉTÉ 2012 · Euro en Pologne et en Ukraine : l'Espagne conserve son titre, quatre buts à l'Italie en finale à Kiev. L'Allemagne avait gagné ses quatre premiers matchs, puis tombe en demi-finale à Varsovie, 2-1 contre l'Italie, encore elle.",
+    2014:"ÉTÉ 2014 · COUPE DU MONDE AU BRÉSIL : L'ALLEMAGNE SACRÉE AU MARACANÃ ! Götze marque en prolongation contre l'Argentine, après un 7-1 contre le Brésil chez lui, à Belo Horizonte. Klose devient le meilleur buteur de l'histoire de la Coupe du monde. Le quatrième titre mondial du pays.",
+    2016:"ÉTÉ 2016 · Euro en France : le Portugal sacré au Stade de France. L'Allemagne de Löw sort enfin l'Italie dans un grand tournoi, aux tirs au but à Bordeaux, puis tombe en demi-finale à Marseille, 2-0 contre la France, pays hôte.",
+    2018:"ÉTÉ 2018 · Coupe du monde en Russie : la France championne du monde, 4-2 contre la Croatie à Moscou. L'Allemagne, tenante du titre, rentre dès le premier tour, dernière de son groupe : battue par le Mexique, sauvée par Kroos contre la Suède, puis 2-0 contre la Corée du Sud à Kazan.",
+    2021:"ÉTÉ 2021 · Euro 2020, joué un an plus tard pour cause de pandémie : l'Italie sacrée à Wembley. L'Allemagne sort en huitièmes dans ce même stade, 2-0 contre l'Angleterre. C'est le dernier match de Löw, quinze ans sur le banc.",
+    2023:"HIVER 2022 · Coupe du monde au Qatar, jouée en décembre en pleine saison : l'Argentine de Messi sacrée aux tirs au but contre la France. L'Allemagne rentre dès le premier tour pour la deuxième fois de suite : battue par le Japon, elle bat le Costa Rica 4-2, mais la victoire du Japon sur l'Espagne la renvoie chez elle.",
+    2024:"ÉTÉ 2024 · Euro en Allemagne : l'Espagne sacrée pour la quatrième fois, un record, 2-1 contre l'Angleterre à Berlin. L'Allemagne de Nagelsmann, pays hôte, tombe en quarts à Stuttgart contre ces Espagnols, 2-1 en prolongation. C'est le dernier match de Thomas Müller en sélection.",
   },
 };
 function honneurEte(an){ const t=HONNEURS_PAYS[paysVu().code]||HONNEURS_PAYS.FR; return t[an]; }
@@ -1471,14 +1508,32 @@ const NOMS_ITA=["Abbracciavento","Acquafredda","Battiloro","Bellomunno","Boccada
  "Mezzapesa","Panebianco","Pistilli","Rotondo","Scamarcio","Pagnozzi","Sciarappa","Cacciapaglia","Strazzullo",
  "Panzarasa","Sbrescia","Annecchino","Scamardella","Ventrella","Mazzarella","Veneruso","Zagaria"];
 const PRENOMS_ITA=["A.","B.","C.","D.","E.","F.","G.","L.","M.","N.","O.","P.","R.","S.","T.","V."];
-const NOMS_PAYS={FR:NOMS, ANG:NOMS_ANG, ITA:NOMS_ITA};
-const PRENOMS_PAYS={FR:PRENOMS, ANG:PRENOMS_ANG, ITA:PRENOMS_ITA};
+/* LE VIVIER ALLEMAND (DEU-B, v3.80). Même règle que l'anglais et l'italien : la génération pioche dans le pays de
+   la carrière, la lecture travaille sur l'union (NOMS_LUS). Des noms de famille de tout le pays, du Nord bas-allemand
+   (-kamp, -brock) à la Bavière, et AUCUN n'est porté par un footballeur dans Wikidata, vérifié le 22/12/2026 de deux
+   façons : aucun footballeur (métier Q937857) n'a ce nom de famille (propriété P734), et la recherche plein texte
+   « nom + métier footballeur » ne rend rien (cent candidats, quarante écartés, dont Holzapfel, Knobloch, Nachtigall,
+   Vogelsang, Dannenberg ou Bierbaum). Cinq survivants sont sortis parce qu'un homme ou une marque célèbre les porte
+   (Wiesenthal, Winterkorn, Birkenstock, Langenscheidt, Eulenburg). Aucun n'est un nom curé du fichier ni d'un relevé
+   (harness-textes-deu.cjs le contrôle à chaque passage). Si un vrai joueur venait à le porter, la règle est celle de
+   NOMS_ANG : on remplace le patronyme fabriqué, jamais le vrai. Initiales : pas de Q, X, Y, Z. */
+const NOMS_DEU=["Achterkamp","Amelung","Bartscherer","Beckenkamp","Blankenhorn","Breitkopf","Brinkhaus","Buddenbrock","Butterweck",
+ "Dellbrügge","Eichelberger","Fahrenkrog","Flachsmann","Freudenreich","Gerstenkorn","Glockengießer","Hasenclever",
+ "Heidbrink","Immenkamp","Kellermeier","Kesselring","Kuhlenkamp","Lammerding","Lehmkuhl","Leuchtenberg",
+ "Lindenschmidt","Lohmeyer","Mühlenkamp","Niederhausen","Oberkirch","Ochsenknecht","Pfeffermann","Quermann",
+ "Riesenhuber","Rosenkötter","Sauerbrey","Scheuermann","Schmalbach","Schwanewede","Siebenkotten","Speckhahn",
+ "Steinkühler","Wachtendonk","Waldmüller","Wassermeyer","Wendeborn","Windhorst","Wolkenstein","Zuckschwerdt",
+ "Zwiebelhofer","Apfelbaum","Hackenbroich","Ilsemann","Kreuzberger","Mehltretter"];
+const PRENOMS_DEU=["A.","B.","C.","D.","E.","F.","G.","H.","I.","J.","K.","L.","M.","N.","O.","P.","R.","S.","T.","U.","V.","W."];
+const NOMS_PAYS={FR:NOMS, ANG:NOMS_ANG, ITA:NOMS_ITA, DEU:NOMS_DEU};
+const PRENOMS_PAYS={FR:PRENOMS, ANG:PRENOMS_ANG, ITA:PRENOMS_ITA, DEU:PRENOMS_DEU};
 const NOMS_TOUS=NOMS.concat(NOMS_ANG);
 /* NOMS_TOUS reste l'union française et anglaise d'ANG-D (harness-textes-ang la compte telle quelle) ; la
-   LECTURE d'un prénom, elle, balaie tous les viviers, Italie comprise, par NOMS_LUS. */
-const NOMS_LUS=new Set(NOMS_TOUS.concat(NOMS_ITA));
+   LECTURE d'un prénom, elle, balaie tous les viviers, Italie et Allemagne comprises, par NOMS_LUS. */
+const NOMS_LUS=new Set(NOMS_TOUS.concat(NOMS_ITA, NOMS_DEU));
 const NOMS_ANG_SET=new Set(NOMS_ANG);
 const NOMS_ITA_SET=new Set(NOMS_ITA);
+const NOMS_DEU_SET=new Set(NOMS_DEU);
 function nomsGen(){ return NOMS_PAYS[paysVu().code]||NOMS; }
 function prenomsGen(){ return PRENOMS_PAYS[paysVu().code]||PRENOMS; }
 
@@ -1520,6 +1575,13 @@ const ORIGINES={
      "grandi dans une ruelle des Quartieri Spagnoli, un ballon contre le mur","fils de berger de la Barbagia, en Sardaigne",
      "élevé au pied de l'Etna, dans un club de quartier de Catane","formé dans un patronage de la périphérie milanaise",
      "fils d'un chauffeur de tram de Rome, biberonné au virage de l'Olimpico"],
+ /* L'Allemagne (DEU-B) : une seule origine, large elle aussi, de la Ruhr à la Saxe, et le récit dit d'où. */
+ deu:["fils de mineur de la Ruhr, formé sur un terrain de cendre rouge à Gelsenkirchen",
+     "passé par l'école de sport de Leipzig avant la chute du Mur","grandi entre les docks de Hambourg et le terrain du quartier",
+     "repéré dans un club de village de Souabe, à deux pas de l'usine","fils d'un boulanger de Basse-Bavière",
+     "élevé dans une barre de Rostock, face à la Baltique","monté de Sarre à quinze ans, une valise pour tout bagage",
+     "pur produit du club de son quartier de Cologne","fils d'un cheminot de Dresde, biberonné aux tribunes du Harbig",
+     "formé dans un club de banlieue de Francfort, entre deux autoroutes"],
 };
 function origineDuNom(nom){
   const fam=nom.split(" ").slice(1).join(" ")||nom;
@@ -1529,6 +1591,7 @@ function origineDuNom(nom){
   if(NOMS_NORD.has(fam)) return "nord";
   if(NOMS_ANG_SET.has(fam)) return "ang";
   if(NOMS_ITA_SET.has(fam)) return "ita";
+  if(NOMS_DEU_SET.has(fam)) return "deu";
   return "fr";
 }
 const ANECDOTES=["On dit qu'il n'a jamais manqué un entraînement.","Sa grand-mère assiste à tous ses matchs, pluie comprise.",
@@ -4854,6 +4917,13 @@ const PRENOMS_GEN={
       "Giuseppe","Giovanni","Gianluca","Giorgio","Gennaro","Luca","Lorenzo","Luigi","Leonardo","Marco","Massimo",
       "Matteo","Mauro","Michele","Nicola","Nando","Oscar","Ottavio","Paolo","Pietro","Pasquale","Roberto","Riccardo",
       "Raffaele","Renato","Stefano","Salvatore","Simone","Sergio","Tommaso","Tiziano","Vincenzo","Valerio","Vito"],
+ /* L'Allemagne (DEU-B) : des prénoms d'hommes nés entre 1960 et 2005, de l'Ouest comme de l'Est, au moins un
+    par initiale de PRENOMS_DEU (le harnais le contrôle). */
+ deu:["Andreas","Alexander","Axel","Bernd","Björn","Christian","Carsten","Dirk","Dieter","Daniel","Erik","Frank",
+      "Florian","Frieder","Gerd","Günter","Heiko","Holger","Hendrik","Ingo","Jens","Jörg","Jürgen","Jan","Karsten",
+      "Klaus","Lars","Lukas","Markus","Matthias","Michael","Niklas","Norbert","Olaf","Oliver","Patrick","Peter",
+      "Ralf","René","Rüdiger","Stefan","Sven","Steffen","Thomas","Torsten","Timo","Uwe","Ulf","Volker","Wolfgang",
+      "Werner"],
 };
 function hacheNom(s){ let h=7; for(let i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))>>>0; return h; }
 function prenomDe(nom){
@@ -5187,8 +5257,33 @@ const JAMAIS_CHAMPION_ITA=new Set([
  "SPE","TAR","TER","TRI","TRV","UDI","VEN","VIC"
 ]);
 const PREMIER_TITRE_ITA={SAM:1990};
-const JAMAIS_CHAMPION_PAYS={FR:JAMAIS_CHAMPION, ANG:JAMAIS_CHAMPION_ANG, ITA:JAMAIS_CHAMPION_ITA};
-const PREMIER_TITRE_PAYS={FR:PREMIER_TITRE, ANG:{}, ITA:PREMIER_TITRE_ITA};
+/* LES ÉTERNELS SECONDS ALLEMANDS (DEU-B, v3.80). Dix-huit des soixante-dix-huit clubs de DEU-A ont été champions
+   d'Allemagne avant 1990, d'après le tableau « Vereine nach Meistertiteln » de « Liste der deutschen Fußballmeister »
+   (Wikipédia allemande, lu le 22/12/2026) : Bayern, Nuremberg, Dortmund, Schalke, Hambourg, Stuttgart,
+   Mönchengladbach, Kaiserslautern, Brême, Greuther Fürth (les trois titres de la SpVgg Fürth, 1914 à 1929, que la
+   source lui rend), Cologne, Hertha (1930, 1931), Hanovre, Düsseldorf (1933), Rot-Weiss Essen (1955), Francfort
+   (1959), 1860 Munich (1966) et Brunswick (1967). Les soixante autres ne l'ont jamais été. Quatre choix, à valider
+   par l'auteur :
+   • LES TITRES DE RDA NE COMPTENT PAS : le registre dit « champion d'Allemagne », et la source range à part les
+     titres de l'Oberliga de l'Est. Dynamo Dresde (huit), Carl Zeiss Iéna, Rot-Weiß Erfurt, Chemnitz, Zwickau et
+     Hansa Rostock (le dernier titre de RDA, 1991) restent donc « jamais champions d'Allemagne ».
+   • LA SOURCE TRANCHE LES HÉRITAGES DISPUTÉS : le VfB Leipzig de 1903 (« VfB Leipzig (1893) ») n'est pas le VfB
+     Leipzig de 1991 (l'ancien Lok Leipzig) ; le Karlsruher FC Phönix de 1909 n'est pas le Karlsruher SC ; l'Union 92
+     de 1905 n'est pas l'Union Berlin. Les trois restent jamais champions.
+   • DEUX PREMIERS TITRES TOMBENT DANS LA FENÊTRE : Wolfsburg en 2008-09 et Leverkusen en 2023-24 (la fenêtre court
+     désormais jusqu'à 2025-26, MOD-A). PREMIER_TITRE_DEU les porte, comme la Sampdoria en Italie : maudits avant,
+     plus après.
+   • Le BFC Dynamo (dix titres de RDA) et deux anciens champions d'avant-guerre, Holstein Kiel (1912) et le
+     Freiburger FC (1907), ne sont pas au plateau : ce sont des petits clubs de la DFB-Pokal. */
+const JAMAIS_CHAMPION_DEU=new Set([
+ "AAC","AHL","AUE","AUG","BAB","BIE","BOC","BWB","CFC","COT","DAR","DRE","ERF","FKO","FRE","FSV","GUT","HAV",
+ "HFC","HOF","HOM","HRO","ING","JAH","JEN","KOB","KSC","LOK","LUB","LVK","MAI","MEP","MSV","OBH","OFC","OLB",
+ "OSN","PRM","REM","REU","SAA","SCP","SFS","SGW","SKI","STA","STP","SVW","SWF","TEB","TRE","UER","UHA","ULM",
+ "UNI","WAC","WEH","WOB","WSV","ZWI"
+]);
+const PREMIER_TITRE_DEU={WOB:2008, LVK:2023};
+const JAMAIS_CHAMPION_PAYS={FR:JAMAIS_CHAMPION, ANG:JAMAIS_CHAMPION_ANG, ITA:JAMAIS_CHAMPION_ITA, DEU:JAMAIS_CHAMPION_DEU};
+const PREMIER_TITRE_PAYS={FR:PREMIER_TITRE, ANG:{}, ITA:PREMIER_TITRE_ITA, DEU:PREMIER_TITRE_DEU};
 function jamaisChampion(id, an){
   const c=paysVu().code;
   const set=JAMAIS_CHAMPION_PAYS[c]||JAMAIS_CHAMPION, pt=PREMIER_TITRE_PAYS[c]||PREMIER_TITRE;
@@ -21712,6 +21807,15 @@ const INCIDENTS=[
    {lib:"Racheter son silence... et sa rubrique du lundi", issue:j=>{eff(j,{arg:-0.4e6,moral:+3}); return `Le club a désormais sa colonne dans le journal rose. On n'y lit plus que des éloges.`;}},
    {lib:"En faire votre attaché de presse officieux", issue:j=>{eff(j,{moral:+5,groupe:-3}); G.buzz=Math.min(4,(G.buzz||0)+1); return `Les fausses rumeurs savamment distillées affolent la salle de presse. Machiavélique, mais au vestiaire, plus personne ne se confie.`;}},
   ]},
+ /* Le jumeau allemand (DEU-B) : le secret du vestiaire part au grand quotidien populaire, celui des
+    titres en capitales rouges. Même poids, mêmes effets, mêmes conditions ; la phrase ne nomme aucun titre. */
+ {id:"maulwurf", poids:0.5, pays:"DEU", test:j=>(j.venal||5)>=6,
+  txt:j=>`Stupeur : la « taupe » qui vend les secrets du vestiaire au grand quotidien populaire aux titres rouges, compos, embrouilles, surnoms du staff, n'est autre que ${j.nom}. Le journal en a fait sa une, en lettres capitales.`,
+  choix:[
+   {lib:"Le démasquer devant tout le groupe", issue:j=>{eff(j,{arg:+0.5e6,moral:-9,groupe:+3,conf:+2}); return `Amende salée et carnet de notes confisqué. Le vestiaire savoure la chute de la taupe.`;}},
+   {lib:"Racheter son silence... et sa colonne du samedi", issue:j=>{eff(j,{arg:-0.4e6,moral:+3}); return `Le club a désormais sa colonne dans le journal du samedi. On n'y lit plus que des éloges.`;}},
+   {lib:"En faire votre attaché de presse officieux", issue:j=>{eff(j,{moral:+5,groupe:-3}); G.buzz=Math.min(4,(G.buzz||0)+1); return `Les fausses rumeurs savamment distillées affolent la salle de presse. Machiavélique, mais au vestiaire, plus personne ne se confie.`;}},
+  ]},
  {id:"loto", poids:0.4, test:()=>true,
   txt:j=>`${j.nom} a coché les six bons numéros au Loto. Il arrive à l'entraînement en limousine avec chauffeur et parle de « raccrocher pour ouvrir un golf ».`,
   choix:[
@@ -21754,6 +21858,14 @@ const INCIDENTS=[
   choix:[
    {lib:"Le libérer pour réviser", issue:j=>{const ok=Math.random()<0.75; if(ok){eff(j,{moral:+8,groupe:+2}); G.buzz=Math.min(4,(G.buzz||0)+1); return `Diplôme en poche ! La curva chante son nom à son retour, et sa mère vous envoie une pastiera.`;} else {eff(j,{moral:+4}); return `Recalé à l'oral d'histoire, mais reconnaissant. « Je me rattraperai sur le terrain, coach. »`;}}},
    {lib:"Dans le groupe, révisions dans le bus", issue:j=>{eff(j,{moral:-3}); return `Fiches de révision entre deux causeries. Dante à l'aller, 4-4-2 au retour.`;}},
+  ]},
+ /* Le jumeau allemand du bac (DEU-B) : l'Abitur, au printemps, et la même mère au téléphone.
+    Mêmes effets, même poids, même dilemme. */
+ {id:"abitur", poids:0.6, bon:true, pondJeune:2, pays:"DEU", test:j=>j.age<=19,
+  txt:j=>`${j.nom} passe l'Abitur la semaine du déplacement. Sa mère a appelé le club : « le foot, d'accord, mais le diplôme d'abord ». Le gamin n'ose rien demander.`,
+  choix:[
+   {lib:"Le libérer pour réviser", issue:j=>{const ok=Math.random()<0.75; if(ok){eff(j,{moral:+8,groupe:+2}); G.buzz=Math.min(4,(G.buzz||0)+1); return `Diplôme en poche ! La tribune debout chante son nom à son retour, et sa mère vous envoie un Stollen.`;} else {eff(j,{moral:+4}); return `Recalé à l'oral d'histoire, mais reconnaissant. « Je me rattraperai sur le terrain, coach. »`;}}},
+   {lib:"Dans le groupe, révisions dans le bus", issue:j=>{eff(j,{moral:-3}); return `Fiches de révision entre deux causeries. Goethe à l'aller, 4-4-2 au retour.`;}},
   ]},
 ];
 function anneeJeu(){ return (G.anBase||1995)+(G.saisonIdx||1)-1; } // année civile de DÉBUT de la saison en cours ; anBase = 1re saison de la carrière (1995 par défaut, 1996 si départ en 96/97…)
@@ -27634,10 +27746,53 @@ const CLUBS_AMATEURS_ITA=[
   {id:"prosesto", nom:"Pro Sesto",           ville:"Sesto San Giovanni",        force:42},
   {id:"entella", nom:"Virtus Entella",      ville:"Chiavari",                  force:41},
 ];
-const AMATEURS_PAYS={FR:CLUBS_AMATEURS, ANG:CLUBS_AMATEURS_ANG, ITA:CLUBS_AMATEURS_ITA};
+/* LES PETITS CLUBS DE LA DFB-POKAL (DEU-B, v3.80). Vingt-huit vrais clubs allemands des divisions du dessous
+   (Regionalliga, Oberliga, puis 3. Liga), dont trois anciens champions d'Allemagne d'avant-guerre (Holstein
+   Kiel 1912, Freiburger FC 1907, et le BFC Dynamo, dix fois champion de RDA, qui ne compte pas ici : seuls les
+   titres de toute l'Allemagne et de la RFA comptent dans le registre des jamais-champions), et le TSV
+   Vestenbergsgreuth qui a sorti le Bayern au premier tour de 1994-95. Chacun a été retrouvé sur sa page de la
+   Wikipédia anglaise le 22/12/2026. AUCUN n'est dans CLUBS_DEU, l'union des quarante classements de Bundesliga
+   et de 2. Bundesliga de la fenêtre : aucun n'a donc joué l'un des deux premiers échelons entre 1990-91 et
+   2009-10 (Holstein Kiel, Sandhausen, Aalen ou Würzburg y monteront après). Les forces reprennent la fourchette
+   française (41 à 50) ; ce sont des jugements de rang, pas des relevés. La règle des 24 vaut ici comme ailleurs. */
+const CLUBS_AMATEURS_DEU=[
+  {id:"kiel",    nom:"Holstein Kiel",          ville:"Kiel",                 force:50},
+  {id:"magdebg", nom:"1. FC Magdebourg",       ville:"Magdebourg",           force:50},
+  {id:"bfcdyn",  nom:"BFC Dynamo",             ville:"Berlin",               force:49},
+  {id:"sandhau", nom:"SV Sandhausen",          ville:"Sandhausen",           force:48},
+  {id:"elversb", nom:"SV Elversberg",          ville:"Spiesen-Elversberg",   force:47},
+  {id:"aalen",   nom:"VfR Aalen",              ville:"Aalen",                force:47},
+  {id:"kassel",  nom:"KSV Hessen Kassel",      ville:"Cassel",               force:47},
+  {id:"wurzkick", nom:"Würzburger Kickers",     ville:"Wurtzbourg",           force:46},
+  {id:"bayreuth", nom:"SpVgg Bayreuth",         ville:"Bayreuth",             force:46},
+  {id:"worms",   nom:"Wormatia Worms",         ville:"Worms",                force:45},
+  {id:"verl",    nom:"SC Verl",                ville:"Verl",                 force:45},
+  {id:"emden",   nom:"Kickers Emden",          ville:"Emden",                force:45},
+  {id:"lotte",   nom:"Sportfreunde Lotte",     ville:"Lotte",                force:45},
+  {id:"pfullen", nom:"SC Pfullendorf",         ville:"Pfullendorf",          force:44},
+  {id:"pirmas",  nom:"FK Pirmasens",           ville:"Pirmasens",            force:44},
+  {id:"wilhelm", nom:"SV Wilhelmshaven",       ville:"Wilhelmshaven",        force:43},
+  {id:"neunkir", nom:"Borussia Neunkirchen",   ville:"Neunkirchen",          force:43},
+  {id:"bonnsc",  nom:"Bonner SC",              ville:"Bonn",                 force:43},
+  {id:"norders", nom:"Eintracht Norderstedt",  ville:"Norderstedt",          force:43},
+  {id:"freibfc", nom:"Freiburger FC",          ville:"Fribourg-en-Brisgau",  force:42},
+  {id:"altona",  nom:"Altona 93",              ville:"Hambourg",             force:42},
+  {id:"bak07",   nom:"Berliner AK 07",         ville:"Berlin",               force:42},
+  {id:"halbers", nom:"Germania Halberstadt",   ville:"Halberstadt",          force:42},
+  {id:"lippst",  nom:"SV Lippstadt 08",        ville:"Lippstadt",            force:42},
+  {id:"erkensch", nom:"SpVgg Erkenschwick",     ville:"Oer-Erkenschwick",     force:42},
+  {id:"bahling", nom:"Bahlinger SC",           ville:"Bahlingen",            force:41},
+  {id:"vestenb", nom:"TSV Vestenbergsgreuth",  ville:"Vestenbergsgreuth",    force:41},
+  {id:"oberneu", nom:"FC Oberneuland",         ville:"Brême",                force:41},
+];
+const AMATEURS_PAYS={FR:CLUBS_AMATEURS, ANG:CLUBS_AMATEURS_ANG, ITA:CLUBS_AMATEURS_ITA, DEU:CLUBS_AMATEURS_DEU};
 /* La LECTURE balaie toutes les listes (une sauvegarde française relue doit retrouver ses villages quel
    que soit le pays regardé) ; le TIRAGE, lui, ne prend que ceux du pays de la carrière. */
 const AMATEURS_TOUS=CLUBS_AMATEURS.concat(CLUBS_AMATEURS_ANG, CLUBS_AMATEURS_ITA);
+/* AMATEURS_TOUS reste l'union française, anglaise et italienne d'ITA-B (harness-textes-ita la compte telle quelle,
+   comme harness-textes-ang compte NOMS_TOUS) ; la LECTURE, elle, balaie tous les pays, Allemagne comprise, par
+   AMATEURS_LUS (DEU-B, même règle que NOMS_LUS). */
+const AMATEURS_LUS=AMATEURS_TOUS.concat(CLUBS_AMATEURS_DEU);
 function clubsAmateurs(){ return AMATEURS_PAYS[paysVu().code]||CLUBS_AMATEURS; }
 const COUPE_TOURS=[ // tours intercalés en semaine ; j = valeur de G.journee à laquelle le tour se joue
   {nom:"32es de finale",  court:"32es",   j:10},
@@ -27695,8 +27850,8 @@ const COUPE_DOTATION=[0.3e6, 0.6e6, 1.0e6, 1.8e6, 3.0e6, 5.0e6]; // 32es · 16es
 const COUPE_DOTATION_VAINQUEUR=8e6;  // dotation du vainqueur de la Coupe de France
 
 function melange(a){ for(let i=a.length-1;i>0;i--){ const k=Math.floor(Math.random()*(i+1)); const t=a[i]; a[i]=a[k]; a[k]=t; } return a; }
-function estAmateur(id){ return AMATEURS_TOUS.some(a=>a.id===id); }
-function amaById(id){ return AMATEURS_TOUS.find(a=>a.id===id); }
+function estAmateur(id){ return AMATEURS_LUS.some(a=>a.id===id); }
+function amaById(id){ return AMATEURS_LUS.find(a=>a.id===id); }
 function nomCoupe(id){ if(estAmateur(id)) return amaById(id).nom; const c=clubById(id); return c?c.nom:id; }
 function villeCoupe(id){ if(estAmateur(id)) return amaById(id).ville; const c=clubById(id); return c?c.nom:id; }
 function niveauCoupe(id){ // 0 amateur · 1 D2 · 2 D1 — sert à savoir qui reçoit
@@ -28373,7 +28528,57 @@ const SIEGES_ITA={
   2008:{C1:["INT","ROM","JUV","FIO"], C2:[],            C3:["MIL","SAM","UDI","NAP"]},
   2009:{C1:["INT","JUV","MIL","FIO"], C2:[],            C3:["LAZ","GEN","ROM"]},
 };
-const SIEGES_PAYS={ FR:null, ANG:SIEGES_ANG, ITA:SIEGES_ITA };
+/* LES SIÈGES EUROPÉENS ALLEMANDS, SAISON PAR SAISON (DEU-B, v3.80). Même format et mêmes règles que SIEGES_ANG et
+   SIEGES_ITA : l'année de DÉBUT de la saison, les clubs qui ont VRAIMENT joué chaque coupe cette saison-là. Relevé le
+   22/12/2026 sur les quarante-neuf pages d'édition de la Wikipédia anglaise (European Cup puis Champions League,
+   Cup Winners' Cup, UEFA Cup puis Europa League), par le drapeau allemand (GER, et FRG en 1990) des tableaux de
+   participants et des tableaux de matchs, jamais de mémoire. L'ordre, dans chaque coupe, est celui du classement de
+   la Bundesliga de la saison d'avant, que donnent les tableaux de participants ; viennent ensuite, dans cet ordre,
+   les clubs entrés par la coupe, l'Intertoto, le fair-play, le titre européen ou le championnat de l'Est. Cinq choses à savoir :
+   • LES TROIS LISTES SONT DISJOINTES, comme en Angleterre et en Italie : un club éliminé au tour préliminaire de la
+     C1 ou troisième de son groupe, et reversé en Coupe UEFA, n'est listé QUE en C1 (Leverkusen et Dortmund en 1999,
+     Hambourg, Leverkusen et 1860 en 2000, Dortmund en 2001 et 2003, Werder en 2007 et 2008, Schalke en 2008,
+     Wolfsburg en 2009).
+   • 1990-91 : la RDA a encore ses clubs, et ils jouent pour elle (Dynamo Dresde en C1, Schwerin en C2, Chemnitz et
+     Magdebourg en C3) : ils ne sont pas au plateau d'une Bundesliga 1990-91, qui est celle de l'Ouest, et ne sont
+     donc pas listés. 1991-92, la saison de la réunification : Hansa Rostock, dernier champion de l'Est, joue la C1
+     avec Kaiserslautern, Rot-Weiß Erfurt et le Hallescher FC la Coupe UEFA. Le cinquième club de l'Est, Stahl
+     Eisenhüttenstadt (C2), n'a jamais joué en Bundesliga ni en 2. Bundesliga : il n'est pas dans CLUBS_DEU et ne
+     peut pas être listé. C'est le seul club allemand de la fenêtre laissé de côté.
+   • DES CLUBS DU DESSOUS : Hanovre 96 joue la C2 1992-93 depuis la 2. Bundesliga (vainqueur de la coupe),
+     Kaiserslautern la C2 1996-97 l'année de sa descente, l'Union Berlin la Coupe UEFA 2001-02 et Aix-la-Chapelle
+     celle de 2004-05, tous deux finalistes de la coupe depuis les divisions du dessous (l'Union depuis la troisième).
+     Le pendant allemand de Millwall.
+   • La Coupe UEFA compte les clubs venus de l'Intertoto (Karlsruhe 1995 et 1996, Werder 1998, Stuttgart 2000, 2002
+     et 2008, Schalke 2003 et 2004, Hambourg 2005 et 2007, Hertha 2006) et du fair-play (Mayence 2005, Hertha 2008),
+     comme Aston Villa et Fulham côté anglais. Le tenant du titre entre aussi : Schalke en 1997-98, après sa victoire
+     de 1997, est listé en Coupe UEFA après les qualifiés du championnat.
+   • C2 est VIDE à partir de 1999 : la Coupe des Coupes n'existe plus. Duisbourg joue la dernière, finaliste de la
+     coupe derrière le Bayern, vainqueur du doublé.
+   La délégation va de six clubs (1990, 1993, 1994, 2009) à neuf (1991, l'Est compris). */
+const SIEGES_DEU={
+  1990:{C1:["BAY"],                   C2:["KAI"], C3:["KOE","SGE","DOR","LVK"]},
+  1991:{C1:["KAI","HRO"],             C2:["WER"], C3:["BAY","SGE","HSV","VFB","ERF","HFC"]},
+  1992:{C1:["VFB"],                   C2:["WER","HAN"], C3:["DOR","SGE","KOE","KAI"]},
+  1993:{C1:["WER"],                   C2:["LVK"], C3:["BAY","SGE","DOR","KSC"]},
+  1994:{C1:["BAY"],                   C2:["WER"], C3:["KAI","LVK","DOR","SGE"]},
+  1995:{C1:["DOR"],                   C2:["MGL"], C3:["WER","FRE","KAI","BAY","KSC"]},
+  1996:{C1:["DOR"],                   C2:["KAI"], C3:["BAY","SCH","MGL","HSV","KSC"]},
+  1997:{C1:["BAY","LVK","DOR"],       C2:["VFB"], C3:["BOC","KSC","TSV","SCH"]},
+  1998:{C1:["KAI","BAY"],             C2:["MSV"], C3:["LVK","VFB","SCH","WER"]},
+  1999:{C1:["BAY","LVK","HBS","DOR"], C2:[],      C3:["KAI","WOB","WER"]},
+  2000:{C1:["BAY","LVK","HSV","TSV"], C2:[],      C3:["KAI","HBS","VFB","WER"]},
+  2001:{C1:["BAY","SCH","DOR","LVK"], C2:[],      C3:["HBS","FRE","UNI"]},
+  2002:{C1:["DOR","LVK","BAY"],       C2:[],      C3:["HBS","WER","SCH","VFB"]},
+  2003:{C1:["BAY","VFB","DOR"],       C2:[],      C3:["HSV","HBS","KAI","SCH"]},
+  2004:{C1:["WER","BAY","LVK"],       C2:[],      C3:["VFB","BOC","AAC","SCH"]},
+  2005:{C1:["BAY","SCH","WER"],       C2:[],      C3:["HBS","VFB","LVK","HSV","MAI"]},
+  2006:{C1:["BAY","WER","HSV"],       C2:[],      C3:["SCH","LVK","SGE","HBS"]},
+  2007:{C1:["VFB","SCH","WER"],       C2:[],      C3:["BAY","LVK","NUR","HSV"]},
+  2008:{C1:["BAY","WER","SCH"],       C2:[],      C3:["HSV","WOB","DOR","VFB","HBS"]},
+  2009:{C1:["WOB","BAY","VFB"],       C2:[],      C3:["HBS","HSV","WER"]},
+};
+const SIEGES_PAYS={ FR:null, ANG:SIEGES_ANG, ITA:SIEGES_ITA, DEU:SIEGES_DEU };
 function siegesDuPays(){ // la ligne de sièges de l'année de départ, ou null (France : siège historique)
   const t=SIEGES_PAYS[(typeof G!=="undefined"&&G&&G.pays)||"FR"]; if(!t) return null;
   const ans=Object.keys(t).map(Number), an=Math.min(Math.max((G&&G.anBase)||1995, Math.min(...ans)), Math.max(...ans));
