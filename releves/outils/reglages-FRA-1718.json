@@ -1,0 +1,24 @@
+{
+ "an": 2017,
+ "pays": "FRA",
+ "version_avant": "3.87",
+ "version_apres": "3.88",
+ "nom": "Le transfert du siècle",
+ "sous": "Le Paris SG d'Unai Emery reprend son titre avec quatre-vingt-treize points et cent huit buts, et garde les deux coupes : la Coupe de la Ligue contre Monaco, la Coupe de France contre Les Herbiers, un club de National. Neymar, arrivé de Barcelone au début du mois d'août pour le transfert le plus cher de l'histoire, est meilleur joueur ; Kylian Mbappé, prêté par Monaco le dernier jour du mercato, meilleur espoir pour la deuxième année de suite ; Edinson Cavani, vingt-huit buts, meilleur buteur ; Steve Mandanda meilleur gardien. Monaco finit deuxième, Lyon troisième, et l'OM de Rudi Garcia, quatrième, va jusqu'en finale de la Ligue Europa. Metz et Troyes descendent ; Toulouse se sauve en barrage contre Ajaccio. En Ligue 2, Reims de David Guion est champion avec quatre-vingt-huit points, Nîmes remonte vingt-cinq ans après sur les vingt-quatre buts d'Umut Bozok, et Diego Rigonato est meilleur joueur ; Quevilly-Rouen, Bourg-Péronnas et Tours descendent.",
+ "euroC1": [
+  "MON",
+  "PSG",
+  "NIC"
+ ],
+ "euroC2": [],
+ "euroC3": [
+  "LYO",
+  "OM",
+  "BOR"
+ ],
+ "entete": "FRA 2017-18 (v3.88, séance du 22/12/2026 après la nuit refusée) : effectifs réels 2017-18 relevés sur Transfermarkt (saison_id/2017, releves/FRA-2017-18), assemblés par releves/outils/assemble.cjs. 20 par club en Ligue 1, 18 en Ligue 2.",
+ "reel": {
+  "d1": "PSG MON LYO OM REN BOR STE NIC NAN MTP DIJ GUI AMI ANG STR CAE LIL TOU TRO MET",
+  "d2": "REI NIM ACA LEH BRE CLE LOR PFC CHA SOC AJA ORL VAN LEN NIO GFC NCY BGP QRM TRS"
+ }
+}
