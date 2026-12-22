@@ -8510,6 +8510,41 @@ qualifying »). **Étés** : 2017 muet, le Mondial 2018 gagné par la France à 
 . 2017 <sortie> FRA`, `reglages-FRA-1718.json`), la liste de l'été 2017 (au plus 55 % de noms repris de 2016), harnais calqué sur
 `harness1617.cjs`. Le Paris SG de Neymar et Mbappé champion ; lire les historiques d'abord pour les hommes qui décident des effectifs.
 
+### FRA 2017-18 — LE TRANSFERT DU SIÈCLE (v3.88, relevée et livrée le 22/12/2026)
+Huitième saison française de la suite « après 2010 », choisie par l'ordre de priorité de l'auteur (première case française vide).
+**La nuit du 22/12, le mode automatique de l'environnement a refusé la toute première page Transfermarkt** : ligne « PAS LIVRÉE »
+au journal, et la nuit est passée à DEU-B (v3.80). L'auteur a ajouté le jour même la règle d'autorisation dans
+`.claude/settings.json` (une URL Transfermarkt par commande `curl`, sans boucle), puis a validé en séance la lecture des 80 pages et
+des historiques (« ok »). **Les 80 pages servies par `.de` du premier coup**, une page toutes les dix secondes, aucune vérification
+humaine ; **les 396 historiques de transferts servis**. Coups d'envoi : **4 août 2017 en Ligue 1, 28 juillet 2017 en Ligue 2**.
+**Le plateau tombe juste pour la seizième fois de suite**, aucune pénalité. Toulouse se maintient en barrage contre Ajaccio.
+**Un club neuf : Quevilly-Rouen** (`QRM`, Robert-Diochon, 12 018 places, jaune `#fef000` et rouge `#ea171f`, identifiant
+Transfermarkt 7124 dans `releves/clubs-tm.json`), en deuxième division pour la première fois depuis 1972. **Le Paris FC est repêché**
+après la rétrogradation de Bastia : le vérificateur rougit sur son identité (deux noms seulement en commun avec 2015-16), rouge
+accepté et documenté au rapport (17 des 18 retenus sont dans l'article « Saison 2017-2018 du Paris Football Club » de la Wikipédia
+française ; jurisprudence Reggiana et Fidelis Andria). `CLASSEMENT_REEL["2017-18"]` écrit.
+**Le coup d'envoi.** **Neymar**, signé le 3 août (222 millions), la veille du coup d'envoi : au Paris SG. **Mbappé**, prêté le 31 août,
+reste à **Monaco**, où il a joué la première journée. Hors de leur club d'arrivée : Ndombélé (Lyon), Amavi et Mitroglou (Marseille),
+Cabella (Saint-Étienne), Kakuta (Amiens), Gradel (Toulouse), Sneijder (Nice), Keita Baldé (Monaco). Treize jeunes rattrapés à la
+réserve (Koundé à Bordeaux, Moussa Sylla à Monaco, Ganago à Nice…). Vingt-deux ailiers et deux milieux offensifs (Autret, Alami)
+passent en `A` ; un ailier ne passe en `A` que si son club garde cinq milieux.
+**Notes** : élite 69,8 / 70 (max 90), dessous 65,8 / 66. Table `ajust-FRA-1718.json` : **Neymar, meilleur joueur (90/92)**, **Mbappé,
+meilleur espoir (82/92)**, **Mandanda, meilleur gardien (82)**, **Cavani, meilleur buteur avec vingt-huit buts (88)**, Thauvin, Depay,
+Balotelli, Toko Ekambi, Pléa, Fekir, l'équipe type ; en Ligue 2 **Rigonato, meilleur joueur (76)**, **Bernardoni, meilleur gardien
+(72/80)**, **Bozok, meilleur buteur (vingt-quatre buts)**, Alioui, Mateta. **Aucune pépite forcée.**
+**Les graphies du jeu.** « Fabinho Tavares », « Rafael da Silva », « M. Diallo » comme en 16/17 ; **« Marcelo Guedes »** (Lyon,
+né en 1987) parce que « Marcelo » est un autre homme du jeu ; **« A. Diallo »**, le gardien de Rennes, garde la graphie de 14/15 et
+15/16 (`controle-graphies.cjs` l'avait vu revenir en nom entier).
+**Le recruteur de l'été 2017** : `VIVIER_SAISON[2017]`, cent deux noms à leur club du 1er septembre 2017 (Bakayoko, Morata et Kanté à
+Chelsea, Lacazette et Kolašinac à Arsenal, Benjamin Mendy, Walker et Gabriel Jesus à City, Lukaku et Matić à United, Salah et Robertson
+à Liverpool, Dembélé à Barcelone, Tolisso et Süle au Bayern, Matuidi et Bernardeschi à la Juventus, Bonucci et Çalhanoğlu au Milan) ;
+56 noms repris de 2016 (55 %, la limite). **Benjamin Mendy en nom entier** (« B. Mendy » est Bernard) ; écartés pour leur nom :
+Paulinho, Ederson, Douglas Costa (« D. Costa » est Diego) ; Digne, parti à Everton en juillet, n'y est pas.
+**Sièges** : Monaco, le Paris SG et Nice en C1 ; Lyon, Marseille et Bordeaux en Ligue Europa. **Étés** : le Mondial 2018 gagné par la
+France tombe à la PREMIÈRE intersaison, 2019 muet.
+  Validation dédiée : **`harness1718.cjs`**. Pour ajouter 18/19 : même méthode (`releves/FRA-2018-19`, `assemble.cjs . 2018 <sortie>
+FRA`, `reglages-FRA-1819.json`), la liste de l'été 2018 (au plus 55 % de noms repris de 2017), harnais calqué sur `harness1718.cjs`.
+
 ### DIVERSIFIER LES SOURCES (consigne de l'auteur, 20/10/2026)
 
 **Transfermarkt reste la source de référence, mais elle n'est plus la seule, et une saison ne doit plus
