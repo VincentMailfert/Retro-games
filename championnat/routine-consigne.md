@@ -109,6 +109,14 @@ signale-le au journal ; leur reprise sera une étape à part, décidée par l'au
 
 **L'autorisation de lire Transfermarkt vaut pour toutes les nuits (décision de l'auteur du 21/12/2026).** La nuit du 21/12/2026, le mode automatique de l'environnement a refusé de relancer la lecture de Transfermarkt après des pauses anti-robot, en la jugeant comme un accès non autorisé ; l'auteur a autorisé la reprise le jour même, puis a écrit : « je donne l'autorisation pour chaque nuit ». La tâche planifiée est donc **autorisée par l'auteur, chaque nuit**, à lire les pages d'effectif, de temps de jeu, de championnat et les historiques de transferts de Transfermarkt (`.com`, `.de`, `.co.uk`) pour relever la saison du jour, et à reprendre cette lecture après chaque pause de dix minutes sur vérification humaine. Les règles de politesse ne changent pas : une requête toutes les six à douze secondes, un essai par domaine, pause de dix minutes quand les trois domaines répondent la vérification humaine, **jamais rien pour passer l'anti-robot** (ni proxy, ni faux navigateur, ni résolution de captcha, ni boucle de relances), et arrêt après trois reprises de suite sans aucune page servie. Si l'environnement refuse malgré tout une reprise, on ne passe pas outre : on suit la règle « Si tu bloques » et on le dit à l'auteur dans la notification.
 
+**La règle d'autorisation dans `.claude/settings.json` (22/12/2026).** Après le refus de la nuit du 22/12, l'auteur a fait
+ajouter au dépôt des règles qui autorisent les commandes `curl` vers `https://www.transfermarkt.com/`, `.de` et `.co.uk`
+(et la lecture par l'outil de pages web sur ces trois domaines). Une règle ne couvre qu'une commande qui lui ressemble :
+**lire Transfermarkt par une commande `curl` simple, une adresse par commande**, écrite dans un fichier du dossier de
+travail (`curl -s -A "..." "https://www.transfermarkt.de/..." -o fichier.html`), sans boucle, sans `&&` ni `|` autour,
+et attendre entre deux commandes. Le dépouillement des fichiers se fait ensuite, à part. Si le mode automatique refuse
+encore, la règle « Si tu bloques » s'applique comme avant, et on le dit à l'auteur dans la notification.
+
 **Quand Transfermarkt est fermé : le relevé de secours italien (décision de l'auteur du 30/11/2026).**
 Après trois nuits bloquées par l'anti-robot de Transfermarkt sur ITA 2000-01, l'auteur a choisi de ne plus
 attendre. **On ne cherche jamais à passer l'anti-robot** (ni boucle de relances, ni proxy, ni faux
