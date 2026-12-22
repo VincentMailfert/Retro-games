@@ -145,7 +145,9 @@ const attend = () => new Promise(r => vraiTimeout(r, 5));
   mesureDemarrage(); await attend();
   const c = appels[0] && appels[0].corps;
   ok(appels.length === 1 && c.evt === "premiere-visite" && c.premier === mesureJour() && c.source === "instagram" && c.version, "première visite : une ligne avec la date, la provenance et la version");
-  ok(Object.keys(c).sort().join() === "evt,premier,source,version,visiteur" && /^[0-9a-f-]{36}$/.test(c.visiteur), "rien de personnel : un numéro tiré au hasard, l'étape, la date, la provenance, la version");
+  ok(Object.keys(c).sort().join() === "appareil,evt,premier,source,version,visiteur" && /^[0-9a-f-]{36}$/.test(c.visiteur), "rien de personnel : un numéro tiré au hasard, l'étape, la date, la provenance, la version, le type d'appareil");
+  { const mA = new Function(script.slice(script.indexOf("function mesureAppareil("), script.indexOf("function mesureAppareilIci(")) + ";return mesureAppareil;")();
+    ok(mA(true, 390, 844) === "telephone" && mA(true, 844, 390) === "telephone" && mA(true, 820, 1180) === "tablette" && mA(false, 1366, 768) === "ordinateur", "l'appareil : téléphone, tablette ou ordinateur, rien de plus (v3.87)"); }
   ok(/\/rest\/v1\/parcours$/.test(appels[0].url) && appels[0].init.headers.Prefer === "return=minimal" && !appels[0].init.headers.Authorization, "insertion seule avec la clé publique, sans rien relire");
   mesureDemarrage(); await attend();
   ok(appels.length === 1, "relancé : la première visite ne repart pas");

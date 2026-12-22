@@ -70,6 +70,10 @@ def essai(p, n, profil, alea):
         if sig not in ecrans: ecrans[sig] = st["mots"]
         if st["jeu"] and "club_choisi" not in reperes: reperes["club_choisi"] = (etape, round(time.time() - t0))
         if (st["direct"] or (st["journee"] or 0) >= 1) and "premier_match" not in reperes: reperes["premier_match"] = (etape, round(time.time() - t0))
+        # v3.85 : le tout premier direct d'un navigateur part en vitesse « Rapide » (essai décidé le 22/12/2026)
+        if st["direct"] and (st["journee"] or 0) == 0 and "vitesse_vue" not in reperes:
+            reperes["vitesse_vue"] = True
+            if pg.evaluate("()=>tickerDelai!==VITESSES.vR"): erreurs.append("PREMIER MATCH : le tout premier direct ne part pas en vitesse Rapide")
         if (st["journee"] or 0) >= 5:
             reperes["cinq_matchs"] = (etape, round(time.time() - t0)); break
         if st["vire"]: reperes["renvoye"] = (etape, round(time.time() - t0)); break

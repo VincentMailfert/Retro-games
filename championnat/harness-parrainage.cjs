@@ -276,7 +276,7 @@ const ok = (c, m) => { if (c) console.log("  ✓ " + m); else fail(m); };
   const avant = api.soldePoints();
   ok(await api.parrainageRafraichit(true), "la relecture voit le nouveau filleul");
   ok(api.pointsParrainage() === api.PARRAIN_PTS && api.soldePoints() === avant + 500, "+500 au solde (" + avant + " → " + api.soldePoints() + ")");
-  ok(api.MSG_JOURNAL.some((m) => /Un ami a rejoint Multiplex grâce à toi. \+500 ⭐/.test(m)), "le nouveau filleul est annoncé");
+  ok(api.MSG_JOURNAL.some((m) => /Un ami a rejoint Multiplex grâce à vous. \+500 ⭐/.test(m)), "le nouveau filleul est annoncé");
   ok(lsDe(vin).par[api.compteLit().uid].vu === 1 && api.parrainageAnnonce() === false, "annoncé une seule fois");
   ok(/1 \/ 3 · encore 2 amis pour/.test(api.parrainageHTML()), "« 1 / 3 · encore 2 amis » sous la grille");
   // le plafond
@@ -304,8 +304,8 @@ const ok = (c, m) => { if (c) console.log("  ✓ " + m); else fail(m); };
   for (let i = 0; i < 4; i++) SRV.parrainages["kop" + i] = uidV;
   await api.parrainageRafraichit(true);
   const der = api.MSG_JOURNAL[api.MSG_JOURNAL.length - 1] || "", net = der.replace(/[\s  ]/g, "");
-  ok(/4amisontrejointMultiplexgrâceàtoi\.\+7750⭐/.test(net), "4 amis de plus : de 500 à (2 500 + 3 000) ×1,5 = 8 250, soit +7 750 annoncés (« " + der.split("\n")[0] + " »)");
-  ok(/CAPITAINE : le total de tes points est multiplié par 1,5/.test(der), "le palier Capitaine est annoncé");
+  ok(/4amisontrejointMultiplexgrâceàvous\.\+7750⭐/.test(net), "4 amis de plus : de 500 à (2 500 + 3 000) ×1,5 = 8 250, soit +7 750 annoncés (« " + der.split("\n")[0] + " »)");
+  ok(/CAPITAINE : le total de vos points est multiplié par 1,5/.test(der), "le palier Capitaine est annoncé");
   for (let i = 0; i < 4; i++) delete SRV.parrainages["kop" + i];
   await api.parrainageRafraichit(true);
 

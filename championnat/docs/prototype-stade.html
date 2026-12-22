@@ -302,7 +302,7 @@ function hAt(n,k){
 }
 function topOf(n){ let t=0; for(let k=0;k<=Math.floor(n+1e-6);k++){ const h=hAt(n,k); if(h!=null) t=h; } return t; }
 function coteSuivante(capT){ return Math.floor((capT-5000)/3500+1e-6)%4; }
-const PALIERS=[[5000,"Stade municipal"],[12000,"Stade de Division 1"],[20000,"Grande enceinte"],[30000,"Enceinte internationale"],[50000,"Arène européenne"],[75000,"Cathédrale du football"]];
+const PALIERS=[[5000,"Stade municipal"],[12000,"Stade de première division"],[20000,"Grande enceinte"],[30000,"Enceinte internationale"],[50000,"Arène européenne"],[75000,"Cathédrale du football"]];
 function etape(cap){ let e=PALIERS[0][1]; for(const [s,n] of PALIERS) if(cap>=s) e=n; return e; }
 function etapeR(R){ return (R.legende||0)>0.5?'Temple du football':etape(R.cap); }
 const SEUIL_LEGENDE=96500;

@@ -65,12 +65,12 @@ global.setTimeout = () => 0; global.setInterval = () => 0; // aucune minuterie d
 
 const ECRANS = ["ecranCalendrier", "ecranClassement", "ecranCoupe", "ecranEurope", "ecranEffectif", "ecranMercato",
   "ecranFinances", "ecranClub", "ecranBoutique", "ecranTrophees"];
-const epilogue = "\n;return {monteeUn:(typeof monteeUn==='function'?monteeUn:null),onzeDe:onze,nouvellePartie,jouerJournee,intersaison,offresDebut,preparerEte,basculeSaison,classement,clubById," +
+const epilogue = "\n;return {nomLong,accorde:(typeof accorde==='function'?accorde:null),numJ:(typeof numJ==='function'?numJ:null),VIVIERS_TOUS:[VIVIER_SAISON,VIVIER_SAISON_ANG,VIVIER_SAISON_ITA,VIVIER_PEPITES_ITA],monteeUn:(typeof monteeUn==='function'?monteeUn:null),onzeDe:onze,nouvellePartie,jouerJournee,intersaison,offresDebut,preparerEte,basculeSaison,classement,clubById," +
   "sauvegardeLocale,chargeLocale,partiesListe,SAISONS,choisirSponsor,accepterOffreExt,refuserOffreExt,accepterOffrePret,refuserOffrePret," +
   "ecranBilan,ecranEte,fenetreOuverte,prixAchat,valeur,finaliseAchat,venteEclair,listerVente,empruntJoueur,preteJoueur,rappelPret,refusEmprunt,refusDepart," +
   "tarifPret,dureesPret,titulariser,mettreAuRepos,nommerCapitaine,ouvreRecrutement,embaucherCoach,remercierCoach,genCandidatsCoach,STAFF_POSTES," +
   "lanceProjet,STADE_PROJETS,lanceCentre,motifCentre,coutCentre,CENTRE3D,monteeCentre,transvaser,signeJoker,saisirFlash,choisirEquip," +
-  "dispo,salaire,anneeJeu,classementAbstrait,echangesSaison,MM,prog,DEFIS,DEFIS_CLUB,BOUTIQUE,achete,achatPossible,soldePoints,prixArticle,LEGENDES_BOUT,acheteLegende,achatLegPossible,byUid," + ECRANS.join(",") + ",getG:function(){return G;},getPARTIE:function(){return PARTIE;}};";
+  "dispo,salaire,anneeJeu,classementAbstrait,echangesSaison,MM,prog,DEFIS,DEFIS_CLUB,BOUTIQUE,achete,achatPossible,soldePoints,prixArticle,LEGENDES_BOUT,acheteLegende,achatLegPossible,byUid," + ECRANS.join(",") + ",getG:function(){return G;},getPARTIE:function(){return PARTIE;},panneauCarrieres,ficheDe,divCarte,libDiv,tagDiv};";
 let api;
 /* LA FEUILLE DE MATCH VOYAGE AVEC LE RÉSULTAT (20/12/2026). Le jeu vide sa table des changements au coup de sifflet final : pour
    savoir qui était sur la pelouse, le décor range le onze de départ des deux clubs dans le résultat du match (R._xi), au moment
@@ -151,6 +151,8 @@ function rendEcrans(liste) {
         if (tc) { const dits = +tc[1], cites = tc[2].split(", ").filter(Boolean).length;
           if (cites !== Math.min(4, dits) || (!!tc[3]) !== (dits > 4)) note("texte", `${e} : « ${tc[0].slice(0, 110)} » compte ${dits} et nomme ${cites}${tc[3] ? " et plus" : ""}`); } }
       const z = n._h.match(PRIX_NUL); if (z) note("argent", `${e} affiche un prix à zéro : …${n._h.slice(Math.max(0, z.index - 80), z.index + 40).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ")}…`);
+      // v3.86 : l'article devant le nom du club, dans le texte tel qu'il est affiché
+      { const x = n._h.replace(/<[^>]*>/g, " ").replace(/\s+/g, " "), a = ARTICLE_FAUX.exec(x); if (a) note("article", `${e} affiche : …${x.slice(Math.max(0, a.index - 60), a.index + 50)}…`); }
       if (m) { const i = n._h.indexOf(m[0]); note("affichage", `${e} affiche « ${m[0]} » : …${n._h.slice(Math.max(0, i - 90), i + 40).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ")}…`); }
     }
   }
@@ -327,7 +329,7 @@ const SPECT = /([\d\s\u00a0\u202f]+) spectateurs/;
 function verifieAffluence(r) {
   if (!r || !r.res || !r.monMatch || !r.monMatch.ev) return;
   const G = api.getG(), e = r.res.find(x => x.mien); if (!e || e.h.id !== G.monClub) return;
-  const l0 = r.monMatch.ev.find(x => x.m === 0 && SPECT.test(x.x || "")), nb = (G.news || []).find(x => /Billetterie/.test(x) && x.startsWith("J" + G.journee + " "));
+  const l0 = r.monMatch.ev.find(x => x.m === 0 && SPECT.test(x.x || "")), nb = (G.news || []).find(x => /Billetterie/.test(x) && x.startsWith("J" + (api.numJ ? api.numJ(G.journee) : G.journee) + " "));
   if (!l0 || !nb) return;
   const dit = +SPECT.exec(l0.x)[1].replace(/\D/g, ""), caisse = +SPECT.exec(nb.slice(nb.indexOf(" : ")))[1].replace(/\D/g, "");
   if (dit !== caisse) note("affluence", `${FMTN(dit)} spectateurs annoncés au coup d'envoi, ${FMTN(caisse)} à la billetterie (J${G.journee}, ${e.h.id} reçoit ${e.a.id})`);
@@ -399,7 +401,8 @@ function verifieEpoque() {
 function photoFoot() {
   const G = api.getG(), P = { tab: {}, jo: [] };
   for (const c of G.clubs) { P.tab[c.id] = { bp: c.bp, bc: c.bc, pts: c.pts };
-    for (const j of c.joueurs) P.jo.push({ j, c: c.id, buts: j.buts || 0, matchs: j.matchs || 0, abs: (j.susp || 0) > 0 || (j.bless || 0) > 0 }); }
+    for (const j of c.joueurs) P.jo.push({ j, c: c.id, buts: j.buts || 0, passes: j.passes || 0, matchs: j.matchs || 0, abs: (j.susp || 0) > 0 || (j.bless || 0) > 0 }); }
+  P.news = new Set(G.news || []); P.presse = new Set(G.presse || []);
   return P;
 }
 function verifieFoot(P, r, k) {
@@ -457,11 +460,128 @@ function verifieFoot(P, r, k) {
       if (t.length > 200 && ![0, 1, 2].some(d => t.includes(api.MM(somme, d)))) note("argent", `${e} n'affiche pas ${quoi} (${api.MM(somme, 1)}) (${ou})`); APP._h = ""; FICHE._h = ""; };
     lit("ecranFinances", G.tresorerie, "la vraie trésorerie"); lit("ecranMercato", G.budget, "le vrai budget"); }
 }
+/* LES TABLEAUX, LA PRESSE ET LES EFFECTIFS DE DÉPART (passés ici le 22/12/2026, après trois nuits vertes dans le script du
+   ratissage : les contrôles du 19/12 tenus les 19, 20 et 21/12, ceux du 20/12 tenus les 20, 21 et 22/12). Ce que ça protège :
+   - les buteurs et les passeurs : un club ne donne pas plus de passes décisives qu'il ne marque de buts, et qui a un but, une
+     passe ou un titre d'homme du match à son compteur a joué au moins un match ;
+   - l'écran du classement : chaque ligne affiche les vrais chiffres (joués, gagnés, nuls, perdus, buts, différence, points),
+     et le tableau des buteurs ouvre sur le vrai meilleur total ;
+   - la revue de presse : « X en tête avec N points » nomme le vrai premier et ses vrais points, et aucune dépêche ni aucun
+     titre de presse ne sort avec « undefined », « NaN », « null » ou « [object Object] » ;
+   - le départ d'une carrière : chaque club a au moins seize joueurs, deux gardiens, quatre défenseurs, quatre milieux et deux
+     attaquants, tous entre 15 et 42 ans, avec un nom, et un stade qui a des places ;
+   - la fin de saison : un club qui n'était pas relégable est encore en première division la saison d'après.
+   Restent dans le script à part (claude/fantome-invariants.cjs) : « un homme du match par rencontre » (deux fausses alertes
+   de mon script, il repart à une nuit), « pas deux joueurs du même nom dans un club » (deux joueurs inventés peuvent tomber
+   sur le même nom, selon les dés), et tout ce qui sonne encore et attend une décision de l'auteur. */
+function verifieTableaux(P, r, k) {
+  const G = api.getG(), ou = `J${G.journee}`;
+  if (r && r.res) {
+    const dp = {}; for (const x of P.jo) dp[x.c] = (dp[x.c] || 0) + ((x.j.passes || 0) - x.passes);
+    for (const m of r.res) for (const [c, pour] of [[m.h, m.sh], [m.a, m.sa]]) if ((dp[c.id] || 0) > pour) note("tableau", `${c.id} marque ${pour} but(s) et ses joueurs donnent ${dp[c.id]} passes décisives (${m.h.id} ${m.sh}-${m.sa} ${m.a.id}, ${ou})`);
+    for (const c of G.clubs) for (const j of c.joueurs) if (((j.buts || 0) > 0 || (j.passes || 0) > 0 || (j.hdm || 0) > 0) && !((j.matchs || 0) > 0)) note("tableau", `${j.nom} (${c.id}) compte ${j.buts || 0} but(s), ${j.passes || 0} passe(s) et ${j.hdm || 0} titre(s) d'homme du match sans avoir joué un match (${ou})`);
+  }
+  // l'écran du classement, une journée sur cinq
+  if (k % 5 === 0 && r && r.res) { APP._h = ""; try { api.ecranClassement(); } catch (e) { APP._h = ""; }
+    const h = APP._h; APP._h = ""; FICHE._h = "";
+    if (h) { const cl = api.classement(), lignes = h.split('<tr class="click').slice(1).map(x => x.split("</tr>")[0].replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/<[^>]*>/g, "|").split("|").map(y => y.trim()).filter(Boolean));
+      if (lignes.length !== cl.length) note("tableau", `l'écran du classement montre ${lignes.length} lignes pour ${cl.length} clubs (${ou})`);
+      else cl.forEach((c, i) => { const d = c.bp - c.bc, vrai = [c.j, c.g, c.n, c.p, c.bp, c.bc, (d > 0 ? "+" : "") + d, c.pts].map(String), vu = lignes[i].slice(-8);
+        if (vu.join(",") !== vrai.join(",")) note("tableau", `l'écran du classement affiche ${vu.join(" ")} pour ${c.id}, les vrais chiffres sont ${vrai.join(" ")} (${ou})`); });
+      const top = G.clubs.reduce((m, c) => c.joueurs.reduce((n, j) => Math.max(n, j.buts || 0), m), 0), prem = /<b>(\d+)<\/b>/.exec((h.split("<h2>Buteurs</h2>")[1] || "").split("</table>")[0]);
+      if (top > 0 && (!prem || +prem[1] !== top)) note("tableau", `le tableau des buteurs ouvre sur ${prem ? prem[1] : "rien"} but(s), le meilleur buteur en a ${top} (${ou})`); } }
+  // ce que le joueur lit ce soir-là : dépêches et revue de presse
+  const lus = (G.news || []).filter(x => !P.news.has(x)).concat((G.presse || []).filter(x => !P.presse.has(x))).map(x => String(x).replace(/<[^>]*>/g, ""));
+  for (const x of lus) { const m = /^« .*(en tête avec|fauteuil de leader|rattrapera|mène la danse|d'en haut)/.exec(x) && /(\d+) points/.exec(x); // cinq tournures depuis la v3.87
+    if (m) { const c0 = api.classement()[0]; if (!x.includes(c0.nom.replace(/^Le /, "")) || c0.pts !== +m[1]) note("phrase", `la presse écrit « ${x.slice(0, 70)} », le premier est ${c0.nom} avec ${c0.pts} points (${ou})`); }
+    if (/undefined|NaN|\[object|\bnull\b/.test(x)) note("phrase", `une phrase cassée : « ${x.slice(0, 110)} » (${ou})`); }
+}
+/* v3.81 : sur l'accueil, la petite carte d'une carrière (« Vos autres carrières ») dit la division comme la grande. Elle écrivait
+   « D1 » ou « D2 » pour tous les pays : Arsenal « Premier League » en tête de liste devenait « D1 » une ligne plus bas, la Juventus
+   aussi. On dessine l'étagère avec la carrière en cours en deuxième position, et on y cherche le vrai nom de sa division. */
+function verifieCartes() {
+  const G = api.getG(); let h = "";
+  try { const p = Object.assign({ id: "fantome", k: "fantome", nom: null, maj: 1 }, api.ficheDe(G)); h = api.panneauCarrieres([Object.assign({}, p, { id: "fantome0" }), p]); }
+  catch (e) { note("accueil", `l'étagère des carrières plante : ${e.message}`); return; }
+  const ligne = (h.split('class="carLigne"')[1] || "").replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/<[^>]*>/g, " "), att = api.divCarte(api.ficheDe(G));
+  if (!ligne) { note("accueil", "l'étagère des carrières ne montre pas la deuxième carrière"); return; }
+  if (!ligne.includes(att)) note("accueil", `la petite carte d'une carrière ${G.pays || "FR"} ne dit pas « ${att} » : « ${ligne.replace(/\s+/g, " ").trim().slice(0, 90)} »`);
+  if (/undefined|NaN|\[object|\bnull\b/.test(ligne)) note("accueil", `la petite carte d'une carrière est cassée : « ${ligne.replace(/\s+/g, " ").trim().slice(0, 90)} »`);
+}
+/* v3.85 : LES PHRASES QUI DISAIENT FAUX (décisions de l'auteur du 22/12/2026). Une finale se gagne (« Finale : QUALIFIÉ ! … à domicile »),
+   aucune monnaie n'est nommée (« Zéro franc »), une grande gueule ne vante un carton que s'il a eu lieu cette saison et une coupe
+   d'Europe que si son club la joue, et la première division française s'appelle Ligue 1 à partir de 2002-03. */
+function verifieDits(P) {
+  const G = api.getG(), ou = `J${G.journee}`, S = api.SAISONS[ctx.saison];
+  const lus = (G.news || []).filter(x => !P.news.has(x)).concat(G.notifs || []).map(x => String(x).replace(/<[^>]*>/g, ""));
+  for (const x of lus) {
+    if (/Finale : (QUALIFIÉ|[^.]*à domicile)|Finale : .* élimine /.test(x)) note("phrase", `une finale racontée comme un tour : « ${x.slice(0, 90)} » (${ou})`);
+    if (/zéro franc|\d francs?\b/i.test(x)) note("phrase", `une monnaie nommée : « ${x.slice(0, 90)} » (${ou})`); }
+  const adv = G.declar && G.clubs.find(c => c.nom === G.declar.club);
+  if (adv) { const m = /on leur en a passé (\S+)\./.exec(G.declar.txt);
+    if (m) { let b = 0; for (const jour of G.histo || []) for (const r of jour) { if (r.h === adv.id && r.a === G.monClub) b = r.sh; else if (r.a === adv.id && r.h === G.monClub) b = r.sa; }
+      if (["", "", "", "trois", "quatre", "cinq", "six", "sept"][b] !== m[1]) note("phrase", `${adv.nom} dit en avoir passé ${m[1]}, le dernier duel en a vu ${b} (${ou})`); }
+    if (/Coupe d'Europe/.test(G.declar.txt) && ctx.saisonJouee === 1 && ctx.mode === "classique") { const E = [].concat(S.euroC1 || [], S.euroC2 || [], S.euroC3 || []).map(x => Array.isArray(x) ? x[0] : x);
+      if (!E.includes(adv.id) && !(G.euro && (G.euro.vivants || []).includes(adv.id))) note("phrase", `${adv.nom} parle de sa Coupe d'Europe sans la jouer (${ou})`); } }
+  if ((G.pays || "FR") === "FR") { const an = parseInt(G.saison, 10); if (api.libDiv(1, an) !== (an >= 2002 ? "Ligue 1" : "Division 1")) note("époque", `la première division s'appelle « ${api.libDiv(1, an)} » en ${G.saison}`); }
+}
+/* v3.86 : LE MÉNAGE (décisions 10, 11, 14 et 17 de l'auteur, 22/12/2026). L'article suit le nom du club, on ne dit pas « 1ᵉ place »
+   ni « Ligue des Champions » avant 1992 ; la phrase de la saison parle de votre club ; un seul gardien par onze, aucun gardien
+   boucher, aucune note au-dessus de 99 ; un cola de région ne sort pas de sa région ; la carte d'une carrière dit le vrai nombre
+   de journées ; le prénom du recruteur est celui qu'on affiche. */
+const ARTICLE_FAUX = /(^|[^\p{L}])(de|à|De|À) (Le (Havre|Mans)|Girondins|(SM|SC|FC|RC|LB|CS|AS|AJ|OGC|AC|US) \p{Lu}|Stade \p{Lu}|Olympique|Juventus|Inter\b)|(^|[^\p{L}])[Dd]e Arsenal/u;
+const COLAS = { "Breizh Cola": ["REN", "GUI", "LOR", "BRE", "BRI", "VNS"], "Corsica Cola": ["BAS", "CAB", "ACA", "GFC"], "Elsass Cola": ["STR", "MUL"] };
+function verifieMenage(P, r) {
+  const G = api.getG(), ou = `J${G.journee}`, an = parseInt(G.saison, 10);
+  const lus = (G.news || []).filter(x => !P.news.has(x)).concat(G.notifs || [], G.presse || [], r && r.monMatch && r.monMatch.ev ? r.monMatch.ev.map(l => l.x || "") : []).map(x => (api.accorde || String)(String(x).replace(/<[^>]*>/g, ""))); // tout passe par esc() à l'écran, qui accorde
+  for (const x of lus) {
+    if (ARTICLE_FAUX.test(x)) note("article", `« ${ARTICLE_FAUX.exec(x)[0].trim()} » : « ${x.slice(0, 90)} » (${ou})`);
+    if (/\b1ᵉ(?!ʳ)/.test(x)) note("phrase", `« 1ᵉ » : « ${x.slice(0, 90)} » (${ou})`);
+    if (an < 1992 && /Ligue des Champions/i.test(x)) note("époque", `la Ligue des Champions en ${G.saison} : « ${x.slice(0, 90)} »`);
+    if (/▲ \+0 /.test(x)) note("phrase", `une hausse de zéro : « ${x.slice(0, 90)} » (${ou})`); }
+  const ph = G.alm && G.alm.phrase && String(G.alm.phrase.t), moi = api.clubById(G.monClub);
+  if (ph && !ph.includes(moi.nom.replace(/^Le /, "")) && ((G.presseAil || []).includes(ph) || /^« (Correction|Sensation|Exploit) |en tête avec|buteur que toute/.test(ph))) { const o = G.clubs.find(c => c.id !== G.monClub && ph.includes(c.nom)); if (o) note("phrase", `« Ce qu'on disait de vous » parle de ${o.nom} : « ${ph.slice(0, 90)} »`); }
+  const res = r && r.res ? r.res : (G.histo || []).slice(-1)[0] || [];
+  for (const m of res.concat(r && r.monMatch ? [r.monMatch] : [])) for (const id of Object.keys(m._xi || {})) { const c = api.clubById(id); if (!c) continue;
+    const g = m._xi[id].map(u => c.joueurs.find(j => j.uid === u)).filter(j => j && j.pos === "G"); if (g.length > 1) note("feuille", `${c.nom} aligne ${g.length} gardiens (${ou})`); }
+  for (const c of G.clubs) for (const j of c.joueurs) { if (j.note > 99) note("chiffre", `${j.nom} (${c.nom}) est noté ${j.note} sur 100 (${ou})`);
+    if (j.pos === "G" && j.agress > 7) note("caractère", `${j.nom}, gardien de ${c.nom}, est un « boucher notoire »`); }
+  for (const o of (G.offresSponsor || []).concat(G.sponsor ? [G.sponsor] : [])) if (COLAS[o.nom] && !COLAS[o.nom].includes(G.monClub)) note("sponsor", `${o.nom} s'affiche à ${moi.nom}`);
+  const f = api.ficheDe(G), vrai = 2 * (G.clubs.length - 1);
+  if (f.tot !== vrai || f.journee > vrai) note("calendrier", `la carte dit J${f.journee}/${f.tot || 38} dans une division qui joue ${vrai} journées`);
+}
+function verifiePrenoms() {
+  if (!api.VIVIERS_TOUS || !api.nomLong) { note("données", "listes du recruteur illisibles"); return; }
+  const tous = L => Array.isArray(L) ? (typeof L[0] === "string" ? [L] : [].concat(...L.map(tous))) : L && typeof L === "object" ? [].concat(...Object.values(L).map(tous)) : [];
+  const ko = new Set(); for (const e of tous(api.VIVIERS_TOUS)) if (e[7] && /^\p{Lu}\.[ -]/u.test(e[0]) && !api.nomLong(e[0]).startsWith(e[7] + " ")) ko.add(`${e[0]} s'affiche « ${api.nomLong(e[0])} », le recruteur dit ${e[7]}`);
+  for (const x of ko) note("prénom", x);
+}
+/* v3.85 : un vrai joueur prend un an d'une saison de départ à la suivante. 293 hommes de 1996-97 avaient un an de retard. On tolère
+   quelques homonymes et dates incertaines (moins de 3 % d'une saison), pas une table entière décalée. Une fois par nuit, sur les données. */
+function verifieAges() {
+  const lit = S => { const m = new Map(); for (const T of [S.starsD1, S.starsD2]) for (const c of Object.keys(T || {})) for (const e of T[c]) m.set(c + "|" + e[0] + "|" + e[1], e[2]); return m; };
+  for (const k of Object.keys(api.SAISONS)) { const S = api.SAISONS[k], av = Object.keys(api.SAISONS).find(q => api.SAISONS[q].an === S.an - 1 && (api.SAISONS[q].pays || "FR") === (S.pays || "FR")); if (!av) continue;
+    const A = lit(api.SAISONS[av]), B = lit(S); let n = 0, ko = []; for (const [c, age] of B) if (A.has(c)) { n++; if (age !== A.get(c) + 1) ko.push(c); }
+    if (n > 30 && ko.length > n * 0.03) note("données", `${ko.length} joueurs sur ${n} n'ont pas pris un an entre ${av} et ${k} : ${ko.slice(0, 3).join(", ")}`); }
+}
+function verifieDepart() {
+  if (!verifieDepart.ages) { verifieDepart.ages = true; verifieAges(); verifiePrenoms(); }
+  if (ctx.departVu) return; ctx.departVu = true; verifieCartes();
+  const G = api.getG();
+  for (const c of G.clubs.concat(G.autre || [])) { const nb = (p) => c.joueurs.filter(j => j.pos === p).length;
+    if (c.joueurs.length < 16) note("départ", `${c.nom} commence ${G.saison} avec ${c.joueurs.length} joueurs`);
+    if (nb("G") < 2) note("départ", `${c.nom} commence ${G.saison} avec ${nb("G")} gardien(s)`);
+    for (const [p, min, nom] of [["D", 4, "défenseur"], ["M", 4, "milieu"], ["A", 2, "attaquant"]]) if (nb(p) < min) note("départ", `${c.nom} commence ${G.saison} avec ${nb(p)} ${nom}(s)`);
+    for (const j of c.joueurs) { if (!(j.age >= 15 && j.age <= 42)) note("départ", `${j.nom} (${c.nom}) a ${j.age} ans au départ de ${G.saison}`);
+      if (!j.nom || /undefined|null|NaN/.test(j.nom)) note("départ", `un joueur de ${c.nom} s'appelle « ${j.nom} » au départ de ${G.saison}`); }
+    if (!(c.cap > 0) || !c.nom) note("départ", `le club ${c.id} n'a pas de nom ou pas de stade au départ de ${G.saison} (${c.nom}, ${c.cap} places)`); }
+}
 /* La fin de saison : la photo se prend avant l'intersaison, la vérification après. */
 function photoSaison() {
   const G = api.getG(), cl = api.classement(), ages = new Map();
   for (const c of G.clubs.concat(G.autre || [])) for (const j of c.joueurs) ages.set(j.uid, j.age);
-  return { ages, div: G.div, saison: G.saison, an: api.anneeJeu(), premier: cl[0].id, derniers: G.div === 1 ? cl.slice(-api.echangesSaison().desc).map(c => c.id) : [], moi: G.monClub };
+  return { ages, div: G.div, saison: G.saison, an: api.anneeJeu(), premier: cl[0].id, derniers: G.div === 1 ? cl.slice(-api.echangesSaison().desc).map(c => c.id) : [], moi: G.monClub,
+    saufs: G.div === 1 ? cl.slice(0, cl.length - api.echangesSaison().desc).map(c => c.id) : [] }; // saufs : ceux qui ne sont pas relégables (22/12/2026)
 }
 function verifieIntersaison(A, classique) {
   const G = api.getG();
@@ -481,7 +601,8 @@ function verifieIntersaison(A, classique) {
   if (!classique) return; // un entraîneur change de club l'été : la montée et la descente se lisent dans la carrière classique
   const d1 = (G.div === 1 ? G.clubs : (G.autre || [])).map(c => c.id);
   if (A.div === 1) { for (const id of A.derniers) if (d1.includes(id)) note("intersaison", `${id}, relégable en ${A.saison}, est encore en première division en ${G.saison}`);
-    if (!d1.includes(A.premier)) note("intersaison", `${A.premier}, champion ${A.saison}, n'est plus en première division`); }
+    if (!d1.includes(A.premier)) note("intersaison", `${A.premier}, champion ${A.saison}, n'est plus en première division`);
+    for (const id of A.saufs || []) if (!d1.includes(id)) note("intersaison", `${id}, qui n'était pas relégable en ${A.saison}, n'est plus en première division en ${G.saison}`); }
   else if (!d1.includes(A.premier)) note("intersaison", `${A.premier}, champion de deuxième division en ${A.saison}, ne monte pas`);
 }
 /* QUI EST SUR LA PELOUSE (passé ici le 20/12/2026, après trois nuits vertes dans le script du ratissage : 18, 19 et 20/12).
@@ -524,13 +645,13 @@ function verifieRecords() {
   if (l) note("phrase", `un record crié après un seul match : « ${String(l).slice(0, 110)} »`);
 }
 function joueSaison() {
-  verifieContre(); verifieEpoque();
+  verifieContre(); verifieEpoque(); verifieDepart();
   const G0 = api.getG(), max = (G0.calendrier ? G0.calendrier.length : 38) + 6;
   for (let k = 0; k < max && !api.getG().finie && !api.getG().vire; k++) {
     const G = api.getG(); ctx.journee = G.journee + 1;
     gestesDeLaSemaine();
     const avant = G.journee;
-    { const P = photoFoot(), r = api.jouerJournee(); verifieAffluence(r); verifieFil(r); verifieEpoque(); verifieFoot(P, r, k); verifieRecords(); verifieFeuille(r); }
+    { const P = photoFoot(), r = api.jouerJournee(); verifieAffluence(r); verifieFil(r); verifieEpoque(); verifieFoot(P, r, k); verifieTableaux(P, r, k); verifieDits(P); verifieMenage(P, r); verifieRecords(); verifieFeuille(r); }
     if (api.getG().journee === avant && !api.getG().finie && !api.getG().vire) { note("calendrier", `la journée ${avant + 1} ne passe pas`); return false; }
     if (R() < 0.12) rendEcrans([PICK(ECRANS)]);
     if (k % 6 === 5) { verifieEtat("journée " + ctx.journee); verifiePrets("journée " + ctx.journee); verifieClones("journée " + ctx.journee); }

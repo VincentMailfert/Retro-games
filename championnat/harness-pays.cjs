@@ -80,9 +80,9 @@ console.log("B) Les divisions se nomment par pays ET par année");
   voitPays("FR", 1995, false);
   const ansFR = [1990, 1995, 1999, 2002, 2005, 2009];
   const toutDiv1 = ansFR.map(a => libDiv(1, a)), toutDiv2 = ansFR.map(a => libDiv(2, a));
-  ok(toutDiv1.every(l => l === "Division 1"), `en France, l'élite reste « Division 1 » de 1990 à 2009 (${new Set(toutDiv1).size} libellé)`);
-  ok(toutDiv2.every(l => l === "Division 2"), `et l'antichambre reste « Division 2 », Ligue 2 ou pas (${new Set(toutDiv2).size} libellé)`);
-  ok(ansFR.every(a => tagDiv(1, a) === "D1" && tagDiv(2, a) === "D2"), "les étiquettes courtes françaises restent « D1 » et « D2 »");
+  ok(ansFR.every((a, i) => toutDiv1[i] === (a >= 2002 ? "Ligue 1" : "Division 1")), `v3.85 (décision du 22/12/2026) : en France, l'élite est la « Division 1 » jusqu'en 2001-02, la « Ligue 1 » ensuite (${new Set(toutDiv1).size} libellé)`);
+  ok(ansFR.every((a, i) => toutDiv2[i] === (a >= 2002 ? "Ligue 2" : "Division 2")), `et l'antichambre suit : « Division 2 », puis « Ligue 2 » (${new Set(toutDiv2).size} libellé)`);
+  ok(ansFR.every(a => tagDiv(1, a) === (a >= 2002 ? "L1" : "D1") && tagDiv(2, a) === (a >= 2002 ? "L2" : "D2")), "les étiquettes courtes françaises suivent : « D1 » et « D2 », puis « L1 » et « L2 »");
 
   // L'Angleterre, elle, change deux fois de vocabulaire : c'est le détail d'époque du cadre.
   voitPays("ANG", 1990, false);
@@ -100,7 +100,7 @@ console.log("B) Les divisions se nomment par pays ET par année");
   ok(tagDiv(2, 1991) === "D2" && tagDiv(2, 1992) === "DIV1" && tagDiv(2, 2004) === "CH",
     "et l'étiquette de l'antichambre suit : « D2 », puis « DIV1 » (pas « D1 », réservé à l'élite), puis « CH »");
   ok(api.divCarte({pays:"ANG", saison:"1995-96", div:1}) === "Premier League" && api.divCarte({pays:"ANG", saison:"1995-96", div:2}) === "Division One"
-     && api.divCarte({saison:"1995-96", div:1}) === "Division 1" && api.divCarte({pays:"FR", saison:"2005-06", div:2}) === "Division 2",
+     && api.divCarte({saison:"1995-96", div:1}) === "Division 1" && api.divCarte({pays:"FR", saison:"2005-06", div:2}) === "Ligue 2",
     "la carte d'une carrière à l'accueil dit la division dans SON pays (une carte sans pays reste française)");
   // la coupe et la formule de titre suivent le pays
   ok(api.libCoupeNat() === "FA Cup" && api.libCoupeLigue() === "League Cup", "la coupe nationale anglaise est la FA Cup, la coupe de la ligue la League Cup");

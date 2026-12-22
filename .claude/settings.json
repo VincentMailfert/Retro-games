@@ -3,7 +3,13 @@
     "allow": [
       "Bash(git push origin HEAD:main)",
       "Bash(git push origin main)",
-      "Bash(git push -u origin main)"
+      "Bash(git push -u origin main)",
+      "Bash(curl *https://www.transfermarkt.com/*)",
+      "Bash(curl *https://www.transfermarkt.de/*)",
+      "Bash(curl *https://www.transfermarkt.co.uk/*)",
+      "WebFetch(domain:www.transfermarkt.com)",
+      "WebFetch(domain:www.transfermarkt.de)",
+      "WebFetch(domain:www.transfermarkt.co.uk)"
     ]
   }
 }

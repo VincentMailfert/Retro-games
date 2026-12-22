@@ -503,6 +503,96 @@ toujours « raconter quelque chose ».
   de la saison » citent un exploit de Guingamp face à Monaco dans une carrière au Paris SG ; l'objectif du champion en
   titre reste « Accrocher l'Europe (top 5) » ; Nantes paie Lacazette 109 M. Trente-quatre invariants posés dans le script
   du ratissage (coupe nationale, Europe, fin de saison, saison suivante) : tous verts, sauf le nom de la coupe d'Europe.
+  **L'AVIS DU RECRUTEUR DIT LE PLAFOND (v3.83, retour de l'auteur du 22/12/2026 : Tévez et Luyindula lisaient la même phrase).**
+  Les étoiles suivaient la MARGE (`pot - note`) : Messi à 22 ans était « modeste ». Elles suivent désormais le PLAFOND, sur cinq
+  niveaux (`AVIS_NIVEAUX` : 92, 88, 85, 80, 72), et la note seule à partir de 27 ans. La phrase dit le chemin qui reste et, de 24 à
+  26 ans, le besoin d'un coach (sans lui, `progression` ne fait plus grandir). Aucun effet sur le moteur ni sur les prix, qui
+  ignorent toujours le potentiel (choix de l'auteur : on n'y touche pas). Gardé par `harness-avis.cjs`.
+  **LE DIRECT SUR ORDINATEUR, ET LE STADE QU'ON MASQUE (v3.84, retour de l'auteur du 22/12/2026 : « ils ne font qu'une ligne
+  en bas, je ne peux pas lire »)**. À partir de 1000 px, `body.mode-direct #corps` est une grille : score et stade à gauche, fil
+  du match sur toute la hauteur à droite (la fenêtre du but, `#butFlash.haut`, reste côté stade). Sous 1000 px, rien ne change.
+  Bouton « Masquer le stade » dans la bande, « Voir le stade » sous le score, à toutes les tailles : `stadeMasque(oui)`, choix
+  retenu dans `STADE_MASQUE_KEY`. Masqué, rien ne tourne (3D fermée, dessins arrêtés) mais `STD` garde score et cartons ;
+  `STD.monte({sc,m})` rouvre la 3D en plein match avec le score (`o.score` du moteur) et le onze de la minute. Une 3D refusée
+  est retentée à chaque match (sauf deux plantages dans la session) et `stade3dRefusee()` dit au joueur de relancer son
+  navigateur : Chrome coupe la carte graphique pour toute la session, le jeu n'y peut rien. Gardé par `harness-match3d.cjs` (E).
+  **UN ABSENT SE VOIT AVANT DE SIGNER (v3.82, retour de l'auteur du 22/12/2026 : une recrue achetée blessée pour sept
+  journées sans le savoir).** Seul l'écran Effectif disait blessé ou suspendu. `absCourt(j)` (sous le nom, dans un tableau :
+  marché, club adverse, effectif, marché de la semaine) et `absLong(j)` (une phrase : fiche du mercato, fiche générale,
+  confirmation d'achat, prêt entrant, coup à faire) sont les DEUX seules écritures : **tout nouvel écran où l'on recrute
+  appelle l'une des deux**. La fiche ne dit plus « ronge son frein sur le banc » d'un absent. Gardé par `harness-absents.cjs`.
+  **LA PETITE CARTE DIT LA BONNE DIVISION (v3.81, nuit du 22/12/2026, sixième ratissage : le compte et la sauvegarde,
+  l'effectif et la fiche d'un joueur)**. Le bug : sur l'accueil, sous « Vos autres carrières », chaque petite carte écrivait
+  « D1 » ou « D2 », quel que soit le pays. Arsenal, « Premier League » sur la grande carte, devenait « D1 » une ligne plus bas,
+  la Juventus aussi. La cause : `sous` dans `panneauCarrieres` écrivait `D${p.div}` au lieu de passer par `divCarte(p)`, comme
+  la grande carte. La correction : `divCarte(p)` aux deux endroits. **La vérification ajoutée à `fantome.cjs`** :
+  `verifieCartes`, au premier jour de chaque carrière, dessine l'étagère avec la carrière en cours en deuxième position et y
+  cherche le vrai nom de sa division. Preuve : 30 alertes en 30 carrières sur `main`, aucune sur la v3.81.
+  **Entrés dans `fantome.cjs` la même nuit, après trois nuits vertes dans le script du ratissage** : `verifieTableaux` (pas plus
+  de passes décisives que de buts, qui a un but ou une passe a joué, l'écran du classement dit les vrais chiffres, le tableau
+  des buteurs ouvre sur le vrai meilleur total, la presse nomme le vrai premier, aucune dépêche cassée), `verifieDepart`
+  (seize joueurs, deux gardiens, chaque ligne couverte, des âges entre 15 et 42 ans, un nom, un stade) et, dans
+  `verifieIntersaison`, un club non relégable reste en première division. Chaque famille a été prouvée sur une partie abîmée
+  exprès : toutes sonnent, et se taisent sur une partie saine.
+  Trois fausses alertes de mes scripts cette nuit, corrigées chez moi, pas dans le jeu : (1) deux joueurs du même nom dans un
+  effectif (un prêté et un joueur du cru, tous deux inventés) : on les départage au poste avant de comparer la ligne de
+  l'effectif à la fiche ; (2) l'homme du match peut être un jeune appelé en renfort le soir même, absent de la photo d'avant
+  match ; (3) Furiani et Armand-Cesari, Mezzavia et Ange-Casanova sont les mêmes stades. Et un piège de mon joueur de
+  captures : au huitième match, la fenêtre du parrainage mène à « Créer mon compte » ; il faut la fermer (`cFerme`,
+  `bParrainFerme`), sinon il clique « Créer mon compte » en boucle.
+  **Ce que le ratissage a appris cette nuit, et qui n'a PAS été touché (décisions de l'auteur)** : les âges de la saison
+  1996-97 n'avancent pas (139 vrais joueurs ont le même âge qu'en 1995-96, puis prennent deux ans en 1997-98 : Roche 28, 28,
+  30) ; une finale gagnée en résultat instantané s'annonce « Finale : QUALIFIÉ ! … à domicile » ; « Zéro franc de transfert »
+  en Angleterre, en Italie et en 2016 ; « Bienvenue au Olympique de Marseille » dans la saison fondatrice ; la suppression du
+  compte sans réseau répond « Le jeu continue, sans compte pour l'instant » ; « tu » et « vous » dans la même fenêtre
+  (« L'étagère est pleine ») ; la fiche d'un joueur blessé dit « ronge son frein sur le banc » ; « Arrivé en 2016-17 · il
+  était déjà là » ; la saison 2016-17 garde les stades, les capacités et les présentations de 2003 (Lyon à Gerland, Bordeaux à
+  Chaban-Delmas, Nice troisième en vrai et « maintien » dans le jeu). À savoir avant de crier au bug : la première division
+  française du jeu a toujours vingt clubs (Caen et Nancy sont repêchés en 1997-98, c'est voulu).
+  **CINQ DÉCISIONS DE L'AUTEUR D'UN COUP (v3.85, 22/12/2026, « 1A 2A 3A 4A 5A »)**. (1) **Les phrases qui disaient faux** : une
+  finale se gagne (« Finale : GAGNÉE ! », sans « à domicile ») au lieu de « QUALIFIÉ ! » ; « X vous souhaite la bienvenue » remplace
+  « Bienvenue au X » (aucun article à accorder) ; plus de « Zéro franc » (v2.73 : aucune devise) ; une grande gueule ne vante un
+  carton que s'il a eu lieu cette saison, au vrai score (`butsDernierDuel`), et la Coupe d'Europe que si son club la joue
+  (`joueEurope`) ; un compte pas supprimé faute de réseau le dit ; « Déjà là quand vous avez pris les rênes » ; le palier
+  « Stade de Division 1 » devient « Stade de première division » (prototypes, puis greffes STADE3D et STADEPIX).
+  (2) **Les âges de 1996-97** : la table portait « âge TM − 1 », donc un an de retard pour les hommes nés au second semestre.
+  293 joueurs prennent un an, un par un, d'après les saisons voisines (même nom, même poste). Restent tels quels 136 hommes sans
+  voisin, 7 dont les deux voisines se contredisent et 4 homonymes. **La règle « tolérer un an sur une ancre 96/97 » ne vaut donc
+  plus que pour ceux-là.** (3) **« Ligue 1 » et « Ligue 2 » à partir de 2002-03** (`PAYS.FR.div1` et la suite, étiquettes L1 et
+  L2), ce qui annule l'arbitrage de chantier-saisons.md, et onze clubs français à leur vrai stade de 2011 à 2016
+  (`STADE_EPOQUE`). Seuls les états durables entrent : ni travaux, ni exil d'un an, puisqu'un club ne déménage pas en cours de
+  carrière. Les présentations de clubs figées en 2003 sont l'étape suivante. (4) **LE TOUT PREMIER MATCH**, à l'essai une semaine :
+  pour le premier direct d'un navigateur (`premierDirect()`), vitesse « Rapide », un seul arrêt (la mi-temps), pas de moment à la
+  90e. Mesuré au navigateur : 54 secondes au lieu de 123. À juger sur la part des « partie-lancee » qui arrivent à
+  « premier-match » (8 sur 22 avant). (5) **Une carrière illisible se retire** (`carriereAbimee`), seulement si le fichier est abîmé ;
+  la copie en ligne n'est pas touchée. **Vérifications ajoutées au fantôme** : `verifieDits`, `verifieAges`, et la vitesse du
+  premier direct dans `fantome-navigateur.py`. Preuve : les deux premières sonnent sur la v3.84 et se taisent sur la v3.85.
+  **LE GRAND MÉNAGE (v3.86, 22/12/2026, « tout A », décisions 9, 10, 11, 13, 14, 17 et 18)**. (9) Sur téléphone, les tableaux
+  du marché, de l'effectif et d'un club adverse tiennent dans l'écran à 360 px : la colonne du nom prend la place qui reste et
+  se coupe par « … », les pictos de caractère passent sous le nom ; chez un club adverse (`.vueTab`), progression, buts et
+  boutons s'effacent (`.vueDet`) et « Acheter » vit dans la fiche (`#bAchF`). (10) Les prénoms du recruteur : orthographes
+  d'origine, et quatre homonymes en toutes lettres dans les listes (David Silva, Daniel Sturridge, Antonio Nocerino, Míchel
+  Salgado). (11) `accorde(t)` met l'article devant le nom du club (« du Havre AC », « au SM Caen », « de l'AS Monaco ») :
+  appelé par `esc()` et `notif()`, et sur les dépêches et la presse dans `retientAlmanach`. Le FIL DU MATCH reste brut (les
+  gabarits s'y reconnaissent) : c'est `ajouteLigne` qui l'accorde. **Piège : `esc(nom)` seul ne voit pas la préposition écrite
+  devant ; écrire `esc("à "+nom)`.** Un nouveau club dont le nom commence par un sigle inédit s'ajoute à `ART_LE`/`ART_L`.
+  Aussi : `aStade` dit « au Parc des Princes », `ordinalF` dit « 1ʳᵉ place », C1 = « Coupe des clubs champions » avant 1992,
+  `G.presseAil` écarte de « Ce qu'on disait de vous » les titres sur les autres clubs. (13) Boutons de 40 px au pouce hors
+  direct ; `confirme({danger:true})` met le geste sans retour en contour rouge et en second ; `demandeTransvaser` ; l'alerte
+  de mémoire pleine en haut de l'écran. (14) Un seul gardien par onze (`onzeBancal`), aucun gardien boucher, aucune note
+  au-dessus de 99, trois ans de sursis aux vétérans du recruteur (`ageJoker(t,3)`), colas de région (`clubs:`). (17) `numJ(date)`
+  et `totalJ()` : à l'écran, le vrai numéro de journée (« J13/34 » en Serie A à dix-huit) ; le moteur garde ses 38 dates. Tout
+  nouvel affichage d'une journée passe par `numJ`. Contrôles : `verifieMenage` et `verifiePrenoms` dans `fantome.cjs`, l'article
+  relu aussi dans les écrans rendus. Preuve : ils sonnent sur la v3.85 et se taisent sur la v3.86.
+  **LES PHRASES, LE VOUS, LES ONGLETS, LA MESURE (v3.87, 22/12/2026, décisions 6, 12, 15 et 16)**. (6) `tournure(cle, liste)` :
+  quatre ou cinq façons de dire les nouvelles qui reviennent, jamais deux fois de suite la même ; le banc, les cuits et les
+  progrès de la semaine tiennent chacun sur UNE ligne (`majMoral`, `progression`) ; le leader ne revient que s'il change, puis
+  une semaine sur trois. (12) Le jeu dit « vous » PARTOUT, compte et parrainage compris (annule le tutoiement du 29/09) ; « tu »
+  ne reste que sur l'affiche d'accueil et le message que le joueur envoie à ses amis. (15) `co.tours` et `eu.tours` rangent, à
+  chaque tour, qui reste et trois surprises au plus ; éliminé, l'onglet montre « Pendant ce temps » (`carnetHTML`), et les
+  résultats se replient au-delà de quatre matchs. (16) Étapes `coup-envoi` et `mi-temps` (direct seulement), et `appareil`.
+  La table `parcours` doit accepter les deux étapes et la colonne `appareil` ; sans elle, les autres étapes repartent sans la
+  colonne (400), rien n'est perdu.
 - **L'ACCUEIL EN DOUCEUR (v3.43, choix de l'auteur du 02/12/2026, « A pour chaque » sur la page « Accueil en douceur »)** :
   réponse aux onze fenêtres comptées par le fantôme. Pendant les **`ACCUEIL_J` = 5 premières journées de la PREMIÈRE
   carrière d'un navigateur** (`G.accueil`, posé par `nouvellePartie` d'après `accueilPremiere()` : jamais au harnais,

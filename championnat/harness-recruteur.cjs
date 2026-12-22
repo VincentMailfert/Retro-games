@@ -239,7 +239,7 @@ try {
   const VP = api.VIVIER_PEPITES_ITA, ans = Object.keys(VP).map(Number);
   if (!(ans.length === 20 && ans.every(a => a >= 1990 && a <= 2009 && VP[a].length >= 1))) fail("étés des pépites : " + ans.join(","));
   else ok("vingt étés, chacun avec au moins une pépite de Serie B");
-  const mal = []; for (const a of ans) for (const e of VP[a]) if (e.length !== 8 || e[6] !== "ITA" || !e[7] || !/\(Serie B\)$/.test(e[5]) || e[3] > e[4] || a - e[2] > 24 || /—/.test(e[5])) mal.push(a + " " + e[0]);
+  const mal = []; for (const a of ans) for (const e of VP[a]) if (e.length !== 8 || e[6] !== "ITA" || (!e[7] && /^\p{Lu}\. /u.test(e[0])) /* écrit en toutes lettres, le nom porte déjà son prénom (v3.86) */ || !/\(Serie B\)$/.test(e[5]) || e[3] > e[4] || a - e[2] > 24 || /—/.test(e[5])) mal.push(a + " " + e[0]);
   if (mal.length) fail("pépites mal formées : " + mal.join(", ")); else ok("format tenu, club suivi de « (Serie B) », vingt-quatre ans au plus");
   const ids = api.CLUBS_ITA.map(c => c.id), S = api.SIEGES_ITA[1995], CLE = "ITA-ESSAI-PEP";
   api.SAISONS[CLE] = { pays: "ITA", an: 1995, titre: "1995-96", nom: "Essai", d1: ids.slice(0, 18), d2: ids.slice(18, 38), starsD1: {}, starsD2: {},
