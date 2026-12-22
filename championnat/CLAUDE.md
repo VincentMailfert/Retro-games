@@ -7902,6 +7902,80 @@ l'auteur a tranché le 12/11/2026 (ITA-B) que tous les championnats comptent en 
 du cadre local : DEU-B.
 Gardé par **`harness-clubs-deu.cjs`**.
 
+### LE CADRE ALLEMAND (DEU-B, v3.80, tâche planifiée du 22/12/2026)
+Deuxième étape du lot structure qui précède l'Allemagne, calquée sur ITA-B. **Choisie parce que la saison du jour ne
+pouvait pas se faire** : FRA 2017-18, première case française, s'est arrêtée sur la toute première page Transfermarkt,
+refusée par le mode automatique de l'environnement de la tâche malgré l'autorisation de l'auteur (ligne « PAS LIVRÉE »
+du journal, poussée sur `main` en début de nuit) ; toutes les saisons françaises, anglaises et allemandes ont besoin de
+la même source, et l'ordre de priorité passe alors à l'étape de structure dont dépendent les saisons allemandes.
+DEU-B ne lit que Wikipédia et Wikidata. **Aucune saison allemande n'est jouable**, aucune ligne du moteur n'est
+touchée : une entrée de `PAYS` et des tables nouvelles, rangées dans les tables par pays déjà en place.
+
+**0. `PAYS.DEU`**, selon la règle de la v2.68 (un pays entre dans la table dès que son chantier commence) : Bundesliga
+et 2. Bundesliga sur toute la fenêtre (étiquettes `BL` et `2BL`), DFB-Pokal, nationalité `DEU`, marqueur de sacre
+« L'ALLEMAGNE SACRÉE », drapeau noir, rouge, or. L'accueil le montre grisé et « bientôt » tant qu'aucune saison `DEU-`
+n'est dans `SAISONS`, ce que `harness-pays.cjs` contrôle déjà tout seul.
+
+**1. Les sièges européens (`SIEGES_DEU`, branché dans `SIEGES_PAYS`).** Les quarante-neuf pages d'édition de la Wikipédia
+anglaise, lues en texte brut par le drapeau allemand (GER, FRG en 1990) des tableaux de participants, qui disent aussi
+comment chaque club est entré (rang, coupe, Intertoto, fair-play, tenant du titre). Mêmes règles que `SIEGES_ANG` et
+`SIEGES_ITA` : listes disjointes (le reversé de la C1 n'est listé qu'en C1 : Dortmund en 2001 et 2003, Werder en 2007
+et 2008, Schalke en 2008, Wolfsburg en 2009…), Intertoto et fair-play en C3, C2 vide après 1998. Ordre : le classement
+de la saison d'avant, puis la coupe, l'Intertoto, le fair-play, le titre européen, l'Est. **La réunification** : en
+1990-91, les clubs de RDA (Dresde, Schwerin, Chemnitz, Magdebourg) jouent pour la RDA et ne sont pas listés ; en
+1991-92, Hansa Rostock joue la C1 avec Kaiserslautern, Erfurt et Halle la Coupe UEFA, et **Stahl Eisenhüttenstadt
+(C2), jamais en Bundesliga ni en 2. Bundesliga, n'est pas dans `CLUBS_DEU`** : seul club allemand de la fenêtre laissé
+de côté. Des clubs du dessous : Hanovre 96 (C2 1992-93 depuis la 2. Bundesliga), Kaiserslautern (C2 1996-97, l'année
+de sa descente), l'Union Berlin (C3 2001-02) et Aix-la-Chapelle (C3 2004-05), finalistes de la coupe. Délégation de
+six à neuf clubs. Les cinq codes partagés de DEU-A (`BAY`, `DOR`, `WER`, `KAI`, `MGL`) quittent le vivier dès que
+l'Allemagne est jouée, et le tableau garde ses seize clubs dans les trois coupes (le harnais le joue). **Piège de
+lecture** : les tableaux de participants posent le drapeau sur une ligne et le club sur la suivante, et l'édition
+1991-92 écrit `{{fbaicon|Germany}}` au lieu de `GER` ; un extracteur ligne à ligne rendait la C1 1992-93 vide.
+
+**2. Les étés (`HONNEURS_PAYS.DEU`)**, les dix-sept étés de 1992 à 2024, vérifiés sur la Wikipédia allemande
+(« Deutsche Fußballnationalmannschaft/Weltmeisterschaften » et « …/Europameisterschaften » : récit et tableau de chaque
+match, date, score, lieu). **Deux sacres, et seuls eux portent le marqueur** : l'Euro 1996 (Bierhoff, le premier but en
+or de l'Euro, à Wembley) et la Coupe du monde 2014 (Götze au Maracanã, après le 7-1 de Belo Horizonte). Les finales
+perdues de Göteborg (1992), Yokohama (2002) et Vienne (2008) ne le portent pas ; le harnais joue 1996 (fête) et 2002
+(rien). Le titre de 1990 n'a pas de clé : la table commence en 1992 comme celle des autres pays.
+
+**3. Les noms (`NOMS_DEU`, `PRENOMS_DEU`, origine `deu`).** Cinquante-cinq patronymes allemands, du Nord bas-allemand à la
+Bavière, sur cent candidats : **aucun footballeur dans Wikidata**, vérifié de deux façons (nom de famille P734 d'un
+footballeur, et recherche plein texte « nom + métier footballeur » passée par le service SPARQL, l'API directe
+limitant le débit) ; quarante sont sortis (Holzapfel, Knobloch, Nachtigall, Vogelsang, Dannenberg, Bierbaum…), et cinq
+survivants aussi parce qu'un homme ou une marque célèbre les porte (Wiesenthal, Winterkorn, Birkenstock, Langenscheidt,
+Eulenburg). Aucun n'est un nom curé du fichier ni d'un relevé. Règle d'ITA-B tenue : le pays entre dans `NOMS_LUS`,
+pas dans `NOMS_TOUS`. Vingt-deux initiales (pas de Q, X, Y, Z), cinquante et un prénoms d'Ouest et d'Est, dix récits
+de la Ruhr à la Baltique.
+
+**4. Les petits clubs de la DFB-Pokal (`CLUBS_AMATEURS_DEU`)** : vingt-huit vrais clubs des divisions du dessous, chacun
+retrouvé sur sa page de la Wikipédia anglaise (une seule requête pour les vingt-huit titres), aucun dans `CLUBS_DEU`
+(Babelsberg, Paderborn, Offenbach ou Trèves, qui ont joué la 2. Bundesliga dans la fenêtre, n'en sont donc pas). Dont
+Holstein Kiel (champion 1912), le Freiburger FC (1907), le BFC Dynamo et le TSV Vestenbergsgreuth, tombeur du Bayern
+au premier tour de 1994-95 (sa page le dit). **Piège évité sans toucher à une assertion** : `harness-textes-ita` compte
+`AMATEURS_TOUS` comme l'union française, anglaise et italienne, exactement (un premier passage l'a fait rougir) ;
+`AMATEURS_TOUS` reste donc tel quel, et la lecture (`estAmateur`, `amaById`) passe par **`AMATEURS_LUS`**, qui ajoute
+l'Allemagne. Même règle que `NOMS_LUS` : pour l'Espagne, on ajoute le pays aux deux ensembles `…_LUS`.
+
+**5. Les incidents** : la **taupe du quotidien populaire** (`maulwurf`, le grand quotidien aux titres en capitales
+rouges, sans nommer de titre) et l'**Abitur** (`abitur`), jumeaux du Corbeau et du bac, mêmes poids, conditions et
+effets.
+
+**6. Les éternels seconds (`JAMAIS_CHAMPION_DEU`, `PREMIER_TITRE_DEU`)**, d'après le tableau « Vereine nach
+Meistertiteln » de la Wikipédia allemande, qui sépare les titres de toute l'Allemagne, de l'Ouest et de RDA :
+dix-huit clubs champions avant 1990, soixante jamais. **Trois choix, à valider par l'auteur** : (a) **les titres de RDA
+ne comptent pas** (le registre dit « champion d'Allemagne ») : Dresde, Rostock, Iéna, Erfurt, Chemnitz, Zwickau restent
+« jamais champions » ; (b) **la source tranche les héritages** : le VfB Leipzig de 1903 n'est pas celui de 1991 (l'ancien
+Lok), le Karlsruher FC Phönix de 1909 n'est pas le Karlsruher SC, l'Union 92 de 1905 n'est pas l'Union Berlin ; la
+SpVgg Fürth (1914 à 1929) est rendue à Greuther Fürth ; (c) **deux premiers titres tombent dans la fenêtre** :
+Wolfsburg en 2008-09 et Leverkusen en 2023-24 (`PREMIER_TITRE_DEU = {WOB:2008, LVK:2023}`).
+
+**Ce qui N'EST PAS fait, et reste ouvert** : les **sponsors et équipementiers allemands** (liste arrêtée par l'auteur,
+rien d'écrit), le **recruteur** allemand et le **mot des clubs** (`MALEDICTIONS`), comme pour l'Italie après ITA-B ; la
+taille réelle de la Bundesliga (dix-huit clubs) n'est pas décidée : le jeu joue à vingt (règle de la consigne). Le
+harnais de pays `harness-allemagne.cjs` est DEU-C.
+Gardé par **`harness-textes-deu.cjs`** (neuf sections, une saison allemande entière jouée sur un plateau d'essai).
+
 ### MOD-A — L'époque moderne (v3.60, tâche planifiée du 13/12/2026)
 
 L'étape de structure qui ouvre les saisons 2010-11 à 2025-26 (section « Après 2010 » de `chantier-saisons.md`).

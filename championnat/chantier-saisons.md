@@ -318,8 +318,16 @@ sur `secours/2026-12-11` reste où il est.
       couleurs à la palette maison, vingt-deux derbys (le Klassiker reste hors de `RIVAL`, à valider). La monnaie
       n'a plus d'objet (tout compte en « M » depuis ITA-B) ; les sponsors et équipementiers attendent la liste de
       l'auteur. Voir « LES CLUBS ALLEMANDS » dans `CLAUDE.md`, gardé par `harness-clubs-deu.cjs`.*
-- [ ] **DEU-B — Le cadre local** : Bundesliga / 2. Bundesliga, DFB-Pokal, sièges européens allemands par
+- [x] **DEU-B — Le cadre local** : Bundesliga / 2. Bundesliga, DFB-Pokal, sièges européens allemands par
       saison, textes et sélection allemande, et la réunification (clubs de l'Est qui entrent en 1991-92).
+      *Fait le 22/12/2026 (v3.80) par la tâche de nuit, choisie par l'ordre de priorité (FRA 2017-18 arrêtée sur la
+      première page Transfermarkt, refusée par l'environnement). `PAYS.DEU` (drapeau « bientôt »), `SIEGES_DEU` (les
+      vingt saisons, relevées sur les quarante-neuf pages d'édition ; les clubs de RDA de 1990-91 hors liste, Hansa
+      Rostock en C1 1991-92, Stahl Eisenhüttenstadt hors registre), dix-sept étés dont deux sacres (1996, 2014),
+      cinquante-cinq patronymes sans footballeur dans Wikidata, vingt-huit petits clubs de la DFB-Pokal, la taupe du
+      quotidien populaire et l'Abitur, soixante clubs jamais champions (titres de RDA non comptés, Wolfsburg et
+      Leverkusen maudits jusqu'à leur premier titre, à valider). Les sponsors attendent la liste de l'auteur. Voir
+      « LE CADRE ALLEMAND » dans `CLAUDE.md`, gardé par `harness-textes-deu.cjs`.*
 - [ ] **DEU-C — Le harnais** : `harness-allemagne.cjs`.
 
 ### Allemagne — 20 saisons

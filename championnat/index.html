@@ -27788,7 +27788,11 @@ const CLUBS_AMATEURS_DEU=[
 const AMATEURS_PAYS={FR:CLUBS_AMATEURS, ANG:CLUBS_AMATEURS_ANG, ITA:CLUBS_AMATEURS_ITA, DEU:CLUBS_AMATEURS_DEU};
 /* La LECTURE balaie toutes les listes (une sauvegarde française relue doit retrouver ses villages quel
    que soit le pays regardé) ; le TIRAGE, lui, ne prend que ceux du pays de la carrière. */
-const AMATEURS_TOUS=CLUBS_AMATEURS.concat(CLUBS_AMATEURS_ANG, CLUBS_AMATEURS_ITA, CLUBS_AMATEURS_DEU);
+const AMATEURS_TOUS=CLUBS_AMATEURS.concat(CLUBS_AMATEURS_ANG, CLUBS_AMATEURS_ITA);
+/* AMATEURS_TOUS reste l'union française, anglaise et italienne d'ITA-B (harness-textes-ita la compte telle quelle,
+   comme harness-textes-ang compte NOMS_TOUS) ; la LECTURE, elle, balaie tous les pays, Allemagne comprise, par
+   AMATEURS_LUS (DEU-B, même règle que NOMS_LUS). */
+const AMATEURS_LUS=AMATEURS_TOUS.concat(CLUBS_AMATEURS_DEU);
 function clubsAmateurs(){ return AMATEURS_PAYS[paysVu().code]||CLUBS_AMATEURS; }
 const COUPE_TOURS=[ // tours intercalés en semaine ; j = valeur de G.journee à laquelle le tour se joue
   {nom:"32es de finale",  court:"32es",   j:10},
@@ -27846,8 +27850,8 @@ const COUPE_DOTATION=[0.3e6, 0.6e6, 1.0e6, 1.8e6, 3.0e6, 5.0e6]; // 32es · 16es
 const COUPE_DOTATION_VAINQUEUR=8e6;  // dotation du vainqueur de la Coupe de France
 
 function melange(a){ for(let i=a.length-1;i>0;i--){ const k=Math.floor(Math.random()*(i+1)); const t=a[i]; a[i]=a[k]; a[k]=t; } return a; }
-function estAmateur(id){ return AMATEURS_TOUS.some(a=>a.id===id); }
-function amaById(id){ return AMATEURS_TOUS.find(a=>a.id===id); }
+function estAmateur(id){ return AMATEURS_LUS.some(a=>a.id===id); }
+function amaById(id){ return AMATEURS_LUS.find(a=>a.id===id); }
 function nomCoupe(id){ if(estAmateur(id)) return amaById(id).nom; const c=clubById(id); return c?c.nom:id; }
 function villeCoupe(id){ if(estAmateur(id)) return amaById(id).ville; const c=clubById(id); return c?c.nom:id; }
 function niveauCoupe(id){ // 0 amateur · 1 D2 · 2 D1 — sert à savoir qui reçoit

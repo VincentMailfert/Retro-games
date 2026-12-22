@@ -35,7 +35,7 @@ global.requestAnimationFrame = (cb) => setTimeout(cb, 0); global.cancelAnimation
 
 const epilogue = "\n;return {PAYS,HONNEURS_PAYS,honneurEte,voitPays,paysVu,natPays,leP,LeP,duP,adjPaysM,titreChampion," +
   "NOMS,NOMS_ANG,NOMS_ITA,NOMS_DEU,PRENOMS_DEU,NOMS_TOUS,NOMS_LUS,PRENOMS_GEN,ORIGINES,origineDuNom,prenomDe," +
-  "CLUBS_AMATEURS,CLUBS_AMATEURS_ANG,CLUBS_AMATEURS_ITA,CLUBS_AMATEURS_DEU,AMATEURS_TOUS,estAmateur,amaById," +
+  "CLUBS_AMATEURS,CLUBS_AMATEURS_ANG,CLUBS_AMATEURS_ITA,CLUBS_AMATEURS_DEU,AMATEURS_TOUS,AMATEURS_LUS,estAmateur,amaById," +
   "INCIDENTS,tireIncident,selections,jamaisChampion,JAMAIS_CHAMPION,JAMAIS_CHAMPION_ANG,JAMAIS_CHAMPION_DEU," +
   "PREMIER_TITRE_PAYS,JAMAIS_CHAMPION_ITA,CLUBS_DEU,CLUBS_ANG,SAISONS,SAISON_DEFAUT,SIEGES_DEU,SIEGES_ITA,SIEGES_ANG,SIEGES_PAYS,COMPETS,EUROCLUBS," +
   "nouvellePartie,jouerJournee,intersaison,clubById,euroInit,vivierEuro,siegePays,viviersEuroDe,plateauEnCours," +
@@ -287,9 +287,12 @@ console.log("\nE) Un deuxième gardien allemand ne s'appelle ni Dubreuil, ni Ram
 console.log("\nF) La DFB-Pokal se joue contre les petits clubs allemands");
 {
   ok(CLUBS_AMATEURS_DEU.length >= 24, `vingt-quatre petits clubs au minimum, la liste allemande en compte ${CLUBS_AMATEURS_DEU.length}`);
-  const ids = api.AMATEURS_TOUS.map(a => a.id);
+  const ids = api.AMATEURS_LUS.map(a => a.id);
   ok(ids.length === CLUBS_AMATEURS.length + CLUBS_AMATEURS_ANG.length + api.CLUBS_AMATEURS_ITA.length + CLUBS_AMATEURS_DEU.length && new Set(ids).size === ids.length,
-    "la lecture balaie les quatre listes, et aucun identifiant n'y est partagé");
+    "la lecture (AMATEURS_LUS) balaie les quatre listes, et aucun identifiant n'y est partagé");
+  ok(api.AMATEURS_TOUS.length === CLUBS_AMATEURS.length + CLUBS_AMATEURS_ANG.length + api.CLUBS_AMATEURS_ITA.length,
+    "AMATEURS_TOUS reste l'union d'ITA-B, comme NOMS_TOUS celle d'ANG-D");
+  ok(CLUBS_AMATEURS_DEU.every(a => api.estAmateur(a.id) && api.amaById(a.id) === a), "et un petit club allemand se relit par son identifiant");
   const champs = CLUBS_AMATEURS_DEU.filter(a => !a.id || !a.nom || !a.ville || !(a.force >= 41 && a.force <= 50));
   ok(champs.length === 0, `chaque club a son nom, sa ville et une force dans la fourchette 41-50${champs.length ? " — " + extrait(champs.map(a => a.id)) : ""}`);
   const sales = CLUBS_AMATEURS_DEU.filter(a => /[<>"&']/.test(a.nom + a.ville));
