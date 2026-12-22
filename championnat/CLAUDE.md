@@ -503,6 +503,11 @@ toujours « raconter quelque chose ».
   de la saison » citent un exploit de Guingamp face à Monaco dans une carrière au Paris SG ; l'objectif du champion en
   titre reste « Accrocher l'Europe (top 5) » ; Nantes paie Lacazette 109 M. Trente-quatre invariants posés dans le script
   du ratissage (coupe nationale, Europe, fin de saison, saison suivante) : tous verts, sauf le nom de la coupe d'Europe.
+  **UN ABSENT SE VOIT AVANT DE SIGNER (v3.82, retour de l'auteur du 22/12/2026 : une recrue achetée blessée pour sept
+  journées sans le savoir).** Seul l'écran Effectif disait blessé ou suspendu. `absCourt(j)` (sous le nom, dans un tableau :
+  marché, club adverse, effectif, marché de la semaine) et `absLong(j)` (une phrase : fiche du mercato, fiche générale,
+  confirmation d'achat, prêt entrant, coup à faire) sont les DEUX seules écritures : **tout nouvel écran où l'on recrute
+  appelle l'une des deux**. La fiche ne dit plus « ronge son frein sur le banc » d'un absent. Gardé par `harness-absents.cjs`.
   **LA PETITE CARTE DIT LA BONNE DIVISION (v3.81, nuit du 22/12/2026, sixième ratissage : le compte et la sauvegarde,
   l'effectif et la fiche d'un joueur)**. Le bug : sur l'accueil, sous « Vos autres carrières », chaque petite carte écrivait
   « D1 » ou « D2 », quel que soit le pays. Arsenal, « Premier League » sur la grande carte, devenait « D1 » une ligne plus bas,

@@ -359,7 +359,7 @@
      bordures (marge −1 px), l'état « en cours » s'allume en blanc — et jamais en jaune plein, réservé à l'action offerte (cf. v1.02). */
   .effTab td{vertical-align:middle;}
   .effTab .effNom, .effTab .effEtat, .effTab .effCar, .effTab td.num, .effTab th{white-space:nowrap;}
-  .effTab .effSt{display:block; font-size:.8em; line-height:1.15;}
+  .effTab .effSt, .absNom{display:block; font-size:.8em; line-height:1.15;}
   .effTab .effVieux{margin-right:3px; font-size:.8em;}
   .effBtns{display:inline-flex; white-space:nowrap; vertical-align:middle;}
   .effBtns button.ico{position:relative; display:inline-flex; align-items:center; justify-content:center; margin:0;
@@ -917,7 +917,7 @@ body.mode-direct.direct-fini .stDirect:not(.plein){width:min(100%, 64vh);margin:
    ~97% de vrais noms ; complétés à la marge par génération procédurale).
    ===================================================================== */
 
-const VERSION = "3.81"; // numéro de version — affiché en pied de page (accueil ET jeu)
+const VERSION = "3.82"; // numéro de version — affiché en pied de page (accueil ET jeu)
 const FMT = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");
 const MF  = n => Number.isFinite(n) ? (Math.round(n/1e5)/10).toLocaleString("fr-FR")+" M" : "-"; // repli : un montant absent s'écrit —, jamais « NaN M »
 /* ---------- LES PAYS (ANG-A, v1.80) ----------
@@ -18416,6 +18416,14 @@ function jaugeFraich(j, w){ // la petite barre télétexte, même grammaire que 
   const f=Math.round(fraich(j)), p=libFraich(j);
   return `<span style="display:inline-block;width:${w||46}px;height:8px;border:1px solid var(--line);vertical-align:middle"><span style="display:block;height:100%;width:${f}%;background:var(--${p[2]})"></span></span>`;
 }
+/* L'ABSENT SE VOIT AVANT DE SIGNER (v3.82, retour de l'auteur du 22/12/2026 : « j'ai acheté un joueur sans me rendre
+   compte qu'il était blessé pour 7 journées »). Seul l'écran Effectif disait blessé ou suspendu : le mercato, la fiche,
+   le club adverse et les fenêtres de signature se taisaient. Deux écritures, partagées par tous ces écrans : la courte
+   sous le nom dans un tableau, la phrase entière dans une fiche ou avant un engagement. "" pour un homme disponible. */
+function absCourt(j){ return [j.bless>0?`<span class="rouge">blessé ${j.bless} j.</span>`:"", j.susp>0?`<span class="jaune">suspendu ${j.susp} j.</span>`:""].filter(Boolean).join(" · "); }
+function absLong(j){ const n=k=>k+" journée"+(k>1?"s":"");
+  return (j.bless>0?`<p class="rouge" style="margin-top:6px">🏥 <b>Blessé</b>, indisponible encore ${n(j.bless)}.</p>`:"")
+        +(j.susp>0?`<p class="jaune" style="margin-top:6px">🟥 <b>Suspendu</b> encore ${n(j.susp)}.</p>`:""); }
 function dispo(j){ return !(j.bless>0) && !(j.susp>0) && !j._reposIncident; }
 function alignable(j){ return dispo(j) && !j.repos; } // « mis au repos » : la Ligue le compte sur la feuille, vous l'écartez
 function onze(c, fk){ // fk : une formation imposée (le choix de l'adversaire essaie les trois) ; absent, celle du club
@@ -22862,6 +22870,7 @@ function acheter(j){
   modalSignature({
     titre:"✍️ Signer "+nomLong(j.nom)+" ?",
     corps:`<p><span class="pos-${j.pos}">${j.pos}</span> · ${j.age} ans · note <b class="fort">${j.note}</b>${vd?' · <span class="dim">'+esc(vd.nom)+'</span>':""}</p>
+      ${absLong(j)}
       <p style="margin-top:6px">Indemnité réclamée : <b class="fort">${MM(prix,1)}</b>, prélevée sur le budget transferts.</p>
       <p class="dim">Il vous resterait ${MM((G.budget-prix),1)} de budget · salaire ${UU(salaire(j))}/sem.</p>
       ${(venal>=5||j.note>=80)?`<p class="dim" style="margin-top:6px">Son agent n'a pas encore dit son dernier mot.</p>`:""}`,
@@ -23033,6 +23042,7 @@ function modalPret(j, sens){ // sens: "in" = emprunter, "out" = prêter
   fiche.innerHTML=`<div class="card">
     <h2>${sens==="in"?"Emprunter":"Prêter"} ${esc(j.nom)}</h2>
     ${sens==="out"?`<p style="margin-top:6px">Destination proposée : <b class="fort">${esc(hote.nom)}</b> <span class="dim">(prestige ${hote.pres}/10 · il y jouera titulaire)</span>.</p>`:""}
+    ${sens==="in"?absLong(j):""}
     <p style="margin-top:8px">Durée :
       <select id="selD">${durees.map(o=>`<option value="${o.d}">${o.lib}</option>`).join("")}</select>
       · Indemnité : <b class="fort">${UU(tarif)} / journée</b> ${sens==="in"?"(à payer)":"(encaissée)"}</p>
@@ -26303,6 +26313,7 @@ function panneauFlash(){
    <h2 style="color:#ff8a3d">${solde?"🔥 LE COUP À FAIRE : cette journée seulement":"🆓 JOUEUR LIBRE : cette journée seulement"}</h2>
    <p><b class="fort">${esc(j.nom)}</b> · <span class="pos-${j.pos}">${j.pos}</span> · ${j.age} ans · note <b>${j.note}</b>${
      solde?` · <span class="dim">${esc(vend?vend.nom:"")}</span>`:` · <span class="dim">ex-${esc(j.lieu)}</span>`}</p>
+   ${absLong(j)}
    <p style="margin-top:6px;font-style:italic">« ${esc(f.motif)} »</p>
    <p style="margin-top:6px">Transfert : <b class="fort">${cout}</b>${solde?` <span class="dim">(au lieu de ${MM(f.plein,1)})</span>`:""}
      · Salaire : <b class="${(j.salMult||1)>1.2?"rouge":"fort"}">${UU(salaire(j))}/sem</b>${(j.salMult||1)>1.2?' <span class="dim">il monnaie sa liberté</span>':""}</p>
@@ -26485,7 +26496,7 @@ function ouvreMarche(suite){
       return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #1f3352">
         <div style="min-width:0"><b class="fort">${esc(nomLong(j.nom))}</b> <span class="pos-${j.pos}">${j.pos}</span>
           <span class="dim">· ${j.age} ans · note</span> <b>${j.note}</b><br>
-          <span class="dim" style="font-size:13px">${sous}</span>${extra||""}</div>
+          <span class="dim" style="font-size:13px">${sous}</span>${(a=>a?`<br><span style="font-size:13px">${a}</span>`:"")(absCourt(j))}${extra||""}</div>
         ${ok?`<button class="${conf?"big":"act"} bMkSig" data-c="${cle}" style="white-space:nowrap;flex-shrink:0;width:auto;margin:0">${conf?"Confirmer : ":"Signer · "}${prixTxt}</button>`
             :`<span class="rouge" style="font-size:13px;white-space:nowrap;flex-shrink:0">${prixTxt} · hors budget</span>`}
       </div>`;
@@ -35083,7 +35094,7 @@ function ecranClubVue(id){
      <span class="${fenetreOuverte()?"vert":"rouge"}">${esc(msgMercato())}</span></p>
    <table style="margin-top:6px"><tr><th>Joueur</th><th>P</th><th class="num">Âge</th><th class="num">Note</th><th class="num">Prog.</th><th class="num">Buts</th><th class="num">P.déc.</th><th class="num">Prix</th><th></th></tr>
    ${js.map((j,i)=>`<tr class="click" data-i="${c.joueurs.indexOf(j)}">
-     <td>${esc(j.nom)}${j.pretIn?' <span class="dim">[en prêt ici]</span>':""}${j.pretOut?' <span class="dim">[prêté]</span>':""}</td><td class="pos-${j.pos}">${j.pos}</td>
+     <td>${esc(j.nom)}${j.pretIn?' <span class="dim">[en prêt ici]</span>':""}${j.pretOut?' <span class="dim">[prêté]</span>':""}${(a=>a?`<span class="absNom">${a}</span>`:"")(absCourt(j))}</td><td class="pos-${j.pos}">${j.pos}</td>
      <td class="num">${j.age}</td><td class="num"><b>${j.note}</b></td>
      <td class="num">${j.note>(j.note0||j.note)?'<span class="vert">▲+'+(j.note-j.note0)+'</span>':'<span class="dim">-</span>'}</td>
      <td class="num">${j.buts}</td><td class="num">${j.passes||0}</td>
@@ -35178,8 +35189,7 @@ function ecranEffectif(){
    <table class="effTab"><tr><th></th><th class="effNom">Joueur</th><th>P</th><th class="num effAge">Âge</th><th class="num">Note</th><th class="num">Forme</th><th class="num effMor">Moral</th><th class="num effVal" title="Valeur marchande, en millions">Valeur ${paysVu().millions}</th><th></th></tr>
    ${js.map(j=>{ const i=c.joueurs.indexOf(j), lf=libFraich(j), f=Math.round(fraich(j));
      const etats=[
-       j.bless>0?`<span class="rouge">blessé ${j.bless} j.</span>`:"",
-       j.susp>0?`<span class="jaune">suspendu ${j.susp} j.</span>`:"",
+       absCourt(j),
        j.pretIn?`<span>prêt, retour J${(G.prets.find(p=>p.uid===j.uid)||{fin:"?"}).fin}</span>`:""].filter(Boolean);
      return `<tr class="click" data-i="${i}">
      <td class="effEtat">${xi.includes(j)?'<span class="jaune">XI</span>':""}${j.titu?'<span title="Titularisé de force">★</span>':""}${j.repos?'<span title="Mis au repos, il récupère">🛌</span>':""}${j.avendre?'<span title="Sur la liste des transferts">🏷️</span>':""}</td>
@@ -35294,6 +35304,7 @@ function ouvreFiche(j){
   fiche.innerHTML=`<div class="card">
     <h2>${esc(nomLong(j.nom))}</h2>
     <p>Poste : <span class="pos-${j.pos}">${j.pos}</span> · Âge : ${j.age} ans</p>
+    ${absLong(j)}
     <p>Note : <b class="fort">${j.note}</b>/100
        ${prog>0?`<span class="vert">▲ +${prog}</span>`:""}</p>
     <p>Valeur : ${MM(v1,1)}
@@ -35309,7 +35320,7 @@ function ouvreFiche(j){
        Agressivité ${j.agress||5}/10 · ${esc(agressLib(j.agress||5))}<br>
        Fragilité ${j.fragile||5}/10 · ${esc(fragLib(j.fragile||5))}<br>
        Vénalité ${j.venal||5}/10 · ${esc(venalLib(j.venal||5))}</p>
-    <p>Moral : <b class="${(j.moral||65)>=70?"vert":((j.moral||65)<=40?"rouge":"jaune")}">${Math.round(j.moral||65)}/100</b>${(j.sansJouer||0)>=3?' <span class="rouge">ronge son frein sur le banc</span>':""}</p>
+    <p>Moral : <b class="${(j.moral||65)>=70?"vert":((j.moral||65)<=40?"rouge":"jaune")}">${Math.round(j.moral||65)}/100</b>${(j.sansJouer||0)>=3&&dispo(j)?' <span class="rouge">ronge son frein sur le banc</span>':""}</p>
     <p>Forme : ${jaugeFraich(j,80)} ${libFraich(j)[3]} <b class="${libFraich(j)[2]}">${esc(libFraich(j)[1])}</b> <span class="dim">(${Math.round(fraich(j))}/100)</span>${j.repos?' <span>🛌 au repos</span>':""}</p>
     ${j.capitaine?`<p class="jaune">©️ Capitaine de l'équipe</p>`
       :(j.club===G.monClub&&!j.pretIn?`<p class="dim">Capitanat : ${esc(libLeadership(j))} <button class="act" id="bCap" style="margin-left:6px">©️ Nommer capitaine</button></p>`:"")}
@@ -35349,6 +35360,7 @@ function ecranMercato(){
   const ficheMercato=j=>{ const dv=divOf(j); return `
     <h2 style="margin:0 0 2px">${esc(nomLong(j.nom))}</h2>
     <p style="margin:0"><span class="pos-${j.pos}">${j.pos}</span> · ${j.age} ans · <span class="dim">${esc(clubById(j.club).nom)}</span> <b class="fort">D${dv}</b></p>
+    ${absLong(j)}
     <p style="margin:8px 0 4px">Note <span class="noteLed">${j.note}</span>${j.note>(j.note0||j.note)?' <span class="vert">▲+'+(j.note-j.note0)+'</span>':""}</p>
     <p style="margin:0">Prix demandé : <b class="${prixAchat(j)>G.budget?"rouge":"fort"}">${MM(prixAchat(j),1)}</b>${prixAchat(j)>G.budget?' <span class="rouge">· hors budget</span>':""}</p>
     <p style="margin:2px 0 0" class="dim">Salaire : ${UU(salaire(j))}/sem</p>
@@ -35383,7 +35395,7 @@ function ecranMercato(){
         <th class="num click" data-c="prix">Prix${fl("prix")}</th><th class="mAch"></th></tr>
       ${dispo.map((j,i)=>`<tr class="click${j.uid===MERCF.sel?' sel':''}" data-k="${i}">
         <td><button class="act bF" data-k="${i}" title="Suivre ce joueur">${j.fav?'<span class="jaune">★</span>':"☆"}</button></td>
-        <td>${esc(j.nom)}</td><td class="pos-${j.pos}">${j.pos}</td>
+        <td>${esc(j.nom)}${(a=>a?`<span class="absNom">${a}</span>`:"")(absCourt(j))}</td><td class="pos-${j.pos}">${j.pos}</td>
         <td class="num">${j.age}</td><td class="num"><b>${j.note}</b>${j.note>(j.note0||j.note)?' <span class="vert" title="+'+(j.note-j.note0)+' depuis le début de saison">▲</span>':""}</td>
         <td class="mClub dim" title="${esc(clubById(j.club).nom)}"><span class="mcLong">${divOf(j)===2?'<b class="fort">D2</b> · ':""}${esc(clubById(j.club).nom)}</span><span class="mcCourt">${blason(clubById(j.club),14)} ${esc(j.club)}${divOf(j)===2?' <b class="fort">D2</b>':""}</span></td>
         <td class="num mPrix${prixAchat(j)>G.budget?" rouge":""}">${MM(prixAchat(j),1)}</td>
