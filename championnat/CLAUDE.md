@@ -503,6 +503,34 @@ toujours « raconter quelque chose ».
   de la saison » citent un exploit de Guingamp face à Monaco dans une carrière au Paris SG ; l'objectif du champion en
   titre reste « Accrocher l'Europe (top 5) » ; Nantes paie Lacazette 109 M. Trente-quatre invariants posés dans le script
   du ratissage (coupe nationale, Europe, fin de saison, saison suivante) : tous verts, sauf le nom de la coupe d'Europe.
+  **LA PETITE CARTE DIT LA BONNE DIVISION (v3.81, nuit du 22/12/2026, sixième ratissage : le compte et la sauvegarde,
+  l'effectif et la fiche d'un joueur)**. Le bug : sur l'accueil, sous « Vos autres carrières », chaque petite carte écrivait
+  « D1 » ou « D2 », quel que soit le pays. Arsenal, « Premier League » sur la grande carte, devenait « D1 » une ligne plus bas,
+  la Juventus aussi. La cause : `sous` dans `panneauCarrieres` écrivait `D${p.div}` au lieu de passer par `divCarte(p)`, comme
+  la grande carte. La correction : `divCarte(p)` aux deux endroits. **La vérification ajoutée à `fantome.cjs`** :
+  `verifieCartes`, au premier jour de chaque carrière, dessine l'étagère avec la carrière en cours en deuxième position et y
+  cherche le vrai nom de sa division. Preuve : 30 alertes en 30 carrières sur `main`, aucune sur la v3.81.
+  **Entrés dans `fantome.cjs` la même nuit, après trois nuits vertes dans le script du ratissage** : `verifieTableaux` (pas plus
+  de passes décisives que de buts, qui a un but ou une passe a joué, l'écran du classement dit les vrais chiffres, le tableau
+  des buteurs ouvre sur le vrai meilleur total, la presse nomme le vrai premier, aucune dépêche cassée), `verifieDepart`
+  (seize joueurs, deux gardiens, chaque ligne couverte, des âges entre 15 et 42 ans, un nom, un stade) et, dans
+  `verifieIntersaison`, un club non relégable reste en première division. Chaque famille a été prouvée sur une partie abîmée
+  exprès : toutes sonnent, et se taisent sur une partie saine.
+  Trois fausses alertes de mes scripts cette nuit, corrigées chez moi, pas dans le jeu : (1) deux joueurs du même nom dans un
+  effectif (un prêté et un joueur du cru, tous deux inventés) : on les départage au poste avant de comparer la ligne de
+  l'effectif à la fiche ; (2) l'homme du match peut être un jeune appelé en renfort le soir même, absent de la photo d'avant
+  match ; (3) Furiani et Armand-Cesari, Mezzavia et Ange-Casanova sont les mêmes stades. Et un piège de mon joueur de
+  captures : au huitième match, la fenêtre du parrainage mène à « Créer mon compte » ; il faut la fermer (`cFerme`,
+  `bParrainFerme`), sinon il clique « Créer mon compte » en boucle.
+  **Ce que le ratissage a appris cette nuit, et qui n'a PAS été touché (décisions de l'auteur)** : les âges de la saison
+  1996-97 n'avancent pas (139 vrais joueurs ont le même âge qu'en 1995-96, puis prennent deux ans en 1997-98 : Roche 28, 28,
+  30) ; une finale gagnée en résultat instantané s'annonce « Finale : QUALIFIÉ ! … à domicile » ; « Zéro franc de transfert »
+  en Angleterre, en Italie et en 2016 ; « Bienvenue au Olympique de Marseille » dans la saison fondatrice ; la suppression du
+  compte sans réseau répond « Le jeu continue, sans compte pour l'instant » ; « tu » et « vous » dans la même fenêtre
+  (« L'étagère est pleine ») ; la fiche d'un joueur blessé dit « ronge son frein sur le banc » ; « Arrivé en 2016-17 · il
+  était déjà là » ; la saison 2016-17 garde les stades, les capacités et les présentations de 2003 (Lyon à Gerland, Bordeaux à
+  Chaban-Delmas, Nice troisième en vrai et « maintien » dans le jeu). À savoir avant de crier au bug : la première division
+  française du jeu a toujours vingt clubs (Caen et Nancy sont repêchés en 1997-98, c'est voulu).
 - **L'ACCUEIL EN DOUCEUR (v3.43, choix de l'auteur du 02/12/2026, « A pour chaque » sur la page « Accueil en douceur »)** :
   réponse aux onze fenêtres comptées par le fantôme. Pendant les **`ACCUEIL_J` = 5 premières journées de la PREMIÈRE
   carrière d'un navigateur** (`G.accueil`, posé par `nouvellePartie` d'après `accueilPremiere()` : jamais au harnais,
