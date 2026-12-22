@@ -70,7 +70,7 @@ const epilogue = "\n;return {monteeUn:(typeof monteeUn==='function'?monteeUn:nul
   "ecranBilan,ecranEte,fenetreOuverte,prixAchat,valeur,finaliseAchat,venteEclair,listerVente,empruntJoueur,preteJoueur,rappelPret,refusEmprunt,refusDepart," +
   "tarifPret,dureesPret,titulariser,mettreAuRepos,nommerCapitaine,ouvreRecrutement,embaucherCoach,remercierCoach,genCandidatsCoach,STAFF_POSTES," +
   "lanceProjet,STADE_PROJETS,lanceCentre,motifCentre,coutCentre,CENTRE3D,monteeCentre,transvaser,signeJoker,saisirFlash,choisirEquip," +
-  "dispo,salaire,anneeJeu,classementAbstrait,echangesSaison,MM,prog,DEFIS,DEFIS_CLUB,BOUTIQUE,achete,achatPossible,soldePoints,prixArticle,LEGENDES_BOUT,acheteLegende,achatLegPossible,byUid," + ECRANS.join(",") + ",getG:function(){return G;},getPARTIE:function(){return PARTIE;},panneauCarrieres,ficheDe,divCarte};";
+  "dispo,salaire,anneeJeu,classementAbstrait,echangesSaison,MM,prog,DEFIS,DEFIS_CLUB,BOUTIQUE,achete,achatPossible,soldePoints,prixArticle,LEGENDES_BOUT,acheteLegende,achatLegPossible,byUid," + ECRANS.join(",") + ",getG:function(){return G;},getPARTIE:function(){return PARTIE;},panneauCarrieres,ficheDe,divCarte,libDiv,tagDiv};";
 let api;
 /* LA FEUILLE DE MATCH VOYAGE AVEC LE RÉSULTAT (20/12/2026). Le jeu vide sa table des changements au coup de sifflet final : pour
    savoir qui était sur la pelouse, le décor range le onze de départ des deux clubs dans le résultat du match (R._xi), au moment
@@ -506,7 +506,33 @@ function verifieCartes() {
   if (!ligne.includes(att)) note("accueil", `la petite carte d'une carrière ${G.pays || "FR"} ne dit pas « ${att} » : « ${ligne.replace(/\s+/g, " ").trim().slice(0, 90)} »`);
   if (/undefined|NaN|\[object|\bnull\b/.test(ligne)) note("accueil", `la petite carte d'une carrière est cassée : « ${ligne.replace(/\s+/g, " ").trim().slice(0, 90)} »`);
 }
+/* v3.85 : LES PHRASES QUI DISAIENT FAUX (décisions de l'auteur du 22/12/2026). Une finale se gagne (« Finale : QUALIFIÉ ! … à domicile »),
+   aucune monnaie n'est nommée (« Zéro franc »), une grande gueule ne vante un carton que s'il a eu lieu cette saison et une coupe
+   d'Europe que si son club la joue, et la première division française s'appelle Ligue 1 à partir de 2002-03. */
+function verifieDits(P) {
+  const G = api.getG(), ou = `J${G.journee}`, S = api.SAISONS[ctx.saison];
+  const lus = (G.news || []).filter(x => !P.news.has(x)).concat(G.notifs || []).map(x => String(x).replace(/<[^>]*>/g, ""));
+  for (const x of lus) {
+    if (/Finale : (QUALIFIÉ|[^.]*à domicile)|Finale : .* élimine /.test(x)) note("phrase", `une finale racontée comme un tour : « ${x.slice(0, 90)} » (${ou})`);
+    if (/zéro franc|\d francs?\b/i.test(x)) note("phrase", `une monnaie nommée : « ${x.slice(0, 90)} » (${ou})`); }
+  const adv = G.declar && G.clubs.find(c => c.nom === G.declar.club);
+  if (adv) { const m = /on leur en a passé (\S+)\./.exec(G.declar.txt);
+    if (m) { let b = 0; for (const jour of G.histo || []) for (const r of jour) { if (r.h === adv.id && r.a === G.monClub) b = r.sh; else if (r.a === adv.id && r.h === G.monClub) b = r.sa; }
+      if (["", "", "", "trois", "quatre", "cinq", "six", "sept"][b] !== m[1]) note("phrase", `${adv.nom} dit en avoir passé ${m[1]}, le dernier duel en a vu ${b} (${ou})`); }
+    if (/Coupe d'Europe/.test(G.declar.txt) && ctx.saisonJouee === 1 && ctx.mode === "classique") { const E = [].concat(S.euroC1 || [], S.euroC2 || [], S.euroC3 || []).map(x => Array.isArray(x) ? x[0] : x);
+      if (!E.includes(adv.id) && !(G.euro && (G.euro.vivants || []).includes(adv.id))) note("phrase", `${adv.nom} parle de sa Coupe d'Europe sans la jouer (${ou})`); } }
+  if ((G.pays || "FR") === "FR") { const an = parseInt(G.saison, 10); if (api.libDiv(1, an) !== (an >= 2002 ? "Ligue 1" : "Division 1")) note("époque", `la première division s'appelle « ${api.libDiv(1, an)} » en ${G.saison}`); }
+}
+/* v3.85 : un vrai joueur prend un an d'une saison de départ à la suivante. 293 hommes de 1996-97 avaient un an de retard. On tolère
+   quelques homonymes et dates incertaines (moins de 3 % d'une saison), pas une table entière décalée. Une fois par nuit, sur les données. */
+function verifieAges() {
+  const lit = S => { const m = new Map(); for (const T of [S.starsD1, S.starsD2]) for (const c of Object.keys(T || {})) for (const e of T[c]) m.set(c + "|" + e[0] + "|" + e[1], e[2]); return m; };
+  for (const k of Object.keys(api.SAISONS)) { const S = api.SAISONS[k], av = Object.keys(api.SAISONS).find(q => api.SAISONS[q].an === S.an - 1 && (api.SAISONS[q].pays || "FR") === (S.pays || "FR")); if (!av) continue;
+    const A = lit(api.SAISONS[av]), B = lit(S); let n = 0, ko = []; for (const [c, age] of B) if (A.has(c)) { n++; if (age !== A.get(c) + 1) ko.push(c); }
+    if (n > 30 && ko.length > n * 0.03) note("données", `${ko.length} joueurs sur ${n} n'ont pas pris un an entre ${av} et ${k} : ${ko.slice(0, 3).join(", ")}`); }
+}
 function verifieDepart() {
+  if (!verifieDepart.ages) { verifieDepart.ages = true; verifieAges(); }
   if (ctx.departVu) return; ctx.departVu = true; verifieCartes();
   const G = api.getG();
   for (const c of G.clubs.concat(G.autre || [])) { const nb = (p) => c.joueurs.filter(j => j.pos === p).length;
@@ -592,7 +618,7 @@ function joueSaison() {
     const G = api.getG(); ctx.journee = G.journee + 1;
     gestesDeLaSemaine();
     const avant = G.journee;
-    { const P = photoFoot(), r = api.jouerJournee(); verifieAffluence(r); verifieFil(r); verifieEpoque(); verifieFoot(P, r, k); verifieTableaux(P, r, k); verifieRecords(); verifieFeuille(r); }
+    { const P = photoFoot(), r = api.jouerJournee(); verifieAffluence(r); verifieFil(r); verifieEpoque(); verifieFoot(P, r, k); verifieTableaux(P, r, k); verifieDits(P); verifieRecords(); verifieFeuille(r); }
     if (api.getG().journee === avant && !api.getG().finie && !api.getG().vire) { note("calendrier", `la journée ${avant + 1} ne passe pas`); return false; }
     if (R() < 0.12) rendEcrans([PICK(ECRANS)]);
     if (k % 6 === 5) { verifieEtat("journée " + ctx.journee); verifiePrets("journée " + ctx.journee); verifieClones("journée " + ctx.journee); }

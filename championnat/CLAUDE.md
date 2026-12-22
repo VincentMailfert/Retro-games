@@ -549,6 +549,24 @@ toujours « raconter quelque chose ».
   était déjà là » ; la saison 2016-17 garde les stades, les capacités et les présentations de 2003 (Lyon à Gerland, Bordeaux à
   Chaban-Delmas, Nice troisième en vrai et « maintien » dans le jeu). À savoir avant de crier au bug : la première division
   française du jeu a toujours vingt clubs (Caen et Nancy sont repêchés en 1997-98, c'est voulu).
+  **CINQ DÉCISIONS DE L'AUTEUR D'UN COUP (v3.85, 22/12/2026, « 1A 2A 3A 4A 5A »)**. (1) **Les phrases qui disaient faux** : une
+  finale se gagne (« Finale : GAGNÉE ! », sans « à domicile ») au lieu de « QUALIFIÉ ! » ; « X vous souhaite la bienvenue » remplace
+  « Bienvenue au X » (aucun article à accorder) ; plus de « Zéro franc » (v2.73 : aucune devise) ; une grande gueule ne vante un
+  carton que s'il a eu lieu cette saison, au vrai score (`butsDernierDuel`), et la Coupe d'Europe que si son club la joue
+  (`joueEurope`) ; un compte pas supprimé faute de réseau le dit ; « Déjà là quand vous avez pris les rênes » ; le palier
+  « Stade de Division 1 » devient « Stade de première division » (prototypes, puis greffes STADE3D et STADEPIX).
+  (2) **Les âges de 1996-97** : la table portait « âge TM − 1 », donc un an de retard pour les hommes nés au second semestre.
+  293 joueurs prennent un an, un par un, d'après les saisons voisines (même nom, même poste). Restent tels quels 136 hommes sans
+  voisin, 7 dont les deux voisines se contredisent et 4 homonymes. **La règle « tolérer un an sur une ancre 96/97 » ne vaut donc
+  plus que pour ceux-là.** (3) **« Ligue 1 » et « Ligue 2 » à partir de 2002-03** (`PAYS.FR.div1` et la suite, étiquettes L1 et
+  L2), ce qui annule l'arbitrage de chantier-saisons.md, et onze clubs français à leur vrai stade de 2011 à 2016
+  (`STADE_EPOQUE`). Seuls les états durables entrent : ni travaux, ni exil d'un an, puisqu'un club ne déménage pas en cours de
+  carrière. Les présentations de clubs figées en 2003 sont l'étape suivante. (4) **LE TOUT PREMIER MATCH**, à l'essai une semaine :
+  pour le premier direct d'un navigateur (`premierDirect()`), vitesse « Rapide », un seul arrêt (la mi-temps), pas de moment à la
+  90e. Mesuré au navigateur : 54 secondes au lieu de 123. À juger sur la part des « partie-lancee » qui arrivent à
+  « premier-match » (8 sur 22 avant). (5) **Une carrière illisible se retire** (`carriereAbimee`), seulement si le fichier est abîmé ;
+  la copie en ligne n'est pas touchée. **Vérifications ajoutées au fantôme** : `verifieDits`, `verifieAges`, et la vitesse du
+  premier direct dans `fantome-navigateur.py`. Preuve : les deux premières sonnent sur la v3.84 et se taisent sur la v3.85.
 - **L'ACCUEIL EN DOUCEUR (v3.43, choix de l'auteur du 02/12/2026, « A pour chaque » sur la page « Accueil en douceur »)** :
   réponse aux onze fenêtres comptées par le fantôme. Pendant les **`ACCUEIL_J` = 5 premières journées de la PREMIÈRE
   carrière d'un navigateur** (`G.accueil`, posé par `nouvellePartie` d'après `accueilPremiere()` : jamais au harnais,

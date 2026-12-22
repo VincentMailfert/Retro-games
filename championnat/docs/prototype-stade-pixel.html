@@ -72,7 +72,7 @@
 const STADEPIX=(()=>{
 const GW=320, GH=224, L=105, W=70, D=5, RZ=3.2;
 const PLACES_VIRAGES=5000;
-const PALIERS=[[5000,"Stade municipal"],[12000,"Stade de Division 1"],[20000,"Grande enceinte"],[30000,"Enceinte internationale"],[50000,"Arène européenne"],[75000,"Cathédrale du football"]];
+const PALIERS=[[5000,"Stade municipal"],[12000,"Stade de première division"],[20000,"Grande enceinte"],[30000,"Enceinte internationale"],[50000,"Arène européenne"],[75000,"Cathédrale du football"]];
 function etape(cap){ let e=PALIERS[0][1]; for(const [s,n] of PALIERS) if(cap>=s) e=n; return e; }
 function rangs(capT){ const base=[3,2,1,1], e=Math.max(0,(capT-5000)/3500);
   return base.map((b,i)=>{ const t=e-i; if(t<=0) return b; const k=Math.floor(t/4), r=t-4*k; return b+k+Math.min(1,r); }); }
