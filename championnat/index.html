@@ -917,7 +917,7 @@ body.mode-direct.direct-fini .stDirect:not(.plein){width:min(100%, 64vh);margin:
    ~97% de vrais noms ; complétés à la marge par génération procédurale).
    ===================================================================== */
 
-const VERSION = "3.82"; // numéro de version — affiché en pied de page (accueil ET jeu)
+const VERSION = "3.83"; // numéro de version — affiché en pied de page (accueil ET jeu)
 const FMT = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");
 const MF  = n => Number.isFinite(n) ? (Math.round(n/1e5)/10).toLocaleString("fr-FR")+" M" : "-"; // repli : un montant absent s'écrit —, jamais « NaN M »
 /* ---------- LES PAYS (ANG-A, v1.80) ----------
@@ -6182,13 +6182,27 @@ function imageSponsor(o){
 }
 function palierBillet(){ return PRIX_BILLET[G.prixBillet!=null?G.prixBillet:2]; }
 
+/* L'AVIS DU RECRUTEUR (v3.83, retour de l'auteur du 22/12/2026 : Tévez, 78 pour un plafond de 89, et Luyindula, 75 pour 84,
+   lisaient la même phrase). Les ÉTOILES disent jusqu'où il peut monter (le plafond, ou la note à partir de 27 ans, où l'on ne
+   grandit plus seul). La PHRASE dit le chemin : loin, tout près, arrivé. De 24 à 26 ans, il faut un coach (cf. progression). */
+const AVIS_NIVEAUX=[ // du plus haut au plus bas : seuil du plafond, étoiles, phrase s'il est loin, proche, arrivé, joueur fait
+  [92,5,"Un des tout meilleurs du monde en puissance","Déjà immense, et ce n'est pas fini","Un des tout meilleurs du monde","Un des tout meilleurs du monde"],
+  [88,4,"Il a tout d'un futur grand d'Europe","Tout près de rejoindre les grands d'Europe","Un grand d'Europe, déjà au sommet","Un grand d'Europe"],
+  [85,3,"Il a l'étoffe d'un international","International en puissance, il touche au but","Un joueur de niveau international","Un joueur de niveau international"],
+  [80,2,"Il peut devenir un bon joueur de première division","Presque un bon joueur de première division","Un bon joueur de première division","Un bon joueur de première division"],
+  [72,1,"Il peut se faire une place en première division","Pas loin d'avoir sa place en première division","Un joueur utile, sans plus","Un joueur utile, sans plus"],
+  [0,0,"Il peut encore grandir, sans viser très haut","Il a presque donné sa pleine mesure","Il a donné sa pleine mesure","Un joueur de complément"]];
 function avisRecruteur(j){
-  const gap=j.pot-j.note;
-  if(j.age>=27) return "Joueur fait, n'évoluera plus guère.";
-  if(gap>=20) return "★★★ Nos recruteurs sont unanimes : un futur très grand.";
-  if(gap>=12) return "★★ Une marge de progression considérable.";
-  if(gap>=6)  return "★ Devrait encore franchir un palier.";
-  return "Progression attendue : modeste.";
+  const fait=j.age>=27, plafond=fait?j.note:Math.max(j.note, j.pot||j.note), gap=plafond-j.note;
+  const n=AVIS_NIVEAUX.find(x=>plafond>=x[0]), et=n[1]?"★".repeat(n[1])+" ":"";
+  if(fait) return et+n[5]+(j.age>=31?". Ses plus belles saisons sont derrière lui.":". Il n'évoluera plus guère.");
+  if(gap<=1) return et+n[4]+".";
+  if(j.age>=24){ // il ne grandit plus tout seul : le coach de son secteur, s'il est dans VOTRE vestiaire
+    const coach=j.club===G.monClub && !j.pretIn && coachSecteur(j.pos)>0;
+    return et+(n[1]?n[4].replace(", déjà au sommet",""):"Un joueur de complément")+(coach?". Votre coach peut encore le faire grandir.":". Il lui faudra un coach pour grandir encore.");
+  }
+  if(gap<=5) return et+n[3]+".";
+  return et+n[2]+(j.age<=20?", et il n'a que "+j.age+" ans.":".");
 }
 
 // Le prestige gagné en bâtissant le stade (G.stade.presStade) ne relève PAS l'objectif du président (v1.43, choix de

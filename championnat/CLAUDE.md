@@ -503,6 +503,11 @@ toujours « raconter quelque chose ».
   de la saison » citent un exploit de Guingamp face à Monaco dans une carrière au Paris SG ; l'objectif du champion en
   titre reste « Accrocher l'Europe (top 5) » ; Nantes paie Lacazette 109 M. Trente-quatre invariants posés dans le script
   du ratissage (coupe nationale, Europe, fin de saison, saison suivante) : tous verts, sauf le nom de la coupe d'Europe.
+  **L'AVIS DU RECRUTEUR DIT LE PLAFOND (v3.83, retour de l'auteur du 22/12/2026 : Tévez et Luyindula lisaient la même phrase).**
+  Les étoiles suivaient la MARGE (`pot - note`) : Messi à 22 ans était « modeste ». Elles suivent désormais le PLAFOND, sur cinq
+  niveaux (`AVIS_NIVEAUX` : 92, 88, 85, 80, 72), et la note seule à partir de 27 ans. La phrase dit le chemin qui reste et, de 24 à
+  26 ans, le besoin d'un coach (sans lui, `progression` ne fait plus grandir). Aucun effet sur le moteur ni sur les prix, qui
+  ignorent toujours le potentiel (choix de l'auteur : on n'y touche pas). Gardé par `harness-avis.cjs`.
   **UN ABSENT SE VOIT AVANT DE SIGNER (v3.82, retour de l'auteur du 22/12/2026 : une recrue achetée blessée pour sept
   journées sans le savoir).** Seul l'écran Effectif disait blessé ou suspendu. `absCourt(j)` (sous le nom, dans un tableau :
   marché, club adverse, effectif, marché de la semaine) et `absLong(j)` (une phrase : fiche du mercato, fiche générale,
