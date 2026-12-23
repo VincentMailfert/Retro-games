@@ -99,6 +99,7 @@ console.log("\n4) Les corrections du relevé");
   // arrivées non datées : absents de leur club en 2004-05 et peu utilisés, le profil d'une arrivée en cours de saison
   for (const n of ["P. Scharner", "V. Anichebe", "G. Stack", "S. Long", "T. Robinson", "A. Rooney", "R. Reid", "N. Weaver", "L. Best"])
     dit(!PAR_NOM.has(n), n + " n'est pas au plateau (arrivée non datée, absent du club en 2004-05)");
+  dit(au("M. Essien", "CHE"), "Essien à Chelsea (v3.93, choix de l'auteur : signé en août, il est dans son nouveau club)");
   dit(au("J. Milner", "NEW") && !au("J. Milner", "AVL") && au("N. Solano", "AVL"), "Milner à Newcastle, où il était au coup d'envoi ; Solano à Aston Villa, qu'il ne quitte qu'en cours de saison");
   dit(!PAR_NOM.has("K. Dyer"), "Kieron Dyer, le moins utilisé de Newcastle, laisse sa place à Milner");
   dit(au("James Vaughan", "EVE") && api.STARS_ANG0506.EVE.filter(t => t[1] === "A").length === 4, "James Vaughan, à Everton en 2004-05, rend à Everton son quatrième attaquant");

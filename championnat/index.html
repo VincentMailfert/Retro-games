@@ -974,7 +974,7 @@ body.mode-direct.direct-fini .stDirect:not(.plein){width:min(100%, 64vh);margin:
    ~97% de vrais noms ; complétés à la marge par génération procédurale).
    ===================================================================== */
 
-const VERSION = "3.92"; // numéro de version — affiché en pied de page (accueil ET jeu)
+const VERSION = "3.93"; // numéro de version — affiché en pied de page (accueil ET jeu)
 const FMT = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");
 const MF  = n => Number.isFinite(n) ? (Math.round(n/1e5)/10).toLocaleString("fr-FR")+" M" : "-"; // repli : un montant absent s'écrit —, jamais « NaN M »
 /* ---------- LES PAYS (ANG-A, v1.80) ----------
@@ -3076,7 +3076,7 @@ const PRENOMS_VRAIS={
  "C. Basham":"Chris", "C. Cuéllar":"Carlos", "C. Kalvenes":"Christian", "C. Neal":"Chris",
  "C. Skuse":"Cole", "C. Vela":"Carlos", "C. Villanueva":"Carlos", "D. Cavalieri":"Diego",
  "D. Cornell":"David", "D. de Vries":"Dorus", "D. Edwards":"David", "D. Flahavan":"Darryl",
- "D. Gibson":"Darron", "D. Gosling":"Dan", "D. Kim":"Do-heon", "D. León":"Diego",
+ "D. Gosling":"Dan", "D. Kim":"Do-heon", "D. León":"Diego",
  "D. Mitchley":"Danny", "D. Penny":"Diego", "D. Pratley":"Darren", "D. Simpson":"Danny",
  "D. Welbeck":"Danny", "E. Ledesma":"Emmanuel", "E. Smolarek":"Ebi", "F. Bodde":"Ferrie",
  "F. Caicedo":"Felipe", "F. Coloccini":"Fabricio", "F. S. Siekkinen":"Fredrik",
@@ -3157,7 +3157,7 @@ const PRENOMS_VRAIS={
  "J. Lastuvka":"Jan", "J. Low":"Josh", "J. O. Mikel":"John", "J. Paintsil":"John",
  "J. Peters":"Jaime", "J. Skoko":"Josip", "J. Tabb":"Jay", "J. Wesolowski":"James",
  "J. White":"John", "K. Duguid":"Karl", "K. Gilbert":"Kerrea", "K. Izzet":"Kemal",
- "K. Letheren":"Kyle", "K. McNaughton":"Kevin", "K. Reid":"Kyel", "L. Best":"Leon",
+ "K. Letheren":"Kyle", "K. McNaughton":"Kevin", "L. Best":"Leon",
  "L. Cattermole":"Lee", "L. Chilvers":"Liam", "L. Croft":"Lee", "L. Gobern":"Lewis",
  "L. Miller":"Liam", "L. Porter":"Levi", "L. Summerfield":"Luke", "M. Coulson":"Michael",
  "M. Cousins":"Mark", "M. Cranie":"Martin", "M. Derbyshire":"Matt", "M. Devaney":"Martin",
@@ -5414,6 +5414,8 @@ function veilleEffectif(){
 }
 
 /* ---------- Lore : rivalités et malédictions ---------- */
+/* v3.93 : Paris-Marseille est « le Classique », pas un derby. Le mot juste pour les phrases qui nomment l'affiche. */
+function motDerby(a,b){ return ((a==="PSG"&&b==="OM")||(a==="OM"&&b==="PSG")) ? "Classique" : "derby"; }
 const RIVAL={PSG:"OM",OM:"PSG",LEN:"LIL",LIL:"LEN",LYO:"STE",STE:"LYO",NAN:"BOR",BOR:"NAN",
  NIC:"MON",MON:"NIC",GUI:"REN",REN:"GUI",MET:"NCY",NCY:"MET",CAE:"LEH",LEH:"CAE",
  ACA:"BAS",BAS:"ACA",
@@ -13475,7 +13477,7 @@ const STARS_ANG0405={
  MUN:[["T. Howard","G",25,79,82],["R. Carroll","G",27,71,74],
    ["R. Ferdinand","D",26,81,88],["M. Silvestre","D",27,79,82],["G. Heinze","D",26,78,79],["G. Neville","D",29,78,83],["P. Neville","D",27,78,80],["W. Brown","D",25,77,80],["J. O'Shea","D",23,75,86],["Q. Fortune","D",27,72,75],
    ["R. Giggs","M",31,84,91],["R. Keane","M",33,83,88],["P. Scholes","M",30,75,88],["D. Fletcher","M",20,71,80],["E. D. Djemba","M",23,71,75],["Kléberson","M",25,71,74],
-   ["R. van Nistelrooy","A",28,89,90],["L. Saha","A",26,80,84],["C. Ronaldo","A",19,76,92],["D. Bellion","A",22,66,70]],
+   ["R. van Nistelrooy","A",28,89,90],["W. Rooney","A",19,81,92],["L. Saha","A",26,80,84],["C. Ronaldo","A",19,76,92]],
  EVE:[["R. Wright","G",27,69,71],["I. Turner","G",20,66,75],["N. Martyn","G",38,64,74],
    ["J. Yobo","D",24,73,76],["T. Hibbert","D",23,72,77],["A. Pistone","D",29,71,77],["G. Naysmith","D",26,71,74],["S. Watson","D",30,70,76],["D. Weir","D",34,68,75],["A. Stubbs","D",33,68,72],
    ["K. Kilbane","M",27,78,78],["L. Osman","M",23,74,78],["T. Cahill","M",25,73,76],["T. Gravesen","M",28,71,74],["J. McFadden","M",21,70,77],["L. Carsley","M",30,69,75],
@@ -13632,8 +13634,8 @@ const D2_ANG0405=["SUN","WIG","IPS","DER","PNE","WHU","RDG","SHU","WOL","MIW","Q
 /* ANG 2005-06 (v2.35) : « La loi du plus fort ». Assemblée par la tâche planifiée le 31/10/2026 à partir du relevé releves/ANG-2005-06 (Transfermarkt), sans accès au réseau : Transfermarkt injoignable. Les quarante-cinq arrivées que le relevé n'a pas pu dater sont reprises contre le relevé 2004-05 : Scharner, Anichebe, Stack, Shane Long, Theo Robinson, Adam Rooney, Reuben Reid, Weaver et Leon Best, absents de leur club la saison d'avant et peu utilisés, sortent comme arrivés en cours de saison ; Milner, sans date d'arrivée à Aston Villa, revient à Newcastle où il était au coup d'envoi. Le contrôle des minutes remet huit hommes. Alan Smith, Paul Robinson, Rob Edwards, Paul Smith et Gareth Williams n'ont aucun nom libre, Alec Chamberlain a 41 ans. Aucune pépite forcée. Premier League à vingt, aucun écarté ; l'échelon du dessous perd ses quatre derniers (QPR, Crewe, Millwall, Brighton). */
 const STARS_ANG0506={
  CHE:[["P. Čech","G",23,86,90],["C. Cudicini","G",32,67,71],
-   ["J. Terry","D",25,85,90],["R. Carvalho","D",27,83,86],["P. Ferreira","D",26,77,79],["A. del Horno","D",24,76,79],["W. Gallas","D",28,75,78],["R. Huth","D",21,70,77],["Glen Johnson","D",21,65,73],
-   ["F. Lampard","M",27,86,89],["C. Makelele","M",32,83,84],["A. Robben","M",21,82,89],["J. Cole","M",24,75,90],["D. Duff","M",26,75,80],["N. Geremi","M",27,74,77],["S. Wright-Phillips","M",24,70,86],
+   ["J. Terry","D",25,85,90],["R. Carvalho","D",27,83,86],["P. Ferreira","D",26,77,79],["A. del Horno","D",24,76,79],["W. Gallas","D",28,75,78],["R. Huth","D",21,70,77],
+   ["F. Lampard","M",27,86,89],["C. Makelele","M",32,83,84],["A. Robben","M",21,82,89],["M. Essien","M",23,79,82],["J. Cole","M",24,75,90],["D. Duff","M",26,75,80],["N. Geremi","M",27,74,77],["S. Wright-Phillips","M",24,70,86],
    ["D. Drogba","A",27,84,89],["H. Crespo","A",30,74,74],["C. Cole","A",22,71,77],["E. Gudjohnsen","A",27,66,70]],
  MUN:[["T. Howard","G",26,79,82],["E. van der Sar","G",35,64,71],
    ["R. Ferdinand","D",27,81,88],["M. Silvestre","D",28,79,82],["G. Neville","D",30,77,83],["W. Brown","D",26,77,80],["J. O'Shea","D",24,76,86],["Kieran Richardson","D",21,71,78],["P. Bardsley","D",20,69,78],["G. Piqué","D",18,64,78],
@@ -13856,8 +13858,8 @@ const STARS_ANG0607={
    ["D. Vassell","A",26,73,78],["B. Corradi","A",30,70,70],["P. Dickov","A",34,64,70],["I. Miller","A",19,60,71]],
  WHU:[["R. Carroll","G",29,71,74],["J. Walker","G",33,65,71],
    ["D. Gabbidon","D",27,71,74],["A. Ferdinand","D",21,68,76],["P. Konchesky","D",25,68,72],["C. Dailly","D",33,68,77],["T. Mears","D",23,68,70],["J. Spector","D",20,65,74],["James Collins","D",23,65,70],["J. Paintsil","D",25,65,67],
-   ["Y. Benayoun","M",26,73,75],["H. Mullins","M",27,73,78],["L. Bowyer","M",29,73,80],["N. Reo-Coker","M",22,71,77],["M. Etherington","M",25,68,72],["M. Noble","M",19,63,75],["K. Reid","M",19,60,71],
-   ["T. Sheringham","A",40,73,85],["M. Harewood","A",27,67,71],["B. Zamora","A",25,66,69]],
+   ["Y. Benayoun","M",26,73,75],["H. Mullins","M",27,73,78],["L. Bowyer","M",29,73,80],["N. Reo-Coker","M",22,71,77],["M. Etherington","M",25,68,72],["M. Noble","M",19,63,75],
+   ["C. Tévez","A",22,82,87],["T. Sheringham","A",40,73,85],["M. Harewood","A",27,67,71],["B. Zamora","A",25,66,69]],
  FUL:[["A. Niemi","G",34,67,72],["J. Lastuvka","G",24,65,68],
    ["M. Volz","D",23,76,81],["F. Queudrue","D",28,73,76],["C. Bocanegra","D",27,71,74],["I. Pearce","D",32,70,80],["Z. Knight","D",26,69,73],["Liam Rosenior","D",22,68,74],["P. Christanval","D",28,66,66],["E. Omozusi","D",18,57,71],
    ["Claus Jensen","M",29,74,78],["Papa Bouba Diop","M",28,73,74],["L. B. Morte","M",29,73,77],["J. Bullard","M",28,72,74],["M. Brown","M",29,70,74],["M. Timlin","M",21,61,68],
@@ -14134,8 +14136,8 @@ const D2_ANG0708=["WBA","STK","HUL","BSC","CPL","WAT","WOL","IPS","SHU","PLY","C
 const STARS_ANG0809={
  MUN:[["E. van der Sar","G",38,81,81],["B. Foster","G",25,73,78],
    ["N. Vidić","D",27,84,86],["R. Ferdinand","D",30,80,88],["W. Brown","D",29,77,80],["J. O'Shea","D",27,76,86],["P. Evra","D",27,74,76],["J. Evans","D",20,72,81],["G. Neville","D",33,72,83],
-   ["R. Giggs","M",35,81,91],["Nani","M",22,79,85],["P. Scholes","M",34,77,88],["M. Carrick","M",27,76,88],["D. Fletcher","M",24,76,80],["J. Park","M",27,75,78],["D. Gibson","M",21,70,77],
-   ["C. Ronaldo","A",23,90,92],["W. Rooney","A",23,88,92],["C. Tévez","A",24,84,87],["D. Welbeck","A",18,65,79]],
+   ["R. Giggs","M",35,81,91],["Nani","M",22,79,85],["P. Scholes","M",34,77,88],["M. Carrick","M",27,76,88],["D. Fletcher","M",24,76,80],["J. Park","M",27,75,78],
+   ["C. Ronaldo","A",23,90,92],["W. Rooney","A",23,88,92],["C. Tévez","A",24,84,87],["D. Berbatov","A",27,78,79],["D. Welbeck","A",18,65,79]],
  LIV:[["P. Reina","G",26,81,86],["D. Cavalieri","G",26,72,73],
    ["Á. Arbeloa","D",25,76,79],["M. Skrtel","D",24,76,79],["D. Agger","D",24,76,80],["F. Aurélio","D",29,73,73],["J. Carragher","D",30,72,82],["S. Hyypiä","D",35,71,81],
    ["S. Gerrard","M",28,89,92],["X. Alonso","M",27,77,80],["J. Mascherano","M",24,77,80],["D. Kuyt","M",28,76,76],["A. Dossena","M",27,74,74],["Y. Benayoun","M",28,73,75],["R. Babel","M",22,72,78],["L. Leiva","M",21,70,77],
@@ -18059,7 +18061,7 @@ const STARS_ITA0708={
  MIL:[["Dida","G",34,73,80],["Z. Kalac","G",35,62,70],
    ["A. Nesta","D",31,81,90],["K. Kaladze","D",29,79,82],["P. Maldini","D",39,78,88],["G. Favalli","D",35,68,80],["D. Bonera","D",26,67,72],["M. Oddo","D",31,66,71],
    ["Kaká","M",25,90,92],["A. Pirlo","M",28,84,88],["G. Gattuso","M",29,78,80],["C. Seedorf","M",31,73,78],["C. Brocchi","M",31,73,76],["Y. Gourcuff","M",21,72,79],["M. Ambrosini","M",30,71,73],["Serginho","M",36,64,76],
-   ["A. Gilardino","A",25,85,90],["F. Inzaghi","A",34,77,86],["Ronaldo","A",31,69,70],["A. Paloschi","A",17,61,77]],
+   ["A. Gilardino","A",25,85,90],["F. Inzaghi","A",34,77,86],["A. Pato","A",18,72,90],["Ronaldo","A",31,69,70]],
  SAM:[["A. Mirante","G",24,71,75],["L. Castellazzi","G",32,63,70],
    ["M. Pieri","D",29,75,78],["C. Maggio","D",25,72,72],["P. Accardi","D",25,72,76],["D. Gastaldello","D",24,69,73],["S. Lucchini","D",27,67,71],["C. Zenoni","D",30,66,71],["L. Sala","D",33,65,74],["H. Campagnaro","D",27,65,68],
    ["A. Palombo","M",26,72,76],["D. Franceschini","M",31,67,73],["G. Delvecchio","M",29,67,69],["R. Ziegler","M",21,67,74],["P. Sammarco","M",24,66,70],["S. Volpi","M",33,59,68],
@@ -19591,7 +19593,7 @@ const COMM={
   "Simulation de {A} dans la surface ! Personne n'y a cru, sauf lui. Jaune, et le public d'en face jubile.",
   "{A} met les mains sur le ballon pour empêcher le coup franc rapide. Jaune pour l'astuce, c'était bien tenté, mais ça se voit depuis la tribune d'honneur.",
   "{A} fait un pas de trop vers l'arbitre et entreprend de lui expliquer son métier. L'arbitre lui explique le sien : jaune.",
-  "{A} traîne à sortir au moment du changement. Il marche comme s'il traversait un champ de betteraves : jaune pour perte de temps.",
+  "{A} garde le ballon sous le bras après le coup de sifflet et s'éloigne comme s'il traversait un champ de betteraves : jaune.",
  ],
  cr:[ // ROUGE DIRECT (faute grave) — jamais de « deuxième jaune » ici (cf. cr2j)
   "CARTON ROUGE ! {A} laisse les siens à dix après un geste d'humeur !",
@@ -19738,7 +19740,7 @@ const COMM={
  hj:[ // le hors-jeu — {A} = l'attaquant signalé
   "{A} part au but, seul... le drapeau se lève ! Hors-jeu d'une demi-semelle, et le banc de {D} respire.",
   "Superbe ouverture pour {A}, qui va au bout et loge le ballon au fond... mais le juge de touche avait tranché depuis longtemps.",
-  "{A} croit ouvrir le score... hors-jeu ! Il conteste, il montre la ligne, il lève les bras : rien n'y fait.",
+  "{A} croit marquer... hors-jeu ! Il conteste, il montre la ligne, il lève les bras : rien n'y fait.",
   "Le drapeau se lève sur la percée de {A}. À la vitesse où il courait, il n'aurait pas fallu grand-chose.",
   "{A} est signalé hors-jeu. Le stade siffle le juge de touche, le juge de touche regarde ailleurs : chacun son métier.",
   "Hors-jeu pour {A}, et de très peu. Un jour on aura une machine pour trancher ces choses-là ; en attendant, c'est un monsieur avec un drapeau, et il a toujours raison.",
@@ -22382,7 +22384,7 @@ const INCIDENTS=[
    {lib:"Démentir publiquement et fermement", issue:j=>{const ok=Math.random()<0.7; eff(j,{moral:ok?+5:-3,conf:ok?+2:-1}); return ok?`Démenti crédible. Le calme revient, ${j.nom} apprécie le soutien.`:`Votre démenti sonne creux. Le doute persiste.`;}},
    {lib:"Rester evasif", issue:j=>{eff(j,{moral:-4,groupe:-2}); return `Votre silence nourrit la rumeur. Le vestiaire reste sur ses gardes.`;}},
   ]},
- {id:"jeune", poids:1, bon:true, test:()=>true,
+ {id:"jeune", poids:1, bon:true, test:j=>j.age<=21 && !j.titu && !j.pretIn, // v3.93 : Kurzawa, 25 ans, titulaire, « tapait à la porte de l'équipe première »
   txt:j=>`Un jeune du centre de formation, ${j.nom}, tape à la porte de l'équipe première après des entraînements remarqués.`,
   choix:[
    {lib:"L'intégrer au groupe pro", issue:j=>{eff(j,{moral:+10,note:+1}); j.age=Math.min(j.age,19); return `${j.nom} signe son premier contrat pro. Le centre exulte, les fans adorent l'histoire.`;}},
@@ -23236,7 +23238,7 @@ function momentsDuMatch(faits, r, h, a, hid, delta){
     if(jeuneAvant || histoJeune(j.age)) crieRecord("jeune", j.age, j.nom+", "+j.age+" ans, contre "+advC.nom, true, histoJeune(j.age));
     else poseRecord("jeune", j.age, j.nom+", "+j.age+" ans, contre "+advC.nom, true);
     if(c.b<=nb && j.age<=21) ajouteMoment(j, "Son premier but en professionnel, contre "+advC.nom, 10);
-    if(derby)  ajouteMoment(j, "Un but dans le derby contre "+advC.nom, 8);
+    if(derby)  ajouteMoment(j, "Un but dans le "+motDerby(G.monClub,advC.id)+" contre "+advC.nom, 8);
     if(nb>=3)  ajouteMoment(j, "Un triplé contre "+advC.nom, 7);
   }
   if(r.moment && delta>0){
@@ -23488,7 +23490,7 @@ const CONF_PRESSE=[
      {lib:"Ironiser sur les rumeurs", issue:"« Des valises ? Je n'ai même pas de coffre. » La pirouette amuse, mais ne convainc pas tout le monde.",
       eff:{moral:1, buzz:1, reput:-2, presse:"« Pas de coffre » : la sortie ironique du coach de "+c.moi.nom+" fait le tour des rédactions."}}]},
   {id:"derby", cond:c=>c.derby && !c.declar,
-   q:c=>`Le derby contre ${c.adv.nom} approche, la ville retient son souffle. Quel message envoyez-vous ?`,
+   q:c=>`Le ${motDerby(c.moi.id,c.adv.id)} contre ${c.adv.nom} approche, la ville retient son souffle. Quel message envoyez-vous ?`,
    rep:c=>[
      {lib:"Promettre de tout donner", issue:"« On ne lâchera rien, pour eux. » Les supporters reprennent vos mots en chœur.",
       eff:{moral:2, buzz:1, reput:-1}},
@@ -30223,7 +30225,7 @@ function introSaison(){
            : "."));
     }
     const riv=RIVAL[G.monClub], rc=riv?clubById(riv):null;
-    if(rc && G.clubs.some(c=>c.id===riv)) puces.push("🔥 Le derby contre <b>"+esc(rc.nom)+"</b> est la date que tout le monde entoure sur le calendrier.");
+    if(rc && G.clubs.some(c=>c.id===riv)) puces.push("🔥 Le "+motDerby(G.monClub,riv)+" contre <b>"+esc(rc.nom)+"</b> est la date que tout le monde entoure sur le calendrier.");
   }
   if(G.tresorerie<0) puces.push("🔴 Les caisses sont dans le rouge : avant les rêves de grandeur, le président veut un budget à l'équilibre.");
   if(G.palmares && G.palmares.length) puces.push("🏆 Au mur du club : "+esc(G.palmares.join(", "))+".");
@@ -35595,7 +35597,7 @@ function lanceMatch(instant){
     rejoueDepuis(monMatch, eM.h, eM.a, from, mNow, liveMul.h, liveMul.a);
     penIdx=idxMoment(); // le moment de la 90e a été recollé plus loin (ou plus près) dans le fil
     eM.sh=monMatch.sh; eM.sa=monMatch.sa; // la feuille et le tableau suivront le nouveau cours
-    ajouteLigne(tk,{m:liveMin,t:"amb",x:"⚙️ NOUVELLE CONSIGNE : « "+CONSIGNES[k].label+" »."});
+    ajouteLigne(tk,{m:Math.max(liveMin, (i>0&&lignes[i-1])?lignes[i-1].m:0),t:"amb",x:"⚙️ NOUVELLE CONSIGNE : « "+CONSIGNES[k].label+" »."}); // v3.93 : jamais une minute avant la dernière ligne déjà lue
     remonteFil(tk); majTacBtns();
   };
   document.querySelectorAll(".bTacD").forEach(b=>b.onclick=()=>changeTactique(b.dataset.k));

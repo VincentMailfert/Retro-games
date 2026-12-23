@@ -82,7 +82,7 @@ console.log("\n3) Les hommes de la saison");
   dit(au("Andy Johnson", "CPL") && note("Andy Johnson")[3] >= 80, "Andy Johnson, vingt et un buts pour Crystal Palace : " + note("Andy Johnson")[3]);
   dit(au("A. Johnson", "WBA") && note("A. Johnson")[3] < 70, "son homonyme de West Bromwich, « A. Johnson », garde sa note : " + note("A. Johnson")[3]);
   dit(au("N. Ellington", "WIG") && note("N. Ellington")[3] >= 75, "Ellington, meilleur buteur du dessous : " + note("N. Ellington")[3]);
-  dit(!PAR_NOM.has("W. Rooney") && !PAR_NOM.has("Wayne Rooney"), "Rooney, meilleur espoir, absent : il signe à United après le coup d'envoi, et Everton ne l'a pas à son effectif de la saison");
+  dit(au("W. Rooney", "MUN") && !au("W. Rooney", "EVE"), "Rooney, meilleur espoir, à United (v3.93, choix de l'auteur : signé fin août, il est dans son nouveau club)");
   dit(au("C. Ronaldo", "MUN") && note("C. Ronaldo")[2] === 19, "Ronaldo à United, dix-neuf ans au jeu (dix-huit en 2003-04)");
   const tous = [].concat(...Object.values(api.STARS_ANG0405), ...Object.values(api.STARS_D2_ANG0405));
   dit(tous.every(t => t[2] >= 15 && t[2] <= 40 && t[3] >= 55 && t[3] <= 90 && t[4] >= t[3]), "âges de 15 à 40 ans, notes de 55 à 90, potentiel ≥ note");

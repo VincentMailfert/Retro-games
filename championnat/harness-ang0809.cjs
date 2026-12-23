@@ -86,6 +86,7 @@ console.log("\n3) Les hommes de la saison");
   dit(au("N. Anelka", "CHE") && note("N. Anelka")[3] >= 84, "Anelka, meilleur buteur avec dix-neuf buts : " + note("N. Anelka")[3]);
   dit(au("N. Vidić", "MUN") && note("N. Vidić")[3] >= 84 && au("E. van der Sar", "MUN") && note("E. van der Sar")[3] >= 81, "Vidić (" + note("N. Vidić")[3] + ") et van der Sar (" + note("E. van der Sar")[3] + "), la défense championne");
   dit(au("S. Ebanks-Blake", "WOL") && note("S. Ebanks-Blake")[3] >= 77, "Ebanks-Blake, meilleur buteur du dessous, à Wolverhampton : " + note("S. Ebanks-Blake")[3]);
+  dit(au("D. Berbatov", "MUN") && !au("D. Berbatov", "TOT"), "Berbatov à United (v3.93, choix de l'auteur : signé le 1er septembre, il est dans son nouveau club)");
   dit(au("C. Ronaldo", "MUN") && note("C. Ronaldo")[3] >= 90 && au("W. Rooney", "MUN"), "Cristiano Ronaldo et Rooney à United");
   dit(au("F. Torres", "LIV") && au("Robbie Keane", "LIV"), "Torres et Robbie Keane à Liverpool (Keane rentre à Tottenham en février)");
   dit(au("J. Milner", "AVL") && au("C. Bellamy", "WHU") && au("G. Bale", "TOT"), "Milner à Aston Villa, Bellamy à West Ham (Manchester City en janvier), Bale à Tottenham");
@@ -111,7 +112,7 @@ console.log("\n4) Les corrections du relevé");
   dit(au("J. Spector", "WHU") && au("Jimmy Smith", "SHW") && au("J. Rhodes", "IPS"), "Spector, Jimmy Smith et Rhodes remplacent Kovac, Potter et Wickham");
   // sans nom libre
   dit(!PAR_NOM.has("Anderson") && !PAR_NOM.has("Rafael") && !PAR_NOM.has("Eduardo"), "Anderson, Rafael et Eduardo, sans nom libre, ne sont pas au plateau");
-  dit(au("D. Gibson", "MUN") && au("W. Brown", "MUN") && au("C. Vela", "ARS") && au("S. Martis", "WBA") && au("M. Camara", "BLP") && au("Dale Roberts", "FOR"), "Gibson, Brown, Vela, Martis, Camara et Dale Roberts remplacent Anderson, Rafael, Eduardo, Paul Robinson, Rob Edwards et Paul Smith");
+  dit(au("W. Brown", "MUN") && au("C. Vela", "ARS") && au("S. Martis", "WBA") && au("M. Camara", "BLP") && au("Dale Roberts", "FOR"), "Brown, Vela, Martis, Camara et Dale Roberts remplacent Rafael, Eduardo, Paul Robinson, Rob Edwards et Paul Smith");
   dit(api.STARS_D2_ANG0809.FOR.filter(t => t[1] === "G").length === 2, "Nottingham Forest garde deux gardiens");
   dit(api.STARS_ANG0809.ARS.filter(t => t[1] === "A").length === 3, "Arsenal à trois attaquants, comme en 2007-08 : aucun autre n'a de date d'arrivée");
   dit(au("Paul Robinson", "BLB") && note("Paul Robinson")[1] === "G", "le Paul Robinson de Blackburn, gardien, garde son nom");

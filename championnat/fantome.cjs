@@ -70,7 +70,7 @@ const epilogue = "\n;return {nomLong,accorde:(typeof accorde==='function'?accord
   "ecranBilan,ecranEte,fenetreOuverte,prixAchat,valeur,finaliseAchat,venteEclair,listerVente,empruntJoueur,preteJoueur,rappelPret,refusEmprunt,refusDepart," +
   "tarifPret,dureesPret,titulariser,mettreAuRepos,nommerCapitaine,ouvreRecrutement,embaucherCoach,remercierCoach,genCandidatsCoach,STAFF_POSTES," +
   "lanceProjet,STADE_PROJETS,lanceCentre,motifCentre,coutCentre,CENTRE3D,monteeCentre,transvaser,signeJoker,saisirFlash,choisirEquip," +
-  "dispo,salaire,anneeJeu,tagDiv,classementAbstrait,echangesSaison,MM,prog,DEFIS,DEFIS_CLUB,BOUTIQUE,achete,achatPossible,soldePoints,prixArticle,LEGENDES_BOUT,acheteLegende,achatLegPossible,byUid," + ECRANS.join(",") + ",getG:function(){return G;},getPARTIE:function(){return PARTIE;},panneauCarrieres,ficheDe,divCarte,libDiv,tagDiv};";
+  "dispo,salaire,anneeJeu,tagDiv,INCIDENTS,motDerby:(typeof motDerby===\"function\"?motDerby:null),classementAbstrait,echangesSaison,MM,prog,DEFIS,DEFIS_CLUB,BOUTIQUE,achete,achatPossible,soldePoints,prixArticle,LEGENDES_BOUT,acheteLegende,achatLegPossible,byUid," + ECRANS.join(",") + ",getG:function(){return G;},getPARTIE:function(){return PARTIE;},panneauCarrieres,ficheDe,divCarte,libDiv,tagDiv};";
 let api;
 /* LA FEUILLE DE MATCH VOYAGE AVEC LE RÉSULTAT (20/12/2026). Le jeu vide sa table des changements au coup de sifflet final : pour
    savoir qui était sur la pelouse, le décor range le onze de départ des deux clubs dans le résultat du match (R._xi), au moment
@@ -346,6 +346,12 @@ function verifieFil(r) {
   const G = api.getG(), ev = r.monMatch.ev, ou = `J${G.journee}`;
   if (!(ev[0] && ev[0].m === 0 && ev[0].t === "sys")) note("fil", `le fil ne commence pas par le coup d'envoi (${ou})`);
   const jaunes = {}, an = parseInt(G.saison, 10);
+  // 23/12/2026 (v3.93, décision 19) : des phrases du direct disaient faux. « X croit ouvrir le score » quand le score est déjà ouvert,
+  // et un jaune « au moment du changement » sans changement à cette minute.
+  { let buts = 0; for (const l of ev) { const x = String(l.x || "");
+      if (l.t !== "but" && /ouvrir le score|ouvre le score/.test(x) && buts > 0) note("fil", `« ${x.slice(0, 70)} » alors que le score est déjà ouvert (${ou}, ${l.m}e)`);
+      if (l.c && /au moment du changement/.test(x) && !ev.some(y => y.ic === "sub" && Math.abs(y.m - l.m) <= 1)) note("fil", `un carton « au moment du changement » sans changement (${ou}, ${l.m}e) : ${x.slice(0, 60)}`);
+      if (l.t === "but" && l.g) buts++; } }
   ev.forEach((l, i) => {
     if (l.ic === "sub" && l.uid) for (let k = i - 1; k >= 0 && ev[k].m === l.m; k--) { const x = ev[k];
       if ((x.g && (x.g.uid === l.uid || x.g.pasUid === l.uid)) || (x.c && x.c.uid === l.uid)) note("fil", `à la ${l.m}e, le remplaçant agit avant la ligne de son entrée : « ${String(x.x).slice(0, 70)}… » puis « ${String(l.x).slice(0, 70)} » (${ou})`); }
@@ -712,6 +718,10 @@ function carriere(n) {
    ce qu'un joueur lit. Deux présentations de saison en portaient encore (2001-02 et 2003-04), à l'écran du choix du club. */
 function verifieTextes() {
   const S = appareil().SAISONS;
+  { // 23/12/2026 (v3.93, décision 19) : « un jeune du centre de formation » n'est ni un titulaire de 25 ans, ni un prêté ; Paris-Marseille n'est pas un derby
+    const a0 = appareil(), inc = (a0.INCIDENTS || []).find(x => x.id === "jeune"); ctx = { n: 0, saison: "-", mode: "textes", club: "-", saisonJouee: 0 };
+    if (!inc || inc.test({ age: 25, titu: true }) || inc.test({ age: 19, titu: true }) || !inc.test({ age: 19, titu: false })) note("texte", "l'incident « un jeune du centre de formation » peut tomber sur un titulaire ou un joueur de plus de 21 ans");
+    if (typeof a0.motDerby !== "function" || a0.motDerby("PSG", "OM") !== "Classique" || a0.motDerby("OM", "PSG") !== "Classique" || a0.motDerby("LYO", "STE") !== "derby") note("texte", "Paris-Marseille est encore appelé « derby »"); }
   for (const k of Object.keys(S)) for (const ch of ["sous", "nom", "titre"]) if (typeof S[k][ch] === "string" && S[k][ch].includes("\u2014")) {
     const i = S[k][ch].indexOf("\u2014"); ctx = { n: 0, saison: k, mode: "textes", club: "-", saisonJouee: 0 };
     note("texte", `un tiret long dans la présentation de la saison ${k} : « …${S[k][ch].slice(Math.max(0, i - 40), i + 30)}… »`); }
