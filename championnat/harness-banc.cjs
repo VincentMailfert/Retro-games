@@ -280,6 +280,9 @@ console.log("E) Le téléscripteur l'annonce tout de suite, et comme un choix");
   ok(ligne && ligne.x === "Changement pour " + s.moi.nom + " : " + entrant.nom + " entre à la place de " + sortant.nom + ".",
     `et elle se lit comme n'importe quel changement : « ${ligne ? ligne.x : "?"} »`);
   ok(ligne && !ligne.urg, "aucune trace d'urgence : ce n'est ni un blessé, ni un gardien à relever");
+  { // v3.89 (nuit du 23/12/2026) : la fenêtre disait encore « il vous reste 3 changements » juste après le premier
+    const resteVrai = 3 - s.p.min.filter(x => x <= 44).length, dit = /il vous reste <b class="fort">(\d)<\/b>/.exec(FICHE._h);
+    ok(resteVrai <= 2 && (resteVrai > 0 ? (dit && +dit[1] === resteVrai) : /vos trois changements sont faits/.test(FICHE._h)), `la fenêtre du changement fait annonce le compte d'APRÈS le geste : ${resteVrai} (v3.89)`); }
   ok(/CHANGEMENT/.test(FICHE._h) && FICHE._h.includes(entrant.nom) && FICHE._h.includes(sortant.nom), "la fenêtre confirme les deux noms avant de rendre la main");
   ok(!/plus forts|vous y perdez|forces égales|×\s*\d/.test(FICHE._h), "et ne dit plus ce que le changement pèse : on le voit sur la pelouse (épure du 25/09/2026)");
   reprendreLeMatch();

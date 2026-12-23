@@ -593,6 +593,30 @@ toujours « raconter quelque chose ».
   résultats se replient au-delà de quatre matchs. (16) Étapes `coup-envoi` et `mi-temps` (direct seulement), et `appareil`.
   La table `parcours` doit accepter les deux étapes et la colonne `appareil` ; sans elle, les autres étapes repartent sans la
   colonne (400), rien n'est perdu.
+  **QUATRE PETITS BUGS VUS EN JOUANT LE MERCATO ET LE DIRECT (v3.89, nuit du 23/12/2026, septième ratissage)**. (1) **Le banc** :
+  juste après un changement décidé, la fenêtre disait encore « il vous reste 3 changements ». La cause : dans `ouvreBanc`, l'en-tête
+  était calculé une fois, avant le geste. La correction : `enteteDe(reste)`, relu après `changementDirect`. Gardé par la section E de
+  `harness-banc.cjs`. (2) **Le classement de fin de match** : après une victoire à la première journée, le Paris SG lisait
+  « 8ᵉ · ▼7 places » (le rang d'avant était l'ordre de départ, que personne n'a vu). `mpxTable` n'annonce plus aucun mouvement le
+  premier soir. Gardé par `harness-multiplex.cjs`. (3) **Le marché** : la fiche et les lignes écrivaient « D1 » et « D2 » quand tout
+  le jeu dit « L1 » depuis 2002-03 (`tagDiv` aux trois endroits), et sur téléphone l'avis du recruteur était coupé à droite (la ligne
+  dépliée héritait du `nowrap` du tableau : `white-space:normal` sur `.mercDetInner`). (4) **La mesure** : « coup-envoi » et
+  « mi-temps » (v3.87) partaient aussi des navigateurs qui avaient fini leur premier match des semaines plus tôt (trois anciens
+  joueurs sur les quatre lignes du 22/12), ce qui fausse le compte du premier match. `mesureHorsPremier` (pure) les retient ; gardé
+  par `harness-mesure.cjs`. **Pour juger l'essai du premier match court, ne compter que les visiteurs dont `premier` est le
+  22/12/2026 ou après.** Deux prénoms aussi : « Tiémoué » Bakayoko (accent), et le recruteur de 2011 dit « Dani » Alves comme le
+  reste du jeu. Chaque contrôle a été prouvé : il sonne sur la v3.88 et se tait sur la v3.89.
+  **Le fantôme lit enfin la liste du marché.** `#listeM` s'écrivait dans le vide du décor : le contrôle des prix à zéro (`PRIX_NUL`)
+  et tout ce qui lit l'écran du mercato ne voyaient que son en-tête. Le décor rend maintenant un vrai nœud (`LISTEM`), relu par
+  `rendEcrans`, qui y cherche aussi « D1 » ou « D2 » hors de l'époque (2 alertes en 40 carrières sur la v3.88, aucune sur la v3.89).
+  **Une fausse alerte du fantôme, corrigée chez lui** : « MUL marque 3 buts, ses joueurs en comptent 2 ». Le troisième but était
+  celui d'un jeune appelé en renfort le soir même, absent de la photo d'avant-match. `verifieFoot` compte maintenant les arrivés du
+  soir. Et une de mon script d'invariants : le fil du match garde ses phrases brutes (« le banc de Le Havre AC »), c'est `esc` qui
+  les accorde à l'affichage ; l'invariant lit donc la phrase accordée.
+  **Ce qui n'a PAS été touché (décisions de l'auteur, registre du journal)** : des phrases du direct qui disent faux (« croit ouvrir
+  le score » quand on mène déjà, un jaune « pour perte de temps au moment du changement » sans changement, « un jeune du centre de
+  formation » de 25 ans qui vient de jouer, le « derby » Paris-Marseille), la ligne « NOUVELLE CONSIGNE » rangée une minute trop
+  tôt dans le fil, les prix sans échelle (étude `claude/etude-argent.md`), et les écarts d'époque de 2017-18 et 2010-11.
 - **L'ACCUEIL EN DOUCEUR (v3.43, choix de l'auteur du 02/12/2026, « A pour chaque » sur la page « Accueil en douceur »)** :
   réponse aux onze fenêtres comptées par le fantôme. Pendant les **`ACCUEIL_J` = 5 premières journées de la PREMIÈRE
   carrière d'un navigateur** (`G.accueil`, posé par `nouvellePartie` d'après `accueilPremiere()` : jamais au harnais,

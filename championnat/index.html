@@ -325,7 +325,7 @@
   .mercPag{display:flex;align-items:center;gap:10px;margin-top:8px;}
   .mercPag span{flex:1;text-align:center;color:var(--dim);font-size:13px;}
   tr.mercDet td{background:var(--panel2);padding:9px 10px;}
-  tr.mercDet .mercDetInner{position:sticky;left:0;max-width:calc(100vw - 44px);} /* reste dans le viewport même si la table scrolle */
+  tr.mercDet .mercDetInner{position:sticky;left:0;max-width:calc(100vw - 44px);white-space:normal;} /* reste dans le viewport même si la table scrolle */
   @media(min-width:701px){ tr.mercDet{display:none;} }   /* détail déplié = mobile uniquement */
   @media(max-width:700px){
     .mercRap{grid-template-columns:1fr;}
@@ -970,7 +970,7 @@ body.mode-direct.direct-fini .stDirect:not(.plein){width:min(100%, 64vh);margin:
    ~97% de vrais noms ; complétés à la marge par génération procédurale).
    ===================================================================== */
 
-const VERSION = "3.88"; // numéro de version — affiché en pied de page (accueil ET jeu)
+const VERSION = "3.89"; // numéro de version — affiché en pied de page (accueil ET jeu)
 const FMT = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");
 const MF  = n => Number.isFinite(n) ? (Math.round(n/1e5)/10).toLocaleString("fr-FR")+" M" : "-"; // repli : un montant absent s'écrit —, jamais « NaN M »
 /* ---------- LES PAYS (ANG-A, v1.80) ----------
@@ -1869,7 +1869,7 @@ const PRENOMS_VRAIS={
  "R. Philippoteaux":"Romain", "R. Walter":"Rémi", "S. Ben Djemia":"Selim", "S. Benmeziane":"Samir",
  "S. Boufal":"Sofiane", "S. Fortes":"Steven", "S. Gigot":"Samuel", "S. Guirassy":"Serhou",
  "S. Khaoui":"Saîf-Eddine", "S. Lombard":"Sébastien", "S. Moreira":"Steven", "S. Prcic":"Sanjin",
- "S. Sawadogo":"Souleymane", "T. Badila":"Tobias", "T. Bakayoko":"Tiemoué", "T. Mezague":"Teddy",
+ "S. Sawadogo":"Souleymane", "T. Badila":"Tobias", "T. Bakayoko":"Tiémoué", "T. Mezague":"Teddy",
  "T. Monconduit":"Thomas", "U. Spajic":"Uros", "V. Le Goff":"Vincent", "V. Le Mat":"Vincent",
  "V. Militosyan":"Vahagn", "Y. Angani":"Yves", "Y. Boé-Kane":"Yann", "Y. Kerboriou":"Yann",
  "Y. Oswald":"Yoan", "Y. Sabaly":"Youssouf", "Z. Abarouaï":"Zakariya",
@@ -18467,8 +18467,15 @@ function mesureMatch(){ // chaque match joué : le carnet compte, et la cinquiè
   mesure("premier-match");
   if(o.matchs>=5) mesure("cinq-matchs");
 }
+function mesureHorsPremier(evt, o){ // v3.89 : « coup-envoi » et « mi-temps » sont les étapes du PREMIER match. Un navigateur qui a déjà fini un match sans elles (joueur d'avant la v3.87, ou premier match en résultat instantané) ne les envoie plus : elles faussaient le compte. PUR.
+  if(evt!=="coup-envoi" && evt!=="mi-temps") return false;
+  const vu=e=>!!(o && ((o.vus && o.vus[e]) || (o.nv && o.nv[e])));
+  if(evt==="mi-temps") return !vu("coup-envoi");
+  return vu("premier-match") && !vu("coup-envoi");
+}
 function mesure(evt, essai){
   if(!MESURE_EVTS.includes(evt) || EN_TEST() || !mesurePublic()) return false;
+  if(mesureHorsPremier(evt, mesureLit())) return false;
   if(!essai) mesureNuage(evt);
   const o=mesureLit(); if(o.vus && o.vus[evt]) return false;
   const gc=typeof window!=="undefined" && window.goatcounter;
@@ -20659,9 +20666,10 @@ function ouvreBanc(ctx){
   const sortants=p.xi.filter(j=>pelouse.includes(j) && j.pos!=="G");
   const entrants=bancDispo(moi, p, m).sort((x,y)=>("DMA".indexOf(y.pos)-"DMA".indexOf(x.pos)) || (noteSel(y)-noteSel(x)));
   const etiq=x=>esc(x.nom)+' <span class="dim">('+x.pos+" "+Math.round(x.note)+" · "+Math.round(fraich(x))+"%)</span>";
-  const entete=`<p class="dim" style="font-size:13px">${m}ᵉ minute · ${reste>0
+  const enteteDe=reste=>`<p class="dim" style="font-size:13px">${m}ᵉ minute · ${reste>0
       ?"il vous reste <b class=\"fort\">"+reste+"</b> changement"+(reste>1?"s":"")
       :"vos trois changements sont faits"}</p>`;
+  const entete=enteteDe(reste);
   const etape1=()=>{
     if(reste<=0 || !entrants.length || !sortants.length)
       return ferme(cadre("🔁 LE BANC : "+m+"ᵉ MINUTE", entete+`<p>${reste<=0?"Plus de changement."
@@ -20685,7 +20693,8 @@ function ouvreBanc(ctx){
   };
   const applique=(entrant, sortant)=>{
     changementDirect(ctx, entrant, sortant);
-    ferme(cadre("🔁 CHANGEMENT", entete+`<p><b>${esc(entrant.nom)}</b> entre à la place de <b>${esc(sortant.nom)}</b>.</p>
+    const p2=CHANGEMENTS[moi.id]||p; // v3.89 : le compte se relit APRÈS le changement (il annonçait encore « 3 » une fois le premier fait)
+    ferme(cadre("🔁 CHANGEMENT", enteteDe(3-p2.min.filter(x=>x<=m).length)+`<p><b>${esc(entrant.nom)}</b> entre à la place de <b>${esc(sortant.nom)}</b>.</p>
       `));
   };
   etape1();
@@ -25285,7 +25294,7 @@ const VIVIER_SAISON={
   ["Neymar","A",1992,80,94,"Santos FC","",""],
   ["G. Piqué","D",1987,87,89,"FC Barcelone","","Gerard"],
   ["C. Puyol","D",1978,85,85,"FC Barcelone","","Carles"],
-  ["D. Alves","D",1983,87,87,"FC Barcelone","","Daniel"],
+  ["D. Alves","D",1983,87,87,"FC Barcelone","","Dani"],
   ["J. Mascherano","M",1984,85,85,"FC Barcelone","","Javier"],
   ["I. Casillas","G",1981,89,89,"Real Madrid","","Iker"],
   ["S. Ramos","D",1986,87,89,"Real Madrid","","Sergio"],
@@ -34761,7 +34770,8 @@ function mpxTable(M){
   for(let r=1;r<=3;r++) pose(r);
   for(let r=mr-2;r<=mr+2;r++) pose(r);
   for(let r=n-2;r<=n;r++) pose(r);
-  const mvt=t=>{ const d=(t.av||t.r)-t.r;
+  const j1=numJ(M.j)===1; // v3.89 : après la première journée, personne n'a « perdu sept places » (le rang d'avant était l'ordre de départ)
+  const mvt=t=>{ const d=j1?0:(t.av||t.r)-t.r;
     return d>0?`<span class="vert">▲${d}</span>`:(d<0?`<span class="rouge">▼${-d}</span>`:`<span class="dim">·</span>`); };
   let corps="", prec=0;
   for(const r of Object.keys(garde).map(Number).sort((a,b)=>a-b)){
@@ -34771,10 +34781,10 @@ function mpxTable(M){
     const zone=(r<=3)?"vert":((M.div===1&&r>n-echangesSaison().desc)?"rouge":"dim");
     corps+=`<tr class="${t.id===M.moi?"me":""}"><td class="num ${zone}">${r}</td><td class="mvt">${mvt(t)}</td><td>${esc(t.nom)}</td><td class="num"><b>${t.pts}</b></td></tr>`;
   }
-  const d=moiT?((moiT.av||moiT.r)-moiT.r):0;
-  const places=d?`<span class="${d>0?"vert":"rouge"}">${d>0?"▲":"▼"}${Math.abs(d)} place${Math.abs(d)>1?"s":""}</span>`:`<span class="dim">sur place</span>`;
+  const d=(moiT&&!j1)?((moiT.av||moiT.r)-moiT.r):0;
+  const places=j1?"":d?`<span class="${d>0?"vert":"rouge"}">${d>0?"▲":"▼"}${Math.abs(d)} place${Math.abs(d)>1?"s":""}</span>`:`<span class="dim">sur place</span>`;
   return `<div class="mpx"><h3>📊 LE CLASSEMENT · J${numJ(M.j)}</h3>
-    ${moiT?`<p class="ctr" style="margin-bottom:6px"><b class="jaune">${esc(M.enjeu||ordinal(moiT.r))}</b> · ${places}</p>`:""}
+    ${moiT?`<p class="ctr" style="margin-bottom:6px"><b class="jaune">${esc(M.enjeu||ordinal(moiT.r))}</b>${places?" · "+places:""}</p>`:""}
     <table class="mpxT">${corps}</table>
     <p class="ctr" style="margin-top:9px"><button class="big" id="bMpxNext">Prochaine journée 📆</button></p></div>`;
 }
@@ -35907,7 +35917,7 @@ function ecranMercato(){
   // fiche joueur (partagée par le panneau latéral desktop ET la ligne dépliée mobile) — boutons câblés par classe
   const ficheMercato=j=>{ const dv=divOf(j); return `
     <h2 style="margin:0 0 2px">${esc(nomLong(j.nom))}</h2>
-    <p style="margin:0"><span class="pos-${j.pos}">${j.pos}</span> · ${j.age} ans · <span class="dim">${esc(clubById(j.club).nom)}</span> <b class="fort">D${dv}</b></p>
+    <p style="margin:0"><span class="pos-${j.pos}">${j.pos}</span> · ${j.age} ans · <span class="dim">${esc(clubById(j.club).nom)}</span> <b class="fort">${tagDiv(dv)}</b></p>
     ${absLong(j)}
     <p style="margin:8px 0 4px">Note <span class="noteLed">${j.note}</span>${j.note>(j.note0||j.note)?' <span class="vert">▲+'+(j.note-j.note0)+'</span>':""}</p>
     <p style="margin:0">Prix demandé : <b class="${prixAchat(j)>G.budget?"rouge":"fort"}">${MM(prixAchat(j),1)}</b>${prixAchat(j)>G.budget?' <span class="rouge">· hors budget</span>':""}</p>
@@ -35945,7 +35955,7 @@ function ecranMercato(){
         <td><button class="act bF" data-k="${i}" title="Suivre ce joueur">${j.fav?'<span class="jaune">★</span>':"☆"}</button></td>
         <td>${esc(j.nom)}${(a=>a?`<span class="absNom">${a}</span>`:"")(absCourt(j))}</td><td class="pos-${j.pos}">${j.pos}</td>
         <td class="num">${j.age}</td><td class="num"><b>${j.note}</b>${j.note>(j.note0||j.note)?' <span class="vert" title="+'+(j.note-j.note0)+' depuis le début de saison">▲</span>':""}</td>
-        <td class="mClub dim" title="${esc(clubById(j.club).nom)}"><span class="mcLong">${divOf(j)===2?'<b class="fort">D2</b> · ':""}${esc(clubById(j.club).nom)}</span><span class="mcCourt">${blason(clubById(j.club),14)} ${esc(j.club)}${divOf(j)===2?' <b class="fort">D2</b>':""}</span></td>
+        <td class="mClub dim" title="${esc(clubById(j.club).nom)}"><span class="mcLong">${divOf(j)===2?'<b class="fort">'+tagDiv(2)+'</b> · ':""}${esc(clubById(j.club).nom)}</span><span class="mcCourt">${blason(clubById(j.club),14)} ${esc(j.club)}${divOf(j)===2?' <b class="fort">'+tagDiv(2)+'</b>':""}</span></td>
         <td class="num mPrix${prixAchat(j)>G.budget?" rouge":""}">${MM(prixAchat(j),1)}</td>
         <td class="mAch"><button class="act bA" data-k="${i}" ${fenetreOuverte()?"":"disabled"}>Acheter</button></td></tr>${
         j.uid===MERCF.sel?`<tr class="mercDet"><td colspan="8"><div class="mercDetInner">${ficheMercato(j)}</div></td></tr>`:""}`).join("")}
