@@ -8604,6 +8604,15 @@ France tombe à la PREMIÈRE intersaison, 2019 muet.
   Validation dédiée : **`harness1718.cjs`**. Pour ajouter 18/19 : même méthode (`releves/FRA-2018-19`, `assemble.cjs . 2018 <sortie>
 FRA`, `reglages-FRA-1819.json`), la liste de l'été 2018 (au plus 55 % de noms repris de 2017), harnais calqué sur `harness1718.cjs`.
 
+### LE RECRUTEUR ET SON PROPRE CHAMPIONNAT (v3.92, 23/12/2026, signalé par l'auteur)
+« On me propose d'acheter Berbatov à ManU alors que je joue avec ManU » (ANG 2008-09). Les effectifs s'arrêtent au coup d'envoi,
+les listes d'été (`VIVIER_SAISON`) à la fin du mercato : un homme signé entre les deux n'est dans aucun effectif, et le tri par le nom
+le laissait passer. **`jokerOffrable(lieu, type)`** trie aussi par le club affiché, dans `genRapport`, `genFlashLibre` et `migre` :
+jamais un homme de votre club ; un club du championnat en cours seulement pour une « Pépite de Division 2 ». `LIEU_CLUB` fait le pont
+entre le nom du vivier et celui du plateau (« Manchester Utd » → « Manchester United ») : **tout nouveau nom de lieu d'un pays
+jouable qui diffère du nom du club s'y ajoute**. `G.vivier` garde ces hommes, un club rival peut donc encore les signer.
+Contrôle : section E bis de `harness-recruteur.cjs`.
+
 ### FRA 2018-19 — RENNES RENVERSE LE CHAMPION (v3.90, relevée et livrée le 23/12/2026)
 Neuvième saison française de la suite « après 2010 », choisie par l'ordre de priorité de l'auteur (première case française vide).
 **La nuit du 23/12, le mode automatique a refusé des pages Transfermarkt** (la nuit est passée à DEU-C) ; la saison a été reprise le

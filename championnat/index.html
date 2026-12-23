@@ -970,7 +970,7 @@ body.mode-direct.direct-fini .stDirect:not(.plein){width:min(100%, 64vh);margin:
    ~97% de vrais noms ; complétés à la marge par génération procédurale).
    ===================================================================== */
 
-const VERSION = "3.91"; // numéro de version — affiché en pied de page (accueil ET jeu)
+const VERSION = "3.92"; // numéro de version — affiché en pied de page (accueil ET jeu)
 const FMT = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");
 const MF  = n => Number.isFinite(n) ? (Math.round(n/1e5)/10).toLocaleString("fr-FR")+" M" : "-"; // repli : un montant absent s'écrit —, jamais « NaN M »
 /* ---------- LES PAYS (ANG-A, v1.80) ----------
@@ -26937,6 +26937,23 @@ function offreJoker(e, t){
   const j=joueurDeVivier(e, t);
   return {j, type:t, prix:Math.round(valeur(j)*((VIVIER[t]&&VIVIER[t].m)||1)/1e5)*1e5};
 }
+/* LE CLUB D'OÙ VIENT UN JOKER (v3.92, signalé par l'auteur : « on me propose d'acheter Berbatov à ManU alors que je
+   joue avec ManU »). Les effectifs s'arrêtent au coup d'envoi, les listes d'été à la fin du mercato : un homme signé
+   entre les deux (Berbatov le 1er septembre 2008, Rooney, Essien, Pato…) n'est dans aucun effectif, et le tri par le
+   NOM le laissait passer. On trie donc aussi par le CLUB affiché. Rien n'est ôté de G.vivier : on n'offre pas, c'est tout. */
+const LIEU_CLUB={"Manchester Utd":"Manchester United","Tottenham":"Tottenham Hotspur","West Ham":"West Ham United",
+  "West Bromwich":"West Bromwich Albion","Wolverhampton":"Wolverhampton Wanderers",
+  "Milan AC":"AC Milan","Inter Milan":"Inter","Lazio Rome":"Lazio","AS Rome":"AS Roma","Juventus Turin":"Juventus",
+  "Naples":"Napoli","Parme":"Parma","Pérouse":"Perugia","Pise":"Pisa","Palerme":"Palermo","Hellas Vérone":"Hellas Verona",
+  "FC Cologne":"1. FC Cologne","Kaiserslautern":"1. FC Kaiserslautern","Mayence":"Mayence 05"};
+function clubDuLieu(lieu){ // le club du championnat en cours que désigne un lieu (« West Ham United, sur le banc »), ou null
+  const n=String(lieu||"").split(",")[0].replace(/\s*\([^)]*\)\s*$/,"").trim(), nom=LIEU_CLUB[n]||n;
+  return G.clubs.concat(G.autre||[]).find(c=>c.nom===nom)||null;
+}
+function jokerOffrable(lieu, t){ // jamais un homme de votre club ; un club du championnat, seulement pour une vraie pépite de D2
+  const c=clubDuLieu(lieu);
+  return !c || (c.id!==G.monClub && t==="Pépite de Division 2");
+}
 function genRapport(){
   if(!G.vivier){ // copie de travail : un joueur signé disparaît du vivier
     const enJeu=new Set(); // un joueur déjà sous contrat (selon la saison de départ choisie) ne traîne pas aussi dans le vivier
@@ -26956,12 +26973,13 @@ function genRapport(){
     }
     G._vivier95=true;             // estampille : ce vivier est déjà à la bonne année (voir migre)
   }
-  const types=Object.keys(G.vivier).filter(t=>G.vivier[t].length>0).sort(()=>Math.random()-.5);
+  const offrables={}; for(const t in G.vivier) offrables[t]=G.vivier[t].filter(e=>jokerOffrable(e[5],t));
+  const types=Object.keys(offrables).filter(t=>offrables[t].length>0).sort(()=>Math.random()-.5);
   const out=[], pris=new Set();
   for(const t of types){ if(out.length>=RAPPORT_CARTES) break;   // un profil différent par carte, d'abord
-    const e=PICK(G.vivier[t]); pris.add(e); out.push(offreJoker(e,t)); }
+    const e=PICK(offrables[t]); pris.add(e); out.push(offreJoker(e,t)); }
   for(const t of types){ if(out.length>=RAPPORT_CARTES) break;   // pas assez de profils distincts : on complète sans doublon
-    const libres=G.vivier[t].filter(e=>!pris.has(e));
+    const libres=offrables[t].filter(e=>!pris.has(e));
     if(libres.length){ const e=PICK(libres); pris.add(e); out.push(offreJoker(e,t)); } }
   return out;
 }
@@ -27062,7 +27080,7 @@ function genFlashSolde(){
 function genFlashLibre(){
   if(!G.vivier) return null;
   const cands=[];
-  for(const t in G.vivier) for(const e of G.vivier[t]) if(e[3]>=70) cands.push({t,e});
+  for(const t in G.vivier) for(const e of G.vivier[t]) if(e[3]>=70 && jokerOffrable(e[5],t)) cands.push({t,e});
   if(!cands.length) return null;
   const chevronnes=cands.filter(x=>x.e[2]>=28);
   const c=PICK((chevronnes.length && Math.random()<0.7)?chevronnes:cands); // le plus souvent un homme d'expérience
@@ -30394,6 +30412,11 @@ function migre(){
   if(G.vivier && G.vivier["En froid avec son club — décote"]){ G.vivier["En froid avec son club, décote"]=(G.vivier["En froid avec son club, décote"]||[]).concat(G.vivier["En froid avec son club — décote"]); delete G.vivier["En froid avec son club — décote"]; }
   for(const o of G.rapport) if(o && o.type==="En froid avec son club — décote") o.type="En froid avec son club, décote";
   if(G.vivier && G._vivierAn==null && G.clubs){ const v=vivierDeSaison(anneeJeu()); if(v){ G.vivier=v; G._vivierAn=anneeJeu(); G.rapport=genRapport(); } }
+  // v3.92 : une partie en cours perd tout de suite les offres venues de son propre championnat (Berbatov à Manchester United)
+  if(G.vivier && G.clubs){
+    if(G.rapport.some(o=>o && o.j && !jokerOffrable(o.j.lieu, o.type))) G.rapport=genRapport();
+    if(G.flash && G.flash.kind==="libre" && G.flash.j && !jokerOffrable(G.flash.j.lieu, G.flash.type)) G.flash=null;
+  }
   // debut : journée de signature du prêt, posée depuis v1.03 pour proratiser un rappel avant terme.
   // Les prêts d'avant sont datés à rebours sur la durée médiane (voir debutPret).
   G.prets.forEach(p=>{ if(p.debut==null) p.debut=Math.max(0,(p.fin||0)-10); });
