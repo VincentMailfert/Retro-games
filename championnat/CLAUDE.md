@@ -8066,6 +8066,37 @@ taille réelle de la Bundesliga (dix-huit clubs) n'est pas décidée : le jeu jo
 harnais de pays `harness-allemagne.cjs` est DEU-C.
 Gardé par **`harness-textes-deu.cjs`** (neuf sections, une saison allemande entière jouée sur un plateau d'essai).
 
+### LE HARNAIS DE PAYS ALLEMAND (DEU-C, 23/12/2026, sans changement de version)
+Troisième et dernière étape du lot structure qui précède l'Allemagne, faite par la tâche de nuit du 23/12/2026, choisie
+par l'ordre de priorité de l'auteur après le refus de Transfermarkt sur FRA 2018-19 (voir le journal).
+**`harness-allemagne.cjs` est la copie fidèle de `harness-italie.cjs`** (voir « LE HARNAIS DE PAYS ITALIEN ») : il balaie
+`SAISONS` à la recherche des entrées `pays:"DEU"` et joue la batterie sur chacune ; tant qu'il n'y en a aucune, il tourne
+en **répétition générale** sur le plateau d'essai de `harness-textes-deu.cjs` (mêmes vingt clubs de Bundesliga, dont les
+cinq codes partagés, mêmes vingt clubs dessous), et les contrôles qui ne valent que sur de la donnée curée se taisent en
+`·`. DEU 1990-91 y entrera toute seule, sans qu'on touche au harnais. Mêmes sept sections, A à G, 186 contrôles.
+**Ce qui change par rapport à l'Italie, et pourquoi.** (1) Section A : la fenêtre va de 1990-91 à **2025-26** (la suite
+« après 2010 » est déjà au plan). (2) Section B : **aucun club anglais ni italien non plus** dans un plateau allemand, et la
+fiche résolue par `metaClub` doit être **celle de `CLUBS_DEU`** ; la taille de l'élite se lit dans
+**`tailleD1("DEU", an)`** (vingt aujourd'hui, la Bundesliga réelle à dix-huit se jouant à vingt avec des repêchés tant que
+l'auteur n'a rien décidé) : si l'auteur choisit un jour la vraie taille, comme pour la Serie A en v3.00, le harnais suivra
+sans qu'on y touche ; la 2. Bundesliga reste à vingt, dix-huit hommes par club. (3) Section E : cinq codes partagés (`BAY`,
+`DOR`, `WER`, `KAI`, `MGL`), et cinq années d'épreuve choisies pour leurs délégations : **1990** (Dresde joue pour la RDA,
+hors liste), **1991** (Hansa Rostock et Kaiserslautern en C1, Erfurt et Halle en Coupe UEFA : l'Est entre), **1996**
+(Kaiserslautern en C2 l'année de sa descente), **1998** (la dernière Coupe des Coupes, Duisbourg) et **2004**
+(Aix-la-Chapelle en C3 depuis la 2. Bundesliga). (4) Section F : en répétition générale le cadre se joue sur **1990, 1994
+et 2006**, pour que l'été « an + 2 » tombe sur 1992 (Göteborg, finale perdue), **1996 (le sacre de Wembley)** et 2008
+(Vienne, finale perdue) ; le second sacre, **2014**, hors de la fenêtre de `SIEGES_DEU`, se relit dans `HONNEURS_PAYS.DEU` :
+le marqueur « L'ALLEMAGNE SACRÉE » sur 1996 et 2014, et nulle part ailleurs. Les petits clubs de la DFB-Pokal ne doivent
+compter ni village français, ni anglais, ni italien. (5) Section G : **pas de bascule de libellés** (Bundesliga,
+2. Bundesliga, DFB-Pokal sur toute la fenêtre) ; on vérifie qu'ils ne bougent pas sur quatre saisons d'affilée.
+**Calibrage** : 2,583 buts par match sur 6 840 matchs, dans la plage du moteur. **Prouvé rouge** sur trois mutations faites
+hors du dépôt : la recomplétion du tableau d'Europe d'avant le correctif d'ANG-E rend **quatorze échecs** (le défaut se
+déclenche aussi en Allemagne, dès 1990), un été 1996 privé de son marqueur en rend deux, un club français (Nantes) glissé
+dans le plateau d'essai en rend trois. **Aucune ligne du jeu n'a bougé**, d'où aucune version neuve (3.88).
+**La liste des particules (section D) est celle de l'Italie au jour de DEU-C** (avec ses deux notes italiennes) : les
+saisons allemandes la compléteront, cas réel par cas réel et avec une note (« zu », « vom »…).
+Gardé par **`harness-allemagne.cjs`**.
+
 ### MOD-A — L'époque moderne (v3.60, tâche planifiée du 13/12/2026)
 
 L'étape de structure qui ouvre les saisons 2010-11 à 2025-26 (section « Après 2010 » de `chantier-saisons.md`).
