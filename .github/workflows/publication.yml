@@ -26,6 +26,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Une saison sur trois ouverte dans chaque championnat : vérifié à chaque publication, un écart bloque la mise en ligne.
+      - name: Vérifier les saisons ouvertes
+        run: node championnat/harness-cadenas.cjs
+
       - name: Assembler le site
         run: |
           mkdir _site
