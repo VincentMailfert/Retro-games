@@ -4541,10 +4541,14 @@ et la buvette sont pris). `harness-noms.cjs` refuse tout le reste.
 ### LES SAISONS VERROUILLÉES (v2.22, consigne de l'auteur du 28/10/2026)
 Le joueur doit avoir une raison de s'investir : la plupart des saisons de départ démarrent **fermées**, et il les
 ouvre en gagnant. Le module vit juste sous la copie en ligne des carrières (« LES SAISONS VERROUILLÉES »).
-- **Ouvertes d'office** : la constante **`SAISONS_OUVERTES`**, sept saisons (France 1990-91, 1995-96, 2000-01,
-  2005-06 ; Angleterre `ANG-1990-91`, `ANG-1995-96`, `ANG-2000-01`). France 2000-01 ajoutée en v3.20, promise par
-  l'auteur à un joueur qui voulait prendre Le Havre en 2001. L'Angleterre est
-  ouverte comme la France. C'est la seule liste à toucher pour changer la donne de départ.
+- **Ouvertes d'office : une saison sur trois dans chaque championnat** (décision de l'auteur du 11/12/2026, confirmée le
+  23/12/2026) : 1990-91, 1993-94, 1996-97 … 2008-09, 2011-12, 2014-15, 2017-18, 2020-21, 2023-24. Depuis la v3.91,
+  **`SAISONS_OUVERTES` se calcule** sur le champ `an` de chaque saison : **rien à faire à la livraison d'une saison neuve**,
+  quel que soit le pays, et ne jamais revenir à une liste écrite à la main (elle s'était arrêtée à 2008-09, et les dix saisons
+  françaises de 2009-10 à 2018-19 étaient sorties toutes fermées). `SAISONS_OUVERTES_EN_PLUS` garde les exceptions :
+  1995-96 et 2000-01 en France et en Angleterre (France 2000-01 promise à un joueur qui voulait prendre Le Havre en 2001).
+  **À chaque publication de saison, `harness-cadenas.cjs` (section A) doit être vert** : il vérifie la règle championnat par
+  championnat sur tout le contenu de `SAISONS`.
 - **Une saison gagnée** = un titre de **D1** remporté par une carrière partie de cette saison, **à n'importe quelle
   année** (v2.24, choix de l'auteur : « on peut prendre un club de 2e division, le faire monter, et c'est quand on est
   champion en première division ensuite qu'on gagne la clé » ; la v2.22 n'acceptait que la première année). Un titre
