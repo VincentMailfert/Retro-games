@@ -148,7 +148,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -216,7 +216,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -250,7 +250,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -694,7 +694,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": "nicht eingesetzt",
    "remarque": ""
@@ -796,7 +796,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -864,7 +864,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -881,7 +881,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -1376,7 +1376,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -1461,7 +1461,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -1512,7 +1512,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "ailier passé en A (moins de quatre attaquants présents au coup d'envoi)"
@@ -1699,7 +1699,7 @@
    "arrivee": 0,
    "retenu": false,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": "not in squad",
    "remarque": "listé dans deux clubs, à « SOC » au coup d'envoi d'après les pages d'effectif"
@@ -1905,7 +1905,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "au club au coup d'envoi d'après l'historique de transferts"
@@ -1922,7 +1922,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -1956,7 +1956,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "venu de « AS Saint-Étienne B » (page d'effectif)"
@@ -2842,7 +2842,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -3184,7 +3184,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -3201,7 +3201,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -3269,7 +3269,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -3713,7 +3713,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -3832,7 +3832,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -4327,7 +4327,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -4514,7 +4514,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -4548,7 +4548,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "ailier passé en A (moins de quatre attaquants présents au coup d'envoi)"
@@ -4582,7 +4582,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -4599,7 +4599,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "au club au coup d'envoi d'après l'historique de transferts"
@@ -4924,7 +4924,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -5436,7 +5436,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -5555,7 +5555,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -5674,7 +5674,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "venu de « FC Stade Rennes B » (page d'effectif)"
@@ -6135,7 +6135,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -6169,7 +6169,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -6220,7 +6220,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -6254,7 +6254,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -6441,7 +6441,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -6800,7 +6800,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -6817,7 +6817,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -6834,7 +6834,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -6919,7 +6919,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -6936,7 +6936,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -6953,7 +6953,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "venu de « FC Nantes B » (page d'effectif)"
@@ -7516,7 +7516,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -7567,7 +7567,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -7669,7 +7669,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -7686,7 +7686,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "ailier passé en A (moins de quatre attaquants présents au coup d'envoi)"
@@ -8045,7 +8045,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -8164,7 +8164,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -8249,7 +8249,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -8266,7 +8266,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -8283,7 +8283,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "venu de « FC Girondins Bordeaux B » (page d'effectif)"
@@ -8334,7 +8334,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "ailier passé en A (moins de quatre attaquants présents au coup d'envoi)"
@@ -8657,7 +8657,7 @@
    "arrivee": 0,
    "retenu": false,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": "not in squad",
    "remarque": "listé dans deux clubs, à « AJA » au coup d'envoi d'après les pages d'effectif"
@@ -8812,7 +8812,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "au club au coup d'envoi d'après l'historique de transferts"
@@ -8931,7 +8931,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "au club au coup d'envoi d'après l'historique de transferts"
@@ -8965,7 +8965,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -8982,7 +8982,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -9016,7 +9016,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "venu de « Amiens SC B » (page d'effectif)"
@@ -9033,7 +9033,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -9050,7 +9050,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "ailier passé en A (moins de quatre attaquants présents au coup d'envoi)"
@@ -9067,7 +9067,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -9084,7 +9084,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "ailier passé en A (moins de quatre attaquants présents au coup d'envoi)"
@@ -9494,7 +9494,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "venu de « FC Toulouse U17 » (page d'effectif)"
@@ -9562,7 +9562,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -9613,7 +9613,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "venu de « FC Toulouse B » (page d'effectif)"
@@ -10142,7 +10142,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -10176,7 +10176,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -10193,7 +10193,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -10210,7 +10210,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -10278,7 +10278,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -10822,7 +10822,7 @@
    "arrivee": 1,
    "retenu": false,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "arrivée non recoupée (historique non lu)"
@@ -11147,7 +11147,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -11181,7 +11181,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -11283,7 +11283,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -11504,7 +11504,7 @@
    "arrivee": 0,
    "retenu": false,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": "not in squad",
    "remarque": "listé dans deux clubs, à « VAN » au coup d'envoi d'après les pages d'effectif"
@@ -11659,7 +11659,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -11710,7 +11710,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "venu de « SM Caen B » (page d'effectif)"
@@ -11761,7 +11761,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -11812,7 +11812,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "venu de « SM Caen B » (page d'effectif)"
@@ -12409,7 +12409,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "au coup d'envoi chez « EA Guingamp B » d'après l'historique de transferts"
@@ -12972,7 +12972,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -13057,7 +13057,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "au club au coup d'envoi d'après l'historique de transferts"
@@ -13091,7 +13091,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -13637,7 +13637,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -14234,7 +14234,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "ailier passé en A (moins de quatre attaquants présents au coup d'envoi)"
@@ -14523,7 +14523,7 @@
    "arrivee": 2,
    "retenu": false,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -14642,7 +14642,7 @@
    "arrivee": 0,
    "retenu": false,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "parti à Reims le 9 août 2018, veille du coup d'envoi de la Ligue 1 : retenu à Reims"
@@ -14712,7 +14712,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -14882,7 +14882,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -14899,7 +14899,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -15292,7 +15292,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -15343,7 +15343,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -15428,7 +15428,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -15445,7 +15445,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "ailier passé en A (moins de quatre attaquants présents au coup d'envoi)"
@@ -15855,7 +15855,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -15940,7 +15940,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -15957,7 +15957,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -15974,7 +15974,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -16059,7 +16059,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -16093,7 +16093,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "milieu offensif passé en A (moins de quatre attaquants présents au coup d'envoi)"
@@ -16348,7 +16348,7 @@
    "arrivee": 0,
    "retenu": false,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": "not in squad",
    "remarque": "listé dans deux clubs, à « ORL » au coup d'envoi d'après les pages d'effectif"
@@ -16809,7 +16809,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "au club au coup d'envoi d'après l'historique de transferts"
@@ -16826,7 +16826,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -16860,7 +16860,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -17151,7 +17151,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -17185,7 +17185,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "listé dans deux clubs, ici au coup d'envoi d'après les dates des deux pages d'effectif"
@@ -17236,7 +17236,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -17389,7 +17389,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "au club au coup d'envoi d'après l'historique de transferts"
@@ -17680,7 +17680,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -17697,7 +17697,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -17731,7 +17731,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -17782,7 +17782,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -17799,7 +17799,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -17816,7 +17816,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -17833,7 +17833,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "au club au coup d'envoi d'après l'historique de transferts"
@@ -17884,7 +17884,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "ailier passé en A (moins de quatre attaquants présents au coup d'envoi)"
@@ -18209,7 +18209,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -18396,7 +18396,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -18413,7 +18413,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "venu de « Clermont Foot 63 B » (page d'effectif)"
@@ -18464,7 +18464,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -18789,7 +18789,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -18857,7 +18857,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -18874,7 +18874,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -18891,7 +18891,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -18942,7 +18942,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -18959,7 +18959,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -19318,7 +19318,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -19335,7 +19335,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -19420,7 +19420,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -19488,7 +19488,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -19522,7 +19522,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -19556,7 +19556,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "milieu offensif passé en A (moins de quatre attaquants présents au coup d'envoi)"
@@ -19590,7 +19590,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -19898,7 +19898,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -20000,7 +20000,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -20017,7 +20017,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -20051,7 +20051,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "au club au coup d'envoi d'après l'historique de transferts"
@@ -20085,7 +20085,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "listé dans deux clubs, ici au coup d'envoi d'après les dates des deux pages d'effectif"
@@ -20102,7 +20102,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -20153,7 +20153,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "venu de « FC Valenciennes B » (page d'effectif)"
@@ -20597,7 +20597,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -20767,7 +20767,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "venu de « AS Nancy-Lorraine B » (page d'effectif)"
@@ -20784,7 +20784,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -21262,7 +21262,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -21296,7 +21296,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -21364,7 +21364,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -21415,7 +21415,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -21483,7 +21483,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "listé dans deux clubs, ici au coup d'envoi d'après les dates des deux pages d'effectif ; ailier passé en A (moins de quatre attaquants présents au coup d'envoi)"
@@ -21842,7 +21842,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -21859,7 +21859,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -21876,7 +21876,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -21893,7 +21893,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -21927,7 +21927,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -21944,7 +21944,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "au coup d'envoi chez « FC Sochaux B » d'après l'historique de transferts"
@@ -21961,7 +21961,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "listé dans deux clubs, ici au coup d'envoi d'après les dates des deux pages d'effectif"
@@ -22029,7 +22029,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -22063,7 +22063,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -22097,7 +22097,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -22592,7 +22592,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "au club au coup d'envoi d'après l'historique de transferts"
@@ -22677,7 +22677,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -22864,7 +22864,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "venu de « AC Ajaccio B » (page d'effectif)"
@@ -23121,7 +23121,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -23138,7 +23138,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": "au club au coup d'envoi d'après l'historique de transferts"
@@ -23189,7 +23189,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -23633,7 +23633,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -23667,7 +23667,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -23684,7 +23684,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -23701,7 +23701,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -23718,7 +23718,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -23752,7 +23752,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -23786,7 +23786,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -23803,7 +23803,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -23820,7 +23820,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -23837,7 +23837,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -23854,7 +23854,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -24230,7 +24230,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -24264,7 +24264,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -24281,7 +24281,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -24315,7 +24315,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -24366,7 +24366,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -24400,7 +24400,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -24434,7 +24434,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
@@ -24485,7 +24485,7 @@
    "arrivee": 2,
    "retenu": true,
    "force": false,
-   "deja_au_jeu": false,
+   "deja_au_jeu": true,
    "source": "tm",
    "statut": null,
    "remarque": ""
