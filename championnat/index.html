@@ -305,6 +305,7 @@
   .accPaysRang{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
   .accPays{min-height:40px;padding:6px 12px;}
   .accPays[disabled]{opacity:.55;cursor:default;}
+  .drapJ{display:inline-block;width:18px;margin-right:6px;line-height:1;} .drapJ .drap{width:18px;height:12px;vertical-align:-1px;}
   .drap{width:21px;height:14px;vertical-align:-2px;box-shadow:0 0 0 1px rgba(0,0,0,.35);}
   .mercRap{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
   .mercRap .carte{background:var(--panel2);border:1px solid transparent;border-radius:6px;padding:10px 12px;
@@ -1067,6 +1068,161 @@ function LeP(){ const t=leP(); return t.charAt(0).toUpperCase()+t.slice(1); }
 function duP(){ return paysVu().du; }
 function natPays(){ return paysVu().nat; }
 function titreChampion(){ return paysVu().titre; }
+/* ---------- LA NATIONALITÉ DES JOUEURS (essai du 23/12/2026, option A de l'auteur : le drapeau ET les sélections) ----------
+   Une table à part, jamais une colonne de plus dans les effectifs : « nom du jeu/année de naissance sur deux chiffres »,
+   rangés par pays. Source : la page d'effectif Transfermarkt de la saison, PREMIER drapeau affiché (le pays représenté).
+   Antilles, Guyane, Réunion, Tahiti et les autres territoires français comptent pour la France.
+   L'ANNÉE DE NAISSANCE EST LE GARDE-FOU DES HOMONYMES : un même nom court peut désigner deux hommes d'une saison à
+   l'autre (Edmílson 1971 et Edmílson 1976, deux « M. Diallo ») ; à plus de deux ans d'écart, on ne dit rien.
+   UN JOUEUR ABSENT DE LA TABLE N'A PAS DE DRAPEAU : on ne devine jamais une nationalité.
+   Couvert aujourd'hui : France 2003-04 (760 noms), et les mêmes hommes dans toutes les autres saisons.
+   Rien n'entre dans la sauvegarde : tout se relit à l'affichage, donc les carrières en cours en profitent. */
+const NATIONS_JOUEURS={
+ FR:"A. Ait-Khama/78|A. Bartholomé/82|A. Bertin/80|A. Braizat/77|A. Buron/83|A. Clément/75|A. Deroin/79|A. Diarra/81|A. Dujeux/76|A. El Gueribi/82|A. Faivre/78|A. Ferreira/76|A. Frutos/82|A. Gauvin/73|A. Genet/82|A. Gonzalez/77|A. Guillaume/79|A. Hauw/82|A. Kehiha/77|A. Le Lan/78|A. Lebrun/73|A. Lucas/71|A. Maire/79|A. Mazel/82|A. Nattes/84|A. Queiros/78|A. Réveillère/79|A. Soumaré/82|A. Touré/78|B. Bergougnoux/83|B. Carotti/72|B. Cauet/69|B. Da Rocha/77|B. Diomède/74|B. Fayolle/75|B. Gavanon/80|B. Gomis/85|B. Grougi/83|B. Mendy/81|B. Nicaise/80|B. Nivet/77|B. Pedretti/80|B. Piton/70|B. Robert/83|B. Sanchez/76|B. Savry/74|B. Valencony/68|Benoît Cheyrou/81|C. Aubanel/76|C. Avezac/77|C. Barbosa/76|C. Bassila/77|C. Bastien/76|C. Cazarelly/75|C. Chabert/73|C. Devineau/79|C. Dumolin/73|C. Dussart/76|C. Eggimann/76|C. Ettori/77|C. Fauré/79|C. Ferron/70|C. Gauthier/79|C. Granon/72|C. Hengbart/80|C. Jallet/83|C. Jeunechamp/75|C. Landrin/77|C. Le Grix/73|C. Le Roux/69|C. Liabeuf/79|C. Lécluse/72|C. Magnier/69|C. Marichez/74|C. Martins/69|C. Meriem/79|C. Merville/82|C. Meslin/77|C. Michel/71|C. Mionnet/74|C. Nadé/84|C. Revault/72|C. Rool/75|C. Sabin/79|C. Tourenne/72|C. Uras/77|C. Varrault/80|C. Watier/72|C.-E. Coridon/73|D. Arribagé/71|D. Bouard/77|D. Boutoille/75|D. Bridonneau/75|D. Camara/76|D. Casagrande/71|D. Cissé/81|D. De Freitas/79|D. Ducourtioux/78|D. Grégorini/79|D. Hamed/74|D. Hellebuyck/79|D. Linarès/75|D. Martot/81|D. Moreira/77|D. Neumann/77|D. Nida-Nida/80|D. Sauget/79|D. Suarez/79|D. Terrier/73|D. Vairelles/77|D. Vandenbossche/80|D. di Tommaso/79|E. Allibert/76|E. Capron/71|E. Duchemin/79|E. Gas/70|E. Kossingou/78|E. Sitruk/78|E. Viator/82|F. Abriel/79|F. Adam/73|F. Audard/78|F. Azzopardi/70|F. Balmont/80|F. Barthez/71|F. Biancalani/74|F. Boudarène/78|F. Béria/83|F. Chaigneau/84|F. Chaussidière/78|F. Colleau/77|F. Cool/72|F. Da Rocha/74|F. Danjou/74|F. Debec/76|F. Dorizon/70|F. Dumas/68|F. Déhu/72|F. Ehret/79|F. Fiorèse/75|F. Garny/74|F. Gueguen/70|F. Jarjat/80|F. Jau/78|F. Jay/76|F. Jurietti/75|F. Leclercq/72|F. Levrat/79|F. Lucchini/81|F. Machado/75|F. Malouda/80|F. Maurice/74|F. Mendy/73|F. Née/75|F. Pancrate/80|F. Patouillard/74|F. Piquionne/78|F. Roux/73|F. Safanjon/72|F. Signorino/81|F. Thomas/80|G. Baticle/69|G. Bayiha/79|G. Beuzelin/79|G. Boronad/79|G. Bourillon/84|G. Bracigliano/80|G. Carmona/79|G. Coupet/72|G. Curbelo/76|G. Danic/81|G. Dernis/80|G. Deschamps/78|G. Doumeng/80|G. Givet/81|G. Hoarau/84|G. Kerhuiel/69|G. Lacombe/82|G. Lacour/80|G. Leca/80|G. Lecacheur/82|G. Malicki/73|G. Moullec/80|G. Norbert/80|G. Paisley/77|G. Proment/78|G. Pujol/80|G. Renaud/83|G. Sanz/77|G. Tafforeau/76|G. Ursule/77|G. Wimbée/71|H. Alicarte/74|H. Bugnet/81|H. Fournier/67|J. Abardonado/78|J. Ablancourt/83|J. Algérino/71|J. Alonzo/72|J. Berthod/84|J. Blayac/83|J. Briand/85|J. Brison/83|J. Cardy/81|J. Cavalli/81|J. Chapuis/75|J. Charpenet/76|J. Clément/84|J. Cobos/68|J. De Magalhaes/83|J. Ecker/73|J. Fanchone/80|J. Foulon/71|J. François/79|J. Frétard/75|J. Gallon/78|J. Gourvennec/72|J. Hiaumet/79|J. Hébert/72|J. Hénin/77|J. Janot/77|J. Joseph-Augustin/81|J. Jäger/78|J. Lachuer/76|J. Lafourcade/83|J. Lempereur/73|J. Leroy/74|J. Lotiès/84|J. Mainfroi/83|J. Martinelli/80|J. Mathieu/83|J. Outrebon/83|J. Perbet/84|J. Perez/82|J. Radet/76|J. Remy/72|J. Rodrigues/80|J. Rodriguez/78|J. Rothen/78|J. Sablé/80|J. Saez/82|J. Sopalski/81|J. Stinat/78|J. Toulalan/83|J. Viviani/82|J.-A. Boumsong/79|J.-C. Darcheville/75|J.-C. Devaux/75|J.-C. Maspimby/77|J.-C. Rouvière/74|J.-F. Bédénik/78|J.-F. Rivière/77|J.-K. Pierre-Fanfan/75|J.-L. Montero/71|J.-M. Branger/67|J.-M. Chanelet/68|J.-M. Lesage/77|J.-M. Stephanopoli/72|J.-P. Mignot/81|J.-S. Jaurès/77|K. Aubry/84|K. Berville/78|K. Hatchi/81|K. Robin/84|K. Tassali/80|L. Asuar/76|L. Batlles/75|L. Bonnart/79|L. Butelle/83|L. Cappone/79|L. Ciechelski/71|L. Clément/76|L. Compan/77|L. Courtois/78|L. Dufresne/72|L. Gagnier/79|L. Giuly/76|L. Golliard/83|L. Guillon/82|L. Laslandes/71|L. Liron/78|L. Létizi/73|L. Mary/78|L. Mathis/81|L. Montoya/80|L. Moracchini/68|L. Morestin/76|L. Norbert/83|L. Perrin/85|L. Peyrelade/70|L. Satorra/69|L. Weber/72|M. Assoumani/83|M. Benabdellah/84|M. Berson/80|M. Bessaque/75|M. Bodmer/82|M. Boutruche/76|M. Buzaré/76|M. Chalmé/80|M. Citony/80|M. Debuchy/85|M. Debève/70|M. Delpierre/81|M. Flachez/72|M. Flamini/84|M. Giraudon/80|M. Hebbar/73|M. Isabey/75|M. Landreau/79|M. Lauret/77|M. Leroy/78|M. Llorente/82|M. Mussard/77|M. Pagis/73|M. Planus/82|M. Robin/77|M. Stéphan/75|M. Tacalfred/81|M. Vahirua/80|M. dos Santos/74|M.-A. Fortuné/81|N. Ardouin/78|N. Bonnal/76|N. Cloarec/77|N. Dieuze/79|N. Douchez/80|N. Gillet/76|N. Godemèche/84|N. Goussé/76|N. Hislen/83|N. Laspalles/71|N. Marin/80|N. Menassel/83|N. Pamarot/79|N. Penneteau/81|N. Puydebois/81|N. Rabuel/78|N. Savinaud/75|N. Seube/79|O. Blondel/79|O. Bochu/71|O. Echouafni/72|O. Enjolras/71|O. Fauconnier/76|O. Guégan/72|O. Kapo/80|O. Monterrubio/76|O. Quint/71|O. Rambo/74|O. Sorin/81|O. Sorlin/79|O. Thomas/74|O. Thomert/80|P. Barul/77|P. Berenguer/81|P. Blondeau/68|P. Brunel/73|P. Camadini/72|P. Carteron/70|P. Celdran/73|P. Chanlot/67|P. Chimbonda/79|P. Christanval/78|P. Correia/71|P. Delaye/75|P. Delhommeau/78|P. Ducrocq/76|P. Evra/81|P. Laigle/70|P. Leugueun/81|P. Luyindula/79|P. Maurel/78|P. Mexès/82|P. Moreau/73|P. Raschke/67|P. Regnault/74|P. Sampil/74|P. Sirieix/80|P. Violeau/70|P.-A. Frau/80|P.-E. Bourdeau/75|P.-Y. André/74|R. Connen/80|R. Dutruel/72|R. Ferrier/76|R. Jezierski/71|R. Le Crom/74|R. Martini/78|R. Mavuba/84|R. Pitau/77|R. Riou/80|R. Rocchi/81|R. Roche/79|R. Sartre/82|R. Trivino/77|R. Zubar/85|S. Allegro/78|S. Armand/80|S. Biakolo/82|S. Blanc/72|S. Borbiconi/79|S. Calce/79|S. Carnot/72|S. Cassard/72|S. Chabbert/78|S. Didot/75|S. Elana/80|S. Govou/79|S. Grimaldi/79|S. Grégoire/68|S. Grégori/81|S. Hernandez/79|S. Khelfa/78|S. Le Garrec/69|S. Lièvre/72|S. Marchal/80|S. Marlet/74|S. Mazure/79|S. Michalowski/78|S. Michel/71|S. Monsoreau/81|S. Morisot/78|S. Noro/79|S. Pauvert/77|S. Pichot/76|S. Piocelle/78|S. Poinçon/73|S. Puygrenier/82|S. Pédron/71|S. Renouard/84|S. Roda/73|S. Roudet/81|S. Samson/75|S. Sergent/73|S. Squillaci/80|S. Théophile/80|S. Trévisan/73|S. Ziani/71|Serge Simon/84|T. Bertin/69|T. Cygan/75|T. Debès/74|T. Deniaud/71|T. Giresse/81|T. Heurtebis/75|T. Holbein/83|T. Lecossais/81|T. Levaux/80|T. Maoulida/79|T. Richert/74|T. Scotto/78|T. Vairelles/73|U. Le Pen/74|U. Ramé/72|V. Bernardet/81|V. Boulanger/74|V. Dhorasoo/73|V. Fernandez/75|V. Hognon/74|V. Planté/80|W. Dalmat/82|W. Grondin/74|W. Prunier/67|X. Bécas/79|X. Collin/74|X. Gravelaine/68|Y. Bigné/77|Y. Bouchard/76|Y. Bourillon/82|Y. Bouzin/74|Y. Deroff/78|Y. Dobo/78|Y. Démont/78|Y. Eudeline/82|Y. Fischer/74|Y. Gouffran/86|Y. Gourcuff/86|Y. Hautcoeur/81|Y. Lachor/76|Y. Lachuer/72|Y. Pelé/82|Y. Poulard/76|Y. Rivière/84|É. Abidal/79|É. Carrière/73|É. Cissé/78|É. Cubilier/79|É. Darbelet/73|É. Didot/83|É. Roy/67",
+ SEN:"A. N'Diaye/81|Abdoulaye Faye/78|B. Guèye/86|D. Djiba/85|D. Faye/71|G. N'Daw/84|H. Beye/77|I. Ba/81|I. Tall/81|J. Faty/84|K. Sarr/75|L. Diatta/75|M. Diallo/79|M. N'Diaye/79|M. Niang/79|M. Seck/79|O. Daf/77|P. Diakhaté/84|P. Diop/74|P. M'Bodji/84|P. N'Diaye/77|P. Sarr/77|P. Thiaw/81|Papa Bouba Diop/78|R. Gomis/84|S. Camara/82|S. Diawara/78|S. N'Diaye/76|S. Sow/76|T. Sylva/75",
+ CIV:"A. Méïté/80|B. Kalou/78|B. Koné/81|B. Kouassi/75|D. Bakari/74|D. Drogba/78|E. Faé/84|F. Zoko/83|G. Ba/79|G. Domoraud/79|G. Gnanhouan/79|G. Yapi Yapo/82|H. Diallo/76|I. Dao/83|J.-J. Domoraud/81|K. Akalé/81|L. Diabaté/74|M.-É. Gueï/80|S. Ayeli/81|S. Dié/77|T. Baleguhe/78|T. Guel/75|T. Koutouan/83",
+ BRA:"C. Caçapa/76|Cris/79|D. Ferreira/74|Dante/83|Deivid/79|E. Costa/82|Edmílson/76|Eduardo/79|Everson/75|Fernandão/78|Ferrugem/80|G. Élber/72|Hilton/77|Juninho/75|M. Barbosa/82|P. César/78|P. Miranda/74|R. Moreira/72|Reinaldo/79|Robson/74",
+ ALG:"A. Boulebda/80|A. Cherrad/81|A. Ouadah/75|A. Yahia/82|B. Hemdani/78|F. Hadjadj/83|K. Djellabi/83|K. Ziani/82|M. Ait Alia/77|M. Bougherra/82|M. Boutabout/78|M. Fabre/84|M. Lacen/84|M. Méniri/77|N. Akrour/74|N. Belhadj/82|R. Saïfi/75|S. Amirèche/72|S. Bakour/82|S. Tabet/77",
+ MAR:"A. Ben Askar/76|A. Benkara/75|A. Fahmi/73|A. Ouaddou/78|G. Amzine/73|J. Zairi/82|K. Chafni/82|K. Fradin/72|M. Chamakh/84|M. Chrétien/84|M. Obbadi/83|M. Zerka/81|T. El Karkouri/76|W. Regragui/75|Y. Abdessadki/81|Y. Hadji/80",
+ ARG:"D. Facciuto/72|F. Casartelli/76|F. D'Amico/75|F. Fuentes/76|G. Heinze/78|H. Ibarra/74|J. Francia/84|J. Sorín/76|L. Bernardi/77|L. Mazzina/79|M. Pochettino/72|S. Rojas/73",
+ CMR:"A. Emaná/82|A. Ngambi/82|B. Assou-Ekotto/84|B. Tokene/75|C. Itandje/82|J. Makoun/83|J.-J. Perrier-Doumbé/78|M. M'Bami/82|P. Njanka/75|R. Song/76|T. Gathuessi/82|V. Mézague/83",
+ MLI:"A. Coulibaly/80|B. Thiam/74|C. Kanté/79|D. Coulibaly/78|D. Sidibé/82|Dramane Coulibaly/79|F. Diawara/80|M. Bagayoko/79|M. Diarra/81|S. Keita/80|S. Traoré/76",
+ POR:"B. Basto/78|G. Mauricio/74|H. Esteves/77|H. Leal/80|M. Caneira/79|P. Costa/79|P. Vida/71|Pauleta/73|R. Pataca/73",
+ TUN:"A. Boumnijel/66|Alaeddine Yahia/81|C. Ben Saada/84|D. Jemmali/74|F. Ben Khalfallah/82|N. Taïder/83|S. Benachour/81|Santos/79",
+ TOG:"E. Adebayor/84|J.-P. Abalo/75|K. Agassa/78|K. Agboh/77|L. Assémoassa/80|M. Dogbé/76|R. Malm/73",
+ SUI:"A. Frei/79|F. Celestini/75|J. Lonfat/73|P. Müller/76|R. Cabanas/79|S. Grichting/79",
+ GUI:"A. Koulibaly/82|C. Baldé/83|D. Jabi/81|F. Mansaré/81|O. Bangoura/79|P. Feindouno/81",
+ BFA:"F. Sanou/73|H. Bamogo/82|M. Dagano/81|M. Ouattara/81|O. Traoré/77|T. Barro/82",
+ CZE:"J. Plasil/82|P. Cech/82|R. Skacel/79|S. Vachousek/79|V. Drobný/80",
+ SRB:"D. Ljuboja/78|L. Rankovic/73|M. Sikimic/80|N. Dzodic/77|P. Ocokoljic/77",
+ CGO:"C. Kimbembe/82|C. Samba/84|L. Aubey/84|M. Moussilou/82|O. Ewolo/78",
+ COD:"F. Matingou/79|H. Ilunga/82|P. Kamatà/81|S. Nonda/77",
+ NGA:"B. Ogbeche/84|E. Oliseh/80|J. Utaka/82|W. Oruma/76",
+ GAB:"D. Cousin/77|S. N'Guéma/84|S. N'Zigou/83|É. Mouloungui/84",
+ SWE:"A. Farnerud/84|K. Källström/82|M. Dorsin/81|P. Farnerud/80",
+ MAD:"H. Jambay/75|J. Morel/84|J. Paul/81|Randriana/83",
+ BEL:"D. Van Buyten/78|E. Deflandre/73|P. Léonard/74",
+ ESP:"A. Celades/75|A. Riera/82|F. Morientes/76",
+ POL:"D. Perquis/84|J. Bąk/73|L. Obraniak/84",
+ MNE:"B. Boskovic/80|M. Becanovic/73|N. Saveljić/70",
+ ITA:"F. Roma/74|M. Simone/69",
+ NOR:"D. Eggen/70|H. El Fakiri/77",
+ GRE:"A. Zikos/74|S. Tavlaridis/80",
+ CRO:"D. Prso/74|V. Runje/76",
+ ZIM:"Benjani/78|H. Shereni/75",
+ COM:"K. Bourhani/81|N. Abdou/84",
+ COL:"M. Yepes/76|T. Moreno/79",
+ ROU:"M. Baciu/75|V. Moldovan/72",
+ BIH:"A. Custovic/78|M. Mesic/80",
+ GHA:"M. Essien/82",
+ EGY:"Mido/83",
+ RUS:"D. Sychev/83",
+ FIN:"T. Tainio/79",
+ BEN:"O. Tchomogo/78",
+ HAI:"W. Eloi/73",
+ ALB:"L. Cana/83",
+ USA:"G. Vanney/74",
+ BUL:"V. Manchev/77",
+ CHI:"H. Tapia/77",
+ RSA:"T. Molefe/79",
+ MRI:"J.-D. Périatambée/75",
+ MTN:"P. Gourville/75",
+ CHA:"M. Hissein/79",
+ RWA:"F. Emeran/76",
+ QAT:"A. Mubarak/84",
+ GNB:"B. de Carvalho/81",
+ SVK:"A. Vencel/67",
+};
+/* Le pays avec son article, pour l'écrire dans une phrase (« avec la Côte d'Ivoire »). */
+const NATIONS_LE={FR:"la France", ITA:"l'Italie", SEN:"le Sénégal", CIV:"la Côte d'Ivoire", BRA:"le Brésil", ALG:"l'Algérie", MAR:"le Maroc", ARG:"l'Argentine", CMR:"le Cameroun", MLI:"le Mali", POR:"le Portugal", TUN:"la Tunisie", TOG:"le Togo", SUI:"la Suisse", GUI:"la Guinée", BFA:"le Burkina Faso", CZE:"la République tchèque", SRB:"la Serbie", CGO:"le Congo", COD:"la RD Congo", NGA:"le Nigeria", GAB:"le Gabon", SWE:"la Suède", MAD:"Madagascar", BEL:"la Belgique", ESP:"l'Espagne", POL:"la Pologne", MNE:"le Monténégro", NOR:"la Norvège", GRE:"la Grèce", CRO:"la Croatie", ZIM:"le Zimbabwe", RSA:"l'Afrique du Sud", BIH:"la Bosnie-Herzégovine", GHA:"le Ghana", FIN:"la Finlande", BEN:"le Bénin", ALB:"l'Albanie", USA:"les États-Unis", MRI:"l'île Maurice", MTN:"la Mauritanie", RWA:"le Rwanda", GNB:"la Guinée-Bissau", SVK:"la Slovaquie", EGY:"l'Égypte", RUS:"la Russie", BUL:"la Bulgarie", CHA:"le Tchad", CHI:"le Chili", COL:"la Colombie", COM:"les Comores", HAI:"Haïti", ROU:"la Roumanie", DEU:"l'Allemagne", ANG:"l'Angleterre", QAT:"le Qatar"};
+/* Les drapeaux sont DESSINÉS : Windows n'affiche pas les émojis drapeaux. `v:` bandes debout, `h:` bandes couchées,
+   puis `*x,y,rayon,couleur` une étoile et `+` un dessin libre, dans un cadre de 30 sur 20. */
+const NATIONS_DRAP={
+ SEN:"v:#00853f,#fdef42,#e31b23*15,10,4,#00853f",
+ CIV:"v:#f77f00,#fff,#009e60",
+ BRA:"h:#009b3a+<path d=\"M15 2 27 10 15 18 3 10z\" fill=\"#fedf00\"/><circle cx=\"15\" cy=\"10\" r=\"4.4\" fill=\"#002776\"/>",
+ ALG:"v:#006233,#fff+<circle cx=\"15\" cy=\"10\" r=\"4.6\" fill=\"#d21034\"/><circle cx=\"16.4\" cy=\"10\" r=\"3.7\" fill=\"#fff\"/>*17.6,10,2.3,#d21034",
+ MAR:"h:#c1272d*15,10.4,5,#006233",
+ ARG:"h:#74acdf,#fff,#74acdf+<circle cx=\"15\" cy=\"10\" r=\"2.4\" fill=\"#f6b40e\"/>",
+ CMR:"v:#007a5e,#ce1126,#fcd116*15,10,3.4,#fcd116",
+ MLI:"v:#14b53a,#fcd116,#ce1126",
+ POR:"h:#e42518+<rect width=\"12\" height=\"20\" fill=\"#046a38\"/><circle cx=\"12\" cy=\"10\" r=\"4\" fill=\"#ffe900\"/><circle cx=\"12\" cy=\"10\" r=\"2.2\" fill=\"#e42518\"/>",
+ TUN:"h:#e70013+<circle cx=\"15\" cy=\"10\" r=\"6\" fill=\"#fff\"/><circle cx=\"15\" cy=\"10\" r=\"4.4\" fill=\"#e70013\"/><circle cx=\"16.2\" cy=\"10\" r=\"3.5\" fill=\"#fff\"/>*16.8,10,2.3,#e70013",
+ TOG:"h:#006a4e,#ffce00,#006a4e,#ffce00,#006a4e+<rect width=\"12\" height=\"12\" fill=\"#d21034\"/>*6,6,4,#fff",
+ SUI:"h:#d52b1e+<path d=\"M13 4h4v4h4v4h-4v4h-4v-4H9V8h4z\" fill=\"#fff\"/>",
+ GUI:"v:#ce1126,#fcd116,#009460",
+ BFA:"h:#ef2b2d,#009e49*15,10,4,#fcd116",
+ CZE:"h:#fff,#d7141a+<path d=\"M0 0 15 10 0 20z\" fill=\"#11457e\"/>",
+ SRB:"h:#c6363c,#0c4076,#fff",
+ CGO:"h:#fbde4a+<path d=\"M0 0H20L0 20z\" fill=\"#009543\"/><path d=\"M30 20H10L30 0z\" fill=\"#dc241f\"/>",
+ COD:"h:#007fff+<path d=\"M0 20 30 0\" stroke=\"#f7d618\" stroke-width=\"7\"/><path d=\"M0 20 30 0\" stroke=\"#ce1021\" stroke-width=\"4.6\"/>*5.5,5.5,3.6,#f7d618",
+ NGA:"v:#008751,#fff,#008751",
+ GAB:"h:#009e60,#fcd116,#3a75c4",
+ SWE:"h:#006aa7+<path d=\"M8 0h4v8h18v4H12v8H8v-8H0V8h8z\" fill=\"#fecc00\"/>",
+ MAD:"h:#fc3d32,#007e3a+<rect width=\"10\" height=\"20\" fill=\"#fff\"/>",
+ BEL:"v:#000,#fae042,#ed2939",
+ ESP:"h:#aa151b+<rect y=\"5\" width=\"30\" height=\"10\" fill=\"#f1bf00\"/>",
+ POL:"h:#fff,#dc143c",
+ MNE:"h:#d4af37+<rect x=\"1.5\" y=\"1.5\" width=\"27\" height=\"17\" fill=\"#c40308\"/><path d=\"M10 7l5 2 5-2-2 6h-6z\" fill=\"#d4af37\"/>",
+ NOR:"h:#ba0c2f+<path d=\"M7 0h6v7h17v6H13v7H7v-7H0V7h7z\" fill=\"#fff\"/><path d=\"M8.6 0h2.8v8.6H30v2.8H11.4V20H8.6v-8.6H0V8.6h8.6z\" fill=\"#00205b\"/>",
+ GRE:"h:#0d5eaf,#fff,#0d5eaf,#fff,#0d5eaf,#fff,#0d5eaf,#fff,#0d5eaf+<rect width=\"11.1\" height=\"11.1\" fill=\"#0d5eaf\"/><path d=\"M4.4 0h2.2v4.4h4.5v2.3H6.6v4.4H4.4V6.7H0V4.4h4.4z\" fill=\"#fff\"/>",
+ CRO:"h:#f00,#fff,#171796+<path d=\"M12 5h6v7l-3 2-3-2z\" fill=\"#f00\"/><path d=\"M12 5h2v2h-2zM16 5h2v2h-2zM14 7h2v2h-2zM12 9h2v2h-2zM16 9h2v2h-2z\" fill=\"#fff\"/>",
+ ZIM:"h:#006400,#ffd200,#d40000,#000,#d40000,#ffd200,#006400+<path d=\"M0 0 13 10 0 20z\" fill=\"#fff\"/>*4.5,10,3.2,#d40000",
+ RSA:"h:#de3831,#fff,#002395+<path d=\"M0 0 11 7.5H30v5H11L0 20z\" fill=\"#007a4d\"/><path d=\"M0 4 8 10 0 16z\" fill=\"#ffb612\"/><path d=\"M0 6 5.6 10 0 14z\" fill=\"#000\"/>",
+ BIH:"h:#002395+<path d=\"M9 0H27V20z\" fill=\"#fecb00\"/>",
+ GHA:"h:#ce1126,#fcd116,#006b3f*15,10,3.6,#000",
+ FIN:"h:#fff+<path d=\"M8 0h5v7.5h17v5H13V20H8v-7.5H0v-5h8z\" fill=\"#003580\"/>",
+ BEN:"h:#fcd116,#e8112d+<rect width=\"12\" height=\"20\" fill=\"#008751\"/>",
+ ALB:"h:#e41e20+<path d=\"M15 4l2 2 5-1-3 4 2 4-4-1-2 5-2-5-4 1 2-4-3-4 5 1z\" fill=\"#000\"/>",
+ USA:"h:#b22234,#fff,#b22234,#fff,#b22234,#fff,#b22234+<rect width=\"13\" height=\"11.4\" fill=\"#3c3b6e\"/>",
+ MRI:"h:#ea2839,#1a206d,#ffd500,#00a551",
+ MTN:"h:#006233+<path d=\"M8 7a7 7 0 0 0 14 0 8 6 0 0 1-14 0z\" fill=\"#ffc400\"/>*15,7,2.4,#ffc400",
+ RWA:"h:#00a1de+<rect y=\"10\" width=\"30\" height=\"5\" fill=\"#fad201\"/><rect y=\"15\" width=\"30\" height=\"5\" fill=\"#20603d\"/><circle cx=\"23\" cy=\"5\" r=\"2.4\" fill=\"#fad201\"/>",
+ GNB:"h:#fcd116,#009e49+<rect width=\"10\" height=\"20\" fill=\"#ce1126\"/>*5,10,3.4,#000",
+ SVK:"h:#fff,#0b4ea2,#ee1c25+<path d=\"M5 5h8v6l-4 4-4-4z\" fill=\"#ee1c25\" stroke=\"#fff\"/>",
+ EGY:"h:#ce1126,#fff,#000+<path d=\"M13 8h4v4h-4z\" fill=\"#c09300\"/>",
+ RUS:"h:#fff,#0039a6,#d52b1e",
+ BUL:"h:#fff,#00966e,#d62612",
+ CHA:"v:#002664,#fecb00,#c60c30",
+ CHI:"h:#fff,#d52b1e+<rect width=\"10\" height=\"10\" fill=\"#0039a6\"/>*5,5,3,#fff",
+ COL:"h:#fcd116+<rect y=\"10\" width=\"30\" height=\"5\" fill=\"#003893\"/><rect y=\"15\" width=\"30\" height=\"5\" fill=\"#ce1126\"/>",
+ COM:"h:#ffd100,#fff,#ce1126,#3a75c4+<path d=\"M0 0 14 10 0 20z\" fill=\"#3d8e33\"/><circle cx=\"4.6\" cy=\"10\" r=\"2.8\" fill=\"#fff\"/><circle cx=\"5.8\" cy=\"10\" r=\"2.4\" fill=\"#3d8e33\"/>",
+ HAI:"h:#00209f,#d21034+<rect x=\"11\" y=\"7\" width=\"8\" height=\"6\" fill=\"#fff\"/>",
+ ROU:"v:#002b7f,#fcd116,#ce1126",
+ QAT:"h:#8a1538+<path d=\"M0 0H9L12 2 9 4 12 6 9 8 12 10 9 12 12 14 9 16 12 18 9 20H0z\" fill=\"#fff\"/>",
+};
+const NAT_PAR_NOM=new Map();
+for(const k in NATIONS_JOUEURS) for(const e of NATIONS_JOUEURS[k].split("|")){ const i=e.lastIndexOf("/"), a=+e.slice(i+1); NAT_PAR_NOM.set(e.slice(0,i),[k,a+(a<30?2000:1900)]); }
+function natDuNom(nom, age, an){ // le pays d'un vrai joueur, ou null : jamais une supposition
+  const e=NAT_PAR_NOM.get(nom); return e && Math.abs(an-age-e[1])<=2 ? e[0] : null;
+}
+/* Le pays CONNU d'un joueur de la partie : la table d'abord, puis ce que le jeu sait par lui-même (un joueur inventé
+   est du pays, une légende et un compatriote de l'étranger portent le leur). null = inconnu, donc pas de drapeau. */
+function natConnue(j){
+  if(!j) return null;
+  if(j.legende || j.reel===false) return NATIONS_LE[j.nat] ? j.nat : null;
+  return natDuNom(j.nom, j.age, anneeJeu()) || (j.nat!=="FR" && NATIONS_LE[j.nat] ? j.nat : null);
+}
+/* Le pays qui APPELLE un joueur en sélection : le sien s'il est connu, sinon la règle d'avant. */
+function natSel(j){ return natConnue(j)||j.nat||natPays(); }
+const _DRAPS={};
+function drapNat(k){
+  if(!k) return "";
+  if(_DRAPS[k]!=null) return _DRAPS[k];
+  const lib=nomNation(k), P=Object.values(PAYS).find(p=>p.nat===k);
+  let d="";
+  if(P) d=P.drapeau;
+  else if(NATIONS_DRAP[k]){
+    const m=NATIONS_DRAP[k].match(/^([vh]):([^*+]*)(.*)$/), c=m[2].split(","), n=c.length;
+    d=c.map((x,i)=>m[1]==="v"?`<rect x="${30*i/n}" width="${30/n+.1}" height="20" fill="${x}"/>`:`<rect y="${20*i/n}" width="30" height="${20/n+.1}" fill="${x}"/>`).join("")
+      +m[3].replace(/\*([\d.]+),([\d.]+),([\d.]+),(#\w+)/g,(_,x,y,r,f)=>`<path d="M${Array.from({length:10},(_,i)=>{ const a=Math.PI*(i/5-.5), q=i%2?r*.4:+r; return (+x+q*Math.cos(a)).toFixed(1)+" "+(+y+q*Math.sin(a)).toFixed(1); }).join("L")}z" fill="${f}"/>`).replace(/\+</g,"<");
+    d=`<svg class="drap" viewBox="0 0 30 20" aria-hidden="true">${d}</svg>`;
+  }
+  return _DRAPS[k]=d?`<span class="drapJ" role="img" aria-label="${esc(lib)}" title="${esc(lib)}">${d}</span>`:"";
+}
+function nomNation(k){ const t=(NATIONS_LE[k]||"").replace(/^(le |la |les |l')/,""); return t.charAt(0).toUpperCase()+t.slice(1); }
+/* Devant le nom, dans une liste : un joueur sans pays connu garde la place vide si d'autres en ont un, pour que les noms restent alignés. */
+function drapJ(j, liste){ return drapNat(natConnue(j)) || (liste && liste.some(natConnue) ? '<span class="drapJ drapVide"></span>' : ""); }
 /* L'ÉTÉ INTERNATIONAL, VU DU PAYS DE LA CARRIÈRE (ANG-D, v1.91).
    Indexé par ANNÉE CIVILE de l'été (= anneeJeu()+1, saisonIdx pas encore incrémenté) → la dépêche est
    juste quel que soit le point de départ. La table vivait dans finDeSaison ; elle est remontée ici pour
@@ -21797,7 +21953,7 @@ function finirJournee(delta){
         G.vivier[t]=G.vivier[t].filter(x=>x!==entree);
         const nj={nom:entree[0],pos:entree[1],age:entree[2],note:entree[3],pot:entree[4],club:ach.id,
           buts:0,passes:0,matchs:0,avendre:false,fav:false,titu:false,uid:uidGen(),bless:0,susp:0,
-          reel:true,nat:"FR",moral:72,sansJouer:0};
+          reel:true,nat:joueurDeVivier(entree,t).nat,moral:72,sansJouer:0};
         nj.note0=nj.note; initTraits(nj);
         ach.joueurs.push(nj);
         retireDEurope(nj.nom); // réconciliation : s'il jouait dans un club européen, il le quitte (pas de doublon sur deux terrains)
@@ -22339,7 +22495,10 @@ function majMoral(res){
 function selections(){
   const moi=clubById(G.monClub);
   for(const j of moi.joueurs){
-    if((j.nat||natPays())!==natPays()) continue; // la sélection nationale est celle du PAYS de la carrière
+    /* Chacun est appelé par SON pays (option A, 23/12/2026). Pays connu : c'est lui qui appelle, et on le nomme s'il
+       n'est pas celui de la carrière. Pays inconnu : la règle d'avant, seule la sélection du pays de la carrière compte. */
+    const nk=natConnue(j), avec=nk&&nk!==natPays()?" avec "+NATIONS_LE[nk]:"";
+    if(!nk && natSel(j)!==natPays()) continue;
     // la trêve n'est une trêve que pour ceux qui restent : un international rentre de Clairefontaine
     // avec un match dans les jambes et une nuit de train. Le moral monte, la fraîcheur descend.
     /* DÉJÀ INTERNATIONAL (v3.73, décision de l'auteur du 18/12/2026). Le jeu annonçait la « première sélection » d'Ibrahimović,
@@ -22353,13 +22512,13 @@ function selections(){
     if(j.selA || j.selEsp) useFraich(j, 8);
     if(j.note>=84 && !j.selA){
       j.selA=true; j.moral=Math.min(100,(j.moral||65)+8);
-      G.news.unshift("ÉQUIPE NATIONALE : "+j.nom+" honore sa première sélection nationale !");
-      notif("🌍 "+j.nom+" appelé en ÉQUIPE NATIONALE, première sélection !");
+      G.news.unshift("ÉQUIPE NATIONALE : "+j.nom+(avec?" honore sa première sélection"+avec:" honore sa première sélection nationale")+" !");
+      notif("🌍 "+j.nom+" appelé en ÉQUIPE NATIONALE"+avec+", première sélection !");
       G.presse.unshift("« "+j.nom+" en sélection, la récompense d'un travail de club remarquable. »");
     } else if(j.selA && !j.butSel && j.pos!=="G" && Math.random()<0.3){
       j.butSel=true; j.moral=Math.min(100,(j.moral||65)+5);
-      G.news.unshift("TRÊVE INTERNATIONALE : premier but en équipe nationale pour "+j.nom+" !");
-      notif("🌍 Premier but en sélection pour "+j.nom+" !");
+      G.news.unshift("TRÊVE INTERNATIONALE : premier but en équipe nationale pour "+j.nom+avec+" !");
+      notif("🌍 Premier but en sélection pour "+j.nom+avec+" !");
     } else if(j.selA){
       j.moral=Math.min(100,(j.moral||65)+4); // revenir de Clairefontaine fait toujours du bien
       if(j.age<=24 && j.note<j.pot && Math.random()<0.18){
@@ -22368,8 +22527,8 @@ function selections(){
       }
     } else if(j.age<=21 && j.note>=76 && !j.selEsp){
       j.selEsp=true; j.moral=Math.min(100,(j.moral||65)+5);
-      G.news.unshift("ESPOIRS : "+j.nom+" ("+j.age+" ans) appelé en équipe nationale Espoirs.");
-      notif("🌍 "+j.nom+" ("+j.age+" ans) convoqué chez les Espoirs.");
+      G.news.unshift("ESPOIRS : "+j.nom+" ("+j.age+" ans) appelé en équipe nationale Espoirs"+avec+".");
+      notif("🌍 "+j.nom+" ("+j.age+" ans) convoqué chez les Espoirs"+avec+".");
     }
   }
 }
@@ -26826,7 +26985,7 @@ function panneauFlash(){
   const cout=solde?MM(f.prix,1):"GRATUIT";
   return `<div class="panel" style="border-color:#ff8a3d">
    <h2 style="color:#ff8a3d">${solde?"🔥 LE COUP À FAIRE : cette journée seulement":"🆓 JOUEUR LIBRE : cette journée seulement"}</h2>
-   <p><b class="fort">${esc(j.nom)}</b> · <span class="pos-${j.pos}">${j.pos}</span> · ${j.age} ans · note <b>${j.note}</b>${
+   <p><b class="fort">${drapJ(j)}${esc(j.nom)}</b> · <span class="pos-${j.pos}">${j.pos}</span> · ${j.age} ans · note <b>${j.note}</b>${
      solde?` · <span class="dim">${esc(vend?vend.nom:"")}</span>`:` · <span class="dim">ex-${esc(j.lieu)}</span>`}</p>
    ${absLong(j)}
    <p style="margin-top:6px;font-style:italic">« ${esc(f.motif)} »</p>
@@ -27009,7 +27168,7 @@ function ouvreMarche(suite){
     const ligne=(j, sous, prix, prixTxt, cle, extra)=>{
       const ok=prix<=G.budget, conf=arme===cle;
       return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #1f3352">
-        <div style="min-width:0"><b class="fort">${esc(nomLong(j.nom))}</b> <span class="pos-${j.pos}">${j.pos}</span>
+        <div style="min-width:0"><b class="fort">${drapJ(j)}${esc(nomLong(j.nom))}</b> <span class="pos-${j.pos}">${j.pos}</span>
           <span class="dim">· ${j.age} ans · note</span> <b>${j.note}</b><br>
           <span class="dim" style="font-size:13px">${sous}</span>${(a=>a?`<br><span style="font-size:13px">${a}</span>`:"")(absCourt(j))}${extra||""}</div>
         ${ok?`<button class="${conf?"big":"act"} bMkSig" data-c="${cle}" style="white-space:nowrap;flex-shrink:0;width:auto;margin:0">${conf?"Confirmer : ":"Signer · "}${prixTxt}</button>`
@@ -29932,7 +30091,7 @@ function intersaison(){
     if(triomphe){
       const moi=clubById(G.monClub);
       let heros=0;
-      for(const j of moi.joueurs) if(j.selA && (j.nat||natPays())===natPays()){
+      for(const j of moi.joueurs) if(j.selA && natSel(j)===natPays()){
         j.moral=95; heros++;
         rec.push(j.nom+" revient au club en CHAMPION, le peuple l'acclame, son moral est au zénith.");
         if(anneeJeu()+1===2000 && j.nom==="D. Trezeguet")
@@ -32542,7 +32701,7 @@ function ficheClubAccueil(id){
       const stars=((enD2?S.starsD2:S.starsD1)[c.id]||[]).slice().sort((a,b)=>"GDMA".indexOf(a[1])-"GDMA".indexOf(b[1])||b[3]-a[3]);
       if(!stars.length) return "";
       return `<p style="margin-top:10px">Effectif réel</p>
-        <table class="fit" style="font-size:13px;margin-top:4px">${stars.map(s=>`<tr><td class="pos-${s[1]}">${s[1]}</td><td>${esc(nomLong(s[0]))}</td><td class="num dim">${s[2]} ans</td><td class="num"><b>${s[3]}</b></td></tr>`).join("")}</table>`;
+        <table class="fit" style="font-size:13px;margin-top:4px">${stars.map(s=>`<tr><td class="pos-${s[1]}">${s[1]}</td><td>${drapNat(natDuNom(s[0],s[2],S.an))||(stars.some(x=>natDuNom(x[0],x[2],S.an))?'<span class="drapJ drapVide"></span>':"")}${esc(nomLong(s[0]))}</td><td class="num dim">${s[2]} ans</td><td class="num"><b>${s[3]}</b></td></tr>`).join("")}</table>`;
     })()}
     <p class="ficheActions">
       ${saisonOuverte(SAISON_ACCUEIL)
@@ -35650,7 +35809,7 @@ function ecranClubVue(id){
      <span class="${fenetreOuverte()?"vert":"rouge"}">${esc(msgMercato())}</span></p>
    <table class="vueTab" style="margin-top:6px"><tr><th>Joueur</th><th>P</th><th class="num">Âge</th><th class="num">Note</th><th class="num vueDet">Prog.</th><th class="num vueDet">Buts</th><th class="num vueDet">P.déc.</th><th class="num">Prix</th><th class="vueDet"></th></tr>
    ${js.map((j,i)=>`<tr class="click" data-i="${c.joueurs.indexOf(j)}">
-     <td>${esc(j.nom)}${j.pretIn?' <span class="dim">[en prêt ici]</span>':""}${j.pretOut?' <span class="dim">[prêté]</span>':""}${(a=>a?`<span class="absNom">${a}</span>`:"")(absCourt(j))}</td><td class="pos-${j.pos}">${j.pos}</td>
+     <td>${drapJ(j,js)}${esc(j.nom)}${j.pretIn?' <span class="dim">[en prêt ici]</span>':""}${j.pretOut?' <span class="dim">[prêté]</span>':""}${(a=>a?`<span class="absNom">${a}</span>`:"")(absCourt(j))}</td><td class="pos-${j.pos}">${j.pos}</td>
      <td class="num">${j.age}</td><td class="num"><b>${j.note}</b></td>
      <td class="num vueDet">${j.note>(j.note0||j.note)?'<span class="vert">▲+'+(j.note-j.note0)+'</span>':'<span class="dim">-</span>'}</td>
      <td class="num vueDet">${j.buts}</td><td class="num vueDet">${j.passes||0}</td>
@@ -35749,7 +35908,7 @@ function ecranEffectif(){
        j.pretIn?`<span>prêt, retour J${(p=>p?numJ(p.fin):"?")(G.prets.find(p=>p.uid===j.uid))}</span>`:""].filter(Boolean);
      return `<tr class="click" data-i="${i}">
      <td class="effEtat">${xi.includes(j)?'<span class="jaune">XI</span>':""}${j.titu?'<span title="Titularisé de force">★</span>':""}${j.repos?'<span title="Mis au repos, il récupère">🛌</span>':""}${j.avendre?'<span title="Sur la liste des transferts">🏷️</span>':""}</td>
-     <td class="effNom">${esc(j.nom)}${j.capitaine?' <span class="jaune" title="Capitaine de l\'équipe">©️</span>':""}${j.tireurElite?' <span title="'+(j.maitreCF?"Maître du coup franc":"Tireur d\'élite, coups francs et penaltys")+'">🎯</span>':""}${(p=>p.includes("class=\"dim\"")?"":` <span class="effCar">${p}</span>`)(pictos(j))}${etats.length?`<span class="effSt">${etats.join(" · ")}</span>`:""}</td>
+     <td class="effNom">${drapJ(j,js)}${esc(j.nom)}${j.capitaine?' <span class="jaune" title="Capitaine de l\'équipe">©️</span>':""}${j.tireurElite?' <span title="'+(j.maitreCF?"Maître du coup franc":"Tireur d\'élite, coups francs et penaltys")+'">🎯</span>':""}${(p=>p.includes("class=\"dim\"")?"":` <span class="effCar">${p}</span>`)(pictos(j))}${etats.length?`<span class="effSt">${etats.join(" · ")}</span>`:""}</td>
      <td class="pos-${j.pos}">${j.pos}</td>
      <td class="num effAge">${(j.age>=30&&recupAge(j.age)<1)?'<span class="effVieux">⏳</span>':""}${j.age}</td>
      <td class="num"><b>${j.note}</b>${j.note>(j.note0||j.note)?' <span class="vert" title="+'+(j.note-j.note0)+' depuis le début de saison">▲</span>':""}</td>
@@ -35860,6 +36019,7 @@ function ouvreFiche(j){
   fiche.innerHTML=`<div class="card">
     <h2>${esc(nomLong(j.nom))}</h2>
     <p>Poste : <span class="pos-${j.pos}">${j.pos}</span> · Âge : ${j.age} ans</p>
+    ${(k=>k?`<p>Nationalité :&nbsp; ${drapNat(k)}${esc(nomNation(k))}</p>`:"")(natConnue(j))}
     ${absLong(j)}
     <p>Note : <b class="fort">${j.note}</b>/100
        ${prog>0?`<span class="vert">▲ +${prog}</span>`:""}</p>
@@ -35882,7 +36042,7 @@ function ouvreFiche(j){
       :(j.club===G.monClub&&!j.pretIn?`<p class="dim">Capitanat : ${esc(libLeadership(j))} <button class="act" id="bCap" style="margin-left:6px">©️ Nommer capitaine</button></p>`:"")}
     ${j.maitreCF?`<p>🎯 Maître du coup franc</p>`:j.tireurElite?`<p>🎯 Tireur d'élite, il tire les penaltys et les coups francs</p>`:""}
     ${j.grace?`<p class="vert">✨ En état de grâce, il vit la saison de sa vie !</p>`:""}
-    ${j.selA?`<p>International A${j.butSel?", a marqué en sélection":""}</p>`:(j.selEsp?`<p>International Espoirs</p>`:"")}
+    ${j.selA?`<p>International A${(k=>k?" avec "+esc(NATIONS_LE[k]):"")(natConnue(j))}${j.butSel?", a marqué en sélection":""}</p>`:(j.selEsp?`<p>International Espoirs</p>`:"")}
     ${(!j.reel&&j.histoire)?`<p style="margin-top:8px">Histoire :</p><p class="dim" style="font-style:italic">${esc(j.histoire)}</p>`:""}
     <p style="margin-top:8px">Avis des recruteurs :</p>
     <p>« ${esc(avisRecruteur(j))} »</p>
@@ -35917,7 +36077,7 @@ function ecranMercato(){
   // fiche joueur (partagée par le panneau latéral desktop ET la ligne dépliée mobile) — boutons câblés par classe
   const ficheMercato=j=>{ const dv=divOf(j); return `
     <h2 style="margin:0 0 2px">${esc(nomLong(j.nom))}</h2>
-    <p style="margin:0"><span class="pos-${j.pos}">${j.pos}</span> · ${j.age} ans · <span class="dim">${esc(clubById(j.club).nom)}</span> <b class="fort">${tagDiv(dv)}</b></p>
+    <p style="margin:0"><span class="pos-${j.pos}">${j.pos}</span> · ${j.age} ans · ${(k=>k?drapNat(k)+esc(nomNation(k))+" · ":"")(natConnue(j))}<span class="dim">${esc(clubById(j.club).nom)}</span> <b class="fort">${tagDiv(dv)}</b></p>
     ${absLong(j)}
     <p style="margin:8px 0 4px">Note <span class="noteLed">${j.note}</span>${j.note>(j.note0||j.note)?' <span class="vert">▲+'+(j.note-j.note0)+'</span>':""}</p>
     <p style="margin:0">Prix demandé : <b class="${prixAchat(j)>G.budget?"rouge":"fort"}">${MM(prixAchat(j),1)}</b>${prixAchat(j)>G.budget?' <span class="rouge">· hors budget</span>':""}</p>
@@ -35953,7 +36113,7 @@ function ecranMercato(){
         <th class="num click" data-c="prix">Prix${fl("prix")}</th><th class="mAch"></th></tr>
       ${dispo.map((j,i)=>`<tr class="click${j.uid===MERCF.sel?' sel':''}" data-k="${i}">
         <td><button class="act bF" data-k="${i}" title="Suivre ce joueur">${j.fav?'<span class="jaune">★</span>':"☆"}</button></td>
-        <td>${esc(j.nom)}${(a=>a?`<span class="absNom">${a}</span>`:"")(absCourt(j))}</td><td class="pos-${j.pos}">${j.pos}</td>
+        <td>${drapJ(j,dispo)}${esc(j.nom)}${(a=>a?`<span class="absNom">${a}</span>`:"")(absCourt(j))}</td><td class="pos-${j.pos}">${j.pos}</td>
         <td class="num">${j.age}</td><td class="num"><b>${j.note}</b>${j.note>(j.note0||j.note)?' <span class="vert" title="+'+(j.note-j.note0)+' depuis le début de saison">▲</span>':""}</td>
         <td class="mClub dim" title="${esc(clubById(j.club).nom)}"><span class="mcLong">${divOf(j)===2?'<b class="fort">'+tagDiv(2)+'</b> · ':""}${esc(clubById(j.club).nom)}</span><span class="mcCourt">${blason(clubById(j.club),14)} ${esc(j.club)}${divOf(j)===2?' <b class="fort">'+tagDiv(2)+'</b>':""}</span></td>
         <td class="num mPrix${prixAchat(j)>G.budget?" rouge":""}">${MM(prixAchat(j),1)}</td>
@@ -35990,7 +36150,7 @@ function ecranMercato(){
   };
   const carteJoker=(o,k)=>`<div class="carte click rj" data-k="${k}">
     <span style="font-size:13px">${esc(libProfil(o.type))}</span>
-    <b class="fort">${esc(nomLong(o.j.nom))}</b>
+    <b class="fort">${drapJ(o.j)}${esc(nomLong(o.j.nom))}</b>
     <span style="font-size:13px"><span class="pos-${o.j.pos}">${o.j.pos}</span> · ${o.j.age} ans · note <b>${o.j.note}</b></span>
     <span class="dim" style="font-size:13px">${esc(o.j.lieu)}</span>
     <span style="display:flex;justify-content:space-between;align-items:center;margin-top:2px">

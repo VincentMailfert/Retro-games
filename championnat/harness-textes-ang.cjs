@@ -161,13 +161,14 @@ console.log("\nC) La sélection nationale est celle du pays de la carrière");
   const generes = c.joueurs.filter(j => !j.reel);
   ok(generes.length > 0 && generes.every(j => j.nat === "ANG"),
     `les ${generes.length} joueurs générés de l'effectif sont anglais, plus français par défaut`);
-  // un joker français signé en Angleterre n'est pas appelé par l'Angleterre
+  // un joker français signé en Angleterre est appelé par la France, jamais par l'Angleterre (option A du 23/12/2026 : chacun son pays)
+  G.news.length = 0;
   const local = c.joueurs[0], etranger = c.joueurs[1];
   local.note = 90; local.selA = false; delete local.nat;
-  etranger.note = 90; etranger.selA = false; etranger.nat = "FR";
+  etranger.note = 90; etranger.selA = false; etranger.selVu = true; etranger.nat = "FR";
   api.selections();
   ok(local.selA === true, "un joueur du pays qui passe 84 est appelé en sélection nationale");
-  ok(!etranger.selA, "un Français du vestiaire anglais ne l'est pas : la sélection sait de quel pays elle est");
+  ok(api.getG().news.some(x => x.includes(etranger.nom) && /avec la France/.test(x)), "un Français du vestiaire anglais est appelé par la France, pas par l'Angleterre : la sélection sait de quel pays elle est");
   fermeAnglaise();
   // non-régression : en France, rien ne change
   const H = ouvreFrancaise();

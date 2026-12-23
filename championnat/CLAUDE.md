@@ -9182,3 +9182,10 @@ test est **« contient-elle des lignes de joueurs »**.
   de champ d'abord** ; un 2e gardien ne bouche un trou qu'en **tout dernier recours** (tri
   `(a.pos==="G")-(b.pos==="G")||note`). Bug d'origine signalé en playtest : on alignait un gardien remplaçant
   à la place d'un joueur de champ disponible. Gardé en régression par la **section E** du harnais.
+- **LA NATIONALITÉ DES JOUEURS (essai, branche `chantier/nationalites`, 23/12/2026)** : table à part `NATIONS_JOUEURS`
+  (« nom du jeu/année de naissance », rangés par pays), relevée sur les pages d'effectif Transfermarkt, premier drapeau
+  affiché ; les territoires français comptent pour la France. **L'année de naissance départage les homonymes** (deux ans
+  d'écart au plus, `natDuNom`) et **un joueur absent de la table n'a pas de drapeau** : on ne devine jamais. Rien n'entre
+  dans la sauvegarde. `natConnue(j)` rend le pays ou `null`, `natSel(j)` le pays qui appelle en sélection : chacun est
+  appelé par le sien, un pays inconnu garde la règle d'avant. Drapeaux dessinés (`NATIONS_DRAP`), Windows n'affichant pas
+  les émojis. Relevé brut : `releves/nationalites/`. Couvert : France 2003-04. Garde : `harness-nationalites.cjs`.
