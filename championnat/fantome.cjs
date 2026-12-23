@@ -48,10 +48,10 @@ function nouveauLS() {
 const noeud = () => { const n = { _h: "", style: {}, classList: { add() {}, remove() {}, toggle() {}, contains() { return false; } },
   querySelector: () => makeStub(), querySelectorAll: () => [] }; // comme dans un navigateur : ce que le jeu vient d'écrire existe
   Object.defineProperty(n, "innerHTML", { get() { return n._h; }, set(v) { n._h = String(v); } }); return n; };
-const APP = noeud(), FICHE = noeud();
+const APP = noeud(), FICHE = noeud(), LISTEM = noeud(); // 23/12/2026 : la liste du marché (#listeM) s'écrivait dans le vide du décor, donc ni les prix à zéro ni les noms de division n'y étaient lus
 const generic = makeStub();
 global.document = new Proxy(function () {}, {
-  get(_t, p) { if (p === "getElementById") return id => (id === "app" ? APP : id === "fiche" ? FICHE : generic); if (p === Symbol.toPrimitive) return () => ""; return generic; },
+  get(_t, p) { if (p === "getElementById") return id => (id === "app" ? APP : id === "fiche" ? FICHE : id === "listeM" ? LISTEM : generic); if (p === Symbol.toPrimitive) return () => ""; return generic; },
   set() { return true; }, apply() { return generic; }, has() { return true; }, construct() { return generic; },
 });
 global.window = { __TEST__: true, addEventListener() {}, removeEventListener() {}, scrollTo() {}, scroll() {}, location: { href: "" }, matchMedia: () => ({ matches: false, addEventListener() {} }) };
@@ -70,7 +70,7 @@ const epilogue = "\n;return {nomLong,accorde:(typeof accorde==='function'?accord
   "ecranBilan,ecranEte,fenetreOuverte,prixAchat,valeur,finaliseAchat,venteEclair,listerVente,empruntJoueur,preteJoueur,rappelPret,refusEmprunt,refusDepart," +
   "tarifPret,dureesPret,titulariser,mettreAuRepos,nommerCapitaine,ouvreRecrutement,embaucherCoach,remercierCoach,genCandidatsCoach,STAFF_POSTES," +
   "lanceProjet,STADE_PROJETS,lanceCentre,motifCentre,coutCentre,CENTRE3D,monteeCentre,transvaser,signeJoker,saisirFlash,choisirEquip," +
-  "dispo,salaire,anneeJeu,classementAbstrait,echangesSaison,MM,prog,DEFIS,DEFIS_CLUB,BOUTIQUE,achete,achatPossible,soldePoints,prixArticle,LEGENDES_BOUT,acheteLegende,achatLegPossible,byUid," + ECRANS.join(",") + ",getG:function(){return G;},getPARTIE:function(){return PARTIE;},panneauCarrieres,ficheDe,divCarte,libDiv,tagDiv};";
+  "dispo,salaire,anneeJeu,tagDiv,classementAbstrait,echangesSaison,MM,prog,DEFIS,DEFIS_CLUB,BOUTIQUE,achete,achatPossible,soldePoints,prixArticle,LEGENDES_BOUT,acheteLegende,achatLegPossible,byUid," + ECRANS.join(",") + ",getG:function(){return G;},getPARTIE:function(){return PARTIE;},panneauCarrieres,ficheDe,divCarte,libDiv,tagDiv};";
 let api;
 /* LA FEUILLE DE MATCH VOYAGE AVEC LE RÉSULTAT (20/12/2026). Le jeu vide sa table des changements au coup de sifflet final : pour
    savoir qui était sur la pelouse, le décor range le onze de départ des deux clubs dans le résultat du match (R._xi), au moment
@@ -140,16 +140,19 @@ function verifieFinSaison() {
 const SALE = /\bundefined\b|\bNaN\b|\[object Object\]/;
 function rendEcrans(liste) {
   for (const e of liste) {
-    APP._h = ""; FICHE._h = "";
+    APP._h = ""; FICHE._h = ""; LISTEM._h = "";
     try { api[e](); }
     catch (err) { note("écran", `${e} plante : ${err.message}`, { pile: (err.stack || "").split("\n").slice(0, 6).join("\n") }); continue; }
-    for (const [nom, n] of [["app", APP], ["fiche", FICHE]]) {
+    for (const [nom, n] of [["app", APP], ["fiche", FICHE], ["liste du marché", LISTEM]]) {
       const m = n._h.match(SALE);
       // (21/12/2026, v3.78) « N titulaires cuits : … » nomme autant d'hommes qu'il en compte (quatre au plus, puis « … »).
       // Le bug : le compte était celui des hommes cuits, la liste celle de tous les entamés du onze.
       { const tc = n._h.match(/(\d+) titulaires? (?:cuits?|entamés?)\s*: ([^<]*?)(…?)\.<\/p>/); // on lit jusqu'à la fin du paragraphe : un nom porte un point (« S. Falette »)
         if (tc) { const dits = +tc[1], cites = tc[2].split(", ").filter(Boolean).length;
           if (cites !== Math.min(4, dits) || (!!tc[3]) !== (dits > 4)) note("texte", `${e} : « ${tc[0].slice(0, 110)} » compte ${dits} et nomme ${cites}${tc[3] ? " et plus" : ""}`); } }
+      // 23/12/2026 (v3.89) : le marché écrivait « D1 » et « D2 » sur la fiche et les lignes, quand le bandeau dit « L1 » depuis 2002-03
+      if (e === "ecranMercato") { const d = /<b class="fort">D([12])<\/b>/.exec(n._h); // l'étiquette courte de l'époque peut être « D2 » (France d'avant 2002, Second Division anglaise) : on la compare à tagDiv
+        if (d && api.tagDiv(+d[1]) !== "D" + d[1]) note("époque", `le marché écrit « D${d[1]} » quand l'étiquette de la division est « ${api.tagDiv(+d[1])} »`); }
       const z = n._h.match(PRIX_NUL); if (z) note("argent", `${e} affiche un prix à zéro : …${n._h.slice(Math.max(0, z.index - 80), z.index + 40).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ")}…`);
       // v3.86 : l'article devant le nom du club, dans le texte tel qu'il est affiché
       { const x = n._h.replace(/<[^>]*>/g, " ").replace(/\s+/g, " "), a = ARTICLE_FAUX.exec(x); if (a) note("article", `${e} affiche : …${x.slice(Math.max(0, a.index - 60), a.index + 50)}…`); }
@@ -424,7 +427,9 @@ function verifieFoot(P, r, k) {
     const a = P.tab[c.id]; if (!a) continue;
     if (c.bp - a.bp !== pour || c.bc - a.bc !== contre) note("match", `${m.h.id} ${m.sh}-${m.sa} ${m.a.id}, mais ${c.id} prend +${c.bp - a.bp} et -${c.bc - a.bc} au classement (${ou})`);
     if (c.pts - a.pts !== (pour > contre ? 3 : pour === contre ? 1 : 0)) note("match", `${c.id} prend ${c.pts - a.pts} point(s) pour un ${pour}-${contre} (${ou})`);
-    const db = P.jo.filter(x => x.c === c.id).reduce((t, x) => t + ((x.j.buts || 0) - x.buts), 0);
+    let db = P.jo.filter(x => x.c === c.id).reduce((t, x) => t + ((x.j.buts || 0) - x.buts), 0);
+    // 23/12/2026 : un jeune appelé en renfort le soir même n'était pas sur la photo d'avant-match ; son but compte pour son club (fausse alerte MUL 3-2 GUE, F. Nguema)
+    if (db !== pour) { P.uids = P.uids || new Set(P.jo.map(x => x.j.uid)); db += c.joueurs.filter(j => !P.uids.has(j.uid)).reduce((t, j) => t + (j.buts || 0), 0); }
     if (db !== pour) note("match", `${c.id} marque ${pour} but(s), ses joueurs en comptent ${db} (${m.h.id} ${m.sh}-${m.sa} ${m.a.id}, ${ou})`);
   }
   if (r && r.res && r.monMatch && r.monMatch.ev) { const mm = r.monMatch, e = r.res.find(x => x.mien);

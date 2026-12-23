@@ -191,6 +191,11 @@ try{
   ok(true, cartes+" cartes construites ET rendues sans lever d'exception");
 }catch(e){ ok(false, "exception en cours de carrière : "+e.message); }
 ok(aberrants===0, "aucun rang hors bornes sur l'ensemble des cartes");
+{ // v3.89 (nuit du 23/12/2026) : après la première journée, le Paris SG vainqueur lisait « 8e · ▼7 places »
+  api.nouvellePartie("LEN"); const G1=api.getG(); api.jouerJournee(); const h=api.mpxTable(G1.multiplex);
+  ok(!/▲|▼|sur place/.test(h), "après la première journée, la carte du classement n'annonce aucun mouvement (v3.89)");
+  api.jouerJournee(); const hb=api.mpxTable(G1.multiplex);
+  ok(/▲|▼|sur place/.test(hb), "dès la deuxième journée, les mouvements reviennent"); }
 
 console.log(F?("\n❌ HARNAIS MULTIPLEX : "+F+" ÉCHEC(S)"):"\n✅ HARNAIS MULTIPLEX : TOUT EST VERT");
 process.exit(F?1:0);
