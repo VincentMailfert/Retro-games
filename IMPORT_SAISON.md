@@ -280,4 +280,7 @@ Ton dernier message, et la même chose dans `rapport.md` :
    d'ajustements par saison, et un script d'insertion à adapter. Lire la section « ANG 1994-95 » de
    `championnat/CLAUDE.md` : un effectif incomplet se comble par la base neilbrown, et la Premier League
    ne commence pas le même jour que la Division One.
-4. Une saison, une version, un commit. Un harnais rouge arrête l'assemblage : on ne l'assouplit jamais.
+4. **Une saison sur trois est ouverte à tous** (1990-91, 1993-94 … 2011-12, 2014-15, 2017-18, 2020-21…), les autres
+   portent un cadenas. Le jeu le calcule tout seul sur l'année ; `harness-cadenas.cjs` le vérifie et doit être vert avant
+   chaque publication. Dis dans le résumé si la saison livrée est ouverte ou fermée.
+5. Une saison, une version, un commit. Un harnais rouge arrête l'assemblage : on ne l'assouplit jamais.

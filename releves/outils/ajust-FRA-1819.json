@@ -1,0 +1,355 @@
+{
+ "_graphie": [
+  [
+   "LYO",
+   "Rafael",
+   "Rafael da Silva",
+   "Rafael Pereira da Silva, arrière droit brésilien né en 1990 (identifiant Transfermarkt 61892), arrivé de Manchester United à Lyon en juillet 2015 ; « Rafael » est à d'autres hommes du jeu : prénom suivi du nom de famille, règle de l'auteur du 18/12/2026"
+  ],
+  [
+   "LYO",
+   "Marcelo",
+   "Marcelo Guedes",
+   "Marcelo Antônio Guedes Filho, défenseur central brésilien né le 20 mai 1987 (identifiant Transfermarkt 52920, Wikidata Q721804), à Lyon au coup d'envoi ; « Marcelo » est à d'autres hommes du jeu : surnom suivi du nom de famille, règle de l'auteur du 18/12/2026"
+  ],
+  [
+   "REN",
+   "Abdoulaye Diallo",
+   "A. Diallo",
+   "gardien né en 1992, « A. Diallo » à Rennes en 2014-15 et 2015-16 : le jeu garde sa graphie (contrôle des graphies du 22/12/2026)"
+  ],
+  [
+   "NIM",
+   "Mustapha Diallo",
+   "M. Diallo",
+   "Mustapha Diallo, milieu né en 1986 (même identifiant Transfermarkt 41063), « M. Diallo » à Guingamp de 09/10 à 14/15 : même homme ; à Nîmes au coup d'envoi de 2018-19"
+  ],
+  [
+   "MON",
+   "Pelé",
+   "Pelé Gomes",
+   "Judilson Mamadu Tuncará Gomes, milieu bissaoguinéen né le 29 septembre 1991 (Wikipédia française) ; « Pelé » est à un autre homme du jeu : surnom suivi du nom de famille, règle de l'auteur du 18/12/2026"
+  ],
+  [
+   "PFC",
+   "Silas",
+   "S. Wamangituka",
+   "Silas Wamangituka, attaquant né en 1999, connu sous ce nom au Paris FC en 2018-19 ; « Silas » est à un autre homme du jeu"
+  ]
+ ],
+ "_forcer": [],
+ "_corriger": [
+  [
+   "PFC",
+   "Silas",
+   {
+    "prenom": "Silas"
+   },
+   "prénom du joueur, le nom du jeu portant désormais une initiale"
+  ]
+ ],
+ "_retirer": [
+  [
+   "MTP",
+   "Hilton",
+   "41 ans, au-delà de ce que le jeu accepte (40)"
+  ],
+  [
+   "TRO",
+   "Benjamin Nivet",
+   "41 ans, au-delà de ce que le jeu accepte (40)"
+  ]
+ ],
+ "_ajouter": [
+  [
+   "MTP",
+   "Giovanni Sio",
+   "à Montpellier depuis 2017 d'après la page d'effectif, à la place de Hilton"
+  ],
+  [
+   "TRO",
+   "Warren Tchimbembé",
+   "à Troyes au coup d'envoi d'après la page d'effectif, 314 minutes, à la place de Nivet"
+  ]
+ ],
+ "K. Mbappé": [
+  89,
+  92,
+  "meilleur joueur et meilleur espoir de Ligue 1 2018-19 (trophées UNFP), meilleur buteur avec trente-trois buts, champion du monde"
+ ],
+ "Neymar": [
+  90,
+  92,
+  "équipe type UNFP 2018-19, quinze buts, nommé au trophée de meilleur joueur"
+ ],
+ "E. Cavani": [
+  87,
+  87,
+  "dix-huit buts, troisième meilleur buteur de Ligue 1"
+ ],
+ "Á. Di María": [
+  86,
+  86,
+  "équipe type UNFP 2018-19, onze passes décisives, nommé au trophée de meilleur joueur"
+ ],
+ "M. Verratti": [
+  86,
+  91,
+  "équipe type UNFP 2018-19"
+ ],
+ "Marquinhos": [
+  84,
+  87,
+  "équipe type UNFP 2018-19"
+ ],
+ "T. Silva": [
+  85,
+  85,
+  "équipe type UNFP 2018-19"
+ ],
+ "G. Buffon": [
+  82,
+  82,
+  "gardien du champion en alternance avec Areola, arrivé libre de la Juventus en juillet"
+ ],
+ "P. Kimpembe": [
+  76,
+  85,
+  "champion du monde, 3 046 minutes chez le champion"
+ ],
+ "N. Pépé": [
+  82,
+  87,
+  "vingt-deux buts et onze passes décisives, deuxième meilleur buteur, équipe type UNFP, nommé au trophée de meilleur joueur"
+ ],
+ "M. Maignan": [
+  78,
+  86,
+  "meilleur gardien de Ligue 1 2018-19 (trophée UNFP), équipe type"
+ ],
+ "J. Bamba": [
+  75,
+  82,
+  "treize buts pour le deuxième"
+ ],
+ "J. Ikoné": [
+  73,
+  83,
+  "neuf passes décisives, nommé au trophée de meilleur espoir"
+ ],
+ "R. Leão": [
+  70,
+  88,
+  "dix-neuf ans, huit buts en Ligue 1, futur champion d'Italie avec le Milan"
+ ],
+ "T. Ndombélé": [
+  80,
+  87,
+  "équipe type UNFP 2018-19"
+ ],
+ "Ferland Mendy": [
+  80,
+  86,
+  "équipe type UNFP 2018-19"
+ ],
+ "H. Aouar": [
+  77,
+  86,
+  "nommé au trophée de meilleur espoir"
+ ],
+ "K. Lala": [
+  76,
+  78,
+  "équipe type UNFP 2018-19, neuf passes décisives, vainqueur de la Coupe de la Ligue"
+ ],
+ "Boubacar Kamara": [
+  72,
+  84,
+  "nommé au trophée de meilleur espoir"
+ ],
+ "I. Sarr": [
+  74,
+  84,
+  "nommé au trophée de meilleur espoir, vainqueur de la Coupe de France"
+ ],
+ "E. Mendy": [
+  73,
+  84,
+  "nommé au trophée de meilleur gardien pour sa première saison en Ligue 1"
+ ],
+ "B. Lecomte": [
+  75,
+  77,
+  "nommé au trophée de meilleur gardien"
+ ],
+ "A. Delort": [
+  77,
+  82,
+  "quatorze buts et sept passes décisives"
+ ],
+ "T. Savanier": [
+  76,
+  78,
+  "meilleur passeur de Ligue 1 (treize passes décisives)"
+ ],
+ "A. Golovin": [
+  74,
+  82,
+  "révélation russe de la Coupe du monde 2018, recruté par Monaco en juillet"
+ ],
+ "J. Koundé": [
+  74,
+  87,
+  "4 580 minutes à vingt ans, futur international"
+ ],
+ "W. Saliba": [
+  65,
+  88,
+  "dix-sept ans, futur international"
+ ],
+ "W. Fofana": [
+  64,
+  85,
+  "dix-huit ans, futur international"
+ ],
+ "E. Camavinga": [
+  58,
+  90,
+  "seize ans, futur international"
+ ],
+ "A. Tchouaméni": [
+  61,
+  89,
+  "dix-huit ans, futur international"
+ ],
+ "R. K. Muani": [
+  62,
+  85,
+  "formé à Nantes, futur international"
+ ],
+ "M. Diaby": [
+  70,
+  86,
+  "dix-neuf ans, futur international"
+ ],
+ "A. Disasi": [
+  65,
+  82,
+  "vingt ans, futur international"
+ ],
+ "B. Badiashile": [
+  64,
+  82,
+  "dix-sept ans, 2 303 minutes, futur international"
+ ],
+ "Youssouf Fofana": [
+  66,
+  83,
+  "vingt ans, futur international"
+ ],
+ "R. Aït-Nouri": [
+  57,
+  83,
+  "dix-sept ans, futur international algérien"
+ ],
+ "G. Charbonnier": [
+  76,
+  77,
+  "meilleur joueur de Ligue 2 2018-19 (trophée UNFP), meilleur buteur avec vingt-sept buts, promu"
+ ],
+ "V. Demarconnay": [
+  74,
+  74,
+  "meilleur gardien de Ligue 2 2018-19 (trophée UNFP), équipe type"
+ ],
+ "Habib Diallo": [
+  75,
+  80,
+  "vingt-six buts, deuxième meilleur buteur de Ligue 2, équipe type UNFP, champion"
+ ],
+ "F. Boulaya": [
+  74,
+  77,
+  "équipe type de Ligue 2 UNFP 2018-19, champion"
+ ],
+ "R. Cohade": [
+  72,
+  72,
+  "équipe type de Ligue 2 UNFP 2018-19, champion"
+ ],
+ "O. Nguette": [
+  73,
+  75,
+  "équipe type de Ligue 2 UNFP 2018-19, champion"
+ ],
+ "J. Boye": [
+  73,
+  73,
+  "équipe type de Ligue 2 UNFP 2018-19, champion"
+ ],
+ "S. Sunzu": [
+  73,
+  73,
+  "équipe type de Ligue 2 UNFP 2018-19, champion"
+ ],
+ "T. Delaine": [
+  72,
+  74,
+  "équipe type de Ligue 2 UNFP 2018-19 avec Metz, au Paris FC au coup d'envoi"
+ ],
+ "F. Centonze": [
+  71,
+  78,
+  "équipe type de Ligue 2 UNFP 2018-19"
+ ],
+ "A. Claude-Maurice": [
+  73,
+  83,
+  "équipe type de Ligue 2 UNFP 2018-19, quatorze buts, nommé au trophée de meilleur joueur"
+ ],
+ "P. Hamel": [
+  71,
+  74,
+  "dix-neuf buts, troisième meilleur buteur de Ligue 2"
+ ],
+ "F. Ayé": [
+  70,
+  77,
+  "dix-huit buts en Ligue 2"
+ ],
+ "Y. Gomis": [
+  71,
+  73,
+  "seize buts en Ligue 2"
+ ],
+ "Y. Touzghar": [
+  69,
+  69,
+  "quatorze buts en Ligue 2"
+ ],
+ "R. Armand": [
+  68,
+  68,
+  "treize buts en Ligue 2"
+ ],
+ "G. Larsonneur": [
+  71,
+  80,
+  "nommé au trophée de meilleur gardien de Ligue 2, promu"
+ ],
+ "I. Meslier": [
+  66,
+  84,
+  "titulaire à dix-huit ans, futur gardien de Leeds"
+ ],
+ "B. Mbeumo": [
+  69,
+  84,
+  "dix-neuf ans, futur attaquant de Premier League"
+ ],
+ "Y. Wissa": [
+  69,
+  81,
+  "futur attaquant de Premier League"
+ ]
+}

@@ -27,7 +27,7 @@ global.getComputedStyle = () => makeStub();
 global.requestAnimationFrame = (cb) => setTimeout(cb, 0);
 global.cancelAnimationFrame = (id) => clearTimeout(id);
 
-const epilogue = "\n;return {nouvellePartie,jouerJournee,intersaison,anneeJeu,SAISONS,VIVIER_SAISON,genRapport,migre,nomLong,joueurDeVivier,VIVIER_SAISON_ANG,VIVIER_SAISON_ITA,VIVIER_PEPITES_ITA,CLUBS_ITA,SIEGES_ITA,libProfil,getG:function(){return G;}};";
+const epilogue = "\n;return {clubDuLieu,genFlashLibre,LIEU_CLUB,nouvellePartie,jouerJournee,intersaison,anneeJeu,SAISONS,VIVIER_SAISON,genRapport,migre,nomLong,joueurDeVivier,VIVIER_SAISON_ANG,VIVIER_SAISON_ITA,VIVIER_PEPITES_ITA,CLUBS_ITA,SIEGES_ITA,libProfil,getG:function(){return G;}};";
 const api = new Function(script + epilogue)();
 
 let FAILS = 0;
@@ -137,6 +137,33 @@ try {
   if (v.some(e => e[0] === "D. Sommeil")) fail("la vieille sauvegarde garde Sommeil à Caen");
   else conforme(G, 2003, "sauvegarde reprise").faux.length || ok("le vivier est refait sur la liste 2003 au chargement");
 } catch (e) { fail("exception migration : " + e.stack); }
+
+/* ===== E bis) Jamais un joueur de son propre championnat (v3.92) ===== */
+console.log("E bis) Le recruteur ne propose personne de votre club ni de votre championnat");
+try {
+  let vus = 0; const faux = new Set();
+  const regarde = (G, o, ou) => { vus++; const c = api.clubDuLieu(o.j.lieu); if (c && (c.id === G.monClub || o.type !== "Pépite de Division 2")) faux.add(ou + " : " + o.j.nom + " (" + o.j.lieu + ")"); };
+  for (const k in api.SAISONS) for (const id of [api.SAISONS[k].d1[0], k === "ANG-2008-09" ? "MUN" : k === "ITA-1995-96" ? "BRS" : api.SAISONS[k].d2[0]]) {
+    api.nouvellePartie(id, k); const G = api.getG();
+    for (let n = 0; n < 40; n++) {
+      const R = api.genRapport(); if (R.length !== 4) faux.add(k + " : " + R.length + " cartes");
+      for (const o of R) regarde(G, o, k + " " + id);
+      const f = api.genFlashLibre(); if (f) regarde(G, f, k + " " + id + " (coup à faire)");
+    }
+  }
+  if (faux.size) fail([...faux].slice(0, 8).join(" ; ")); else ok(vus + " offres relues sur toutes les saisons");
+  // le cas signalé, et la partie déjà commencée qui porte encore la carte
+  api.nouvellePartie("MUN", "ANG-2008-09"); const G = api.getG();
+  if (!api.clubDuLieu("Manchester Utd") || api.clubDuLieu("Manchester Utd").id !== "MUN") fail("« Manchester Utd » n'est pas reconnu");
+  const b = noms(G).find(e => e[0] === "D. Berbatov");
+  if (!b) fail("Berbatov n'est plus au vivier 2008 : le cas témoin est à refaire");
+  else {
+    G.rapport[2] = { j: api.joueurDeVivier(b, "International confirmé"), type: "International confirmé", prix: 99e6 };
+    api.migre();
+    if (api.getG().rapport.some(o => o.j.nom === "D. Berbatov") || api.getG().rapport.length !== 4) fail("la partie en cours garde Berbatov");
+    else ok("Berbatov n'est plus proposé à Manchester United, partie en cours comprise");
+  }
+} catch (e) { fail("exception propre championnat : " + e.stack); }
 
 /* ===== F) Zéro tiret long, nationalités ===== */
 console.log("F) Ce que la carte affiche");

@@ -2,7 +2,7 @@
    La plupart des saisons de départ sont fermées ; un titre de D1, à n'importe quelle année d'une carrière,
    rapporte une clé dans le championnat de sa saison de départ, et la clé ouvre une saison fermée du même
    championnat.
-   A) une partie neuve ne voit ouvertes que les sept saisons de départ
+   A) une partie neuve voit ouverte une saison sur trois dans chaque championnat, y compris les saisons neuves
    B) un titre de D1 crédite une clé, même en deuxième année après une montée ; un titre de D2, non
    C) regagner la même saison ne crédite pas une deuxième clé
    D) une clé ouvre une saison, et une seule (et jamais dans l'autre championnat)
@@ -70,15 +70,22 @@ function finitSaison(api, enTete) {
 }
 
 /* ===== A) partie neuve ===== */
-console.log("A) Une partie neuve ne voit ouvertes que les sept saisons de départ");
+console.log("A) Une partie neuve voit ouverte une saison sur trois dans chaque championnat");
 let LS = nouveauLS(), api = appareil(LS);
 {
   const S = api.SAISONS, cles = Object.keys(S);
   const ouv = cles.filter(k => api.saisonOuverte(k));
-  ok(ouv.length === 25 && ["1990-91", "1995-96", "2000-01", "2005-06", "ANG-1990-91", "ANG-1995-96", "ANG-2000-01", "ITA-1990-91", "ITA-2008-09"].every(k => ouv.includes(k)),
-    "vingt-cinq saisons ouvertes (une sur trois par championnat, v3.56) : " + ouv.join(", "));
+  // LA RÈGLE D'UNE SAISON SUR TROIS (v3.91), éprouvée sur tout ce que contient SAISONS : une saison neuve y entre toute seule
+  const plus = ["1995-96", "2000-01", "ANG-1995-96", "ANG-2000-01"]; // promises à des joueurs, en plus de la règle
+  for (const ch of [...new Set(cles.map(k => api.chDeSaison(k)))]) {
+    const ks = cles.filter(k => api.chDeSaison(k) === ch).sort((x, y) => S[x].an - S[y].an);
+    const attendues = ks.filter(k => (parseInt(k.replace(/^[A-Z]+-/, ""), 10) - 1990) % 3 === 0 || plus.includes(k));
+    const vues = ks.filter(k => api.saisonOuverte(k));
+    ok(vues.length > 0 && vues.join() === attendues.join(), `${ch} : une saison sur trois ouverte, ${vues.length} sur ${ks.length} : ${vues.join(", ")}`);
+    ok(ks.every((k, i) => i + 2 >= ks.length || S[ks[i + 2]].an !== S[k].an + 2 || [k, ks[i + 1], ks[i + 2]].some(x => vues.includes(x))), `${ch} : jamais trois saisons fermées de suite`);
+  }
+  ok(["2011-12", "2014-15", "2017-18"].every(k => ouv.includes(k)) && ["2009-10", "2010-11", "2018-19"].every(k => !ouv.includes(k)), "après 2009, la France suit la même règle");
   ok(api.SAISONS_OUVERTES.every(k => S[k]), "les saisons de la constante existent toutes dans SAISONS");
-  ok(api.SAISONS_OUVERTES.filter(k => api.chDeSaison(k) === "FR").length === 9 && api.SAISONS_OUVERTES.filter(k => api.chDeSaison(k) === "ANG").length === 9 && api.SAISONS_OUVERTES.filter(k => api.chDeSaison(k) === "ITA").length === 7, "une saison sur trois par championnat (v3.56) : neuf en France et en Angleterre, sept en Italie");
   ok(cles.length - ouv.length >= 20, (cles.length - ouv.length) + " saisons fermées sur " + cles.length);
   ok(api.clesDispo("FR") === 0 && api.clesDispo("ANG") === 0, "zéro clé dans chaque championnat");
   ok(Object.keys(LS._m).length === 0, "rien n'est écrit dans le navigateur au simple fait de regarder");
