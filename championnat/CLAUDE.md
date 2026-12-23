@@ -9243,3 +9243,8 @@ test est **« contient-elle des lignes de joueurs »**.
   dans la sauvegarde. `natConnue(j)` rend le pays ou `null`, `natSel(j)` le pays qui appelle en sélection : chacun est
   appelé par le sien, un pays inconnu garde la règle d'avant. Drapeaux dessinés (`NATIONS_DRAP`), Windows n'affichant pas
   les émojis. Relevé brut : `releves/nationalites/`. Couvert : France 2003-04. Garde : `harness-nationalites.cjs`.
+- **UNE LIGNE PAR JOUEUR, PARTOUT (23/12/2026, demande de l'auteur)** : « l'œil cherche le début de la ligne », donc rien
+  sous un nom ni collé à lui, seulement le drapeau devant. Effectif : capitaine, tireur, caractère, moral et prêt dans
+  la dernière colonne (`effPic`) sur ordinateur, dans la fiche seule sur téléphone ; blessé et suspendu (`absIco`,
+  « 🏥 3 j. ») prennent la place de la forme. Mercato : à droite du blason, sigle masqué au téléphone. Club adverse :
+  après le prix. Sous 380 px, l'émoji de forme disparaît, la couleur du chiffre suffit.

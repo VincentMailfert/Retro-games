@@ -54,4 +54,10 @@ console.log("D) Les sélections");
   [G, m] = joue("PSG", "2015-16");
   const z = m.joueurs.find(j => j.nom === "Z. Ibrahimović"); if (z) ok(api.natConnue(z) === null || api.natConnue(z) === "SWE", "Ibrahimović n'est jamais annoncé français : " + api.natConnue(z));
 }
+console.log("E) Une ligne par joueur (demande de l'auteur du 23/12/2026)");
+{
+  const src = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
+  ok(/<td class="effNom">\$\{drapJ\(j,js\)\}\$\{esc\(j\.nom\)\}<\/td>/.test(src), "dans l'effectif, la case du nom ne porte que le drapeau et le nom");
+  ok(!/absNom|effSt\b/.test(src), "plus rien ne s'écrit sous un nom");
+}
 console.log(FAILS ? `\n${FAILS} ÉCHEC(S)` : "\nTout est vert"); process.exit(FAILS ? 1 : 0);

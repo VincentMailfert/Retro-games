@@ -345,7 +345,7 @@
     /* effectif sur téléphone (piste 4) : XI, joueur, poste, note, forme, et les deux gestes du quotidien (★ titulariser,
        🛌 repos). Âge, moral, valeur, Vendre et Prêter vivent dans la fiche du joueur, à un toucher. */
     .effTab{min-width:0;}
-    .effTab .effAge, .effTab .effMor, .effTab .effVal, .effBtns button.ico.bV, .effBtns button.ico.bL{display:none;}
+    .effTab .effAge, .effTab .effMor, .effTab .effVal, .effTab .effPic, .effBtns button.ico.bV, .effBtns button.ico.bL{display:none;}
     .effTab td, .effTab th{padding:2px 4px;}
     .clubParts .cp{display:none;}
     .clubParts[data-part="stade"] .cp-stade, .clubParts[data-part="campus"] .cp-campus,
@@ -357,12 +357,13 @@
   }
   .badge{display:inline-block; border:1px solid var(--line); padding:0 6px; color:var(--dim); font-size:14px;}
   /* ---------- écran Effectif : une ligne par joueur (v1.09) ----------
-     Rien ne passe à la ligne sauf l'état exceptionnel (blessé, suspendu, prêt), rangé SOUS le nom en
-     petit. Les quatre décisions forment une seule barre de boutons collés : ils partagent leurs
+     Rien ne passe à la ligne, jamais (23/12/2026) : blessé et suspendu se lisent dans la case Forme, le reste à droite.
+     Les quatre décisions forment une seule barre de boutons collés : ils partagent leurs
      bordures (marge −1 px), l'état « en cours » s'allume en blanc — et jamais en jaune plein, réservé à l'action offerte (cf. v1.02). */
   .effTab td{vertical-align:middle;}
-  .effTab .effNom, .effTab .effEtat, .effTab .effCar, .effTab td.num, .effTab th{white-space:nowrap;}
-  .effTab .effSt, .absNom{display:block; font-size:.8em; line-height:1.15;}
+  .effTab .effNom, .effTab .effEtat, .effTab td.num, .effTab th{white-space:nowrap;}
+  .absD, .vueTab td:first-child, #listeM td:nth-child(2):not([colspan]), #listeM .mClub{white-space:nowrap;} .absD{font-size:.85em;}
+  .effTab .effPic{white-space:nowrap; font-size:.9em; padding-left:10px;}
   .effTab .effVieux{margin-right:3px; font-size:.8em;}
   .effBtns{display:inline-flex; white-space:nowrap; vertical-align:middle;}
   .effBtns button.ico{position:relative; display:inline-flex; align-items:center; justify-content:center; margin:0;
@@ -832,12 +833,14 @@ body.mode-direct.direct-fini .stDirect:not(.plein){width:min(100%, 64vh);margin:
   /* LE POUCE (v3.86) : tout bouton du jeu fait au moins 40 px de haut, sauf au direct, où la place est au texte */
   body:not(.mode-direct) button.act, body:not(.mode-direct) select{min-height:40px;}
   /* LES TABLEAUX TIENNENT DANS L'ÉCRAN (v3.86) : la colonne du nom prend la place qui reste et se coupe par « … » ;
-     le nom entier est dans la fiche, à un toucher. Les pictos de caractère passent sous le nom. */
+     le nom entier est dans la fiche, à un toucher. Les pictos de caractère ne sont que dans la fiche (23/12/2026). */
   #listeM table, .effTab, .vueTab{width:100%;}
   #listeM td:nth-child(2):not([colspan]), .effTab td.effNom, .vueTab td:first-child{width:99%; max-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
-  .effTab .effCar{display:block; font-size:12px; line-height:1.2;}
   #listeM td, #listeM th{padding:2px 3px;} #listeM th{font-size:11px; letter-spacing:0; white-space:nowrap;}
   #listeM td:first-child{padding:0 2px 0 0;} #listeM .bF{padding:5px 4px; min-width:30px;}
+  /* un blessé ou un suspendu : le blason suffit à dire le club, le sigle laisse sa place au signe */
+  #listeM .mAbs .mcSig, #listeM .absJ{display:none;} #listeM .absD{font-size:11px;}
+  @media(max-width:379px){ .effTab .effForme span[aria-label]{display:none;} .drapJ, .drapJ .drap{width:15px;} .drapJ{margin-right:4px;} .drapJ .drap{height:10px;} .effTab td, .effTab th{padding:2px 3px;} }
   #listeM .mcCourt{font-size:11px; white-space:nowrap;} #listeM .mPrix{white-space:nowrap;}
   .vueTab{min-width:0;} .vueTab .vueDet{display:none;} .vueTab td{padding:9px 4px;}
   /* left:-8px = la marge intérieure du panneau : collée à 0, la cellule laissait une bande de 8 px où les
@@ -19120,6 +19123,9 @@ function jaugeFraich(j, w){ // la petite barre télétexte, même grammaire que 
    compte qu'il était blessé pour 7 journées »). Seul l'écran Effectif disait blessé ou suspendu : le mercato, la fiche,
    le club adverse et les fenêtres de signature se taisaient. Deux écritures, partagées par tous ces écrans : la courte
    sous le nom dans un tableau, la phrase entière dans une fiche ou avant un engagement. "" pour un homme disponible. */
+/* L'indisponibilité en deux signes, pour une case à droite : « 🏥 3 j. ». Jamais sous le nom (demande de l'auteur du
+   23/12/2026 : une ligne par joueur, partout ; l'œil cherche le début de la ligne). Les mots sont dans l'infobulle et la fiche. */
+function absIco(j){ return [j.bless>0?`<b class="rouge" title="Blessé, indisponible encore ${j.bless} journée${j.bless>1?"s":""}">🏥 ${j.bless}<span class="absJ"> j.</span></b>`:"", j.susp>0?`<b class="jaune" title="Suspendu encore ${j.susp} journée${j.susp>1?"s":""}">🟥 ${j.susp}<span class="absJ"> j.</span></b>`:""].filter(Boolean).join(" "); }
 function absCourt(j){ return [j.bless>0?`<span class="rouge">blessé ${j.bless} j.</span>`:"", j.susp>0?`<span class="jaune">suspendu ${j.susp} j.</span>`:""].filter(Boolean).join(" · "); }
 function absLong(j){ const n=k=>k+" journée"+(k>1?"s":"");
   return (j.bless>0?`<p class="rouge" style="margin-top:6px">🏥 <b>Blessé</b>, indisponible encore ${n(j.bless)}.</p>`:"")
@@ -36171,13 +36177,14 @@ function ecranClubVue(id){
    <h2>${esc(c.nom)}</h2>
    <p class="dim">${esc(c.stade)} (${FMT(c.cap)} places) · prestige ${c.pres}/10 ·
      <span class="${fenetreOuverte()?"vert":"rouge"}">${esc(msgMercato())}</span></p>
-   <table class="vueTab" style="margin-top:6px"><tr><th>Joueur</th><th>P</th><th class="num">Âge</th><th class="num">Note</th><th class="num vueDet">Prog.</th><th class="num vueDet">Buts</th><th class="num vueDet">P.déc.</th><th class="num">Prix</th><th class="vueDet"></th></tr>
+   <table class="vueTab" style="margin-top:6px"><tr><th>Joueur</th><th>P</th><th class="num">Âge</th><th class="num">Note</th><th class="num vueDet">Prog.</th><th class="num vueDet">Buts</th><th class="num vueDet">P.déc.</th><th class="num">Prix</th><th></th><th class="vueDet"></th></tr>
    ${js.map((j,i)=>`<tr class="click" data-i="${c.joueurs.indexOf(j)}">
-     <td>${drapJ(j,js)}${esc(j.nom)}${j.pretIn?' <span class="dim">[en prêt ici]</span>':""}${j.pretOut?' <span class="dim">[prêté]</span>':""}${(a=>a?`<span class="absNom">${a}</span>`:"")(absCourt(j))}</td><td class="pos-${j.pos}">${j.pos}</td>
+     <td>${drapJ(j,js)}${esc(j.nom)}${j.pretIn?' <span class="dim">[en prêt ici]</span>':""}${j.pretOut?' <span class="dim">[prêté]</span>':""}</td><td class="pos-${j.pos}">${j.pos}</td>
      <td class="num">${j.age}</td><td class="num"><b>${j.note}</b></td>
      <td class="num vueDet">${j.note>(j.note0||j.note)?'<span class="vert">▲+'+(j.note-j.note0)+'</span>':'<span class="dim">-</span>'}</td>
      <td class="num vueDet">${j.buts}</td><td class="num vueDet">${j.passes||0}</td>
      <td class="num" style="white-space:nowrap">${MM(prixAchat(j),1)}</td>
+     <td class="absD">${absIco(j)}</td>
      <td class="vueDet">${j.pretIn||j.pretOut?"":`<button class="act bA" data-i="${c.joueurs.indexOf(j)}" ${fenetreOuverte()?"":"disabled"}>Acheter</button>
        ${(rE=>`<button class="act bP" data-i="${c.joueurs.indexOf(j)}"${rE?` disabled title="${esc(rE)}"`:""}>Prêt</button>`)(refusEmprunt(j))}`}</td></tr>`).join("")}
    </table>
@@ -36265,21 +36272,24 @@ function ecranEffectif(){
   const fk=FORMATIONS[G.formation]?G.formation:"4-4-2";
   chrome("effectif",`<div class="panel"><h2>Effectif · ${esc(c.nom)}</h2>
    <p class="effForm"><span class="dim" style="font-size:13px">Formation :</span> ${Object.keys(FORMATIONS).map(f=>`<button class="act bFormEff${fk===f?" on":""}" data-k="${f}" aria-pressed="${fk===f}">${f}</button>`).join(" ")}</p>
-   <table class="effTab"><tr><th></th><th class="effNom">Joueur</th><th>P</th><th class="num effAge">Âge</th><th class="num">Note</th><th class="num">Forme</th><th class="num effMor">Moral</th><th class="num effVal" title="Valeur marchande, en millions">Valeur ${paysVu().millions}</th><th></th></tr>
+   <table class="effTab"><tr><th></th><th class="effNom">Joueur</th><th>P</th><th class="num effAge">Âge</th><th class="num">Note</th><th class="num">Forme</th><th class="num effMor">Moral</th><th class="num effVal" title="Valeur marchande, en millions">Valeur ${paysVu().millions}</th><th></th><th class="effPic"></th></tr>
    ${js.map(j=>{ const i=c.joueurs.indexOf(j), lf=libFraich(j), f=Math.round(fraich(j));
-     const etats=[
-       absCourt(j),
-       j.pretIn?`<span>prêt, retour J${(p=>p?numJ(p.fin):"?")(G.prets.find(p=>p.uid===j.uid))}</span>`:""].filter(Boolean);
+     /* LES PICTOS À PART (23/12/2026) : le nom reste seul dans sa case. Capitaine, tireur, caractère, moral et prêt vont
+        dans la dernière colonne sur ordinateur ; sur téléphone ils ne se lisent que dans la fiche, à un toucher. Un blessé
+        ou un suspendu le dit à la place de sa forme, qui ne sert à rien tant qu'il ne joue pas. */
+     const pic=(j.capitaine?'<span class="jaune" title="Capitaine de l\'équipe">©️</span>':"")+(p=>p.includes('class="dim"')?"":p)(pictos(j,true))
+       +(j.pretIn?` <span class="dim">prêt, retour J${(p=>p?numJ(p.fin):"?")(G.prets.find(p=>p.uid===j.uid))}</span>`:"");
      return `<tr class="click" data-i="${i}">
      <td class="effEtat">${xi.includes(j)?'<span class="jaune">XI</span>':""}${j.titu?'<span title="Titularisé de force">★</span>':""}${j.repos?'<span title="Mis au repos, il récupère">🛌</span>':""}${j.avendre?'<span title="Sur la liste des transferts">🏷️</span>':""}</td>
-     <td class="effNom">${drapJ(j,js)}${esc(j.nom)}${j.capitaine?' <span class="jaune" title="Capitaine de l\'équipe">©️</span>':""}${j.tireurElite?' <span title="'+(j.maitreCF?"Maître du coup franc":"Tireur d\'élite, coups francs et penaltys")+'">🎯</span>':""}${(p=>p.includes("class=\"dim\"")?"":` <span class="effCar">${p}</span>`)(pictos(j))}${etats.length?`<span class="effSt">${etats.join(" · ")}</span>`:""}</td>
+     <td class="effNom">${drapJ(j,js)}${esc(j.nom)}</td>
      <td class="pos-${j.pos}">${j.pos}</td>
      <td class="num effAge">${(j.age>=30&&recupAge(j.age)<1)?'<span class="effVieux">⏳</span>':""}${j.age}</td>
      <td class="num"><b>${j.note}</b>${j.note>(j.note0||j.note)?' <span class="vert" title="+'+(j.note-j.note0)+' depuis le début de saison">▲</span>':""}</td>
-     <td class="num effForme" title="${esc(lf[1])} · ${f}/100"><b class="${lf[2]}">${f}</b> <span aria-label="${esc(lf[1])}">${lf[3]}</span></td>
+     <td class="num effForme" title="${esc(lf[1])} · ${f}/100">${absIco(j)||`<b class="${lf[2]}">${f}</b> <span aria-label="${esc(lf[1])}">${lf[3]}</span>`}</td>
      <td class="num effMor"><span class="${(j.moral||65)>=70?"vert":((j.moral||65)<=40?"rouge":"dim")}">${Math.round(j.moral||65)}</span></td>
      <td class="num effVal">${MMn(valeur(j),1)}</td>
-     <td class="effAct">${barre(j,i)}</td></tr>`;}).join("")}
+     <td class="effAct">${barre(j,i)}</td>
+     <td class="effPic">${pic}</td></tr>`;}).join("")}
    </table>
    ${(()=>{ // le plancher réglementaire, expliqué là où l'on vend
      const n=c.joueurs.length, marge=n-PLANCHER_TOTAL, mq=manqueEffectif(c);
@@ -36298,7 +36308,8 @@ function ecranEffectif(){
      return `<p class="${cls}" style="margin-top:8px;font-size:13px">⚖️ Plancher : ${PLANCHER_TOTAL} sous contrat (2 G, 4 D, 4 M, 2 A) · effectif <b>${n}</b>. ${etat}${bloques.length?" Postes au plancher, donc intransférables : "+liste(bloques.map(p=>LIB_POSTES[p]))+".":""}</p>`+cf;
    })()}
    <details class="legende"><summary>Légende des pictos</summary>
-   <p>Caractère : 👑 diva · 🤝 team player · 🪝 boucher · 🤕 en sucre · 🤑 vénal · 🔥/😞 moral extrême.</p>
+   <p>🏥 blessé · 🟥 suspendu, avec le nombre de journées.</p>
+   <p>Caractère, dans la fiche du joueur : 👑 diva · 🤝 team player · 🪝 boucher · 🤕 en sucre · 🤑 vénal · 🔥/😞 moral extrême.</p>
    <p><b>★</b> titulariser · <b>🛌</b> repos · <b>🏷️</b> vendre · <b>📤</b> prêter</p>
    <p>🛌 <b>Forme</b> : 💪 frais · 😐 entamé · 😓 émoussé · 🥵 jambes lourdes · 🥴 sur les rotules. ⏳ = les années pèsent sur la récupération.</p>
    </details>
@@ -36394,8 +36405,9 @@ function ouvreFiche(j){
     ${(j.matchsC||0)||(j.butsC||0)||(j.passesC||0)?`<p class="dim">En coupe : ${j.matchsC||0} match${(j.matchsC||0)>1?"s":""} · ${j.butsC||0} but${(j.butsC||0)>1?"s":""} · ${j.passesC||0} passe${(j.passesC||0)>1?"s":""} décisive${(j.passesC||0)>1?"s":""}</p>`:""}
     ${blocBio(j)}
     ${pOut?`<p>📤 Prêté ${esc(clubById(j.club)?"à "+clubById(j.club).nom:"")} jusqu'à la J${numJ(pOut.fin)}, il y joue titulaire.</p>`:""}
+    ${j.pretIn?(p=>p?`<p>📥 En prêt chez vous, retour à la J${numJ(p.fin)}.</p>`:"")((G.prets||[]).find(p=>p.uid===j.uid)):""}
     ${j.avendre?`<p class="rouge">🏷️ Sur la liste des transferts${fenetreOuverte()?"":" · mercato fermé"}</p>`:""}
-    <p style="margin-top:8px">Caractère :</p>
+    <p style="margin-top:8px">Caractère :${(p=>p.includes('class="dim"')?"":"&nbsp; "+p)(pictos(j))}</p>
     <p>Ego ${j.ego||5}/10 · ${esc(egoLib(j.ego||5))}<br>
        Agressivité ${j.agress||5}/10 · ${esc(agressLib(j.agress||5))}<br>
        Fragilité ${j.fragile||5}/10 · ${esc(fragLib(j.fragile||5))}<br>
@@ -36477,9 +36489,9 @@ function ecranMercato(){
         <th class="num click" data-c="prix">Prix${fl("prix")}</th><th class="mAch"></th></tr>
       ${dispo.map((j,i)=>`<tr class="click${j.uid===MERCF.sel?' sel':''}" data-k="${i}">
         <td><button class="act bF" data-k="${i}" title="Suivre ce joueur">${j.fav?'<span class="jaune">★</span>':"☆"}</button></td>
-        <td>${drapJ(j,dispo)}${esc(j.nom)}${(a=>a?`<span class="absNom">${a}</span>`:"")(absCourt(j))}</td><td class="pos-${j.pos}">${j.pos}</td>
+        <td>${drapJ(j,dispo)}${esc(j.nom)}</td><td class="pos-${j.pos}">${j.pos}</td>
         <td class="num">${j.age}</td><td class="num"><b>${j.note}</b>${j.note>(j.note0||j.note)?' <span class="vert" title="+'+(j.note-j.note0)+' depuis le début de saison">▲</span>':""}</td>
-        <td class="mClub dim" title="${esc(clubById(j.club).nom)}"><span class="mcLong">${divOf(j)===2?'<b class="fort">'+tagDiv(2)+'</b> · ':""}${esc(clubById(j.club).nom)}</span><span class="mcCourt">${blason(clubById(j.club),14)} ${esc(j.club)}${divOf(j)===2?' <b class="fort">'+tagDiv(2)+'</b>':""}</span></td>
+        <td class="mClub dim${absIco(j)?" mAbs":""}" title="${esc(clubById(j.club).nom)}"><span class="mcLong">${divOf(j)===2?'<b class="fort">'+tagDiv(2)+'</b> · ':""}${esc(clubById(j.club).nom)}</span><span class="mcCourt">${blason(clubById(j.club),14)}<span class="mcSig"> ${esc(j.club)}</span>${divOf(j)===2?' <b class="fort">'+tagDiv(2)+'</b>':""}</span>${(a=>a?` <span class="absD">${a}</span>`:"")(absIco(j))}</td>
         <td class="num mPrix${prixAchat(j)>G.budget?" rouge":""}">${MM(prixAchat(j),1)}</td>
         <td class="mAch"><button class="act bA" data-k="${i}" ${fenetreOuverte()?"":"disabled"}>Acheter</button></td></tr>${
         j.uid===MERCF.sel?`<tr class="mercDet"><td colspan="8"><div class="mercDetInner">${ficheMercato(j)}</div></td></tr>`:""}`).join("")}

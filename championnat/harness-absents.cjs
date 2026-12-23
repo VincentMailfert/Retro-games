@@ -23,8 +23,8 @@ const j = v.joueurs.find(x => x.pos !== "G" && !api.refusEmprunt(x));
 const nom0 = j.nom.split(" ").pop(); // le nom de famille : la fiche écrit le prénom en entier
 const essai = (nom, rendu) => {
   j.bless = 0; j.susp = 0; const h0 = rendu(); ok(h0.includes(nom0) && !/blessé \d|Blessé<|suspendu \d|Suspendu</.test(h0), nom + " : rien pour un joueur disponible");
-  j.bless = 7; ok(/blessé 7 j\.|Blessé<\/b>, indisponible encore 7 journées/.test(rendu()), nom + " : la blessure de 7 journées est dite");
-  j.bless = 0; j.susp = 1; ok(/suspendu 1 j\.|Suspendu<\/b> encore 1 journée\./.test(rendu()), nom + " : la suspension d'une journée est dite");
+  j.bless = 7; ok(/blessé 7 j\.|Blessé, indisponible encore 7 journées\"|Blessé<\/b>, indisponible encore 7 journées/.test(rendu()), nom + " : la blessure de 7 journées est dite");
+  j.bless = 0; j.susp = 1; ok(/suspendu 1 j\.|Suspendu encore 1 journée\"|Suspendu<\/b> encore 1 journée\./.test(rendu()), nom + " : la suspension d'une journée est dite");
   j.susp = 0; };
 for (const c of G.clubs.concat(G.autre || [])) for (const x of c.joueurs) { x.bless = 0; x.susp = 0; }
 essai("liste du mercato", () => { api.filtre().txtF = nom0; api.filtre().sel = null; api.ecranMercato(); return els.listeM.innerHTML; });
