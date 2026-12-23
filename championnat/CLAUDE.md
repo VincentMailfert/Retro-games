@@ -9258,3 +9258,15 @@ test est **« contient-elle des lignes de joueurs »**.
   de champ d'abord** ; un 2e gardien ne bouche un trou qu'en **tout dernier recours** (tri
   `(a.pos==="G")-(b.pos==="G")||note`). Bug d'origine signalé en playtest : on alignait un gardien remplaçant
   à la place d'un joueur de champ disponible. Gardé en régression par la **section E** du harnais.
+- **LA NATIONALITÉ DES JOUEURS (v3.94, 23/12/2026)** : table à part `NATIONS_JOUEURS`
+  (« nom du jeu/année de naissance », rangés par pays), relevée sur les pages d'effectif Transfermarkt, premier drapeau
+  affiché ; les territoires français comptent pour la France. **L'année de naissance départage les homonymes** (deux ans
+  d'écart au plus, `natDuNom`) et **un joueur absent de la table n'a pas de drapeau** : on ne devine jamais. Rien n'entre
+  dans la sauvegarde. `natConnue(j)` rend le pays ou `null`, `natSel(j)` le pays qui appelle en sélection : chacun est
+  appelé par le sien, un pays inconnu garde la règle d'avant. Drapeaux dessinés (`NATIONS_DRAP`), Windows n'affichant pas
+  les émojis. Relevé brut : `releves/nationalites/`. Couvert : toutes les saisons au 23/12/2026, 99 % des lignes (1 133 pages lues), liste des manquants à côté. Une saison de plus : champ `pays` du relevé puis `releves/outils/ajoute-nationalites.cjs`. Garde : `harness-nationalites.cjs`.
+- **UNE LIGNE PAR JOUEUR, PARTOUT (v3.94, 23/12/2026, demande de l'auteur)** : « l'œil cherche le début de la ligne », donc rien
+  sous un nom ni collé à lui, seulement le drapeau devant. Effectif : capitaine, tireur, caractère, moral et prêt dans
+  la dernière colonne (`effPic`) sur ordinateur, dans la fiche seule sur téléphone ; blessé et suspendu (`absIco`,
+  « 🏥 3 j. ») prennent la place de la forme. Mercato : à droite du blason, sigle masqué au téléphone. Club adverse :
+  après le prix. Sous 380 px, l'émoji de forme disparaît, la couleur du chiffre suffit.

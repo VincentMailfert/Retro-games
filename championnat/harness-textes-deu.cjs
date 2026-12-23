@@ -232,9 +232,9 @@ console.log("\nD) La sélection nationale est l'Allemagne");
   ok(generes.length > 0 && generes.every(j => j.nat === "DEU"), `les ${generes.length} joueurs générés de l'effectif sont allemands`);
   const local = c.joueurs[0], etranger = c.joueurs[1];
   local.note = 90; local.selA = false; delete local.nat;
-  etranger.note = 90; etranger.selA = false; etranger.nat = "FR";
+  etranger.note = 90; etranger.selA = false; etranger.selVu = true; etranger.nat = "FR";
   api.selections();
-  ok(local.selA === true && !etranger.selA, "l'Allemand qui passe 84 est appelé, le Français du vestiaire ne l'est pas");
+  ok(local.selA === true && G.news.some(x => x.includes(etranger.nom) && /avec la France/.test(x)), "l'Allemand qui passe 84 est appelé, le Français du vestiaire l'est par la France");
   fermeAllemande();
 }
 

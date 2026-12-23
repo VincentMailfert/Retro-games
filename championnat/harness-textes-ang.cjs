@@ -161,20 +161,21 @@ console.log("\nC) La sélection nationale est celle du pays de la carrière");
   const generes = c.joueurs.filter(j => !j.reel);
   ok(generes.length > 0 && generes.every(j => j.nat === "ANG"),
     `les ${generes.length} joueurs générés de l'effectif sont anglais, plus français par défaut`);
-  // un joker français signé en Angleterre n'est pas appelé par l'Angleterre
+  // un joker français signé en Angleterre est appelé par la France, jamais par l'Angleterre (option A du 23/12/2026 : chacun son pays)
+  G.news.length = 0;
   const local = c.joueurs[0], etranger = c.joueurs[1];
   local.note = 90; local.selA = false; delete local.nat;
-  etranger.note = 90; etranger.selA = false; etranger.nat = "FR";
+  etranger.note = 90; etranger.selA = false; etranger.selVu = true; etranger.nat = "FR";
   api.selections();
   ok(local.selA === true, "un joueur du pays qui passe 84 est appelé en sélection nationale");
-  ok(!etranger.selA, "un Français du vestiaire anglais ne l'est pas : la sélection sait de quel pays elle est");
+  ok(api.getG().news.some(x => x.includes(etranger.nom) && /avec la France/.test(x)), "un Français du vestiaire anglais est appelé par la France, pas par l'Angleterre : la sélection sait de quel pays elle est");
   fermeAnglaise();
   // non-régression : en France, rien ne change
   const H = ouvreFrancaise();
   const d = api.clubById(H.monClub);
   const fr = d.joueurs[0], ext = d.joueurs[1];
   fr.note = 90; fr.selA = false; delete fr.nat;
-  ext.note = 90; ext.selA = false; ext.nat = "ETR";
+  ext.note = 90; ext.selA = false; ext.nat = "ETR"; ext.nom = "Zz Étranger"; // un nom hors de la table des nationalités : seul « ETR » le dit
   api.selections();
   ok(fr.selA === true && !ext.selA, "non-régression française : le Français est appelé, l'étranger non");
 }
@@ -380,7 +381,7 @@ console.log("\nH) Une saison jouée pour de vrai, de chaque côté de la Manche"
      chantier-saisons.md). Tout AUTRE « France » dans une saison anglaise est un défaut, et celui-là
      rougira. */
   const lignes=(G.news||[]).concat(G.presse||[], G.recap||[]).map(String);
-  const restes=lignes.filter(t=>/\bFrance\b|français/i.test(t) && !/\(Français (?:de l'étranger|en quête de come-back)\)/.test(t));
+  const restes=lignes.filter(t=>/\bFrance\b|français/i.test(t) && !/sélection avec la France|Espoirs avec la France|NATIONALE avec la France/.test(t) && !/\(Français (?:de l'étranger|en quête de come-back)\)/.test(t));
   ok(restes.length===0,
     "et rien de ce que la saison a écrit, dépêches, presse et recap, ne nomme la France, hors les étiquettes de profil du recruteur"+(restes.length?" — "+extrait(restes):"") );
   fermeAnglaise();

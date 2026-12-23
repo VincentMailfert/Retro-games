@@ -175,13 +175,17 @@ retirés par la ligue (0 le plus souvent).
   "MUN": [
     {"tm": 3200, "nom": "Peter Schmeichel", "court": "P. Schmeichel", "prenom": "Peter", "poste": "G",
      "naissance": "1963-11-18", "matchs": 32, "minutes": 2880, "arrivee": 2,
-     "retenu": true, "force": false, "deja_au_jeu": true, "source": "tm", "remarque": ""}
+     "retenu": true, "force": false, "deja_au_jeu": true, "source": "tm", "pays": "England", "remarque": ""}
   ]
 }
 ```
 
 (L'identifiant `tm`, les matchs et les minutes ci-dessus servent d'illustration, pas de donnée.)
 
+- `pays` : la nationalité, **le premier drapeau** affiché sur la ligne du joueur dans la page d'effectif, nom anglais
+  recopié tel quel (« Cote d'Ivoire », « Martinique »…). Illisible ou absent : `""`, on ne devine jamais. Une fois la
+  saison insérée dans le jeu, `node releves/outils/ajoute-nationalites.cjs FRA-2019-20` range ces pays dans la table
+  `NATIONS_JOUEURS` et liste les noms restés sans drapeau ;
 - `tm` : identifiant Transfermarkt du joueur (`null` s'il vient d'une autre source, et `source` le dit) ;
 - `court` : le nom affiché dans le jeu ; `poste` : `G`, `D`, `M` ou `A` ;
 - `naissance` : `AAAA-MM-JJ`, ou `AAAA` si seule l'année est connue ;

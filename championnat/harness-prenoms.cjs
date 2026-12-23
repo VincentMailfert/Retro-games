@@ -132,7 +132,7 @@ console.log("E) Le moteur garde le nom court");
 console.log("F) Là où l'on veut un joueur, il a son prénom");
 {
   const VITRINES = [
-    ["le rapport du recruteur", '<b class="fort">${esc(nomLong(o.j.nom))}</b>'],
+    ["le rapport du recruteur", '<b class="fort">${drapJ(o.j)}${esc(nomLong(o.j.nom))}</b>'],
     ["la fiche dépliée du marché", '<h2 style="margin:0 0 2px">${esc(nomLong(j.nom))}</h2>'],
     ["la recherche du marché, par prénom aussi", 'nomLong(j.nom).toLowerCase().includes(txtF.toLowerCase())'],
     ["les trois dangers de l'adversaire", '${dang.map(j=>`<span><b>${esc(nomLong(j.nom))}</b>'],
@@ -144,7 +144,7 @@ console.log("F) Là où l'on veut un joueur, il a son prénom");
     ["le joueur raflé sous votre nez", '" rafle "+nomLong(entree[0])'],
     ["la fiche joueur", '<h2>${esc(nomLong(j.nom))}</h2>'],
     ["la feuille de match", "${esc(nomLong(l.g.but))}"],
-    ["l'effectif réel de la carte du club, à l'accueil", '<td>${esc(nomLong(s[0]))}</td>'],
+    ["l'effectif réel de la carte du club, à l'accueil", '${esc(nomLong(s[0]))}</td>'],
     ["l'homme sur qui on compte, à l'ouverture de saison", 'sur qui on compte : <b>"+esc(nomLong(vedette.nom))'],
   ];
   const absentes = VITRINES.filter(([, motif]) => !script.includes(motif)).map(([lib]) => lib);
