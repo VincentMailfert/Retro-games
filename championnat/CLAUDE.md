@@ -8600,6 +8600,47 @@ France tombe à la PREMIÈRE intersaison, 2019 muet.
   Validation dédiée : **`harness1718.cjs`**. Pour ajouter 18/19 : même méthode (`releves/FRA-2018-19`, `assemble.cjs . 2018 <sortie>
 FRA`, `reglages-FRA-1819.json`), la liste de l'été 2018 (au plus 55 % de noms repris de 2017), harnais calqué sur `harness1718.cjs`.
 
+### FRA 2018-19 — RENNES RENVERSE LE CHAMPION (v3.90, relevée et livrée le 23/12/2026)
+Neuvième saison française de la suite « après 2010 », choisie par l'ordre de priorité de l'auteur (première case française vide).
+**La nuit du 23/12, le mode automatique a refusé des pages Transfermarkt** (la nuit est passée à DEU-C) ; la saison a été reprise le
+jour même en séance, avec l'accord de l'auteur. **La leçon : la règle d'autorisation de `.claude/settings.json` ne couvre qu'une
+commande `curl` SEULE.** Une attente collée devant (`sleep 6; curl …`) sort de la règle et le mode automatique juge alors au cas par cas,
+donc refuse par moments. Avec `curl` seul et l'attente dans une commande à part, **plus un seul refus**. Les 80 pages servies par les
+trois domaines (un essai par domaine, une pause de dix minutes pour Auxerre). **59 historiques seulement**, au lieu de quatre cents :
+on ne lit que les hommes dont l'arrivée est incertaine ET qui changeraient un retenu, le reste se tranche à la date et au club
+d'origine de la page d'effectif. Coups d'envoi : **10 août 2018 en Ligue 1, 27 juillet 2018 en Ligue 2**.
+**Le plateau tombe juste pour la dix-septième fois de suite**, aucune pénalité. Dijon se maintient en barrage contre Lens.
+**Un club neuf : Béziers** (`BEZ`, stade de la Méditerranée, 18 555 places, rouge `#df3f22` et bleu `#004c7f`, identifiant
+Transfermarkt 10867), né en 2007, une seule saison en Ligue 2. Grenoble et le Red Star reviennent. Le vérificateur rougit sur
+l'identité du **Red Star** (deux noms en commun avec 2016-17), rouge accepté et documenté au rapport (même jurisprudence que le Paris
+FC de 17/18). `CLASSEMENT_REEL["2018-19"]` écrit.
+**Le coup d'envoi, et le piège du jour : l'homme vendu en janvier et prêté à son propre club.** Guilbert (Caen, vendu à Aston Villa) et
+Ousseynou Ba (Gazélec, vendu à l'Olympiakos) portent une date d'arrivée de janvier alors qu'ils n'ont pas bougé : un « arrivé en
+janvier » avec trop de minutes pour une demi-saison se vérifie à l'historique. Hors de leur club d'arrivée : Kehrer, Bernat et Paredes
+(Paris SG), Denayer et Moussa Dembélé (Lyon), Cabella (Saint-Étienne), Strootman (Marseille), Ben Arfa et Niang (Rennes), Laborde
+(retenu à Bordeaux), Mothiba et Ballo-Touré (retenus à Lille), Delaine (retenu au Paris FC). Suk, passé de Troyes à Reims entre les deux
+coups d'envoi, est à Reims. **Hilton et Nivet, 41 ans, sortent du jeu** (quarante au plus) : Sio et Tchimbembé les remplacent.
+**Les ailiers en `A`** : on compte désormais quatre attaquants ayant joué **au moins trois cents minutes**, et non plus quatre présents,
+pour ne pas retenir un avant-centre de la réserve à la place d'un ailier titulaire (Di María, Pépé, Bamba, Khazri, Ismaïla Sarr…).
+**Notes** : 469 héritées de 2017-18, 70 de plus loin, 221 calculées ; élite 70 / 70 (max 90), dessous 65,7 / 66. Table
+`ajust-FRA-1819.json` : **Mbappé, meilleur joueur, meilleur espoir et meilleur buteur avec trente-trois buts (89/92)**, Neymar (90),
+**Pépé (82/87, vingt-deux buts)**, **Maignan, meilleur gardien (78/86)**, Ndombélé (80/87), Lala, Savanier (meilleur passeur), Delort ;
+en Ligue 2 **Charbonnier, meilleur joueur et meilleur buteur (76, vingt-sept buts)**, **Demarconnay, meilleur gardien (74)**, Habib
+Diallo (75, vingt-six buts), Claude-Maurice (73/83) ; les jeunes que rien ne trahit (**Camavinga 58/90**, Saliba 65/88, Tchouaméni
+61/89, Koundé 74/87, Fofana, Kolo Muani, Meslier, Mbeumo). **Aucune pépite forcée** : Camavinga et Fofana entrent au temps de jeu.
+**Les graphies du jeu.** **« Pelé Gomes »** (Monaco, Judilson Tuncará Gomes) et **« S. Wamangituka »** (Silas, Paris FC), leur surnom seul
+étant à un autre homme ; « Marcelo Guedes », « Rafael da Silva », « M. Diallo » et « A. Diallo » comme avant. Seize homonymes en nom entier.
+**Le recruteur de l'été 2018** : `VIVIER_SAISON[2018]`, cent sept noms à leur club du 1er septembre 2018 (Ronaldo, Bonucci et Cancelo à la
+Juventus, Higuaín et Bakayoko au Milan, Courtois et Vinícius au Real, Lenglet et Vidal à Barcelone, Lemar à l'Atlético, Alisson et
+Fabinho à Liverpool, Mahrez à City, Digne à Everton, N'Zonzi à Rome), relus sur Wikidata ; 58 repris de 2017 (54 %). Jorginho écarté
+pour son nom.
+**Sièges** : le Paris SG, Monaco et Lyon en C1 ; Marseille, Rennes et Bordeaux en Ligue Europa. **Étés** : 2019 et 2020 muets, l'Euro
+joué en 2021 à la troisième intersaison.
+  Validation dédiée : **`harness1819.cjs`**. Pour ajouter 19/20 : même méthode (`releves/FRA-2019-20`, `assemble.cjs . 2019 <sortie>
+FRA`, `reglages-FRA-1920.json`), la liste de l'été 2019 (au plus 55 % de noms repris de 2018), harnais calqué sur `harness1819.cjs`.
+**Attention, la saison s'arrête après vingt-huit journées** (covid, classement officiel au quotient) : le vérificateur attend
+trente-huit matchs, il faudra lui apprendre ce cas.
+
 ### DIVERSIFIER LES SOURCES (consigne de l'auteur, 20/10/2026)
 
 **Transfermarkt reste la source de référence, mais elle n'est plus la seule, et une saison ne doit plus
