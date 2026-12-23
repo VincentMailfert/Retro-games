@@ -155,8 +155,9 @@ try {
   // le cas signalé, et la partie déjà commencée qui porte encore la carte
   api.nouvellePartie("MUN", "ANG-2008-09"); const G = api.getG();
   if (!api.clubDuLieu("Manchester Utd") || api.clubDuLieu("Manchester Utd").id !== "MUN") fail("« Manchester Utd » n'est pas reconnu");
-  const b = noms(G).find(e => e[0] === "D. Berbatov");
-  if (!b) fail("Berbatov n'est plus au vivier 2008 : le cas témoin est à refaire");
+  // v3.93 : Berbatov est dans l'effectif de United, donc hors du vivier ; la carte d'une partie commencée avant se refait à la main
+  const b = ["D. Berbatov", "A", 27, 85, 85, "Manchester Utd"];
+  if (noms(G).some(e => e[0] === "D. Berbatov")) fail("Berbatov est à la fois à Manchester United et au vivier");
   else {
     G.rapport[2] = { j: api.joueurDeVivier(b, "International confirmé"), type: "International confirmé", prix: 99e6 };
     api.migre();

@@ -113,7 +113,7 @@ console.log("\n4) Les arbitrages du relevé");
   dit(!au("Emerson", "MIL") && au("Serginho", "MIL"), "Emerson, sans nom libre, remplacé au Milan par Serginho");
   dit(!au("Santos", "GEN") && au("A. Masiello", "GEN") && au("A. Tombesi", "PAR") && au("G. Marchese", "CHI") && !au("César", "CHI"), "Santos, le Marco Rossi de Parma et le César de Chievo remplacés par Masiello, Tombesi et Marchese");
   dit(au("Marco Rossi", "GEN") && au("César", "INT"), "« Marco Rossi » reste au milieu du Genoa, « César » au milieu de l'Inter");
-  dit(!PAR_NOM.has("A. Pato") && !au("M. Sissoko", "JUV") && !PAR_NOM.has("Maniche") && !au("R. Bianchi", "LAZ"), "les arrivées de janvier hors des effectifs : Pato, Sissoko, Maniche, Bianchi");
+  dit(au("A. Pato", "MIL") && !au("M. Sissoko", "JUV") && !PAR_NOM.has("Maniche") && !au("R. Bianchi", "LAZ"), "Pato au Milan (v3.93, choix de l'auteur) ; les arrivées de janvier hors des effectifs : Sissoko, Maniche, Bianchi");
   const cag = api.STARS_ITA0708.CAG;
   dit(!au("M. Storari", "CAG") && !au("A. Cossu", "CAG") && !au("Jeda", "CAG") && cag.filter(t => t[1] === "A").length === 3, "Cagliari à trois attaquants au coup d'envoi : Storari, Cossu et Jeda arrivés en janvier");
   dit(au("G. Gattuso", "MIL") && !PAR_NOM.has("Gennaro Gattuso"), "Gattuso sous sa graphie du jeu");
