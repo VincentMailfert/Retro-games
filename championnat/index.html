@@ -970,7 +970,7 @@ body.mode-direct.direct-fini .stDirect:not(.plein){width:min(100%, 64vh);margin:
    ~97% de vrais noms ; complétés à la marge par génération procédurale).
    ===================================================================== */
 
-const VERSION = "3.89"; // numéro de version — affiché en pied de page (accueil ET jeu)
+const VERSION = "3.90"; // numéro de version — affiché en pied de page (accueil ET jeu)
 const FMT = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");
 const MF  = n => Number.isFinite(n) ? (Math.round(n/1e5)/10).toLocaleString("fr-FR")+" M" : "-"; // repli : un montant absent s'écrit —, jamais « NaN M »
 /* ---------- LES PAYS (ANG-A, v1.80) ----------
@@ -5208,6 +5208,8 @@ function veilleEffectif(){
 }
 
 /* ---------- Lore : rivalités et malédictions ---------- */
+/* v3.90 : Paris-Marseille est « le Classique », pas un derby. Le mot juste pour les phrases qui nomment l'affiche. */
+function motDerby(a,b){ return ((a==="PSG"&&b==="OM")||(a==="OM"&&b==="PSG")) ? "Classique" : "derby"; }
 const RIVAL={PSG:"OM",OM:"PSG",LEN:"LIL",LIL:"LEN",LYO:"STE",STE:"LYO",NAN:"BOR",BOR:"NAN",
  NIC:"MON",MON:"NIC",GUI:"REN",REN:"GUI",MET:"NCY",NCY:"MET",CAE:"LEH",LEH:"CAE",
  ACA:"BAS",BAS:"ACA",
@@ -19209,7 +19211,7 @@ const COMM={
   "Simulation de {A} dans la surface ! Personne n'y a cru, sauf lui. Jaune, et le public d'en face jubile.",
   "{A} met les mains sur le ballon pour empêcher le coup franc rapide. Jaune pour l'astuce, c'était bien tenté, mais ça se voit depuis la tribune d'honneur.",
   "{A} fait un pas de trop vers l'arbitre et entreprend de lui expliquer son métier. L'arbitre lui explique le sien : jaune.",
-  "{A} traîne à sortir au moment du changement. Il marche comme s'il traversait un champ de betteraves : jaune pour perte de temps.",
+  "{A} garde le ballon sous le bras après le coup de sifflet et s'éloigne comme s'il traversait un champ de betteraves : jaune.",
  ],
  cr:[ // ROUGE DIRECT (faute grave) — jamais de « deuxième jaune » ici (cf. cr2j)
   "CARTON ROUGE ! {A} laisse les siens à dix après un geste d'humeur !",
@@ -19356,7 +19358,7 @@ const COMM={
  hj:[ // le hors-jeu — {A} = l'attaquant signalé
   "{A} part au but, seul... le drapeau se lève ! Hors-jeu d'une demi-semelle, et le banc de {D} respire.",
   "Superbe ouverture pour {A}, qui va au bout et loge le ballon au fond... mais le juge de touche avait tranché depuis longtemps.",
-  "{A} croit ouvrir le score... hors-jeu ! Il conteste, il montre la ligne, il lève les bras : rien n'y fait.",
+  "{A} croit marquer... hors-jeu ! Il conteste, il montre la ligne, il lève les bras : rien n'y fait.",
   "Le drapeau se lève sur la percée de {A}. À la vitesse où il courait, il n'aurait pas fallu grand-chose.",
   "{A} est signalé hors-jeu. Le stade siffle le juge de touche, le juge de touche regarde ailleurs : chacun son métier.",
   "Hors-jeu pour {A}, et de très peu. Un jour on aura une machine pour trancher ces choses-là ; en attendant, c'est un monsieur avec un drapeau, et il a toujours raison.",
@@ -22000,7 +22002,7 @@ const INCIDENTS=[
    {lib:"Démentir publiquement et fermement", issue:j=>{const ok=Math.random()<0.7; eff(j,{moral:ok?+5:-3,conf:ok?+2:-1}); return ok?`Démenti crédible. Le calme revient, ${j.nom} apprécie le soutien.`:`Votre démenti sonne creux. Le doute persiste.`;}},
    {lib:"Rester evasif", issue:j=>{eff(j,{moral:-4,groupe:-2}); return `Votre silence nourrit la rumeur. Le vestiaire reste sur ses gardes.`;}},
   ]},
- {id:"jeune", poids:1, bon:true, test:()=>true,
+ {id:"jeune", poids:1, bon:true, test:j=>j.age<=21 && !j.titu && !j.pretIn, // v3.90 : Kurzawa, 25 ans, titulaire, « tapait à la porte de l'équipe première »
   txt:j=>`Un jeune du centre de formation, ${j.nom}, tape à la porte de l'équipe première après des entraînements remarqués.`,
   choix:[
    {lib:"L'intégrer au groupe pro", issue:j=>{eff(j,{moral:+10,note:+1}); j.age=Math.min(j.age,19); return `${j.nom} signe son premier contrat pro. Le centre exulte, les fans adorent l'histoire.`;}},
@@ -22851,7 +22853,7 @@ function momentsDuMatch(faits, r, h, a, hid, delta){
     if(jeuneAvant || histoJeune(j.age)) crieRecord("jeune", j.age, j.nom+", "+j.age+" ans, contre "+advC.nom, true, histoJeune(j.age));
     else poseRecord("jeune", j.age, j.nom+", "+j.age+" ans, contre "+advC.nom, true);
     if(c.b<=nb && j.age<=21) ajouteMoment(j, "Son premier but en professionnel, contre "+advC.nom, 10);
-    if(derby)  ajouteMoment(j, "Un but dans le derby contre "+advC.nom, 8);
+    if(derby)  ajouteMoment(j, "Un but dans le "+motDerby(G.monClub,advC.id)+" contre "+advC.nom, 8);
     if(nb>=3)  ajouteMoment(j, "Un triplé contre "+advC.nom, 7);
   }
   if(r.moment && delta>0){
@@ -23103,7 +23105,7 @@ const CONF_PRESSE=[
      {lib:"Ironiser sur les rumeurs", issue:"« Des valises ? Je n'ai même pas de coffre. » La pirouette amuse, mais ne convainc pas tout le monde.",
       eff:{moral:1, buzz:1, reput:-2, presse:"« Pas de coffre » : la sortie ironique du coach de "+c.moi.nom+" fait le tour des rédactions."}}]},
   {id:"derby", cond:c=>c.derby && !c.declar,
-   q:c=>`Le derby contre ${c.adv.nom} approche, la ville retient son souffle. Quel message envoyez-vous ?`,
+   q:c=>`Le ${motDerby(c.moi.id,c.adv.id)} contre ${c.adv.nom} approche, la ville retient son souffle. Quel message envoyez-vous ?`,
    rep:c=>[
      {lib:"Promettre de tout donner", issue:"« On ne lâchera rien, pour eux. » Les supporters reprennent vos mots en chœur.",
       eff:{moral:2, buzz:1, reput:-1}},
@@ -29704,7 +29706,7 @@ function introSaison(){
            : "."));
     }
     const riv=RIVAL[G.monClub], rc=riv?clubById(riv):null;
-    if(rc && G.clubs.some(c=>c.id===riv)) puces.push("🔥 Le derby contre <b>"+esc(rc.nom)+"</b> est la date que tout le monde entoure sur le calendrier.");
+    if(rc && G.clubs.some(c=>c.id===riv)) puces.push("🔥 Le "+motDerby(G.monClub,riv)+" contre <b>"+esc(rc.nom)+"</b> est la date que tout le monde entoure sur le calendrier.");
   }
   if(G.tresorerie<0) puces.push("🔴 Les caisses sont dans le rouge : avant les rêves de grandeur, le président veut un budget à l'équilibre.");
   if(G.palmares && G.palmares.length) puces.push("🏆 Au mur du club : "+esc(G.palmares.join(", "))+".");
@@ -35066,7 +35068,7 @@ function lanceMatch(instant){
     rejoueDepuis(monMatch, eM.h, eM.a, from, mNow, liveMul.h, liveMul.a);
     penIdx=idxMoment(); // le moment de la 90e a été recollé plus loin (ou plus près) dans le fil
     eM.sh=monMatch.sh; eM.sa=monMatch.sa; // la feuille et le tableau suivront le nouveau cours
-    ajouteLigne(tk,{m:liveMin,t:"amb",x:"⚙️ NOUVELLE CONSIGNE : « "+CONSIGNES[k].label+" »."});
+    ajouteLigne(tk,{m:Math.max(liveMin, (i>0&&lignes[i-1])?lignes[i-1].m:0),t:"amb",x:"⚙️ NOUVELLE CONSIGNE : « "+CONSIGNES[k].label+" »."}); // v3.90 : jamais une minute avant la dernière ligne déjà lue
     remonteFil(tk); majTacBtns();
   };
   document.querySelectorAll(".bTacD").forEach(b=>b.onclick=()=>changeTactique(b.dataset.k));

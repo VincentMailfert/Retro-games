@@ -617,6 +617,17 @@ toujours « raconter quelque chose ».
   le score » quand on mène déjà, un jaune « pour perte de temps au moment du changement » sans changement, « un jeune du centre de
   formation » de 25 ans qui vient de jouer, le « derby » Paris-Marseille), la ligne « NOUVELLE CONSIGNE » rangée une minute trop
   tôt dans le fil, les prix sans échelle (étude `claude/etude-argent.md`), et les écarts d'époque de 2017-18 et 2010-11.
+  **LES PHRASES DU DIRECT QUI DISAIENT FAUX (v3.90, 23/12/2026, décision 19, « oui » de l'auteur)**. Au plus court, chaque phrase
+  ne sort que quand elle est vraie : « X croit ouvrir le score... hors-jeu ! » devient « X croit marquer » (elle sortait à tout
+  score) ; le jaune « au moment du changement… pour perte de temps » (aucun changement, équipe menée) devient un ballon gardé sous
+  le bras ; l'incident « un jeune du centre de formation » ne tombe plus que sur un joueur de 21 ans au plus, ni titulaire ni
+  prêté (c'était `test:()=>true`, donc Kurzawa, 25 ans) ; `motDerby(a,b)` dit « Classique » pour Paris-Marseille dans les trois
+  phrases qui nomment l'affiche (question de conférence, mot d'ouverture, moment de la fiche ; les autres « derby » du jeu sont
+  des variables ou des phrases sans nom de club, laissées) ; et la ligne « NOUVELLE CONSIGNE » prend la minute de la dernière
+  ligne déjà lue, jamais celle d'avant. **Gardé dans `fantome.cjs`** : `verifieFil` (aucun « ouvrir le score » hors d'un but
+  quand le score est ouvert, aucun carton « au moment du changement » sans changement) et `verifieTextes` (l'incident du jeune,
+  le Classique). Preuve : 237 alertes en 30 carrières sur la v3.89, aucune sur la v3.90. La minute de la consigne n'a pas de
+  contrôle automatique (elle ne se voit que dans le navigateur).
 - **L'ACCUEIL EN DOUCEUR (v3.43, choix de l'auteur du 02/12/2026, « A pour chaque » sur la page « Accueil en douceur »)** :
   réponse aux onze fenêtres comptées par le fantôme. Pendant les **`ACCUEIL_J` = 5 premières journées de la PREMIÈRE
   carrière d'un navigateur** (`G.accueil`, posé par `nouvellePartie` d'après `accueilPremiere()` : jamais au harnais,
