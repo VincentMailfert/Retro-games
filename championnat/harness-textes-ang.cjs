@@ -175,7 +175,7 @@ console.log("\nC) La sélection nationale est celle du pays de la carrière");
   const d = api.clubById(H.monClub);
   const fr = d.joueurs[0], ext = d.joueurs[1];
   fr.note = 90; fr.selA = false; delete fr.nat;
-  ext.note = 90; ext.selA = false; ext.nat = "ETR";
+  ext.note = 90; ext.selA = false; ext.nat = "ETR"; ext.nom = "Zz Étranger"; // un nom hors de la table des nationalités : seul « ETR » le dit
   api.selections();
   ok(fr.selA === true && !ext.selA, "non-régression française : le Français est appelé, l'étranger non");
 }
@@ -381,7 +381,7 @@ console.log("\nH) Une saison jouée pour de vrai, de chaque côté de la Manche"
      chantier-saisons.md). Tout AUTRE « France » dans une saison anglaise est un défaut, et celui-là
      rougira. */
   const lignes=(G.news||[]).concat(G.presse||[], G.recap||[]).map(String);
-  const restes=lignes.filter(t=>/\bFrance\b|français/i.test(t) && !/\(Français (?:de l'étranger|en quête de come-back)\)/.test(t));
+  const restes=lignes.filter(t=>/\bFrance\b|français/i.test(t) && !/sélection avec la France|Espoirs avec la France|NATIONALE avec la France/.test(t) && !/\(Français (?:de l'étranger|en quête de come-back)\)/.test(t));
   ok(restes.length===0,
     "et rien de ce que la saison a écrit, dépêches, presse et recap, ne nomme la France, hors les étiquettes de profil du recruteur"+(restes.length?" — "+extrait(restes):"") );
   fermeAnglaise();

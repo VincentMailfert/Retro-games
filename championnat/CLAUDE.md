@@ -9259,7 +9259,7 @@ test est **« contient-elle des lignes de joueurs »**.
   d'écart au plus, `natDuNom`) et **un joueur absent de la table n'a pas de drapeau** : on ne devine jamais. Rien n'entre
   dans la sauvegarde. `natConnue(j)` rend le pays ou `null`, `natSel(j)` le pays qui appelle en sélection : chacun est
   appelé par le sien, un pays inconnu garde la règle d'avant. Drapeaux dessinés (`NATIONS_DRAP`), Windows n'affichant pas
-  les émojis. Relevé brut : `releves/nationalites/`. Couvert : France 2003-04. Garde : `harness-nationalites.cjs`.
+  les émojis. Relevé brut : `releves/nationalites/`. Couvert : toutes les saisons au 23/12/2026, 99 % des lignes (1 133 pages lues), liste des manquants à côté. Une saison de plus : champ `pays` du relevé puis `releves/outils/ajoute-nationalites.cjs`. Garde : `harness-nationalites.cjs`.
 - **UNE LIGNE PAR JOUEUR, PARTOUT (23/12/2026, demande de l'auteur)** : « l'œil cherche le début de la ligne », donc rien
   sous un nom ni collé à lui, seulement le drapeau devant. Effectif : capitaine, tireur, caractère, moral et prêt dans
   la dernière colonne (`effPic`) sur ordinateur, dans la fiche seule sur téléphone ; blessé et suspendu (`absIco`,
