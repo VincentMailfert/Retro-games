@@ -154,7 +154,7 @@ function carte(t) {
   return `<article data-j="${t.jour}" class="${q.passe ? "passe" : ""}${choisi === t.jour ? " choisi" : ""}">
     <div class="tete"><div class="bl">${t.blason || ""}</div>
       <div class="qui"><div class="quand">${res ? `<span class="j res">Réserve</span><span>jour ${t.jour}, ${esc(q.txt)}</span>` : `<span class="j">Jour ${t.jour}</span><span class="${q.urgent ? "urgent" : ""}">${esc(q.txt)}</span>`}</div>
-        <h2>${esc(t.nom)}</h2><p class="det">${esc(t.poste)} · ${esc(t.club)} · ${esc(t.saison)} · D${esc(t.div)}</p></div>
+        <h2>${esc(t.nom)}</h2><p class="det">${esc(t.poste)} · ${esc(t.club)} · ${esc(t.saison)} · ${esc(t.divCourt || "D" + t.div)}</p></div>
       <span class="compte${n ? " ok" : ""}">${n} / ${MAX}</span></div>
     ${q.passe ? "" : `<p class="liens">${liens(t).map(([l, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(l)}</a>`).join("")}</p>`}
     <div class="zone">${vignettes}${!q.passe && n < MAX ? `<button type="button" class="ajout" data-ajout><b>＋</b>Photo</button>` : ""}${!n ? `<span class="vide">${q.passe ? "Sans photo : la vidéo a montré sa fiche." : "Aucune photo pour l'instant."}</span>` : ""}</div>
