@@ -8630,7 +8630,7 @@ l'effectif du coup d'envoi n'étaient nulle part : Rooney (Manchester United, 20
 l'effectif de leur nouveau club. Notes estimées sur l'échelle de leurs saisons voisines. Vingt hommes par club : ils prennent la place de Bellion, Glen Johnson,
 Kyel Reid, Darron Gibson et Paloschi. Les autres arrivées tardives ne bougent pas.
 
-**QUATRE HOMMES RENDUS À LEUR CLUB EN ANG 2006-07 (v3.94, 23/12/2026, « publie » de l'auteur).** Trouvés par le contrôle des
+**QUATRE HOMMES RENDUS À LEUR CLUB EN ANG 2006-07 (v3.95, 23/12/2026, « publie » de l'auteur).** Trouvés par le contrôle des
 effectifs du 19/12/2026 : Kuszczak (Manchester United, 10 août 2006), Green, McCartney et Carlton Cole (West Ham, 16 août, 8 août et
 5 juillet 2006) étaient au club avant le coup d'envoi du 19 août, et l'assemblage sans réseau les avait écartés. Sortent David Jones,
 Jimmy Walker, Tyrone Mears et Paintsil. Contrôle : section 4 de `harness-ang0607.cjs`.
