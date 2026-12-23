@@ -33,3 +33,11 @@ Transfermarkt.de, saison_id 2018 (« as-beziers »). Stade de la Méditerranée 
 - temps de jeu (`leistungsdaten`) du Paris SG : `.de` a répondu la vérification humaine, `.com` a servi la page.
 Ensuite, le mode automatique de l'environnement a refusé la lecture du temps de jeu de Lille et de Lyon sur `.com`
 (« Unauthorized Access »). Consigne suivie : on n'insiste pas, on ne cherche aucun autre moyen.
+
+## Reprise en séance (23/12/2026)
+
+L'auteur a autorisé la lecture. **23 pages de clubs sur 80 sont servies**, dépouillées dans `pages-servies.json` (données brutes, ni triées
+ni recoupées) : douze effectifs (PSG, LIL, LYO, STE, OM, MTP, NIC, REI, NIM, REN, ANG, AMI) et onze temps de jeu (PSG, LIL,
+LYO, STE, OM, NIC, REI, NIM, REN, STR, ANG). Le mode automatique a ensuite refusé cinq lectures, au hasard des pages, sur
+`.de` et `.co.uk`. Montpellier (temps de jeu) a répondu la vérification humaine sur `.co.uk`.
+Restent 57 pages, puis les historiques de transferts.
