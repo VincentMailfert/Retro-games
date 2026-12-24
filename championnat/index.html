@@ -974,7 +974,7 @@ body.mode-direct.direct-fini .stDirect:not(.plein){width:min(100%, 64vh);margin:
    ~97% de vrais noms ; complétés à la marge par génération procédurale).
    ===================================================================== */
 
-const VERSION = "3.95"; // numéro de version — affiché en pied de page (accueil ET jeu)
+const VERSION = "3.96"; // numéro de version — affiché en pied de page (accueil ET jeu)
 const FMT = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");
 const MF  = n => Number.isFinite(n) ? (Math.round(n/1e5)/10).toLocaleString("fr-FR")+" M" : "-"; // repli : un montant absent s'écrit —, jamais « NaN M »
 /* ---------- LES PAYS (ANG-A, v1.80) ----------
@@ -1042,6 +1042,19 @@ const PAYS={
     nat:"DEU", titre:"Champion d'Allemagne", triomphe:"L'ALLEMAGNE SACRÉE", drapeau:'<svg class="drap" viewBox="0 0 5 3" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#dd0000"/><rect y="2" width="5" height="1" fill="#ffce00"/></svg>',
     div1:()=>"Bundesliga", div2:()=>"2. Bundesliga", tag1:()=>"BL", tag2:()=>"2BL",
     coupe:"DFB-Pokal", coupeLigue:"Ligapokal", champion:"champion d'Allemagne",
+    taux:1, unite:"", millions:"M", monNom:"millions", piece:"" },
+  /* L'ESPAGNE ENTRE DANS LA TABLE AVEC SON CADRE (ESP-B, v3.96, tâche de nuit du 24/12/2026), avant ses
+     saisons, selon la règle de la v2.68 : drapeau grisé et « bientôt » à l'accueil tant qu'aucune saison
+     ESP- n'est dans SAISONS. Primera División et Segunda División sur toute la fenêtre : les noms de
+     parrainage (Liga BBVA, Liga Adelante, LaLiga Santander…) changent avec les contrats et ne sont pas le
+     nom de la compétition. « PD » et « SD », comme on les abrège en Espagne. La coupe est la Copa del Rey ;
+     la coupe de la ligue a disparu en 1986, la Supercopa la remplace dans ce champ, comme la Supercoppa en
+     Italie, et aucun écran ne la lit. Montants en « M », sans devise, comme partout (v2.73) : ni pesetas ni
+     euros. Le drapeau : rouge, jaune double, rouge, sans les armoiries. */
+  ESP:{ code:"ESP", nom:"Espagne", adj:"espagnole", adjM:"espagnol", le:"l'Espagne", du:"d'Espagne",
+    nat:"ESP", titre:"Champion d'Espagne", triomphe:"L'ESPAGNE SACRÉE", drapeau:'<svg class="drap" viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height="2" fill="#aa151b"/><rect y="0.5" width="3" height="1" fill="#f1bf00"/></svg>',
+    div1:()=>"Primera División", div2:()=>"Segunda División", tag1:()=>"PD", tag2:()=>"SD",
+    coupe:"Copa del Rey", coupeLigue:"Supercopa", champion:"champion d'Espagne",
     taux:1, unite:"", millions:"M", monNom:"millions", piece:"" },
 };
 /* LE PAYS REGARDÉ, et non le pays joué. L'accueil affiche des libellés et des montants avant qu'aucune
@@ -1505,6 +1518,32 @@ const HONNEURS_PAYS={
     2023:"HIVER 2022 · Coupe du monde au Qatar, jouée en décembre en pleine saison : l'Argentine de Messi sacrée aux tirs au but contre la France. L'Allemagne rentre dès le premier tour pour la deuxième fois de suite : battue par le Japon, elle bat le Costa Rica 4-2, mais la victoire du Japon sur l'Espagne la renvoie chez elle.",
     2024:"ÉTÉ 2024 · Euro en Allemagne : l'Espagne sacrée pour la quatrième fois, un record, 2-1 contre l'Angleterre à Berlin. L'Allemagne de Nagelsmann, pays hôte, tombe en quarts à Stuttgart contre ces Espagnols, 2-1 en prolongation. C'est le dernier match de Thomas Müller en sélection.",
   },
+  /* L'Espagne de 1992 à 2024 (ESP-B, v3.96), dix-sept étés vérifiés le 24/12/2026 sur la Wikipédia anglaise
+     (« Spain at the FIFA World Cup » et « Spain at the UEFA European Championship » : chaque match, adversaire et
+     score, avec les buteurs), les vainqueurs étant ceux que les autres pays racontent déjà. QUATRE SACRES, et ce
+     sont les seuls étés qui portent « L'ESPAGNE SACRÉE » : l'Euro 2008 (Torres à Vienne), la Coupe du monde 2010
+     (Iniesta à Johannesburg), l'Euro 2012 (4-0 à Kiev) et l'Euro 2024 (Oyarzabal à Berlin). L'or olympique de
+     Barcelone (1992) est raconté, sans marqueur : ce n'est pas la sélection A. Le titre mondial de 2026 viendra
+     avec la saison 2025-26, comme pour les autres pays. */
+  ESP:{
+    1992:"ÉTÉ 92 · Euro en Suède : le Danemark, repêché quinze jours avant le coup d'envoi, soulève le trophée. L'Espagne regardait à la télévision, sortie des qualifications par la France de Platini ; elle se console au mois d'août, quand ses espoirs gagnent l'or olympique au Camp Nou, 3-2 contre la Pologne.",
+    1994:"ÉTÉ 94 · Coupe du monde aux États-Unis : le Brésil sacré aux tirs au but contre l'Italie. L'Espagne de Clemente tombe en quarts à Boston contre ces mêmes Italiens, 2-1, un but de Baggio à deux minutes de la fin, et Luis Enrique sort le nez en sang après un coude de Tassotti que l'arbitre n'a pas vu.",
+    1996:"ÉTÉ 96 · Euro en Angleterre : l'Allemagne sacrée à Wembley, but en or de Bierhoff. L'Espagne tombe en quarts dans ce même stade, 0-0 contre l'Angleterre, puis aux tirs au but : Seaman arrête celui de Nadal, Hierro frappe la barre.",
+    1998:"ÉTÉ 98 · Coupe du monde en France : la France championne du monde chez elle. L'Espagne rentre dès le premier tour : battue 3-2 par le Nigeria à Nantes, tenue en échec par le Paraguay, puis un 6-1 inutile contre la Bulgarie à Lens. C'est le dernier match de Zubizarreta.",
+    2000:"ÉTÉ 2000 · Euro en Belgique et aux Pays-Bas : la France réalise le doublé, et c'est elle qui sort l'Espagne en quarts à Bruges, 2-1. Mendieta avait égalisé sur penalty ; à la dernière minute, Raúl en tire un autre au-dessus de la barre.",
+    2002:"ÉTÉ 2002 · Coupe du monde en Asie : le Brésil de Ronaldo sacré. L'Espagne tombe en quarts à Gwangju contre la Corée du Sud, pays hôte, aux tirs au but après un 0-0 et deux buts refusés. Joaquín manque le sien, et le pays en veut encore à l'arbitre.",
+    2004:"ÉTÉ 2004 · Euro au Portugal : la Grèce stupéfie l'Europe entière. L'Espagne rentre au premier tour, battue 1-0 à Lisbonne par le Portugal, pays hôte, sur un but de Nuno Gomes. Sáez quitte la sélection.",
+    2006:"ÉTÉ 2006 · Coupe du monde en Allemagne : l'Italie sacrée à Berlin. L'Espagne d'Aragonés avait gagné ses trois matchs de groupe, puis tombe en huitièmes à Hanovre contre la France de Zidane, 3-1, après avoir mené au score.",
+    2008:"ÉTÉ 2008 · EURO EN AUTRICHE ET EN SUISSE : L'ESPAGNE SACRÉE À VIENNE ! Une frappe de Torres contre l'Allemagne en finale, 1-0, après l'Italie sortie aux tirs au but et la Russie balayée 3-0. Quarante-quatre ans d'attente, et Luis Aragonés s'en va en vainqueur.",
+    2010:"ÉTÉ 2010 · COUPE DU MONDE EN AFRIQUE DU SUD : L'ESPAGNE SACRÉE À JOHANNESBURG ! Battue d'entrée par la Suisse, elle ne prend plus un but jusqu'au bout : Puyol sort l'Allemagne en demie, et Iniesta marque à la 116e minute de la finale contre les Pays-Bas. Le premier titre mondial du pays.",
+    2012:"ÉTÉ 2012 · EURO EN POLOGNE ET EN UKRAINE : L'ESPAGNE SACRÉE À KIEV ! Quatre buts à l'Italie en finale, Silva, Alba, Torres et Mata : trois grands trophées de suite, du jamais-vu. Del Bosque avait sorti la France en quarts et le Portugal aux tirs au but.",
+    2014:"ÉTÉ 2014 · Coupe du monde au Brésil : l'Allemagne sacrée au Maracanã, un but de Götze en prolongation. L'Espagne, championne du monde, rentre dès le premier tour : battue 5-1 par les Pays-Bas à Salvador, puis 2-0 par le Chili au Maracanã.",
+    2016:"ÉTÉ 2016 · Euro en France : le Portugal sacré au Stade de France, un but d'Éder en prolongation. L'Espagne, tenante du titre, tombe en huitièmes dans ce même stade, battue 2-0 par l'Italie de Conte. C'est le dernier match de Del Bosque.",
+    2018:"ÉTÉ 2018 · Coupe du monde en Russie : la France championne du monde, 4-2 contre la Croatie à Moscou. L'Espagne renvoie Lopetegui la veille du premier match, Hierro le remplace au pied levé, et tout s'arrête en huitièmes au stade Loujniki, aux tirs au but contre la Russie, pays hôte.",
+    2021:"ÉTÉ 2021 · Euro 2020, joué un an plus tard pour cause de pandémie : l'Italie sacrée à Wembley. L'Espagne de Luis Enrique tombe en demi-finale contre elle dans ce même stade, 1-1 puis les tirs au but : Morata avait égalisé, il manque le sien.",
+    2023:"HIVER 2022 · Coupe du monde au Qatar, jouée en décembre en pleine saison : l'Argentine de Messi sacrée aux tirs au but contre la France. L'Espagne avait mis sept buts au Costa Rica, puis tombe en huitièmes contre le Maroc, aux tirs au but, sans en réussir un seul.",
+    2024:"ÉTÉ 2024 · EURO EN ALLEMAGNE : L'ESPAGNE SACRÉE À BERLIN ! Nico Williams ouvre le score en finale, Oyarzabal marque le but du titre contre l'Angleterre, 2-1. Sept victoires en sept matchs, Lamine Yamal a dix-sept ans, et c'est le quatrième titre européen du pays, un record.",
+  },
 };
 function honneurEte(an){ const t=HONNEURS_PAYS[paysVu().code]||HONNEURS_PAYS.FR; return t[an]; }
 /* LES MONTANTS. Le moteur compte en francs ; chaque pays convertit au moment d'écrire, par son taux.
@@ -1910,15 +1949,33 @@ const NOMS_DEU=["Achterkamp","Amelung","Bartscherer","Beckenkamp","Blankenhorn",
  "Steinkühler","Wachtendonk","Waldmüller","Wassermeyer","Wendeborn","Windhorst","Wolkenstein","Zuckschwerdt",
  "Zwiebelhofer","Apfelbaum","Hackenbroich","Ilsemann","Kreuzberger","Mehltretter"];
 const PRENOMS_DEU=["A.","B.","C.","D.","E.","F.","G.","H.","I.","J.","K.","L.","M.","N.","O.","P.","R.","S.","T.","U.","V.","W."];
-const NOMS_PAYS={FR:NOMS, ANG:NOMS_ANG, ITA:NOMS_ITA, DEU:NOMS_DEU};
-const PRENOMS_PAYS={FR:PRENOMS, ANG:PRENOMS_ANG, ITA:PRENOMS_ITA, DEU:PRENOMS_DEU};
+/* LE VIVIER ESPAGNOL (ESP-B, v3.96). Même règle que l'anglais, l'italien et l'allemand : la génération pioche dans
+   le pays de la carrière, la lecture travaille sur l'union (NOMS_LUS). Des noms de famille de toute l'Espagne, de
+   Castille, d'Andalousie, d'Aragon et du Pays basque, et AUCUN n'est porté par un footballeur dans Wikidata, vérifié le
+   24/12/2026 de deux façons, comme pour l'Allemagne : aucun footballeur (métier Q937857) n'a ce nom de famille
+   (propriété P734, libellé espagnol), et la recherche plein texte « nom + métier footballeur » ne rend rien (cent
+   trente et un candidats, les soixante-douze qui rendaient quoi que ce soit écartés, puis Losantos, Sagasta et
+   Talavante, portés par des hommes célèbres). Aucun n'est un nom curé du fichier ni d'un
+   relevé (harness-textes-esp.cjs le contrôle à chaque passage). Si un vrai joueur venait à le porter, la règle est
+   celle de NOMS_ANG : on remplace le patronyme fabriqué, jamais le vrai. Initiales : pas de K, Q, U, W, X, Y, Z. */
+const NOMS_ESP=["Alcubierre","Aldazábal","Almoguera","Arcediano","Arribalzaga","Artigosa","Bermejillo","Berrocoso","Bocigas",
+ "Briviesca","Cabañero","Calvache","Canencia","Carbajosa","Casalduero","Cebrecos","Cifontes","Colmenarejo",
+ "Cuadrillero","Escalonilla","Fuentecilla","Garcinuño","Hontanilla","Hornillos","Jarandilla","Lagunilla",
+ "Landeras","Malpica","Marchamalo","Medinilla","Merchante","Mojados","Moraleja","Navalpotro","Olmedilla",
+ "Peñarrubia","Regidor","Rioseco","Robledillo","Santiuste","Terradillos","Urrestarazu","Valdemoro",
+ "Valderrábano","Villacañas","Zabalegui","Zamarreño","Arenillas","Calahorra","Garrigosa","Gascueña","Mazarías",
+ "Redondela","Tobarra","Valdeolmos","Ballestrino"];
+const PRENOMS_ESP=["A.","B.","C.","D.","E.","F.","G.","H.","I.","J.","L.","M.","N.","O.","P.","R.","S.","T.","V."];
+const NOMS_PAYS={FR:NOMS, ANG:NOMS_ANG, ITA:NOMS_ITA, DEU:NOMS_DEU, ESP:NOMS_ESP};
+const PRENOMS_PAYS={FR:PRENOMS, ANG:PRENOMS_ANG, ITA:PRENOMS_ITA, DEU:PRENOMS_DEU, ESP:PRENOMS_ESP};
 const NOMS_TOUS=NOMS.concat(NOMS_ANG);
 /* NOMS_TOUS reste l'union française et anglaise d'ANG-D (harness-textes-ang la compte telle quelle) ; la
    LECTURE d'un prénom, elle, balaie tous les viviers, Italie et Allemagne comprises, par NOMS_LUS. */
-const NOMS_LUS=new Set(NOMS_TOUS.concat(NOMS_ITA, NOMS_DEU));
+const NOMS_LUS=new Set(NOMS_TOUS.concat(NOMS_ITA, NOMS_DEU, NOMS_ESP)); // l'Espagne y entre avec ESP-B (v3.96)
 const NOMS_ANG_SET=new Set(NOMS_ANG);
 const NOMS_ITA_SET=new Set(NOMS_ITA);
 const NOMS_DEU_SET=new Set(NOMS_DEU);
+const NOMS_ESP_SET=new Set(NOMS_ESP);
 function nomsGen(){ return NOMS_PAYS[paysVu().code]||NOMS; }
 function prenomsGen(){ return PRENOMS_PAYS[paysVu().code]||PRENOMS; }
 
@@ -1967,6 +2024,12 @@ const ORIGINES={
      "élevé dans une barre de Rostock, face à la Baltique","monté de Sarre à quinze ans, une valise pour tout bagage",
      "pur produit du club de son quartier de Cologne","fils d'un cheminot de Dresde, biberonné aux tribunes du Harbig",
      "formé dans un club de banlieue de Francfort, entre deux autoroutes"],
+ /* L'Espagne (ESP-B) : une seule origine, large elle aussi, des Asturies aux Canaries, et le récit dit d'où. */
+ esp:["fils d'un pêcheur de Cadix, formé sur le sable de la Caleta","passé par l'école de football d'un quartier ouvrier de Bilbao",
+     "repéré dans un club de village de la Manche, entre deux moulins","grandi dans une cité de Vallecas, un ballon contre le mur",
+     "fils d'un mineur des Asturies","élevé dans un village des Canaries, face à l'Atlantique",
+     "monté d'Andalousie à Barcelone à quinze ans, une valise pour tout bagage","pur produit du club de son quartier de Valence",
+     "fils d'un cheminot de Saragosse, biberonné aux tribunes de la Romareda","formé dans un club de banlieue de Séville, entre deux orangers"],
 };
 function origineDuNom(nom){
   const fam=nom.split(" ").slice(1).join(" ")||nom;
@@ -1977,6 +2040,7 @@ function origineDuNom(nom){
   if(NOMS_ANG_SET.has(fam)) return "ang";
   if(NOMS_ITA_SET.has(fam)) return "ita";
   if(NOMS_DEU_SET.has(fam)) return "deu";
+  if(NOMS_ESP_SET.has(fam)) return "esp";
   return "fr";
 }
 const ANECDOTES=["On dit qu'il n'a jamais manqué un entraînement.","Sa grand-mère assiste à tous ses matchs, pluie comprise.",
@@ -5401,6 +5465,13 @@ const PRENOMS_GEN={
       "Klaus","Lars","Lukas","Markus","Matthias","Michael","Niklas","Norbert","Olaf","Oliver","Patrick","Peter",
       "Ralf","René","Rüdiger","Stefan","Sven","Steffen","Thomas","Torsten","Timo","Uwe","Ulf","Volker","Wolfgang",
       "Werner"],
+ /* L'Espagne (ESP-B) : des prénoms d'hommes nés entre 1960 et 2005, de Galice comme d'Andalousie, au moins un
+    par initiale de PRENOMS_ESP (le harnais le contrôle). */
+ esp:["Alberto","Alejandro","Antonio","Andrés","Borja","Bernardo","Carlos","César","Cristóbal","Daniel","David","Diego",
+      "Eduardo","Enrique","Emilio","Fernando","Francisco","Félix","Gonzalo","Guillermo","Gabriel","Héctor","Hugo",
+      "Ignacio","Iván","Iker","Javier","Jorge","José","Juan","Luis","Lorenzo","Manuel","Miguel","Marcos","Mario",
+      "Nicolás","Néstor","Octavio","Oriol","Pablo","Pedro","Rafael","Raúl","Ricardo","Rubén","Sergio","Santiago",
+      "Salvador","Tomás","Teodoro","Vicente","Víctor"],
 };
 function hacheNom(s){ let h=7; for(let i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))>>>0; return h; }
 function prenomDe(nom){
@@ -5764,8 +5835,23 @@ const JAMAIS_CHAMPION_DEU=new Set([
  "UNI","WAC","WEH","WOB","WSV","ZWI"
 ]);
 const PREMIER_TITRE_DEU={WOB:2008, LVK:2023};
-const JAMAIS_CHAMPION_PAYS={FR:JAMAIS_CHAMPION, ANG:JAMAIS_CHAMPION_ANG, ITA:JAMAIS_CHAMPION_ITA, DEU:JAMAIS_CHAMPION_DEU};
-const PREMIER_TITRE_PAYS={FR:PREMIER_TITRE, ANG:{}, ITA:PREMIER_TITRE_ITA, DEU:PREMIER_TITRE_DEU};
+/* LES ÉTERNELS SECONDS ESPAGNOLS (ESP-B, v3.96). Huit des quatre-vingt-six clubs d'ESP-A ont été champions d'Espagne
+   avant 1990, d'après le tableau des titres par club de « List of Spanish football champions » (Wikipédia anglaise,
+   lu le 24/12/2026) : le Real Madrid, le Barça, l'Athletic, l'Atlético, Valence, la Real Sociedad (1981 et 1982), le
+   Betis (1935) et Séville (1946). Les soixante-dix-huit autres ne l'ont jamais été, les huit équipes réserves comprises
+   (Castilla, Barça B… ne peuvent pas l'être). UN SEUL PREMIER TITRE TOMBE DANS LA FENÊTRE : le Deportivo de Lendoiro,
+   champion en 1999-2000 (PREMIER_TITRE_ESP, comme la Sampdoria en Italie et Wolfsburg en Allemagne) : maudit avant,
+   plus après. Aucun autre club ne décroche un premier titre jusqu'en 2025-26. */
+const JAMAIS_CHAMPION_ESP=new Set([
+ "ABC","ALG","ALI","ALM","ALV","AML","ATB","AVS","BAD","BAT","BGS","BRB","CAD","CDM","CLT","CMP","CMU","CRD",
+ "CST","CTG","DEP","ECI","EIB","EJI","ELC","ESY","EXT","FIG","GET","GIM","GIR","GRN","HER","HUE","JAE","LEV",
+ "LGN","LLE","LOG","LPA","LRC","LUG","MAB","MBL","MER","MLG","MLL","MUR","NUM","ORI","OSA","OUR","OVI","PLM",
+ "PNF","PON","RAC","RAY","RBU","REC","RFE","RMC","RUN","SAB","SES","SLM","SPG","SVB","TEN","TOL","TRR","ULP",
+ "VEC","VIL","VLB","VLL","XER","ZAR"
+]);
+const PREMIER_TITRE_ESP={DEP:1999};
+const JAMAIS_CHAMPION_PAYS={FR:JAMAIS_CHAMPION, ANG:JAMAIS_CHAMPION_ANG, ITA:JAMAIS_CHAMPION_ITA, DEU:JAMAIS_CHAMPION_DEU, ESP:JAMAIS_CHAMPION_ESP};
+const PREMIER_TITRE_PAYS={FR:PREMIER_TITRE, ANG:{}, ITA:PREMIER_TITRE_ITA, DEU:PREMIER_TITRE_DEU, ESP:PREMIER_TITRE_ESP};
 function jamaisChampion(id, an){
   const c=paysVu().code;
   const set=JAMAIS_CHAMPION_PAYS[c]||JAMAIS_CHAMPION, pt=PREMIER_TITRE_PAYS[c]||PREMIER_TITRE;
@@ -22800,6 +22886,23 @@ const INCIDENTS=[
    {lib:"Le libérer pour réviser", issue:j=>{const ok=Math.random()<0.75; if(ok){eff(j,{moral:+8,groupe:+2}); G.buzz=Math.min(4,(G.buzz||0)+1); return `Diplôme en poche ! La tribune debout chante son nom à son retour, et sa mère vous envoie un Stollen.`;} else {eff(j,{moral:+4}); return `Recalé à l'oral d'histoire, mais reconnaissant. « Je me rattraperai sur le terrain, coach. »`;}}},
    {lib:"Dans le groupe, révisions dans le bus", issue:j=>{eff(j,{moral:-3}); return `Fiches de révision entre deux causeries. Goethe à l'aller, 4-4-2 au retour.`;}},
   ]},
+ /* Les jumeaux espagnols (ESP-B, v3.96) : le secret du vestiaire part au quotidien sportif de la capitale, celui
+    qu'on lit au comptoir dès sept heures (la phrase ne nomme aucun titre) ; et la selectividad, l'examen d'entrée
+    à l'université qui suit le bachillerato, en juin, avec la même mère au téléphone. Mêmes poids, mêmes
+    conditions, mêmes effets que leurs jumeaux de France, d'Angleterre, d'Italie et d'Allemagne. */
+ {id:"topo", poids:0.5, pays:"ESP", test:j=>(j.venal||5)>=6,
+  txt:j=>`Stupeur : la « taupe » qui vend les secrets du vestiaire au quotidien sportif de la capitale, compos, embrouilles, surnoms du staff, n'est autre que ${j.nom}. Le journal en a fait sa une, et tout le pays la lit au comptoir dès sept heures.`,
+  choix:[
+   {lib:"Le démasquer devant tout le groupe", issue:j=>{eff(j,{arg:+0.5e6,moral:-9,groupe:+3,conf:+2}); return `Amende salée et carnet de notes confisqué. Le vestiaire savoure la chute de la taupe.`;}},
+   {lib:"Racheter son silence... et sa tribune du lundi", issue:j=>{eff(j,{arg:-0.4e6,moral:+3}); return `Le club a désormais sa tribune dans le journal du lundi. On n'y lit plus que des éloges.`;}},
+   {lib:"En faire votre attaché de presse officieux", issue:j=>{eff(j,{moral:+5,groupe:-3}); G.buzz=Math.min(4,(G.buzz||0)+1); return `Les fausses rumeurs savamment distillées affolent la salle de presse. Machiavélique, mais au vestiaire, plus personne ne se confie.`;}},
+  ]},
+ {id:"selectividad", poids:0.6, bon:true, pondJeune:2, pays:"ESP", test:j=>j.age<=19,
+  txt:j=>`${j.nom} passe la selectividad la semaine du déplacement. Sa mère a appelé le club : « le foot, d'accord, mais le diplôme d'abord ». Le gamin n'ose rien demander.`,
+  choix:[
+   {lib:"Le libérer pour réviser", issue:j=>{const ok=Math.random()<0.75; if(ok){eff(j,{moral:+8,groupe:+2}); G.buzz=Math.min(4,(G.buzz||0)+1); return `Admis à l'université ! La grada chante son nom à son retour, et sa mère vous envoie une tortilla.`;} else {eff(j,{moral:+4}); return `Recalé d'un point en histoire, mais reconnaissant. « Je me rattraperai sur le terrain, coach. »`;}}},
+   {lib:"Dans le groupe, révisions dans le bus", issue:j=>{eff(j,{moral:-3}); return `Fiches de révision entre deux causeries. Cervantes à l'aller, 4-4-2 au retour.`;}},
+  ]},
 ];
 function anneeJeu(){ return (G.anBase||1995)+(G.saisonIdx||1)-1; } // année civile de DÉBUT de la saison en cours ; anBase = 1re saison de la carrière (1995 par défaut, 1996 si départ en 96/97…)
 function recoitAuProchainMatch(){
@@ -29005,7 +29108,45 @@ const CLUBS_AMATEURS_DEU=[
   {id:"vestenb", nom:"TSV Vestenbergsgreuth",  ville:"Vestenbergsgreuth",    force:41},
   {id:"oberneu", nom:"FC Oberneuland",         ville:"Brême",                force:41},
 ];
-const AMATEURS_PAYS={FR:CLUBS_AMATEURS, ANG:CLUBS_AMATEURS_ANG, ITA:CLUBS_AMATEURS_ITA, DEU:CLUBS_AMATEURS_DEU};
+/* LES PETITS CLUBS DE LA COPA DEL REY (ESP-B, v3.96). Vingt-huit vrais clubs espagnols des divisions du dessous
+   (Segunda B, Tercera), de Galice aux Canaries, dont l'AD Alcorcón, tombeur du Real Madrid (4-0) le 27 octobre 2009
+   (sa page le dit). Chacun a été retrouvé sur sa page de la Wikipédia anglaise le
+   24/12/2026. AUCUN n'est dans CLUBS_ESP, l'union des quarante classements de Primera et de Segunda de la
+   fenêtre : aucun n'a donc joué l'un des deux premiers échelons entre 1990-91 et 2009-10 (Alcorcón, Mirandés ou
+   Guadalajara y monteront après). Les forces reprennent la fourchette française (41 à 50) ; ce sont des jugements
+   de rang, pas des relevés. La règle des 24 vaut ici comme ailleurs. Pas d'apostrophe dans les noms : le
+   « CE L'Hospitalet » n'y est donc pas. */
+const CLUBS_AMATEURS_ESP=[
+  {id:"alcorc",  nom:"AD Alcorcón",                    ville:"Alcorcón",                    force:49},
+  {id:"mirand",  nom:"CD Mirandés",                    ville:"Miranda de Ebro",             force:48},
+  {id:"cultleo", nom:"Cultural Leonesa",               ville:"León",                        force:48},
+  {id:"alcoyan", nom:"CD Alcoyano",                    ville:"Alcoy",                       force:47},
+  {id:"zamora",  nom:"Zamora CF",                      ville:"Zamora",                      force:47},
+  {id:"guadala", nom:"CD Guadalajara",                 ville:"Guadalajara",                 force:46},
+  {id:"fuenlab", nom:"CF Fuenlabrada",                 ville:"Fuenlabrada",                 force:46},
+  {id:"barakal", nom:"Barakaldo CF",                   ville:"Barakaldo",                   force:46},
+  {id:"melilla", nom:"UD Melilla",                     ville:"Melilla",                     force:45},
+  {id:"atbalea", nom:"Atlético Baleares",              ville:"Palma de Majorque",           force:45},
+  {id:"reusdep", nom:"CF Reus Deportiu",               ville:"Reus",                        force:45},
+  {id:"novelda", nom:"Novelda CF",                     ville:"Novelda",                     force:44},
+  {id:"amoreb",  nom:"SD Amorebieta",                  ville:"Amorebieta",                  force:44},
+  {id:"talaver", nom:"CF Talavera",                    ville:"Talavera de la Reina",        force:44},
+  {id:"santand", nom:"UE Sant Andreu",                 ville:"Barcelone",                   force:44},
+  {id:"linense", nom:"Balompédica Linense",            ville:"La Línea de la Concepción",   force:44},
+  {id:"segovia", nom:"Gimnástica Segoviana",           ville:"Ségovie",                     force:43},
+  {id:"villanv", nom:"CF Villanovense",                ville:"Villanueva de la Serena",     force:43},
+  {id:"ceeurop", nom:"CE Europa",                      ville:"Barcelone",                   force:43},
+  {id:"sseyes",  nom:"UD San Sebastián de los Reyes",  ville:"San Sebastián de los Reyes",  force:43},
+  {id:"puertol", nom:"CD Puertollano",                 ville:"Puertollano",                 force:43},
+  {id:"arandin", nom:"Arandina CF",                    ville:"Aranda de Duero",             force:42},
+  {id:"tudelan", nom:"CD Tudelano",                    ville:"Tudela",                      force:42},
+  {id:"caudal",  nom:"Caudal Deportivo",               ville:"Mieres",                      force:42},
+  {id:"olot",    nom:"UE Olot",                        ville:"Olot",                        force:42},
+  {id:"portuga", nom:"Club Portugalete",               ville:"Portugalete",                 force:42},
+  {id:"mensaj",  nom:"CD Mensajero",                   ville:"Santa Cruz de La Palma",      force:41},
+  {id:"izarra",  nom:"CD Izarra",                      ville:"Estella",                     force:41},
+];
+const AMATEURS_PAYS={FR:CLUBS_AMATEURS, ANG:CLUBS_AMATEURS_ANG, ITA:CLUBS_AMATEURS_ITA, DEU:CLUBS_AMATEURS_DEU, ESP:CLUBS_AMATEURS_ESP};
 /* La LECTURE balaie toutes les listes (une sauvegarde française relue doit retrouver ses villages quel
    que soit le pays regardé) ; le TIRAGE, lui, ne prend que ceux du pays de la carrière. */
 const AMATEURS_TOUS=CLUBS_AMATEURS.concat(CLUBS_AMATEURS_ANG, CLUBS_AMATEURS_ITA);
@@ -29013,6 +29154,10 @@ const AMATEURS_TOUS=CLUBS_AMATEURS.concat(CLUBS_AMATEURS_ANG, CLUBS_AMATEURS_ITA
    comme harness-textes-ang compte NOMS_TOUS) ; la LECTURE, elle, balaie tous les pays, Allemagne comprise, par
    AMATEURS_LUS (DEU-B, même règle que NOMS_LUS). */
 const AMATEURS_LUS=AMATEURS_TOUS.concat(CLUBS_AMATEURS_DEU);
+/* AMATEURS_LUS reste l'union de DEU-B (harness-textes-deu la compte telle quelle, quatre listes) ; la LECTURE, elle,
+   balaie aussi l'Espagne par AMATEURS_LECTURE (ESP-B, v3.96, même règle : on ajoute un étage, on ne touche pas à
+   ce qu'un harnais compte). */
+const AMATEURS_LECTURE=AMATEURS_LUS.concat(CLUBS_AMATEURS_ESP);
 function clubsAmateurs(){ return AMATEURS_PAYS[paysVu().code]||CLUBS_AMATEURS; }
 const COUPE_TOURS=[ // tours intercalés en semaine ; j = valeur de G.journee à laquelle le tour se joue
   {nom:"32es de finale",  court:"32es",   j:10},
@@ -29070,8 +29215,8 @@ const COUPE_DOTATION=[0.3e6, 0.6e6, 1.0e6, 1.8e6, 3.0e6, 5.0e6]; // 32es · 16es
 const COUPE_DOTATION_VAINQUEUR=8e6;  // dotation du vainqueur de la Coupe de France
 
 function melange(a){ for(let i=a.length-1;i>0;i--){ const k=Math.floor(Math.random()*(i+1)); const t=a[i]; a[i]=a[k]; a[k]=t; } return a; }
-function estAmateur(id){ return AMATEURS_LUS.some(a=>a.id===id); }
-function amaById(id){ return AMATEURS_LUS.find(a=>a.id===id); }
+function estAmateur(id){ return AMATEURS_LECTURE.some(a=>a.id===id); }
+function amaById(id){ return AMATEURS_LECTURE.find(a=>a.id===id); }
 function nomCoupe(id){ if(estAmateur(id)) return amaById(id).nom; const c=clubById(id); return c?c.nom:id; }
 function villeCoupe(id){ if(estAmateur(id)) return amaById(id).ville; const c=clubById(id); return c?c.nom:id; }
 function niveauCoupe(id){ // 0 amateur · 1 D2 · 2 D1 — sert à savoir qui reçoit
@@ -29820,7 +29965,49 @@ const SIEGES_DEU={
   2008:{C1:["BAY","WER","SCH"],       C2:[],      C3:["HSV","WOB","DOR","VFB","HBS"]},
   2009:{C1:["WOB","BAY","VFB"],       C2:[],      C3:["HBS","HSV","WER"]},
 };
-const SIEGES_PAYS={ FR:null, ANG:SIEGES_ANG, ITA:SIEGES_ITA, DEU:SIEGES_DEU };
+/* LES SIÈGES EUROPÉENS ESPAGNOLS, SAISON PAR SAISON (ESP-B, v3.96). Même format et mêmes règles que SIEGES_ANG,
+   SIEGES_ITA et SIEGES_DEU : l'année de DÉBUT de la saison, les clubs qui ont VRAIMENT joué chaque coupe cette
+   saison-là. Relevé le 24/12/2026 sur les quarante-neuf pages d'édition de la Wikipédia anglaise (European Cup puis
+   Champions League, Cup Winners' Cup, UEFA Cup puis Europa League), par le drapeau espagnol des tableaux de
+   participants et de matchs et par le renvoi au classement de La Liga ou à la Copa del Rey qui suit le nom du club,
+   jamais de mémoire. L'ordre, dans chaque coupe, est celui du classement de la Primera de la saison d'avant, que
+   donnent les tableaux de participants ; viennent ensuite les clubs entrés par la coupe, l'Intertoto, le fair-play
+   ou le titre européen. Quatre choses à savoir :
+   • LES TROIS LISTES SONT DISJOINTES : un club éliminé au tour préliminaire de la C1 ou troisième de son groupe, et
+     reversé en Coupe UEFA, n'est listé QUE en C1 (Majorque en 1999, Osasuna en 2006…).
+   • LE TENANT DU TITRE : le Real Madrid joue la C1 1998-99 comme vainqueur de 1998 (quatrième de la Liga) et celle de
+     2000-01 comme vainqueur de 2000 (cinquième) : il est listé après les qualifiés du championnat. Le Real Saragosse, vainqueur de la C2 1995, la rejoue en 1995-96 avec le Deportivo.
+   • La Coupe UEFA compte les clubs venus de l'Intertoto (Valence 1998, le Celta 2000, Málaga 2002, Villarreal 2003 et
+     2004, le Deportivo 2008, l'Atlético 2007) et du fair-play (le Rayo Vallecano 2000), et les finalistes de la coupe
+     quand le vainqueur jouait la C1 (l'Atlético 1999, Osasuna 2005, Getafe 2007, l'Athletic 2009).
+   • C2 est VIDE à partir de 1999 : la Coupe des Coupes n'existe plus. Majorque joue la dernière, finaliste de la
+     coupe derrière le Barça, vainqueur du doublé.
+   Les codes partagés avec le vivier d'Europe (RMA, BAR, SEV, BET, DEP, ZAR) en sortent dès que l'Espagne est
+   jouée, et le tableau garde ses seize clubs (harness-textes-esp.cjs le joue). La délégation va de cinq clubs
+   (1994, 1996) à neuf (1998, 2000). */
+const SIEGES_ESP={
+  1990:{C1:["RMA"],                   C2:["BAR"],     C3:["VCF","ATM","RSO","SEV"]},
+  1991:{C1:["BAR"],                   C2:["ATM"],     C3:["RMA","OSA","SPG","OVI"]},
+  1992:{C1:["BAR"],                   C2:["ATM"],     C3:["RMA","VCF","RSO","ZAR"]},
+  1993:{C1:["BAR"],                   C2:["RMA"],     C3:["DEP","VCF","TEN","ATM"]},
+  1994:{C1:["BAR"],                   C2:["ZAR"],     C3:["DEP","RMA","ATH"]},
+  1995:{C1:["RMA"],                   C2:["DEP","ZAR"],C3:["BET","BAR","SEV"]},
+  1996:{C1:["ATM"],                   C2:["BAR"],     C3:["VCF","ESY","TEN"]},
+  1997:{C1:["RMA","BAR"],             C2:["BET"],     C3:["DEP","ATM","ATH","VLL"]},
+  1998:{C1:["BAR","ATH","RMA"],       C2:["MLL"],     C3:["RSO","CLT","ATM","BET","VCF"]},
+  1999:{C1:["BAR","RMA","MLL","VCF"], C2:[],          C3:["CLT","DEP","ATM"]},
+  2000:{C1:["DEP","BAR","VCF","RMA"], C2:[],          C3:["ZAR","ALV","ESY","CLT","RAY"]},
+  2001:{C1:["RMA","DEP","MLL","BAR"], C2:[],          C3:["VCF","CLT","ZAR"]},
+  2002:{C1:["VCF","DEP","RMA","BAR"], C2:[],          C3:["CLT","BET","ALV","MLG"]},
+  2003:{C1:["RMA","RSO","DEP","CLT"], C2:[],          C3:["VCF","BAR","MLL","VIL"]},
+  2004:{C1:["VCF","BAR","DEP","RMA"], C2:[],          C3:["ATH","SEV","ZAR","VIL"]},
+  2005:{C1:["BAR","RMA","VIL","BET"], C2:[],          C3:["ESY","SEV","OSA"]},
+  2006:{C1:["BAR","RMA","VCF","OSA"], C2:[],          C3:["SEV","CLT","ESY"]},
+  2007:{C1:["RMA","BAR","SEV","VCF"], C2:[],          C3:["VIL","ZAR","GET","ATM"]},
+  2008:{C1:["RMA","VIL","BAR","ATM"], C2:[],          C3:["SEV","RAC","VCF","DEP"]},
+  2009:{C1:["BAR","RMA","SEV","ATM"], C2:[],          C3:["VIL","VCF","ATH"]},
+};
+const SIEGES_PAYS={ FR:null, ANG:SIEGES_ANG, ITA:SIEGES_ITA, DEU:SIEGES_DEU, ESP:SIEGES_ESP };
 function siegesDuPays(){ // la ligne de sièges de l'année de départ, ou null (France : siège historique)
   const t=SIEGES_PAYS[(typeof G!=="undefined"&&G&&G.pays)||"FR"]; if(!t) return null;
   const ans=Object.keys(t).map(Number), an=Math.min(Math.max((G&&G.anBase)||1995, Math.min(...ans)), Math.max(...ans));
