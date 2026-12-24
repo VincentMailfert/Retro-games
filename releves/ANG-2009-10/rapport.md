@@ -1,5 +1,15 @@
 # Relevé ANG 2009-10
 
+## Relevé refait le 24/12/2026
+
+Les dates d'arrivée ont été relues sur les quarante pages d'effectif Transfermarkt, puis recoupées avec les listes de transferts de la Wikipédia anglaise (été 2009, hiver 2009-10). `arrivee` et `remarque` portent désormais la date et sa source, `pays` la nationalité, et la présélection est rejouée aux minutes. Les sections ci-dessous décrivent le premier relevé : ses « arrivées rectifiées », ses doublons et ses effectifs ne valent plus.
+
+- Coup d'envoi : 15 août 2009 en Premier League, 8 août en Championship (7 août pour Middlesbrough et Sheffield United).
+- 82 hommes changent dans le jeu.
+- Waghorn (6 août, BBC Sport), McGivern (30 août, Wikipédia) et Sylvinho (24 août, fcbarcelona.cat) ont été vérifiés à part.
+- Présence non prouvée, donc hors sélection : Boyata, Duffy, Cullen, Luke Williams, Cywka, Trippier, McNulty.
+- Gardés sans date de 2009, Transfermarkt n'affichant que leur retour au club : Hayes, Marcus Williams, Mirfin, Byrne et Sparrow (Scunthorpe). Sowah (Portsmouth) n'a pas de date.
+
 ## Importé
 
 Saison **ANG 2009-10** (Premier League et Championship), branche `claude/import-2009-10-season-v12jpc`.

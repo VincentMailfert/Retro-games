@@ -6829,8 +6829,20 @@ n'ayant de date d'avant le coup d'envoi ; **Arsenal et Portsmouth à trois attaq
 de Stoke : le piège d'Isaiah Osbourne (2007-08) rejoué. `_graphie` lui garde « Abdoulaye Faye ». Nicky Hunt (« N. Hunt », Derby) et Noel
 Hunt (Reading) sont deux hommes.
 
-**Restent à revoir quand Transfermarkt répondra** : les arrivées rectifiées sorties ou gardées sans preuve, et le meilleur buteur de
-Championship.
+**LE RELEVÉ REFAIT DATE PAR DATE (24/12/2026, choix de l'auteur).** Les quarante pages d'effectif Transfermarkt ont été relues par
+Firecrawl (le terminal n'a pas accès au site ; l'auteur a donné son accord), recoupées avec les deux listes de transferts de la
+Wikipédia anglaise (été 2009, hiver 2009-10). **Cinquante-huit hommes du jeu portaient une date d'arrivée en cours de saison** (Vieira, Maxi Rodríguez,
+Wilshere, Gudjohnsen, Moses, Mido, Ilan…), et le relevé avait marqué « 0 » presque tous ceux arrivés entre le 1er et le 14 août (Darren
+Bent, Cattermole, Bassong, Aquilani, Charlie Adam, Piquionne…). **82 hommes changent sur 760.** Ce qui se voit au passage :
+- **le coup d'envoi se prend par division** : 15 août en Premier League, 8 août en dessous (7 août pour Middlesbrough-Sheffield United) ;
+- **« 1er août » et « 1er janvier » sont des dates arrondies** de Transfermarkt : Diamanti a signé le 28 août, Franco le 17 septembre. On
+  ne garde un « 1er août » que sur une seconde source ;
+- **un prêt devenu définitif cache sa première date** : Simpson (14 août), James Harper (1er septembre), Greening (24 août) ;
+- **un homme prêté ailleurs au coup d'envoi n'est pas au club** : Sears (Crystal Palace), Obadeyi (Swindon), Redmond (Burton).
+Robinho (80), Aquilani (77) et Vanden Borre (68) sont recalés sur les notes que le jeu leur donne ailleurs. Les règles « titulaire plus
+d'une demi-saison, il reste » et « arrivée rectifiée » ci-dessus ne servent donc plus pour cette saison. Forest garde un seul gardien.
+
+**Reste à revoir** : le meilleur buteur de Championship.
 
 `harness-ang0910.cjs` garde tout cela.
 

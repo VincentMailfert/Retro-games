@@ -7,9 +7,8 @@
    3) les hommes : Rooney joueur de l'année PFA et de la presse, Milner meilleur espoir, Drogba
       meilleur buteur
    4) les corrections du relevé : la présélection rejouée (les arrivées rectifiées oubliées : Drogba,
-      Scholes, Bale, Pienaar, Carroll…), les arrivées rectifiées reprises contre le relevé 2008-09
-      (Donovan, Cork, Rocha, McManus, Klasnic sortent), Routledge remis à QPR, six sans nom libre
-      remplacés, Abdoulaye Faye
+      Scholes, Bale, Pienaar, Carroll…), le relevé refait le 24/12/2026 date par date (chacun au club
+      où il était au coup d'envoi), Routledge remis à QPR, six sans nom libre remplacés, Abdoulaye Faye
    5) une carrière
    Usage : node harness-ang0910.cjs                                                        */
 const fs = require("fs");
@@ -104,26 +103,37 @@ console.log("\n4) Les corrections du relevé");
 {
   // la présélection rejouée : arrivées rectifiées par le relevé, oubliées de sa présélection
   dit(au("D. Drogba", "CHE") && au("P. Scholes", "MUN") && au("J. Evans", "MUN") && au("G. Bale", "TOT") && au("S. Pienaar", "EVE"), "Drogba, Scholes, Jonny Evans, Bale et Pienaar rentrent dans leur effectif");
-  dit(au("A. Carroll", "NEW") && au("C. Dempsey", "FUL") && au("C. Cole", "WHU") && au("A. Taarabt", "QPR") && au("B. Sharp", "DON"), "Carroll, Dempsey, Carlton Cole, Taarabt et Billy Sharp aussi");
+  dit(au("A. Carroll", "NEW") && au("C. Dempsey", "FUL") && au("C. Cole", "WHU") && au("A. Taarabt", "QPR"), "Carroll, Dempsey, Carlton Cole et Taarabt aussi");
   dit(au("P. Hayes", "SCU") && au("Marcus Williams", "SCU") && au("Cliff Byrne", "SCU"), "Scunthorpe, monté de troisième division, retrouve Hayes, Marcus Williams et Byrne");
   dit(!PAR_NOM.has("A. Shevchenko") && !PAR_NOM.has("M. Godden") && !PAR_NOM.has("Matty Godden"), "Shevchenko (quatre minutes) et Godden (zéro) leur cèdent la place");
   // arrivées rectifiées reprises contre le relevé 2008-09
   for (const n of ["L. Donovan", "Landon Donovan", "J. Cork", "Jack Cork", "R. Rocha", "Ricardo Rocha", "S. McManus", "Stephen McManus", "I. Klasnić", "I. Klasnic", "Ivan Klasnic", "N. Çiftçi", "Nadir Çiftçi", "S. Campbell", "Sol Campbell"])
     dit(!PAR_NOM.has(n), n + " n'est pas au plateau (absent du club en 2008-09, moins d'une demi-saison, ou ailleurs au coup d'envoi)");
   dit(au("C. Gardner", "AVL") && !au("C. Gardner", "BIR"), "Craig Gardner à Aston Villa, club du coup d'envoi (Birmingham en janvier)");
-  dit(au("J. Greening", "FUL") && au("G. Tamaș", "WBA") && au("J. Colback", "IPS"), "Greening, Tamaș et Colback, titulaires arrivés l'été, gardés faute de contre-preuve");
+  dit(au("J. Colback", "IPS"), "Colback, prêté le 6 août 2009, à Ipswich");
   dit(au("W. Routledge", "QPR") && !au("W. Routledge", "NEW"), "Routledge remis à QPR, club du coup d'envoi (Newcastle en janvier)");
-  dit(au("T. Kádár", "NEW") && au("J. Ashdown", "POR"), "Kádár et Ashdown complètent Newcastle et Portsmouth");
+  // relevé refait le 24/12/2026 (Transfermarkt + listes de transferts de Wikipédia) : personne n'est au club avant d'y être arrivé
+  for (const [n, c, q] of [["P. Vieira", "MCI", "8 janvier"], ["M. Rodríguez", "LIV", "13 janvier"], ["J. Wilshere", "BOL", "29 janvier"], ["E. Gudjohnsen", "TOT", "28 janvier"], ["V. Moses", "WIG", "30 janvier"],
+    ["Mido", "WHU", "1er février"], ["Ilan", "WHU", "1er février"], ["M. Williamson", "NEW", "27 janvier"], ["C. Ikeme", "QPR", "6 janvier"], ["M. Hill", "QPR", "25 janvier"], ["T. Priskin", "QPR", "1er février"],
+    ["J. Greening", "FUL", "24 août"], ["G. Tamaș", "WBA", "31 décembre"], ["T. Cleverley", "WAT", "17 août"], ["B. Sharp", "DON", "1er septembre"], ["D. Simpson", "NEW", "14 août"], ["J. Cork", "COV", "21 août"]])
+    dit(!au(n, c), n + " n'est pas à " + c + " : arrivé le " + q);
+  dit(au("D. Bent", "SUN") && au("L. Cattermole", "SUN") && au("S. Bassong", "TOT") && au("A. Aquilani", "LIV") && au("N. Kalinić", "BLB") && au("C. Adam", "BLP") && au("F. Piquionne", "POR") && au("R. Kovac", "WHU"),
+    "Darren Bent, Cattermole, Bassong, Aquilani, Kalinić, Charlie Adam, Piquionne et Kovac, arrivés début août, sont au coup d'envoi");
+  dit(au("M. Williamson", "WAT") && au("T. Priskin", "IPS") && au("A. Hutton", "TOT") && au("B. Sharp", "SHU") && au("J. Campbell-Ryce", "BNS") && au("H. Helguson", "QPR") && au("D. Welbeck", "MUN"),
+    "Williamson, Priskin, Hutton, Billy Sharp, Campbell-Ryce, Helguson et Welbeck au club d'où ils partiront");
+  dit(note("Robinho")[3] === 80 && au("Robinho", "MCI") && note("A. Aquilani")[3] === 77, "Robinho (80) et Aquilani (77) sur l'échelle du recruteur");
   // sans nom libre
   dit(!PAR_NOM.has("Anderson") && !PAR_NOM.has("Eduardo"), "Anderson et Eduardo, sans nom libre, ne sont pas au plateau");
-  dit(au("J. O'Shea", "MUN") && au("Armand Traoré", "ARS") && au("Sean Davis", "BOL") && au("J. Barton", "NEW") && au("J. Garner", "FOR") && au("A. Eastham", "BLP"), "O'Shea, Armand Traoré, Sean Davis, Barton, Garner et Eastham remplacent Anderson, Eduardo, Paul Robinson, Alan Smith, Paul Smith et Rob Edwards");
+  dit(au("J. O'Shea", "MUN") && au("Armand Traoré", "ARS") && au("C. Basham", "BOL") && au("K. LuaLua", "NEW") && au("J. Garner", "FOR") && au("A. Eastham", "BLP"), "O'Shea, Armand Traoré, Basham, LuaLua, Garner et Eastham remplacent Anderson, Eduardo, Paul Robinson, Alan Smith, Paul Smith et Rob Edwards");
   dit(api.STARS_D2_ANG0910.FOR.filter(t => t[1] === "G").length === 1, "Nottingham Forest à un seul gardien, Lee Camp (toléré) : aucun autre n'a de date d'avant le coup d'envoi");
-  dit(api.STARS_ANG0910.ARS.filter(t => t[1] === "A").length === 3 && api.STARS_ANG0910.POR.filter(t => t[1] === "A").length === 3, "Arsenal et Portsmouth à trois attaquants (toléré)");
+  for (const [T, q] of [[api.STARS_ANG0910, 20], [api.STARS_D2_ANG0910, 18]]) for (const c in T) { const n = k => T[c].filter(t => t[1] === k).length;
+    if (T[c].length !== q || n("D") < 5 || n("M") < 5 || n("A") < 4 || (n("G") < 2 && c !== "FOR")) fail(c + " : effectif ou minimums par poste non tenus"); }
+  ok("quarante effectifs complets, 2-5-5-4 au moins partout (Forest garde un seul gardien)");
   // homonymes
   dit(au("Abdoulaye Faye", "STK") && note("Abdoulaye Faye")[1] === "D" && note("Abdoulaye Faye")[2] === 31, "Abdoulaye Faye, défenseur de Stoke, garde son nom entier");
   dit(!PAR_NOM.has("A. Faye"), "« A. Faye » (Amdy) n'est pas au plateau : le résolveur ne l'a pas rendu à Abdoulaye");
   dit(au("I. Osbourne", "COV") && note("I. Osbourne")[2] === 23, "« I. Osbourne » est Isaac, de Coventry");
-  dit(au("N. Hunt", "DER") && note("N. Hunt")[1] === "D" && au("Noel Hunt", "RDG") && note("Noel Hunt")[1] === "A", "Nicky Hunt (« N. Hunt », Derby) et Noel Hunt (Reading), deux hommes");
+  dit(!PAR_NOM.has("N. Hunt") && au("Noel Hunt", "RDG") && note("Noel Hunt")[1] === "A", "Nicky Hunt n'arrive à Derby qu'en janvier ; Noel Hunt, de Reading, garde son nom entier");
 }
 
 console.log("\n5) Une carrière anglaise depuis 2009-10");
