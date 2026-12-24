@@ -8696,7 +8696,7 @@ effectifs du 19/12/2026 : Kuszczak (Manchester United, 10 août 2006), Green, Mc
 5 juillet 2006) étaient au club avant le coup d'envoi du 19 août, et l'assemblage sans réseau les avait écartés. Sortent David Jones,
 Jimmy Walker, Tyrone Mears et Paintsil. Contrôle : section 4 de `harness-ang0607.cjs`.
 
-**BORRIELLO AU MILAN EN ITA 2006-07 (24/12/2026, choix de l'auteur).** Ronaldo n'arrive du Real Madrid que fin janvier 2007 ; le relevé
+**BORRIELLO AU MILAN EN ITA 2006-07 (v3.97, 24/12/2026, choix de l'auteur).** Ronaldo n'arrive du Real Madrid que fin janvier 2007 ; le relevé
 de secours, sans date, l'avait gardé (règle « 2A »). Marco Borriello, au club au coup d'envoi, prend sa place (72, potentiel 76 : sa note
 de 2005-06 vieillie d'un an). Contrôle : section 4 de `harness-ita0607.cjs`.
 
