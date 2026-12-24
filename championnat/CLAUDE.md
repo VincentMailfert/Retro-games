@@ -4885,8 +4885,11 @@ le téléphone. Prototype : `docs/prototype-stade-3d.html` (moteur recopié par 
   le stade prend la hauteur et fait environ deux fois la largeur de l'écran, on s'y promène du doigt ; deux boutons tournent
   d'un quart de tour. La fermeture la rend à la carte. Le campus garde l'ancienne vue en grand.
 - La zone cliquable du rang à venir (`.pxCible`) est masquée en 3D : on lance la tribune par les boutons des projets.
-- **Le brouillard est un voile léger en vitrine** (`Fog` 285-470 au lieu de 230-330 dans le direct), choix de l'auteur du
+- **Le brouillard est un voile léger en vitrine** (`Fog` 285-470), choix de l'auteur du
   24/11/2026 : « diminue l'intensité du brouillard ».
+- **Le brouillard est léger dans le direct aussi (v3.98, 24/12/2026, demande de l'auteur)** : « même les gens en tribune
+  doivent pouvoir voir le match ». `Fog` 255-590 au lieu de 230-330, qui effaçait 70 % du rond central et tout ce qui est
+  derrière. De nuit, le voile tire vers une brume claire (`BRUME_NUIT`), un voile noir passait pour un bug. Ne pas l'épaissir.
 
 ### LA GRILLE ET LA FENÊTRE DU PARRAINAGE (v3.24, demande de l'auteur du 23/11/2026)
 « Mettre le parrainage plus en avant, à travers une fenêtre quand on a joué un certain nombre de matchs », et « une vraie
