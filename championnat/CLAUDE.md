@@ -8136,6 +8136,67 @@ dans le plateau d'essai en rend trois. **Aucune ligne du jeu n'a bougé**, d'où
 saisons allemandes la compléteront, cas réel par cas réel et avec une note (« zu », « vom »…).
 Gardé par **`harness-allemagne.cjs`**.
 
+### LE CADRE ESPAGNOL (ESP-B, v3.96, tâche planifiée du 24/12/2026)
+Deuxième étape du lot structure qui précède l'Espagne, calquée sur DEU-B. **Choisie parce que rien de plus prioritaire ne
+pouvait se faire** : FRA 2019-20 s'est arrêtée sur Transfermarkt (le temps de jeu du Paris SG a reçu le défi anti-robot sur
+`.de` et `.com`, puis l'environnement a refusé `.co.uk`), toutes les saisons françaises, anglaises et allemandes ont besoin
+de la même source, et ITA 2010-11 a besoin de deux clubs neufs (Novara, Varese) que `harness-clubs-ita.cjs` (soixante-quatorze
+clubs) et `harness-textes-ita.cjs` (soixante-deux jamais champions) interdisent d'ajouter sans l'auteur. ESP-B ne lit que
+Wikipédia et Wikidata. **Aucune saison espagnole n'est jouable**, aucune ligne du moteur n'est touchée hors deux lectures
+(`estAmateur`, `amaById`) : une entrée de `PAYS` et des tables nouvelles, rangées dans les tables par pays déjà en place.
+
+**0. `PAYS.ESP`** : Primera División et Segunda División sur toute la fenêtre (les noms de parrainage changent, pas celui de
+la compétition), étiquettes `PD` et `SD`, Copa del Rey, nationalité `ESP`, marqueur « L'ESPAGNE SACRÉE », drapeau rouge,
+jaune double, rouge. L'accueil le montre grisé et « bientôt » tant qu'aucune saison `ESP-` n'est dans `SAISONS`.
+
+**1. Les sièges européens (`SIEGES_ESP`, branché dans `SIEGES_PAYS`).** Les quarante-neuf pages d'édition de la Wikipédia
+anglaise, lues en texte brut ; un club est espagnol s'il porte le drapeau `ESP` ou si son nom est suivi d'un renvoi au
+classement de La Liga ou à la Copa del Rey (les tableaux de participants de 1992-93 n'ont pas de drapeau sur la ligne du
+club). Le motif entre parenthèses (rang, `CW`, `CR`, `IC`, `FP`, `TH`) donne l'ordre : le classement d'abord, puis la coupe,
+l'Intertoto, le fair-play, le titre européen. Listes disjointes : Majorque (1999) et Osasuna (2006), reversés de la C1, ne
+sont listés qu'en C1. Le Real Madrid tenant du titre (1998, 2000) vient après les qualifiés du championnat ; le Real
+Saragosse rejoue la C2 1995-96 comme tenant, avec le Deportivo. Majorque joue la dernière C2 (1998-99), finaliste de la
+coupe derrière le Barça du doublé. Délégation de cinq (1994, 1996) à neuf clubs (1998, 2000), **aucune réserve**. Les six
+codes partagés d'ESP-A (`RMA`, `BAR`, `SEV`, `BET`, `DEP`, `ZAR`) quittent le vivier dès que l'Espagne est jouée, et le
+tableau garde ses seize clubs (le harnais le joue). **Piège de lecture** : la dernière ligne de la liste des pages n'avait
+pas de fin de ligne et n'a pas été lue au premier passage (la Ligue Europa 2009-10) ; les pages des saisons 2006-07 et
+2007-08 sont revenues vides sous la limite de débit de Wikimédia et ont été relues.
+
+**2. Les étés (`HONNEURS_PAYS.ESP`)**, les dix-sept étés de 1992 à 2024, vérifiés sur « Spain at the FIFA World Cup » et
+« Spain at the UEFA European Championship » (Wikipédia anglaise : chaque match, adversaire, score, buteurs). **Quatre sacres,
+et seuls eux portent le marqueur** : Vienne 2008 (Torres), Johannesburg 2010 (Iniesta), Kiev 2012 (4-0) et Berlin 2024
+(Oyarzabal). 1992 raconte l'Euro manqué et l'or olympique de Barcelone, sans marqueur (ce n'est pas la sélection A). Le
+titre mondial de 2026 viendra avec la saison 2025-26.
+
+**3. Les noms (`NOMS_ESP`, `PRENOMS_ESP`, origine `esp`).** Cinquante-six patronymes espagnols sur cent trente et un
+candidats : **aucun footballeur dans Wikidata**, vérifié de deux façons par le service SPARQL (nom de famille P734 au libellé
+espagnol d'un footballeur Q937857, et recherche plein texte « nom + métier footballeur ») ; soixante-douze sont sortis
+(Albaladejo, Arrabal, Enciso, Delgadillo, Quijano, Revuelta…), et trois survivants aussi parce qu'un homme célèbre les porte
+(Losantos, Sagasta, Talavante). Aucun n'est un nom curé du fichier ni d'un relevé. Le pays entre dans `NOMS_LUS`, pas dans
+`NOMS_TOUS`. Dix-neuf initiales (ni K, Q, U, W, X, Y, Z), cinquante-trois prénoms, dix récits de Cadix aux Asturies.
+
+**4. Les petits clubs de la Copa del Rey (`CLUBS_AMATEURS_ESP`)** : vingt-huit vrais clubs des divisions du dessous, chacun
+retrouvé sur sa page de la Wikipédia anglaise, aucun dans `CLUBS_ESP` (Alcorcón, tombeur du Real 4-0 le 27 octobre 2009, Novelda,
+Mirandés, Cultural Leonesa, Alcoyano…). La page « UD Puertollano » renvoie à « CD Puertollano » : le club prend ce nom. **Piège évité sans toucher à une assertion** :
+`harness-textes-deu.cjs` compte `AMATEURS_LUS` comme l'union de quatre pays, exactement ; `AMATEURS_LUS` reste donc tel quel,
+et la lecture (`estAmateur`, `amaById`) passe par **`AMATEURS_LECTURE`**, qui ajoute l'Espagne. Même règle pour le pays
+suivant : un étage de plus, jamais une liste qu'un harnais compte.
+
+**5. Les incidents** : la **taupe du quotidien sportif** de la capitale (`topo`, sans nommer de titre) et la
+**selectividad** (`selectividad`), jumelles des cartes des quatre autres pays, mêmes poids, conditions et effets.
+
+**6. Les éternels seconds (`JAMAIS_CHAMPION_ESP`, `PREMIER_TITRE_ESP`)**, d'après le tableau des titres par club de « List of
+Spanish football champions » (Wikipédia anglaise) : huit clubs champions avant 1990 (le Real, le Barça, l'Atlético,
+l'Athletic, Valence, la Real Sociedad, Séville, le Betis), soixante-dix-huit jamais, les huit réserves comprises. **Le
+Deportivo décroche le seul premier titre de la fenêtre** (1999-2000, `PREMIER_TITRE_ESP = {DEP:1999}`) ; aucun autre club
+jusqu'en 2025-26 d'après la même source.
+
+**Ce qui N'EST PAS fait, et reste ouvert** : **une équipe réserve ne peut pas monter en Primera** (ESP-A l'a noté, le moteur
+l'ignore) : c'est une règle de jeu à décider avec l'auteur avant la première saison espagnole. Le **recruteur** espagnol et
+le **mot des clubs** (`MALEDICTIONS`), comme pour l'Italie et l'Allemagne. Les sponsors et équipementiers espagnols sont ceux
+d'ESP-A, arrêtés par l'auteur : rien n'y est ajouté. Le harnais de pays `harness-espagne.cjs` est ESP-C.
+Gardé par **`harness-textes-esp.cjs`** (neuf sections, une saison espagnole entière jouée sur un plateau d'essai).
+
 ### MOD-A — L'époque moderne (v3.60, tâche planifiée du 13/12/2026)
 
 L'étape de structure qui ouvre les saisons 2010-11 à 2025-26 (section « Après 2010 » de `chantier-saisons.md`).
