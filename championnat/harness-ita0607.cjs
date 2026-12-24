@@ -113,6 +113,8 @@ console.log("\n4) Les arbitrages du relevé");
   dit(!au("Santos", "ALB") && au("F. Peluso", "ALB") && au("D. Addona", "SPE"), "Santos (AlbinoLeffe) et Giovanni Rossi (Spezia), sans nom libre, remplacés par Peluso et Addona");
   dit(au("G. Rossi", "PAR"), "« G. Rossi » est Giuseppe Rossi, à Parma");
   dit(au("A. Nesta", "MIL"), "Nesta, blessé (quatorze matchs), forcé au Milan");
+  // contrôle du 19/12/2026, tranché par l'auteur le 24/12 : Ronaldo n'arrive du Real Madrid que fin janvier 2007
+  dit(au("M. Borriello", "MIL") && note("M. Borriello")[3] === 72 && !PAR_NOM.has("Ronaldo"), "Borriello (72) au Milan au coup d'envoi, Ronaldo encore au Real Madrid");
   dit(au("M. Storari", "MES") && !au("M. Storari", "MIL") && au("D. Galloppa", "ASC") && !au("D. Galloppa", "SIE"), "les doubles au club de leur coup d'envoi : Storari à Messina, Galloppa à Ascoli");
   dit(au("G. Gattuso", "MIL") && au("O. A. Brevi", "TOR") && !PAR_NOM.has("O. Brevi"), "Gattuso et Brevi sous leur graphie du jeu");
   dit(au("Rubinho", "GEN") && au("Doni", "ROM") && au("Papa Waigo", "CES") && au("Ferreira Pinto", "ATA"), "Rubinho, Doni, Papa Waigo et Ferreira Pinto sous leur nom d'usage");
