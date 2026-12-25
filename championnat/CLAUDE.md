@@ -8200,6 +8200,40 @@ le **mot des clubs** (`MALEDICTIONS`), comme pour l'Italie et l'Allemagne. Les s
 d'ESP-A, arrêtés par l'auteur : rien n'y est ajouté. Le harnais de pays `harness-espagne.cjs` est ESP-C.
 Gardé par **`harness-textes-esp.cjs`** (neuf sections, une saison espagnole entière jouée sur un plateau d'essai).
 
+### LE HARNAIS DE PAYS ESPAGNOL (ESP-C, 25/12/2026, sans changement de version)
+Troisième et dernière étape du lot structure qui précède l'Espagne, faite par la tâche de nuit du 25/12/2026. **Choisie
+parce que rien de plus prioritaire ne pouvait se faire** : FRA 2019-20 s'est de nouveau arrêtée sur Transfermarkt (l'effectif
+du Paris SG est servi, mais le temps de jeu reçoit la vérification humaine sur les trois domaines, à trois reprises séparées
+par des pauses de dix minutes), et toutes les saisons françaises, anglaises et allemandes ont besoin de cette page ; ITA 2010-11
+et ITA 2011-12 attendent la décision de l'auteur sur Novara et Varese (voir le journal du 24/12).
+**`harness-espagne.cjs` est la copie fidèle de `harness-allemagne.cjs`** (voir « LE HARNAIS DE PAYS ALLEMAND ») : il balaie
+`SAISONS` à la recherche des entrées `pays:"ESP"` et joue la batterie sur chacune ; tant qu'il n'y en a aucune, il tourne en
+**répétition générale** sur le plateau d'essai de `harness-textes-esp.cjs` (mêmes vingt clubs de Primera, dont les six codes
+partagés ; dessous, vingt autres clubs d'ESP-A, **réserves écartées**). ESP 1990-91 y entrera toute seule, sans qu'on touche au
+harnais. Mêmes sept sections, A à G, 204 contrôles (treize se taisent en répétition générale).
+**Ce qui change par rapport à l'Allemagne, et pourquoi.** (1) Section B : **aucun club allemand non plus** dans un plateau
+espagnol, et la fiche résolue par `metaClub` doit être **celle de `CLUBS_ESP`** ; la taille de l'élite se lit dans
+`tailleD1("ESP", an)` (vingt, la Primera à vingt-deux de 1995-96 et 1996-97 se jouant à vingt tant que l'auteur n'a rien
+décidé). **Nouveau contrôle : aucune équipe réserve à l'élite** (le Castilla, le Barça B, Bilbao Athletic, l'Atlético B,
+Majorque B, Séville B, Valence B, l'Atlético Malagueño : même liste que `harness-textes-esp.cjs`), et chacune de ces huit
+fiches doit exister dans `CLUBS_ESP`. Cela ne tranche pas la règle de jeu encore ouverte (une réserve qui finit en tête de la
+Segunda en cours de carrière) : cela garde seulement un plateau RELEVÉ. (2) Section E : six codes partagés (`RMA`, `BAR`,
+`SEV`, `BET`, `DEP`, `ZAR`), et cinq années d'épreuve : **1990** (le Real en C1, le Barça en Coupe des Coupes), **1995** (deux
+clubs en Coupe des Coupes, le Deportivo et Saragosse, tenant du titre), **1998** (la dernière Coupe des Coupes, Majorque, et
+trois clubs en C1), **2000** (le Rayo Vallecano en Coupe UEFA par le fair-play) et **2006** (Osasuna, listé en C1 seulement).
+(3) Section F : en répétition générale le cadre se joue sur **1990, 1994, 2006 et 2008**, pour que l'été « an + 2 » tombe sur
+1992 et 1996 (sans marqueur), puis sur **2008 (Vienne) et 2010 (Johannesburg)** ; les deux autres sacres, **2012 et 2024**, se
+relisent dans `HONNEURS_PAYS.ESP` : le marqueur « L'ESPAGNE SACRÉE » sur ces quatre étés, et nulle part ailleurs. Les petits
+clubs de la Copa del Rey ne doivent compter aucun village français, anglais, italien ni allemand. (4) Section G : pas de
+bascule de libellés (Primera División, Segunda División, Copa del Rey sur toute la fenêtre).
+**Calibrage** : 2,484 buts par match sur 6 840 matchs, dans la plage du moteur. **Prouvé rouge** sur quatre mutations faites
+hors du dépôt : le Castilla glissé à l'élite du plateau d'essai rend un échec, l'été 2012 privé de son marqueur un, le Bayern
+glissé dans le plateau vingt (code inconnu, club allemand, fiche, stade, puis tout le mur européen), la coupe rebaptisée
+« Copa » cinq. **Aucune ligne du jeu n'a bougé**, d'où aucune version neuve (3.98).
+**La liste des particules (section D) est celle de l'Allemagne au jour d'ESP-C** : les saisons espagnoles la compléteront, cas
+réel par cas réel et avec une note (les doubles noms espagnols, comme « Martín » déjà noté en Italie).
+Gardé par **`harness-espagne.cjs`**.
+
 ### MOD-A — L'époque moderne (v3.60, tâche planifiée du 13/12/2026)
 
 L'étape de structure qui ouvre les saisons 2010-11 à 2025-26 (section « Après 2010 » de `chantier-saisons.md`).
