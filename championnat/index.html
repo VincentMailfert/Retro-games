@@ -19957,6 +19957,8 @@ const CORNER_ANNONCE=[
   (club,t)=>t+" pose le ballon au pied du poteau de corner. Tout le monde attend dans la surface…",
   (club,t)=>"Corner ! "+club+" insiste, et "+t+" file vers le drapeau…",
   (club,t)=>"L'action se termine en corner. "+t+" lève le bras, signal convenu…",
+  (club,t)=>"Corner pour "+club+". Les défenseurs centraux traversent tout le terrain, "+t+" les attend au drapeau…",
+  (club,t)=>"Corner obtenu par "+club+". "+t+" essuie le ballon avec son maillot, c'est donc sérieux…",
 ];
 function cornerDecor(ev, m, c, t, opp, vus){
   if(Math.random()<0.67){
@@ -19991,6 +19993,16 @@ const COMM={
   "Un joueur remet ses protège-tibias en marchant, chaussettes à mi-mollet et short au ras du nombril. On est dans les années 90, et ça se voit.",
   "Passe en retrait au gardien, qui la prend au pied en soupirant. Trois ans que c'est interdit à la main, et certains cherchent encore.",
   "Le quatrième arbitre tente de calmer les deux bancs, qui se répondent par-dessus lui. Il note quelque chose sur sa feuille, et personne ne saura jamais quoi.",
+  "Le ballon est monté si haut qu'on a eu le temps de discuter. Il redescend au milieu du terrain, et personne n'en veut.",
+  "Un joueur réclame une main, puis deux, puis tout un virage. L'arbitre fait non de la tête, seul contre tous.",
+  "Dix passes de suite en défense. Le public compte, puis s'impatiente, puis siffle.",
+  "Un père explique le hors-jeu à son fils au premier rang. Autour d'eux, trois adultes écoutent aussi.",
+  "Les deux capitaines sont convoqués par l'arbitre. Ils écoutent, ils promettent, et ils repartent en se chambrant.",
+  "Une odeur de grillade descend sur la pelouse. Deux remplaçants se sont retournés.",
+  "Un pigeon s'est posé dans le rond central. Le jeu l'évite, il ne bouge pas : question placement, rien à dire.",
+  "Les tambours du virage vont plus vite que les joueurs. Quelqu'un va devoir s'adapter.",
+  "Un entraîneur a crié quelque chose de très important. Son latéral a levé le pouce. Il n'a rien entendu.",
+  "Un spectateur se lève pour aller à la buvette. En général, c'est là qu'il se passe quelque chose.",
  ],
  arret:[ // arrêt du gardien
   "{A} s'infiltre dans la surface, frappe... le gardien s'interpose !",
@@ -20064,6 +20076,17 @@ const COMM={
   "{A} met les mains sur le ballon pour empêcher le coup franc rapide. Jaune pour l'astuce, c'était bien tenté, mais ça se voit depuis la tribune d'honneur.",
   "{A} fait un pas de trop vers l'arbitre et entreprend de lui expliquer son métier. L'arbitre lui explique le sien : jaune.",
   "{A} garde le ballon sous le bras après le coup de sifflet et s'éloigne comme s'il traversait un champ de betteraves : jaune.",
+  "Tacle de {A}, en retard sur le ballon, mais pile à l'heure sur la cheville : jaune.",
+  "{A} écarte les bras, l'air du type accusé à tort. Son tacle, lui, a tout avoué : carton jaune.",
+  "Croche-pied de {A} au milieu du terrain, façon cour de récréation. Carton jaune, et pas de goûter.",
+  "{A} tire sur le short de son adversaire. Le short a tenu, la patience de l'arbitre non : jaune.",
+  "{A} réclame un carton pour l'adversaire en agitant la main. Il en obtient un, mais c'est le sien.",
+  "Tacle de {A} dans le rond central, à cinquante mètres de tout danger. Personne n'a compris l'idée, l'arbitre a sorti le jaune.",
+  "{A} applaudit la décision de l'arbitre, lentement, bien en face. L'arbitre n'aime pas ce genre de public : jaune.",
+  "{A} se plante devant le ballon sur le coup franc adverse et fait celui qui ne savait pas. Jaune, et il recule enfin.",
+  "L'arbitre fait signe à {A} d'approcher. Ce n'est pas pour lui demander l'heure : carton jaune.",
+  "{A} ceinture son adversaire lancé dans le couloir. C'était très bien exécuté, mais c'était du judo : jaune.",
+  "{A} proteste avec les mains, avec les yeux et avec tout le vocabulaire disponible. Carton jaune.",
  ],
  cr:[ // ROUGE DIRECT (faute grave) — jamais de « deuxième jaune » ici (cf. cr2j)
   "CARTON ROUGE ! {A} laisse les siens à dix après un geste d'humeur !",
@@ -20113,6 +20136,12 @@ const COMM={
   "{A} pose le ballon à vingt-deux mètres, recule de cinq pas, souffle... et sa frappe s'écrase sur la barre ! Le stade se prend la tête !",
   "Coup franc de {A} dévié par le mur... et le gardien, parti de l'autre côté, se retourne pour voir le ballon filer à côté ! Il a eu chaud.",
   "{A} et un coéquipier se disputent le ballon au-dessus du point de faute. Ils s'expliquent, ils négocient, ils tirent... et personne ne trouve le cadre. Trop de démocratie.",
+  "{A} compte ses pas, les recompte, s'élance... et sa frappe est contrée par le mur. Toute cette géométrie pour ça.",
+  "L'arbitre place le mur, le mur avance, l'arbitre recule le mur. {A} frappe enfin... à côté !",
+  "Coup franc de {A}, un missile... contré par le mur, où quelqu'un regrette déjà d'avoir été volontaire.",
+  "Sur coup franc, {A} vise la lucarne et trouve le virage. Un supporter contrôle de la poitrine, et c'est le plus beau geste de l'action.",
+  "Coup franc. Long silence, longue course d'élan, {A} frappe... et le ballon passe un bon mètre à côté. Le silence était mieux.",
+  "Coup franc joué vite par {A} pendant que {D} discute encore... sa frappe file à côté. L'idée méritait mieux.",
  ],
  but:[
   "{A} reprend victorieusement au second poteau... BUUUT !",
@@ -20161,6 +20190,14 @@ const COMM={
   "{A} est à deux mètres du but vide. Un défenseur de {D} se transforme en gardien, en mur et en pompier volontaire dans le même geste : dégagé !",
   "{A} n'en revient pas : il avait tout bien fait, et un défenseur a mis le tibia là où il ne fallait pas. Le football est une science cruelle.",
   "Sauvetage sur la ligne devant {A} ! Le défenseur se relève et hurle sur tout le monde, histoire de faire croire que c'était prévu.",
+  "{A} avait déjà les bras en l'air... il les redescend : un défenseur de {D} a sauvé du bout du pied !",
+  "But ouvert pour {A}... un dos, une hanche, on ne sait pas trop quoi, mais un défenseur a bloqué ce ballon !",
+  "Trois défenseurs se jettent devant {A}. Le premier rate, le deuxième aussi, le troisième détourne. Voilà pourquoi ils étaient trois.",
+  "{A} a traversé la moitié du terrain. Le défenseur aussi, mais plus vite : tacle parfait au moment de la frappe !",
+  "{A} pousse le ballon vers le but vide... et un défenseur de {D}, revenu au sprint, l'écarte sur la ligne ! Dans ce métier, on fête ça comme un but.",
+  "Le tir de {A} filait au fond, le pied d'un défenseur en a décidé autrement. Son gardien vient lui serrer la main.",
+  "{A} tire, un défenseur de {D} met la tête. Volontairement, paraît-il. En tout cas, ça ne rentre pas.",
+  "Dégagé en catastrophe devant {A} ! Le ballon monte à hauteur de projecteur, et la défense de {D} en profite pour respirer.",
  ],
  meurt:[ // l'action qui MEURT avant la frappe (v2.42) — {A} = le porteur. Corpus SoFoot : une action sur trois finit
          // perdue, contrée ou sifflée sans tir (perdue 121, faute 33 sur 1 098), et le jeu n'en racontait presque pas.
@@ -20181,6 +20218,9 @@ const COMM={
   "{A} réclame le ballon, l'obtient, et le rend aussitôt à {D}. Échange de bons procédés.",
   "Long ballon pour {A}, qui le contrôle de la poitrine, du genou, du tibia... et le perd. Il y avait de l'intention.",
   "{A} fait un appel magnifique. La passe part de l'autre côté. Il reste là, les bras écartés, et le fait savoir au stade entier.",
+  "Le centre de {A} finit en sortie de but, dans les mains d'un spectateur du deuxième rang, qui réfléchit un instant avant de le rendre.",
+  "{A} temporise, écarte, redemande, temporise encore. La défense de {D} a eu le temps de rentrer, de se placer et de récupérer le ballon.",
+  "{A} part en dribble contre trois défenseurs. À un contre trois, les mathématiques finissent toujours par gagner : ballon perdu.",
  ],
  corner:[ // le coup de pied de coin — {A} = le tireur
   "Corner de {A}, le centre fuse au second poteau... et finit dans les gants du gardien, tranquille.", // v2.46 : « Corner pour {D} » donnait le corner à l'équipe qui DÉFEND
@@ -20192,6 +20232,10 @@ const COMM={
   "Corner rentrant de {A} : le gardien sort dans les airs et cueille le ballon à deux mains. Autorité totale.",
   "{A} joue le corner à deux. On se fait des passes, on cherche l'ouverture, on réfléchit... et on perd le ballon. Le banc a fermé les yeux.",
   "Corner de {A}. Les grands montent, les petits font semblant de marquer quelqu'un, et le ballon file directement en six mètres. Un classique du genre.",
+  "Corner de {A}, directement sur le crâne du premier défenseur. C'était précis, mais pas pour les bonnes personnes.",
+  "Corner de {A} : on se pousse, on s'accroche, on s'explique, et l'arbitre siffle pour calmer tout le monde.",
+  "Combinaison étudiée sur le corner de {A}. À l'entraînement, paraît-il, elle marche. Là, c'est {D} qui récupère.",
+  "{A} lève les deux bras avant son corner. Signal secret, répété toute la semaine... et ballon directement en sortie de but.",
  ],
  cornerSuite:[ // v2.46 : la SUITE d'un corner annoncé à la ligne d'avant (CORNER_ANNONCE). {A} = le tireur, {D} = le club qui
                // défend. Jamais d'ouverture « Corner de… » (l'annonce l'a dit), jamais l'équipe qui tire nommée par {D}.
@@ -20206,6 +20250,12 @@ const COMM={
   "Repris de la tête au second poteau... au-dessus ! Ça n'est pas passé loin.",
   "{A} le joue à deux. On se fait des passes, on réfléchit... et on perd le ballon. Le banc a fermé les yeux.",
   "Les grands font semblant de se battre, les petits font semblant de marquer quelqu'un, et le ballon file en six mètres. Un classique.",
+  "Le premier défenseur, toujours lui, renvoie le ballon de {A}. On se demande pourquoi les autres sont montés.",
+  "{A} soigne son geste, le ballon tourne, tourne... et le gardien n'a qu'à lever les bras. Livraison à domicile.",
+  "Ça se bouscule, ça se chamaille, et quand le ballon arrive enfin, {D} l'envoie le plus loin possible. Beau, non. Efficace, oui.",
+  "Reprise de volée aux abords de la surface... dans les nuages ! Le ramasseur de balles part en randonnée.",
+  "Tête à bout portant... dans les bras du gardien, qui n'a même pas eu à bouger !",
+  "{A} l'envoie trop fort, trop tendu : le ballon ressort de l'autre côté, et il faut vite courir en défense.",
  ],
  hj:[ // le hors-jeu — {A} = l'attaquant signalé
   "{A} part au but, seul... le drapeau se lève ! Hors-jeu d'une demi-semelle, et le banc de {D} respire.",
@@ -20214,6 +20264,15 @@ const COMM={
   "Le drapeau se lève sur la percée de {A}. À la vitesse où il courait, il n'aurait pas fallu grand-chose.",
   "{A} est signalé hors-jeu. Le stade siffle le juge de touche, le juge de touche regarde ailleurs : chacun son métier.",
   "Hors-jeu pour {A}, et de très peu. Un jour on aura une machine pour trancher ces choses-là ; en attendant, c'est un monsieur avec un drapeau, et il a toujours raison.",
+  "Ouverture dans le dos de la défense, {A} est seul au monde... et pour cause : hors-jeu de trois mètres.",
+  "Hors-jeu de {A}. Il revient en trottinant, la main levée pour s'excuser auprès du passeur. Le passeur ne regarde pas.",
+  "La défense de {D} remonte d'un bloc, comme à l'entraînement, et {A} se retrouve du mauvais côté. Hors-jeu, le piège a fonctionné.",
+  "Le drapeau est levé, tout le monde s'est arrêté, sauf {A}, qui va au bout de son action et marque. Ça compte pour le moral.",
+  "{A} jure qu'il était sur la même ligne. Le juge de touche, dont c'est le métier, jure que non : hors-jeu.",
+  "Hors-jeu de {A}. Toute la défense de {D} avait le bras levé, on aurait dit une classe qui connaît la réponse.",
+  "{A} s'était installé derrière la défense en attendant qu'on le serve. Hors-jeu : le camping reste interdit dans la surface.",
+  "{A} se tourne vers le juge de touche, les paumes vers le ciel. Pas de réponse d'en haut : hors-jeu.",
+  "Hors-jeu de {A}. Le passeur lui reproche d'être parti trop tôt, il reproche au passeur d'avoir donné trop tard. Ils ont raison tous les deux.",
  ],
  soin:[ // le choc et l'infirmerie — {A} = le joueur touché
   "{A} reste à terre après un choc à la tête. Le soigneur arrive avec l'éponge magique et le bidon.",
@@ -20222,6 +20281,13 @@ const COMM={
   "{A} se tient la cuisse et grimace. Il fait signe au banc : ça sent le remplacement.",
   "{A} se relève en boitant, refuse de sortir, repart en clopinant et fait un signe rassurant à son banc. Personne n'est rassuré.",
   "Éponge magique sur {A}, spray glacé, deux tapes dans le dos, et le voilà reparti. La médecine du sport a fait des progrès fulgurants depuis dix minutes.",
+  "{A} est au sol. Le soigneur traverse la pelouse au sprint, mallette à la main : l'une des plus belles courses du match.",
+  "{A} reste assis sur la pelouse et refait son lacet, ou fait semblant. Il souffle, surtout.",
+  "Genou contre genou. {A} serre les dents, se relève et tape dans la main de son adversaire. Rien de grave.",
+  "{A} a perdu une chaussure dans le duel. Il la remet sans se presser, devant tout un stade qui attend.",
+  "{A} se tient le visage, puis le genou, puis de nouveau le visage. Le soigneur attend qu'il se décide.",
+  "{A} est un peu sonné. Le soigneur lui montre trois doigts, il en compte trois. Il peut reprendre.",
+  "Un bandage autour du crâne, et {A} repart au combat. On dirait une momie, le public applaudit.",
  ],
  butContre:[ // BUT sur contre — n'est tiré QUE si le ballon était à l'adversaire (cf. estContre)
   "Contre fulgurant conclu par {A} ! Trois passes, vingt secondes, et le ballon est au fond ! BUUUT !",
@@ -20252,6 +20318,8 @@ const COMM={
   "Poteau rentrant sur la frappe de {A}... et le ballon ressort le long de la ligne ! Ce n'est pas le soir, décidément.",
   "{A} claque une mine, la barre la renvoie sur le crâne du gardien... et ça sort en corner ! Il ne saura jamais comment.",
   "Le bois sauve {D} ! {A} avait pourtant tout bien fait, et il reste planté là, les mains sur la tête.",
+  "Poteau ! {A} était déjà parti fêter ça vers le virage. Il revient, moins vite.",
+  "La transversale renvoie la frappe de {A}. Dans les tribunes, on a crié but, puis autre chose.",
  ],
  refuse:[ // le but refusé — {A} = le buteur malheureux. Pas de vidéo en 1995 : la décision est sans appel.
   "{A} loge le ballon au fond et part célébrer... mais l'arbitre avait sifflé avant ! But refusé, faute d'attaquant.",
@@ -20259,12 +20327,15 @@ const COMM={
   "{A} croit avoir marqué, tout le stade croit avoir marqué... l'arbitre annule pour une poussette. Discussions animées.",
   "But refusé à {A} ! L'arbitre montre une faute que personne dans le stade n'a vue. On en parlera longtemps au café du coin.",
   "{A} pousse le ballon dans le but vide, se retourne... et voit l'arbitre au milieu du terrain qui refuse tout. Le stade gronde.",
+  "{A} marque, court, s'offre une glissade à genoux vers le virage... et apprend en se relevant que le but est refusé. Le retour se fait à pied.",
+  "But refusé pour une main de {A}. Il montre sa poitrine, son épaule, son cœur : l'arbitre maintient.",
  ],
 };
 /* LES AMBIANCES D'ÉPOQUE (v3.73, décision de l'auteur du 18/12/2026 : « on enlève à partir des années 2000 »). Le fantôme a lu
    « On est dans les années 90, et ça se voit » dans un Monaco-Reims de 2013. Les lignes rangées ici ne sortent qu'avant 2000.
    Un seul tirage dans les deux cas : le fil des tirages du match ne bouge pas. */
-const AMB_AVANT_2000=new Set(["Un joueur remet ses protège-tibias en marchant, chaussettes à mi-mollet et short au ras du nombril. On est dans les années 90, et ça se voit."]);
+const AMB_AVANT_2000=new Set(["Un joueur remet ses protège-tibias en marchant, chaussettes à mi-mollet et short au ras du nombril. On est dans les années 90, et ça se voit.",
+  "Passe en retrait au gardien, qui la prend au pied en soupirant. Trois ans que c'est interdit à la main, et certains cherchent encore."]);
 let AMB_MODERNE=null;
 function ambiances(){ if(!(G && anneeJeu()>=2000)) return COMM.amb; return AMB_MODERNE||(AMB_MODERNE=COMM.amb.filter(x=>!AMB_AVANT_2000.has(x))); }
 function quelconque(c, m){ return PICK(enJeu(c, m)); } // m : la minute racontée (défaut : l'horloge du match simulé)
@@ -20326,28 +20397,49 @@ function resumeMiTemps(ev, idH, nomH, idA, nomA, sh, sa, vus){
 const ETAT=[
  { cle:"reprise", cond:(m,sh,sa)=> m>=46 && m<=50, lignes:[
    "Retour des vestiaires, et on sent que ça a parlé fort à la pause : le rythme est tout autre.",
-   "Les vingt-deux acteurs reviennent sur la pelouse. Un changement de chaque côté, ça va s'expliquer.",
+   "Les acteurs reviennent sur la pelouse. Les maillots sont propres, les consignes toutes fraîches.",
+   "C'est reparti. Dans les tribunes, une bonne partie du public est encore à la buvette.",
+   "Seconde période. Les entraîneurs ont parlé un quart d'heure, on va savoir qui a écouté.",
  ]},
  { cle:"large", cond:(m,sh,sa)=> m>=60 && Math.abs(sh-sa)>=3, lignes:[
    "L'écart est fait, le match a perdu de son sel. On joue les figurants.",
    "Les bancs font tourner, on donne du temps de jeu aux jeunes. La messe est dite.",
    "Têtes basses d'un côté, petits ponts gratuits de l'autre. Le public commence à siffler, et il a raison.",
+   "Des supporters descendent déjà les escaliers pour éviter les bouchons. À ce score, personne ne leur en veut.",
+   "Le score est lourd. Une équipe compte les minutes, l'autre compte les buts.",
  ]},
  { cle:"serre", cond:(m,sh,sa)=> m>=75 && sh===sa, lignes:[
    "Personne ne veut perdre, personne n'ose gagner. Le match se ferme comme une huître.",
    "Le match est tendu, chaque duel se gagne au chausson. Un rien fera la différence.",
    "Les deux équipes se regardent, le ballon circule sans jamais avancer. On sent qu'un point arrangerait tout le monde, y compris le public, qui pense déjà au parking.",
+   "Match nul pour l'instant. Les deux bancs regardent la montre, mais pas pour les mêmes raisons.",
+   "Le prochain qui marque aura sans doute le dernier mot. Du coup, plus personne n'ose parler.",
  ]},
  { cle:"finTendue", cond:(m,sh,sa)=> m>=75 && Math.abs(sh-sa)===1, lignes:[
    "L'équipe menée a fait monter tout le monde, même les défenseurs. On joue à une seule cage.",
    "Ça défend à onze devant la surface, on dégage loin devant, et le banc hurle de tenir.",
    "Le ballon part se cacher dans le coin du terrain. On gagne des secondes, et les sifflets montent d'un cran.",
    "Les minutes filent et le ballon repart toujours devant. Ça sent la dernière cartouche.",
+   "À un but d'écart, le ramasseur de balles devient un personnage important. Il rend le ballon très vite ou pas du tout, c'est selon.",
+   "L'entraîneur qui mène demande combien de temps il reste. On lui répond. Il redemande.",
  ]},
  { cle:"mou", cond:(m,sh,sa)=> m>=55 && m<=72, lignes:[
    "Le jeu se fait décousu, les passes se perdent, les jambes sont lourdes des deux côtés.",
    "Rien à signaler depuis un moment. Le ballon fait des allers-retours au milieu, et l'ambiance retombe.",
    "Long temps mort. Les entraîneurs font passer des consignes, les joueurs hochent la tête, et personne ne changera quoi que ce soit.",
+   "Le match s'est assoupi. Un spectateur aussi, au troisième rang, la tête sur l'épaule d'un inconnu.",
+   "On joue à se rendre le ballon. C'est très poli, ça ne fait pas un spectacle.",
+   "Petit creux dans la rencontre. L'occasion de dire du bien des ramasseurs de balles, irréprochables jusqu'ici.",
+ ]},
+ { cle:"entame", cond:(m,sh,sa)=> m>=3 && m<=12 && sh+sa===0, lignes:[ // les premières minutes, tant que rien n'est marqué (chantier commentaires, 25/12/2026)
+   "On s'observe, on se jauge. Les deux équipes font connaissance avant de se fâcher.",
+   "Début de match prudent : chacun garde son camp comme on garde une place de parking.",
+   "Les premières minutes servent à régler la mire. Beaucoup de longs ballons, peu de destinataires.",
+ ]},
+ { cle:"vierge", cond:(m,sh,sa)=> m>=30 && m<=44 && sh+sa===0, lignes:[ // la pause approche et personne n'a marqué
+   "Toujours zéro à zéro. Le préposé au tableau d'affichage passe une soirée tranquille.",
+   "Pas de but pour l'instant. Derrière les cages, les photographes comparent leurs objectifs.",
+   "La pause approche et les filets sont toujours comme neufs.",
  ]},
 ];
 function ligneEtat(m,sh,sa,vus){ const e=ETAT.find(x=>x.cond(m,sh,sa)); return e?(vus?pickNR(e.lignes,vus):PICK(e.lignes)):null; }
@@ -20367,6 +20459,9 @@ const METEO=[
    "Pelouse impeccable et pas un souffle de vent : aucune excuse aujourd'hui.",
    "Les conditions sont idéales, le ballon file tout seul sur le gazon ras.",
    "Un temps à jouer au football, tout simplement. Le gazon est ras, l'air est doux, tout le monde a les jambes légères.",
+   "Le jardinier a bien travaillé : le ballon roule droit, ce sont les passes qui partent de travers.",
+   "Pas de vent, pas de pluie, pas de boue. Les entraîneurs vont devoir trouver autre chose à dire en conférence de presse.",
+   "La pelouse était si belle qu'on hésitait à marcher dessus. Un défenseur vient d'y laisser une tranchée de deux mètres.",
  ]},
  { cle:"eteIndien", ouv:" Un soleil rasant de fin d'été inonde la pelouse.", amb:[
    "Le soleil rasant tape droit dans les yeux du gardien qui défend face à la tribune. Il baisse sa casquette et prie.",
@@ -20385,6 +20480,8 @@ const METEO=[
    "On joue sous des trombes d'eau. Chaque appui envoie une gerbe, et le moindre contrôle devient une loterie.",
    "Le ballon s'arrête net dans une flaque au milieu du terrain. Le porteur, lui, continue tout seul sur trois mètres.",
    "Les tribunes se sont couvertes de capuches et de sacs en plastique. On est venus, on reste.",
+   "Le maillot pèse le double, le ballon aussi. Les têtes se font sans enthousiasme.",
+   "La pluie tombe de travers. Dans les premiers rangs, on a arrêté de faire semblant d'être au sec.",
  ]},
  { cle:"vent", ouv:" Un vent à décorner les bœufs balaie la pelouse.", amb:[
    "Le vent rabat chaque dégagement. Le gardien tape, et le ballon lui revient presque dans les pieds.",
@@ -20396,6 +20493,8 @@ const METEO=[
    "On voit la buée sortir des bouches à chaque effort, et les remplaçants ont enfilé trois couches.",
    "Le froid mord. Les frappes sonnent sec et les cuisses claquent à chaque relance.",
    "Sur le banc on distribue le thé chaud ; sur la pelouse, on court surtout pour ne pas mourir de froid.",
+   "Les gardiens sautillent sur leur ligne. Ce n'est pas de la nervosité, c'est pour sentir leurs pieds.",
+   "Le thermos circule dans les tribunes, plus vite que le ballon sur la pelouse.",
  ]},
  { cle:"brouillard", ouv:" Le brouillard est descendu sur le stade.", amb:[
    "Depuis la tribune de presse, on devine le but d'en face plus qu'on ne le voit vraiment.",
@@ -21132,7 +21231,7 @@ function rejoueDepuis(r,h,a,fromIdx,mNow,mulH,mulA,opts){
   annoteButs(r.ev); // re-décompte des buts/coups du chapeau sur tout le fil recollé
   return out;
 }
-function fmtC(t,j,opp){ return t.replace("{A}",j.nom).replace("{G}","le gardien").replace("{D}",opp.nom); }
+function fmtC(t,j,opp){ return t.replace("{A}",j.nom).replace(/(^|[^.][.!?] )\{G\}/,"$1Le gardien").replace("{G}","le gardien").replace("{D}",opp.nom); }
 /* L'ARTICLE SUIT LE NOM DU CLUB (v3.86) : « du Havre AC », « au SM Caen », « de l'AS Monaco », « des Girondins », « d'Arsenal ».
    Les phrases du jeu collent « de » ou « à » devant un nom tiré au sort ; plutôt que de les reprendre une à une, la phrase
    finie passe ici, à l'affichage (esc) et à l'écriture des notifications, des dépêches et de la presse. Le fil du match, lui,
