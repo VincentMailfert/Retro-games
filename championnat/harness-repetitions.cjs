@@ -38,7 +38,7 @@ global.getComputedStyle = () => makeStub();
 global.requestAnimationFrame = (cb) => setTimeout(cb, 0);
 global.cancelAnimationFrame = (id) => clearTimeout(id);
 
-const epilogue = "\n;return {nouvellePartie,simuleMatch,simuleReste,genEvCoupe,clubById,COMM,MOTIFS_COMM,motifDe,monteeUn,monteeDeux,phaseTir,MONTEE_BUT,MONTEE_CONTRE,MONTEE_FRAPPE,MONTEE_LOIN,MONTEE_LOIN_FRAPPE,MONTEE_LOB,MONTEE_LOB_FRAPPE,MONTEE_ARRET,MONTEE_ARRET_FRAPPE,TIRS_LOIN,TIRS_LOB,TIRS_ARRET,TIRS_CF,MONTEE_VOIE,VOIES_TIR,voieTir,BUT_SANS_PASSE,BUT_CORNER_DIRECT,ETAT,METEO,TEMPS_ADD,annonceTA,LIGNES_DATEES,dEpoque,anneeJeu,onze,CLUBS,getG:function(){return G;}};";
+const epilogue = "\n;return {annoteFil,APRES_BUT,APRES_JAUNE,SUBS_ANNONCE,SUBS_ANNONCE_FIN,rejoueDepuis,setChg(c){CHANGEMENTS=c},nouvellePartie,simuleMatch,simuleReste,genEvCoupe,clubById,COMM,MOTIFS_COMM,motifDe,monteeUn,monteeDeux,phaseTir,MONTEE_BUT,MONTEE_CONTRE,MONTEE_FRAPPE,MONTEE_LOIN,MONTEE_LOIN_FRAPPE,MONTEE_LOB,MONTEE_LOB_FRAPPE,MONTEE_ARRET,MONTEE_ARRET_FRAPPE,TIRS_LOIN,TIRS_LOB,TIRS_ARRET,TIRS_CF,MONTEE_VOIE,VOIES_TIR,voieTir,BUT_SANS_PASSE,BUT_CORNER_DIRECT,ETAT,METEO,TEMPS_ADD,annonceTA,LIGNES_DATEES,dEpoque,anneeJeu,onze,CLUBS,getG:function(){return G;}};";
 const api = new Function(script + epilogue)();
 
 let FAILS = 0;
@@ -583,6 +583,68 @@ console.log("\nL) Les lignes datées et l'hygiène des pools");
   const ta = api.TEMPS_ADD.map((_, k) => api.annonceTA(1 + (k % 2), k));
   if (ta.every((t) => /temps additionnel/.test(t) && /\d minutes?/.test(t) && !/1 minutes/.test(t))) ok("les " + ta.length + " annonces du temps additionnel disent toutes « temps additionnel » et leur compte");
   else fail("une annonce du temps additionnel ne se reconnaît plus");
+}
+
+/* ===== M) le fil se souvient (chantier des commentaires, 26/12/2026) =====
+   La phrase glissée sous un but ou un jaune dit ce qu'il change dans CE match : égalisation, réponse, contre le cours du
+   jeu, troisième averti. On recompte tout depuis le fil AFFICHÉ, sans passer par annoteFil, et on vérifie que la phrase dit
+   vrai ; qu'elle suit bien son évènement ; et qu'une consigne changée ne touche pas au fil déjà lu. */
+console.log("\nM) Le fil se souvient");
+{
+  const parCle = {}; let faux = 0, exemple = "", dites = 0, bouge = 0, reprises = 0;
+  const VRAI = {
+    entrant: () => true, dix: (c) => c.rg[c.L] === 1 && !c.rg[c.O], puni: (c) => c.rg[c.O] > 0 && !c.rg[c.L] && c.m - c.rm[c.O] <= 15,
+    tardNul: (c) => c.m >= 86 && c.l === c.o, tardDevant: (c) => c.m >= 86 && c.l === c.o + 1,
+    reponse: (c) => c.m - c.db[c.O] <= 4, retourne: (c) => c.mene[c.L] && c.l === c.o + 1, cours: (c) => c.oc[c.O] >= c.oc[c.L] + 3,
+    reprise: (c) => c.m >= 46 && c.m <= 49, pause: (c) => c.m >= 43 && c.m <= 45, addition: (c) => c.l >= c.o + 4,
+    honneur: (c) => c.l === 1 && c.o >= 3, egalise: (c) => c.l === c.o, entame: (c) => c.l + c.o === 1 && c.m <= 10,
+    visiteurs: (c) => c.L === "a" && c.l === c.o + 1, ouvre: (c) => c.l === 1 && c.o === 0, creuse: (c) => c.l === c.o + 2, reduit: (c) => c.l === c.o - 1,
+    serie: (c) => c.jn[c.L] === 3 || c.jn[c.L] === 5, parite: (c) => c.m - c.jm[c.O] <= 3, premier: (c) => c.nc === 1,
+  };
+  const relit = (ev, h) => {
+    const c = { s: { h: 0, a: 0 }, oc: { h: 0, a: 0 }, rg: { h: 0, a: 0 }, rm: {}, db: {}, mene: {}, jn: { h: 0, a: 0 }, jm: {}, nc: 0 };
+    ev.forEach((e, i) => {
+      if (c.attente && !e.fil) { c.oc[c.attente]++; c.attente = null; }
+      const cote = (x) => (x.cote === h.id ? "h" : "a"), autre = (x) => (x === "h" ? "a" : "h");
+      if (e.fil) {
+        const p = ev[i - 1]; dites++; parCle[e.fil] = (parCle[e.fil] || 0) + 1;
+        const bon = p && p.m === e.m && (p.g || (p.c && !p.c.rouge)) && VRAI[e.fil] && VRAI[e.fil](c) && !/\u2014|undefined|NaN/.test(e.x);
+        if (!bon) { faux++; exemple = exemple || e.fil + " : " + (p && p.x) + " / " + e.x; }
+        return;
+      }
+      if (e.g) { const L = c.L = cote(e.g), O = c.O = autre(L); c.s[L]++; c.m = e.m; c.l = c.s[L]; c.o = c.s[O];
+        if (c.l > c.o) c.mene[O] = true;
+        c.db[L] = e.m; c.attente = L; } // le but ne compte comme occasion qu'une fois sa phrase lue
+      else if (e.q) c.oc[cote(e.q)]++;
+      else if (e.c) { const L = c.L = cote(e.c); c.O = autre(L); c.m = e.m; c.nc++;
+        if (e.c.rouge) { c.rg[L]++; c.rm[L] = e.m; } else { c.jn[L]++; c.jm[L] = e.m; } }
+    });
+  };
+  for (let k = 0; k < 2500; k++) {
+    const h = G.clubs[k % G.clubs.length], a = G.clubs[(k * 7 + 3) % G.clubs.length];
+    if (h === a) continue;
+    frais(h, a);
+    const r = api.simuleMatch(h, a, true);
+    relit(r.ev, h);
+    if (k % 5) continue;
+    const from = r.ev.findIndex((e) => e.m > 50); if (from < 0) continue;
+    const lu = r.ev.slice(0, from).map((e) => e.x).join("|");
+    api.rejoueDepuis(r, h, a, from, 50, 1, 1); reprises++;
+    if (r.ev.slice(0, from).map((e) => e.x).join("|") !== lu) bouge++;
+    relit(r.ev, h);
+  }
+  const muettes = [...api.APRES_BUT, ...api.APRES_JAUNE].map((x) => x.cle).filter((c) => c !== "entrant" && !parCle[c]);
+  if (dites > 2000 && !faux) ok(dites + " phrases de mémoire, toutes vraies au moment où elles sortent");
+  else fail(faux ? faux + " phrase(s) fausse(s), ex. " + exemple.slice(0, 220) : "trop peu de phrases (" + dites + ")");
+  if (!muettes.length) ok("chaque situation finit par se dire (" + Object.entries(parCle).map(([c, n]) => c + " " + n).join(", ") + ")");
+  else fail("situation(s) jamais dites : " + muettes.join(", "));
+  if (reprises > 200 && !bouge) ok(reprises + " consignes changées à la 50e : le fil déjà lu ne bouge pas d'une ligne");
+  else fail(bouge + " fil(s) déjà lus modifiés sur " + reprises);
+  const lignes = [...api.APRES_BUT, ...api.APRES_JAUNE].flatMap((x) => x.lignes).map((l) => String(l));
+  if (!lignes.some((l) => /hors-jeu|juge de touche|\u2014/i.test(l))) ok("aucune ne parle de hors-jeu (la maquette 3D le montrerait), aucun tiret long");
+  else fail("une phrase de mémoire tromperait la maquette 3D");
+  if ([...api.SUBS_ANNONCE, ...api.SUBS_ANNONCE_FIN].every((l) => /\{C\}/.test(l) && / : $/.test(l))) ok("les annonces de changement nomment toutes le club et s'arrêtent sur deux points");
+  else fail("une annonce de changement ne nomme pas son club");
 }
 
 /* ===== bilan ===== */

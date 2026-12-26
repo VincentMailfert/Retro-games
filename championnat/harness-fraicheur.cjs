@@ -499,7 +499,7 @@ console.log("I) Un bout de match se paie au prorata — et l'homme qui sort ne m
     const sortie = api.jouerJournee(), monMatch = sortie && sortie.monMatch;
     if (!monMatch) continue;
     for (const l of monMatch.ev.filter(l => l.ic === "sub" && !l.urg)) { vus++; // le gardien d'urgence a ses propres mots (section J)
-      const m = /Changement pour (.+) : (.+) entre à la place de (.+)\.$/.exec(l.x);
+      const m = /^(.+) : (.+) entre à la place de (.+)\.$/.exec(l.x); // l'annonce varie (SUBS_ANNONCE), la fin jamais
       if (!m) { faux = "ligne de changement illisible : " + l.x; break; }
       if (m[2] === m[3]) faux = "un joueur se remplace lui-même : " + l.x;
     }
