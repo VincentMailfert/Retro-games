@@ -20550,7 +20550,7 @@ const ETAT=[
  { cle:"vierge", cond:(m,sh,sa)=> m>=30 && m<=44 && sh+sa===0, lignes:[ // la pause approche et personne n'a marqué
    "Toujours zéro à zéro. Le préposé au tableau d'affichage passe une soirée tranquille.",
    "Pas de but pour l'instant. Derrière les cages, les photographes comparent leurs objectifs.",
-   "La pause approche et les filets sont toujours comme neufs.",
+   "La demi-heure est passée et les filets sont toujours comme neufs.",
  ]},
 ];
 // « Rien à signaler depuis un moment » tombait parfois juste après un but : le creux attend huit minutes sans occasion.
@@ -20762,7 +20762,7 @@ const SUBS_URGENCE=[ // {C} le club, {S} le joueur de champ sacrifié, {E} le ga
 ];
 /* L'ANNONCE D'UN CHANGEMENT ORDINAIRE (chantier des commentaires, 26/12/2026) : une seule tournure servait six fois par match.
    Seul le début varie : la fin reste « X entre à la place de Y. », que les harnais et le joueur savent lire. Le choix se lit
-   sur l'homme et la minute, sans tirage : la même ligne réécrite plus tard (rejoueDepuis) garde ses mots. Un changement
+   sur la journée, l'équipe et le rang du changement, sans tirage : la même ligne réécrite plus tard (rejoueDepuis) garde ses mots. Un changement
    décidé par VOUS (le bouton Banc) garde la première, la plus sobre. */
 const SUBS_ANNONCE=[ // {C} le club
   "Changement pour {C} : ",
@@ -20770,18 +20770,14 @@ const SUBS_ANNONCE=[ // {C} le club
   "Ça bouge sur le banc de {C} : ",
   "L'arbitre arrête le jeu un instant, changement pour {C} : ",
   "Poignée de main au bord de la touche, côté {C} : ",
+  "Le ballon sort, on en profite chez {C} : ",
+  "Le soigneur ramasse un survêtement, c'est que ça change côté {C} : ",
   "L'entraîneur de {C} a fini de réfléchir : ",
   "Survêtement jeté sur le banc, consigne à l'oreille, et c'est parti côté {C} : ",
 ];
-const SUBS_ANNONCE_FIN=[ // à partir de la 80e
-  "Quelques minutes pour se montrer, côté {C} : ",
-  "Changement de fin de match pour {C}, et le sortant ne court pas : ",
-  "On fait souffler les jambes lourdes chez {C} : ",
-];
-function annonceSub(ent, m){
-  const pool=m>=80 ? SUBS_ANNONCE.concat(SUBS_ANNONCE_FIN) : SUBS_ANNONCE;
-  let h=m*7; for(const ch of String(ent.uid||ent.nom)) h=(h*31+ch.charCodeAt(0))>>>0;
-  return pool[h%pool.length];
+function annonceSub(c, k){ // k : le rang du changement dans son équipe ; deux équipes décalées de trois, donc six annonces différentes par match
+  const J=((G&&G.journee)||0)*5, camp=Math.max(0, Object.keys(CHANGEMENTS).indexOf(c.id));
+  return SUBS_ANNONCE[(J+camp*3+k)%SUBS_ANNONCE.length];
 }
 /* Une ligne de changement du direct : poste pour poste « X entre à la place de Y » (v1.11), ou le gardien
    remplaçant appelé par un rouge (v1.13, `urg`). Porte `cote` et `uid` de l'entrant (cf. rejoueDepuis), `out` du sortant. */
@@ -20792,7 +20788,7 @@ function ligneChangement(c, s, k){
   // VOUS décidez (cause "banc", v1.19) s'annonce comme n'importe quel autre — c'est un choix, pas un drame
   if(u && u.cause!=="banc"){ l.urg=u.cause;
     l.x=PICK(u.cause==="blessure"?SUBS_BLESSURE:SUBS_URGENCE).replace("{C}",c.nom).replace("{S}",sor.nom).replace("{E}",ent.nom); }
-  else l.x=(u?SUBS_ANNONCE[0]:annonceSub(ent, s.min[k])).replace("de {C}",deMT(c.nom)).replace("{C}",c.nom)+ent.nom+" entre à la place de "+sor.nom+".";
+  else l.x=(u?SUBS_ANNONCE[0]:annonceSub(c, k)).replace("de {C}",deMT(c.nom)).replace("{C}",c.nom)+ent.nom+" entre à la place de "+sor.nom+".";
   return l;
 }
 // les changements prévus au coup d'envoi ; ceux d'urgence s'écrivent au fil du match, juste après leur rouge
@@ -20858,7 +20854,7 @@ function comButs(nom, nb, chapeau){
    L = le club qui marque, O = celui qui encaisse, B = le buteur, f = les faits (cf. annoteFil). Une équipe, c'est ils et leur.
    Jamais les mots « hors-jeu » ni « juge de touche » ici : la maquette 3D les lit. */
 const APRES_BUT=[
-  {cle:"entrant", p:1, cond:f=>f.entre!=null && f.entre<=12, lignes:[
+  {cle:"entrant", p:1, cond:f=>f.entre!=null && f.entre>=2 && f.entre<=12, lignes:[
     (L,O,B)=>B+" était encore en survêtement tout à l'heure. Le voilà buteur.",
     (L,O,B)=>"L'entraîneur "+deMT(L)+" avait fait entrer "+B+" pour changer quelque chose. C'est changé.",
     (L,O,B)=>"Quelques ballons touchés, un but : "+B+" sait rentabiliser une entrée.",
@@ -20955,9 +20951,11 @@ const APRES_JAUNE=[ // C = le club de l'averti, n = le nombre de ses avertis
     ()=>"Un jaune de chaque côté en quelques minutes. L'arbitre a le souci de l'équilibre.",
     ()=>"Un carton pour les uns, un carton pour les autres. Comme ça, tout le monde boude.",
   ]},
-  {cle:"premier", p:.3, cond:f=>f.premier && f.m>=12, lignes:[
+  {cle:"premier", p:.25, cond:f=>f.premier && f.m>=12, lignes:[
     ()=>"C'est le premier carton de la rencontre. Au moins, on sait où se trouve la limite.",
     ()=>"Premier avertissement du match. L'arbitre avait pourtant l'air de bonne humeur.",
+    ()=>"Premier jaune de la partie. Vingt et un hommes viennent de ralentir un peu.",
+    ()=>"Le carnet de l'arbitre est ouvert. En général, il ne se referme pas tout seul.",
   ]},
 ];
 const NB_MOTS=["Zéro","Un","Deux","Trois","Quatre","Cinq","Six","Sept","Huit","Neuf","Dix","Onze","Douze"];

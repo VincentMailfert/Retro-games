@@ -38,7 +38,7 @@ global.getComputedStyle = () => makeStub();
 global.requestAnimationFrame = (cb) => setTimeout(cb, 0);
 global.cancelAnimationFrame = (id) => clearTimeout(id);
 
-const epilogue = "\n;return {annoteFil,APRES_BUT,APRES_JAUNE,SUBS_ANNONCE,SUBS_ANNONCE_FIN,rejoueDepuis,setChg(c){CHANGEMENTS=c},nouvellePartie,simuleMatch,simuleReste,genEvCoupe,clubById,COMM,MOTIFS_COMM,motifDe,monteeUn,monteeDeux,phaseTir,MONTEE_BUT,MONTEE_CONTRE,MONTEE_FRAPPE,MONTEE_LOIN,MONTEE_LOIN_FRAPPE,MONTEE_LOB,MONTEE_LOB_FRAPPE,MONTEE_ARRET,MONTEE_ARRET_FRAPPE,TIRS_LOIN,TIRS_LOB,TIRS_ARRET,TIRS_CF,MONTEE_VOIE,VOIES_TIR,voieTir,BUT_SANS_PASSE,BUT_CORNER_DIRECT,ETAT,METEO,TEMPS_ADD,annonceTA,LIGNES_DATEES,dEpoque,anneeJeu,onze,CLUBS,getG:function(){return G;}};";
+const epilogue = "\n;return {annoteFil,APRES_BUT,APRES_JAUNE,SUBS_ANNONCE,rejoueDepuis,setChg(c){CHANGEMENTS=c},nouvellePartie,simuleMatch,simuleReste,genEvCoupe,clubById,COMM,MOTIFS_COMM,motifDe,monteeUn,monteeDeux,phaseTir,MONTEE_BUT,MONTEE_CONTRE,MONTEE_FRAPPE,MONTEE_LOIN,MONTEE_LOIN_FRAPPE,MONTEE_LOB,MONTEE_LOB_FRAPPE,MONTEE_ARRET,MONTEE_ARRET_FRAPPE,TIRS_LOIN,TIRS_LOB,TIRS_ARRET,TIRS_CF,MONTEE_VOIE,VOIES_TIR,voieTir,BUT_SANS_PASSE,BUT_CORNER_DIRECT,ETAT,METEO,TEMPS_ADD,annonceTA,LIGNES_DATEES,dEpoque,anneeJeu,onze,CLUBS,getG:function(){return G;}};";
 const api = new Function(script + epilogue)();
 
 let FAILS = 0;
@@ -643,7 +643,7 @@ console.log("\nM) Le fil se souvient");
   const lignes = [...api.APRES_BUT, ...api.APRES_JAUNE].flatMap((x) => x.lignes).map((l) => String(l));
   if (!lignes.some((l) => /hors-jeu|juge de touche|\u2014/i.test(l))) ok("aucune ne parle de hors-jeu (la maquette 3D le montrerait), aucun tiret long");
   else fail("une phrase de mémoire tromperait la maquette 3D");
-  if ([...api.SUBS_ANNONCE, ...api.SUBS_ANNONCE_FIN].every((l) => /\{C\}/.test(l) && / : $/.test(l))) ok("les annonces de changement nomment toutes le club et s'arrêtent sur deux points");
+  if (api.SUBS_ANNONCE.every((l) => /\{C\}/.test(l) && / : $/.test(l))) ok("les annonces de changement nomment toutes le club et s'arrêtent sur deux points");
   else fail("une annonce de changement ne nomme pas son club");
 }
 

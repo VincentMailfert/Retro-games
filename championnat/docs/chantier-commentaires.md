@@ -3,7 +3,61 @@
 Demandé par Vincent le 23 décembre 2026, pour ses congés. Branche : `chantier/commentaires`. Rien ne part sur `main` sans son accord.
 Ce document tient l'avancement. Les textes des directs lus ne sont jamais recopiés ici ni dans le jeu : on note des procédés et des chiffres.
 
-## Où on en est (26 décembre 2026)
+## Troisième passage (26 décembre 2026, le soir)
+
+**109 phrases neuves**, qui s'ajoutent aux 142 ci-dessous. La nouveauté : le fil se souvient de ce qui vient de se passer.
+
+| Famille | Avant | Après | Matchs avant redite, après |
+|---|---|---|---|
+| sous un but, ce qu'il change dans ce match (18 situations) | 0 | 50 | une situation tous les 5 à 100 matchs |
+| sous un carton jaune (premier du match, un partout, troisième averti) | 0 | 9 | 5 à 25 |
+| résumé de mi-temps (7 cas, 2 de plus chacun) | 20 | 34 | un cas sort tous les 2 à 300 matchs |
+| but en jeu ouvert | 39 | 47 | 24 |
+| annonce d'un changement | 1 | 9 | six annonces différentes par match |
+| but sur contre | 6 | 9 | 36 |
+| contre raté | 6 | 9 | 71 |
+| contre arrêté | 4 | 7 | 58 |
+| deuxième jaune | 2 | 6 | plus de 300 |
+| gardien averti | 6 | 9 | 46 |
+| gardien expulsé | 6 | 8 | plus de 300 |
+
+### Le fil se souvient
+`annoteFil` relit le match une fois joué et glisse une phrase sous un but ou un jaune, moins de deux fois par match. Situations racontées :
+l'ouverture du score, l'égalisation, le match retourné, la réponse en moins de quatre minutes, le but contre le cours du jeu, l'entrant qui
+marque, le but à dix, le but qui suit un rouge, le but juste avant ou juste après la pause, celui des dernières minutes, le but de l'honneur,
+l'écart qui se creuse ou se réduit, le but des visiteurs. Tout se déduit de ce qui est déjà écrit, donc la phrase dit vrai.
+Les matchs de coupe racontés par l'ancien fil (`genEvCoupe`) ne l'ont pas encore.
+
+### Dix exemples
+1. « A. Cole était encore en survêtement tout à l'heure. Le voilà buteur. »
+2. « Le zéro à zéro n'est plus. Peu de gens le pleurent. »
+3. « Deux buts d'écart. Il paraît que c'est le score le plus dangereux. Lille demande à voir. »
+4. « Des spectateurs partis en avance ont entendu la clameur depuis le parking. Ils hésitent à remonter. »
+5. « Metz a un joueur de moins et un but de plus. Drôle de comptabilité. »
+6. « Nantes avait déjà un pied dans le couloir des vestiaires. L'autre était mal placé. »
+7. « Quelqu'un rapporte le ballon au rond central en courant. Ce n'est personne de chez Nice. »
+8. « Lens a frappé à la porte toute la mi-temps. Chez Bastia, on a fait comme s'il n'y avait personne. »
+9. « {A} retient l'attaquant par la cheville, avec l'air de chercher un gant. Jaune pour le gardien. »
+10. « {A} élimine un défenseur, puis un autre, puis le premier, qui était revenu... BUUUT ! »
+
+### Choix faits
+- **L'annonce d'un changement** varie au début seulement. La fin reste « X entre à la place de Y. ». Un changement décidé par le joueur garde
+  « Changement pour… ». Le harnais fraîcheur accepte maintenant tous les débuts.
+- **« Rien à signaler depuis un moment »** ne sort plus dans les huit minutes qui suivent une occasion ou un but.
+- **Les noms de clubs** : les phrases disaient « d'AS Monaco ». Elles disent « de l'AS Monaco », dans les résumés de mi-temps aussi.
+- « La pause approche » pouvait sortir à la 30e minute. La phrase parle maintenant de la demi-heure.
+- `const VERSION` et `CLAUDE.md` n'ont pas bougé. À la mise en ligne, `CLAUDE.md` devra aussi mentionner `annoteFil` et `SUBS_ANNONCE`.
+
+### Vérifications
+- Les 128 harnais du dossier sont passés sans échec, pendant les toutes dernières retouches. Les cinq spécialisés et le principal ont été relancés ensuite, avec l'accord 3D, le match 3D,
+  la fraîcheur, les arrêts, le moment et l'effectif : tous verts.
+- Le harnais répétitions a une section M. Elle recompte chaque match et vérifie que chaque phrase de mémoire est vraie, et qu'une consigne
+  changée ne touche pas à ce qui est déjà lu.
+- Buts par match, à graines égales, trois séries de 8 000 matchs : 2,417 puis 2,429 ; 2,266 puis 2,284 ; 2,274 puis 2,262. Pas d'écart réel.
+  Le fil gagne moins de deux lignes par match.
+- Fantôme : 20 carrières (graine 20261227), tout est vert. Six matchs relus en entier, en France, en Angleterre et en Italie.
+
+## Premier et deuxième passages (25 et 26 décembre 2026)
 
 Les passages du 25 et du 26 décembre étaient partis chacun de `main`, sans se voir. Ils sont maintenant réunis sur cette branche.
 **142 phrases neuves** au total. Les deux passages en avaient écrit 174 ou 175 : 33 racontaient la même blague que l'autre et ont été retirées.
@@ -73,9 +127,12 @@ Mesure : 3 000 matchs avant, 3 000 après. « Matchs avant redite » : variantes
 - https://www.sofoot.com/articles/en-direct-om-celta-de-vigo
 - https://www.sofoot.com/articles/en-direct-psg-paris-fc-2026-12
 - https://www.sofoot.com/articles/en-direct-marseille-nice-2026-12
-
+- https://www.sofoot.com/articles/en-direct-psg-mamelodi-sundowns
+- https://www.sofoot.com/articles/en-direct-lyon-union-saint-gilloise
+- https://www.sofoot.com/articles/en-direct-lens-bodo-glimt
+- https://www.sofoot.com/articles/en-direct-aston-villa-psg-2026
+Le 26 décembre au soir, les dix directs de la page sont tous lus. Il faut attendre les prochains, ou remonter les pages suivantes.
 Les directs des lots 1 et 2 sont comptés dans `commentaires-lot1.md` et `commentaires-lot2.md`, sans leurs adresses.
-Encore à lire : psg-mamelodi-sundowns, lyon-union-saint-gilloise, lens-bodo-glimt, aston-villa-psg-2026.
 
 ## Procédés relevés, sans citation
 - L'ennui assumé : quand le match est mou, le commentateur parle de son ennui plutôt que de meubler.
@@ -87,27 +144,34 @@ Encore à lire : psg-mamelodi-sundowns, lyon-union-saint-gilloise, lens-bodo-gli
 - La série constatée : le troisième averti de la même équipe en quelques minutes.
 - Le petit club reçu comme un roi en coupe, dont chaque corner est fêté.
 - Une équipe qui n'arrive plus à sortir de son camp, un latéral qui vit un calvaire face au même ailier.
+- Les « premiers » du match, notés comme des records : premier corner, première faute, premier ballon touché par le gardien.
+- Le décompte tenu en public : le sixième hors-jeu de la même équipe, l'heure de jeu passée sans un tir cadré.
+- La fausse bonne nouvelle : l'occasion racontée avec regret, puis « de toute façon, il était hors-jeu ».
+- Le pronostic d'un amateur lancé au début, ressorti à la pause.
+- La question posée au lecteur quand il ne se passe rien, et le but qui répond deux minutes plus tard.
+- Le héros du soir, nommé à chaque action jusqu'à en devenir un refrain.
+- Le contre-pied sur la passe facile manquée par celui qui réussissait tout.
 
 ## Situations que le jeu ne raconte pas encore
-- La série de cartons ou de corners d'une même équipe (le fil a de quoi compter).
+- La série de corners ou de hors-jeu d'une même équipe (celle des cartons est faite).
+- Le tir raté, puis « il était hors-jeu de toute façon ».
+- L'homme du match qui revient dans chaque action (le fil a de quoi compter).
 - Le ballon perdu bêtement sur une touche, juste après un carton.
-- Le but des dernières minutes, raconté comme tel ; le but juste après la reprise ; celui qui punit l'équipe qui dominait.
-- Le remplaçant qui se montre dès son entrée.
+- Le remplaçant qui se montre dès son entrée sans marquer (celui qui marque est fait).
 - L'équipe enfermée dans son camp et le petit club en coupe, seulement quand c'est vrai.
 
 ## Familles encore pauvres
-- Le carton du deuxième jaune : 2 phrases.
-- Les contres arrêtés (4), ratés (6) et réussis (6). Les fautes de gardien, jaune et rouge (6 chacune).
+- Les cartons jaunes : 32 phrases, mais 13 matchs avant redite. C'est la famille où l'on retombe le plus vite sur la même.
+- Le sauvetage d'un défenseur (15 matchs), le coup franc, l'action qui meurt et la suite d'un corner (18 matchs chacun).
 - Le brouillard (3), le vent, la neige, la boue et l'été indien (4 chacun).
-- Les annonces de changement : une seule tournure pour tous les changements ordinaires.
-- Les résumés de mi-temps : 2 à 4 par cas, un par match.
-- Les buts : 39 phrases et 20 matchs avant redite, mais c'est la ligne la plus lue.
+- Les changements sur blessure (4) et l'appel du gardien remplaçant (3).
+- L'ambiance des soirs de coupe dans l'ancien fil (`COUPE_AMB`) : 6 phrases, assez plates.
 
 ## Repéré, pas touché
-- « Rien à signaler depuis un moment » peut tomber dix minutes après un but.
 - Un but contre son camp peut recevoir une passe décisive.
 
 ## Prochaine étape
-1. Les résumés de mi-temps et les buts, en jeu ouvert et en contre.
-2. Le deuxième jaune, puis l'annonce des changements, sans casser les harnais qui lisent « entre à la place de ».
-3. Une première situation neuve : la série de cartons.
+1. Les cartons jaunes et les sauvetages, les deux familles qui se répètent le plus vite.
+2. L'ambiance des soirs de coupe, et `annoteFil` pour l'ancien fil de coupe.
+3. La météo : brouillard, vent, neige, boue, été indien.
+4. La série de hors-jeu ou de corners, et le joueur qu'on retrouve dans toutes les actions.
