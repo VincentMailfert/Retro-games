@@ -974,7 +974,7 @@ body.mode-direct.direct-fini .stDirect:not(.plein){width:min(100%, 64vh);margin:
    ~97% de vrais noms ; complétés à la marge par génération procédurale).
    ===================================================================== */
 
-const VERSION = "3.97"; // numéro de version — affiché en pied de page (accueil ET jeu)
+const VERSION = "3.99"; // numéro de version — affiché en pied de page (accueil ET jeu)
 const FMT = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");
 const MF  = n => Number.isFinite(n) ? (Math.round(n/1e5)/10).toLocaleString("fr-FR")+" M" : "-"; // repli : un montant absent s'écrit —, jamais « NaN M »
 /* ---------- LES PAYS (ANG-A, v1.80) ----------
@@ -5677,7 +5677,9 @@ const RIVAL={PSG:"OM",OM:"PSG",LEN:"LIL",LIL:"LEN",LYO:"STE",STE:"LYO",NAN:"BOR"
  /* Espagne (ESP-A) */
  RMA:"ATM",ATM:"RMA", BAR:"ESY",ESY:"BAR", SEV:"BET",BET:"SEV", VCF:"LEV",LEV:"VCF", ATH:"RSO",RSO:"ATH", DEP:"CLT",CLT:"DEP", OVI:"SPG",SPG:"OVI", ZAR:"HUE",HUE:"ZAR", LPA:"TEN",TEN:"LPA", GET:"LGN",LGN:"GET", MUR:"CTG",CTG:"MUR", SAB:"TRR",TRR:"SAB", HER:"ELC",ELC:"HER", CAD:"XER",XER:"CAD", VIL:"CST",CST:"VIL", MLG:"ALM",ALM:"MLG", VLL:"NUM",NUM:"VLL", LUG:"PNF",PNF:"LUG",
  /* Allemagne (DEU-A) */
- DOR:"SCH",SCH:"DOR", HSV:"WER",WER:"HSV", BAY:"TSV",TSV:"BAY", KOE:"MGL",MGL:"KOE", VFB:"SKI",SKI:"VFB", KSC:"FRE",FRE:"KSC", SGE:"OFC",OFC:"SGE", KAI:"SVW",SVW:"KAI", SAA:"HOM",HOM:"SAA", STP:"HRO",HRO:"STP", HBS:"UNI",UNI:"HBS", HAN:"EBS",EBS:"HAN", OSN:"PRM",PRM:"OSN", MEP:"OLB",OLB:"MEP", NUR:"FUE",FUE:"NUR", AUG:"ING",ING:"AUG", AUE:"ZWI",ZWI:"AUE", CFC:"HFC",HFC:"CFC", JEN:"ERF",ERF:"JEN", BAB:"COT",COT:"BAB", MSV:"DUS",DUS:"MSV", BOC:"SGW",SGW:"BOC"};
+ DOR:"SCH",SCH:"DOR", HSV:"WER",WER:"HSV", BAY:"TSV",TSV:"BAY", KOE:"MGL",MGL:"KOE", VFB:"SKI",SKI:"VFB", KSC:"FRE",FRE:"KSC", SGE:"OFC",OFC:"SGE", KAI:"SVW",SVW:"KAI", SAA:"HOM",HOM:"SAA", STP:"HRO",HRO:"STP", HBS:"UNI",UNI:"HBS", HAN:"EBS",EBS:"HAN", OSN:"PRM",PRM:"OSN", MEP:"OLB",OLB:"MEP", NUR:"FUE",FUE:"NUR", AUG:"ING",ING:"AUG", AUE:"ZWI",ZWI:"AUE", CFC:"HFC",HFC:"CFC", JEN:"ERF",ERF:"JEN", BAB:"COT",COT:"BAB", MSV:"DUS",DUS:"MSV", BOC:"SGW",SGW:"BOC",
+ /* Portugal (POR-A) */
+ BEN:"SPO",SPO:"BEN", FCP:"BOA",BOA:"FCP", BRG:"VGU",VGU:"BRG", MRT:"NAC",NAC:"MRT", FAR:"OLH",OLH:"FAR", ACO:"ULE",ULE:"ACO", VRZ:"RIO",RIO:"VRZ"};
 const NOMS_RIVALITES={"PSG-OM":"Le Classique","LEN-LIL":"Le derby du Nord","LYO-STE":"Le derby du Rhône",
  "NAN-BOR":"Le derby de l'Atlantique","NIC-MON":"Le derby de la Côte d'Azur","GUI-REN":"Le derby breton",
  "MET-NCY":"Le derby lorrain","CAE-LEH":"Le derby normand","ACA-BAS":"Le derby corse",
@@ -5782,7 +5784,19 @@ const NOMS_RIVALITES={"PSG-OM":"Le Classique","LEN-LIL":"Le derby du Nord","LYO-
  "JEN-ERF":"Le derby de Thuringe",
  "BAB-COT":"Le derby du Brandebourg",
  "MSV-DUS":"Le derby du tramway",
- "BOC-SGW":"Le derby de Bochum"};
+ "BOC-SGW":"Le derby de Bochum",
+ /* Portugal (POR-A) : sept derbys, tous relevés sur « List of association football club rivalries in Europe »
+    (Wikipédia anglaise, section Portugal, 26/12/2026), traduits ; RIVAL étant un pour un, Benfica prend le derby
+    de Lisbonne et Porto celui de l'Invicta : O Clássico Benfica-Porto reste hors de la table, comme le Clásico et
+    le Klassiker. Madère sans União, l'Algarve sans Portimonense, le Centre sans Beira-Mar, la Mer sans Leixões
+    ni Leça. */
+ "BEN-SPO":"Le derby de Lisbonne",
+ "FCP-BOA":"Le derby de l'Invicta",
+ "BRG-VGU":"Le derby du Minho",
+ "MRT-NAC":"Le derby de Madère",
+ "FAR-OLH":"Le derby de l'Algarve",
+ "ACO-ULE":"Le derby du Centre",
+ "VRZ-RIO":"Le derby de la Mer"};
 function nomRivalite(a,b){ return NOMS_RIVALITES[a+"-"+b]||NOMS_RIVALITES[b+"-"+a]||"Le derby"; }
 const JAMAIS_CHAMPION=new Set(["AJA","LEN","MET","MTP","REN","BAS","GUI","LEH","CAN","MAR","GUE","TOU","CAE","NCY","LYO"]);
 // premier titre réel (année de début de la saison du sacre) : une carrière lancée après ne le vit plus comme une malédiction
@@ -6633,6 +6647,77 @@ const BLASONS={
  WOB :{a:"#1c7c3a",b:"#ffffff",st:"uni"},  // VfL Wolfsburg
  WSV :{a:"#d40026",b:"#1c4fa0",st:"uni"},  // Wuppertaler SV
  ZWI :{a:"#d40026",b:"#ffffff",st:"uni"},  // FSV Zwickau
+ /* --- Portugal (POR-A) : couleurs relevées club par club (infobox et texte de la Wikipédia anglaise, la
+    portugaise quand l'anglaise manque, 26/12/2026), ramenées à la palette maison. Les cerceaux (Sporting, Leça,
+    Naval, Ovarense) sont rayés comme ceux des Queens Park Rangers, le damier de Boavista et la moitié noire de
+    Farense coupés en deux, le maillot tricolore d'Estrela coupé rouge et vert. Un maillot d'une seule couleur à
+    la source (Benfica de Castelo Branco mis à part) garde un liseré blanc, ou noir sur fond blanc : c'est le trait
+    du dessinateur, pas une couleur du club (Académica, Académico de Viseu, Alverca, Beja, Campomaiorense, Carregado,
+    Fátima, Feirense, Felgueiras, Gil Vicente, Imortal, Tirsense, Vitória de Guimarães, Vitória de Setúbal).
+    Lusitano de Vila Real de Santo António n'a AUCUNE couleur à la source : pas de blason, l'écu gris générique. --- */
+ ACO :{a:"#111111",b:"#ffffff",st:"uni"},  // Académica
+ ACV :{a:"#111111",b:"#ffffff",st:"uni"},  // Académico Viseu
+ AGU :{a:"#1c4fa0",b:"#d40026",st:"ray"},  // Águeda
+ AMO :{a:"#1c4fa0",b:"#ffffff",st:"uni"},  // Amora
+ AVC :{a:"#1c4fa0",b:"#ffffff",st:"uni"},  // Alverca
+ BCB :{a:"#d40026",b:"#ffffff",st:"uni"},  // Benfica Castelo Branco
+ BEL :{a:"#1c4fa0",b:"#ffffff",st:"uni"},  // Belenenses
+ BEM :{a:"#f7d917",b:"#111111",st:"ray"},  // Beira-Mar
+ BEN :{a:"#d40026",b:"#ffffff",st:"uni"},  // Benfica
+ BJA :{a:"#d40026",b:"#ffffff",st:"uni"},  // Beja
+ BOA :{a:"#111111",b:"#ffffff",st:"v"},  // Boavista
+ BRG :{a:"#d40026",b:"#ffffff",st:"uni"},  // SC Braga
+ BRR :{a:"#d40026",b:"#ffffff",st:"uni"},  // Barreirense
+ CPM :{a:"#7a1f3d",b:"#ffffff",st:"uni"},  // Campomaiorense
+ CRG :{a:"#ffffff",b:"#111111",st:"uni"},  // Carregado
+ DAV :{a:"#ffffff",b:"#d40026",st:"uni"},  // Desportivo Aves
+ EAM :{a:"#d40026",b:"#1c7c3a",st:"v"},  // Estrela Amadora
+ ELV :{a:"#1c4fa0",b:"#e8b800",st:"uni"},  // O Elvas
+ EPR :{a:"#f7d917",b:"#1c4fa0",st:"uni"},  // Estoril
+ ESD :{a:"#d40026",b:"#ffffff",st:"uni"},  // Esposende
+ ESN :{a:"#ffffff",b:"#111111",st:"ray"},  // Espinho
+ FAM :{a:"#1c4fa0",b:"#ffffff",st:"uni"},  // Famalicão
+ FAR :{a:"#ffffff",b:"#111111",st:"v"},  // Farense
+ FAT :{a:"#7a1f3d",b:"#ffffff",st:"uni"},  // Fátima
+ FCM :{a:"#d40026",b:"#1c4fa0",st:"ray"},  // FC Maia
+ FCP :{a:"#0a3580",b:"#ffffff",st:"ray"},  // FC Porto
+ FEI :{a:"#1c4fa0",b:"#ffffff",st:"uni"},  // Feirense
+ FEL :{a:"#1c4fa0",b:"#ffffff",st:"uni"},  // Felgueiras
+ FMU :{a:"#1c4fa0",b:"#ffffff",st:"uni"},  // Freamunde
+ GDC :{a:"#0a2a6b",b:"#7a1f3d",st:"ray"},  // Chaves
+ GON :{a:"#f7d917",b:"#1c4fa0",st:"uni"},  // Gondomar
+ GVI :{a:"#d40026",b:"#ffffff",st:"uni"},  // Gil Vicente
+ IMO :{a:"#d40026",b:"#ffffff",st:"uni"},  // Imortal
+ LAM :{a:"#d40026",b:"#111111",st:"ray"},  // União Lamas
+ LCA :{a:"#1c7c3a",b:"#ffffff",st:"ray"},  // Leça
+ LLT :{a:"#d40026",b:"#ffffff",st:"ray"},  // Louletano
+ LXS :{a:"#d40026",b:"#ffffff",st:"uni"},  // Leixões
+ MOR :{a:"#1c7c3a",b:"#ffffff",st:"uni"},  // Moreirense
+ MRC :{a:"#d40026",b:"#ffffff",st:"uni"},  // Marco
+ MRT :{a:"#d40026",b:"#1c7c3a",st:"uni"},  // Marítimo
+ NAC :{a:"#ffffff",b:"#111111",st:"ray"},  // Nacional
+ NAV :{a:"#1c7c3a",b:"#ffffff",st:"ray"},  // Naval
+ OLH :{a:"#d40026",b:"#111111",st:"ray"},  // Olhanense
+ OLI :{a:"#d40026",b:"#1c4fa0",st:"uni"},  // Oliveirense
+ OLM :{a:"#5b2d8e",b:"#1c4fa0",st:"uni"},  // Olivais e Moscavide
+ OVA :{a:"#111111",b:"#ffffff",st:"ray"},  // Ovarense
+ PAC :{a:"#f7d917",b:"#1c7c3a",st:"uni"},  // Paços de Ferreira
+ PNL :{a:"#d40026",b:"#111111",st:"uni"},  // Penafiel
+ PTM :{a:"#111111",b:"#ffffff",st:"uni"},  // Portimonense
+ RIO :{a:"#1c7c3a",b:"#ffffff",st:"ray"},  // Rio Ave
+ SCC :{a:"#1c7c3a",b:"#111111",st:"uni"},  // Sporting Covilhã
+ SGS :{a:"#d40026",b:"#ffffff",st:"uni"},  // Salgueiros
+ SPO :{a:"#1c7c3a",b:"#ffffff",st:"ray"},  // Sporting Portugal
+ STC :{a:"#d40026",b:"#ffffff",st:"uni"},  // Santa Clara
+ TIR :{a:"#111111",b:"#ffffff",st:"uni"},  // Tirsense
+ TOE :{a:"#7a1f3d",b:"#0a2a6b",st:"uni"},  // Torreense
+ TRF :{a:"#d40026",b:"#1c4fa0",st:"uni"},  // Trofense
+ ULE :{a:"#ffffff",b:"#d40026",st:"uni"},  // União Leiria
+ UMA :{a:"#f7d917",b:"#1c4fa0",st:"uni"},  // União Madeira
+ VGU :{a:"#ffffff",b:"#111111",st:"uni"},  // Vitória Guimarães
+ VIZ :{a:"#37a6dc",b:"#0a2a6b",st:"uni"},  // Vizela
+ VRZ :{a:"#ffffff",b:"#111111",st:"uni"},  // Varzim
+ VSE :{a:"#ffffff",b:"#111111",st:"uni"},  // Vitória Setúbal
 };
 let _blN=0;
 /* L'encre du code court dans l'écu : la couleur du club si elle se lit (écu uni), sinon bleu nuit ou blanc cassé,
@@ -7219,7 +7304,87 @@ const CLUBS_DEU=[
  {id:"WSV", nom:"Wuppertaler SV",           stade:"Stadion am Zoo",                  cap:23067,  pres:1, budget:6e6},
  {id:"ZWI", nom:"FSV Zwickau",              stade:"Westsachsenstadion",              cap:5000,   pres:1, budget:6e6},
 ];
-function metaClub(id){ return CLUBS.find(c=>c.id===id)||CLUBS_D2.find(c=>c.id===id)||CLUBS_EXTRA.find(c=>c.id===id)||CLUBS_ANG.find(c=>c.id===id)||CLUBS_ITA.find(c=>c.id===id)||CLUBS_ESP.find(c=>c.id===id)||CLUBS_DEU.find(c=>c.id===id); }
+/* ---------- LES CLUBS PORTUGAIS (POR-A, v3.99) ----------
+   Les 64 clubs qui ont traversé la première division (Primeira Divisão, puis Primeira Liga dès 1999-2000) et la
+   deuxième (Divisão de Honra, née en 1990-91, puis Segunda Liga et Liga de Honra) entre 1990-91 et 2009-10, relevés
+   sur les quarante classements finaux de la Wikipédia anglaise (« 1990–91 Primeira Divisão » … « 2009–10 Liga de
+   Honra »), l'union faisant la liste ; un club lié sous deux titres reste un club (Estrela da Amadora, Académico
+   de Viseu, le Naval 1º de Maio, le Sporting de Covilhã). Même règle que pour les autres pays : le stade est celui
+   du DÉBUT de la fenêtre (1990) ou de la première saison du club, STADE_EPOQUE porte les déménagements (les stades
+   de l'Euro 2004). Capacités : le chiffre de l'époque quand la source en donne un (la Luz à 120 000 de 1985 à 1994,
+   les Antas à 95 000 depuis 1986, Alvalade à 75 000, les Barreiros à 17 000, le vieux Coimbra à 15 000), sinon
+   celui de l'infobox du stade ou du club (Wikipédia anglaise, la portugaise ou la française quand l'anglaise
+   manque, relevées le 26/12/2026). Budgets au barème FRANÇAIS du moteur. Trois identifiants sont ceux que le
+   vivier d'Europe porte DÉJÀ (BEN, FCP, SPO). Codes pris ailleurs, donc contournés : AVC (Alverca), DAV (Aves),
+   GDC (Chaves), CPM (Campomaiorense), FMU (Freamunde), GVI (Gil Vicente), RIO (Rio Ave), TRF (Trofense).
+   Voir « LES CLUBS PORTUGAIS » dans CLAUDE.md. */
+const CLUBS_POR=[
+ {id:"ACO", nom:"Académica",              stade:"Estádio Municipal de Coimbra",                    cap:15000,  pres:2, budget:8e6},
+ {id:"ACV", nom:"Académico Viseu",        stade:"Estádio do Fontelo",                              cap:6912,   pres:1, budget:6e6},
+ {id:"AGU", nom:"Águeda",                 stade:"Estádio Municipal de Águeda",                     cap:10000,  pres:1, budget:6e6},
+ {id:"AMO", nom:"Amora",                  stade:"Estádio da Medideira",                            cap:1500,   pres:1, budget:6e6},
+ {id:"AVC", nom:"Alverca",                stade:"Complexo Desportivo FC Alverca",                  cap:6932,   pres:1, budget:6e6},
+ {id:"BCB", nom:"Benfica Castelo Branco", stade:"Estádio Municipal Vale do Romeiro",               cap:2500,   pres:1, budget:6e6},
+ {id:"BEL", nom:"Belenenses",             stade:"Estádio do Restelo",                              cap:19856,  pres:4, budget:18e6},
+ {id:"BEM", nom:"Beira-Mar",              stade:"Estádio Mário Duarte",                            cap:12000,  pres:3, budget:13e6},
+ {id:"BEN", nom:"Benfica",                stade:"Estádio da Luz",                                  cap:120000, pres:9, budget:75e6},
+ {id:"BJA", nom:"Beja",                   stade:"Complexo Desportivo Fernando Mamede",             cap:4200,   pres:1, budget:6e6},
+ {id:"BOA", nom:"Boavista",               stade:"Estádio do Bessa",                                cap:28263,  pres:5, budget:26e6},
+ {id:"BRG", nom:"SC Braga",               stade:"Estádio 1º de Maio",                              cap:28000,  pres:4, budget:18e6},
+ {id:"BRR", nom:"Barreirense",            stade:"Campo da Verderena",                              cap:2480,   pres:1, budget:6e6},
+ {id:"CPM", nom:"Campomaiorense",         stade:"Estádio Capitão César Correia",                   cap:7500,   pres:1, budget:6e6},
+ {id:"CRG", nom:"Carregado",              stade:"Campo José Lacerda Pinto Barreiros",              cap:1000,   pres:1, budget:6e6},
+ {id:"DAV", nom:"Desportivo Aves",        stade:"Estádio do CD Aves",                              cap:6230,   pres:1, budget:6e6},
+ {id:"EAM", nom:"Estrela Amadora",        stade:"Estádio José Gomes",                              cap:9288,   pres:3, budget:13e6},
+ {id:"ELV", nom:"O Elvas",                stade:"Estádio Patalino",                                cap:6200,   pres:1, budget:6e6},
+ {id:"EPR", nom:"Estoril",                stade:"Estádio António Coimbra da Mota",                 cap:8000,   pres:2, budget:8e6},
+ {id:"ESD", nom:"Esposende",              stade:"Estádio Padre Sá Pereira",                        cap:1700,   pres:1, budget:6e6},
+ {id:"ESN", nom:"Espinho",                stade:"Estádio Comendador Manuel Violas",                cap:7500,   pres:2, budget:8e6},
+ {id:"FAM", nom:"Famalicão",              stade:"Estádio Municipal 22 de Junho",                   cap:5186,   pres:2, budget:8e6},
+ {id:"FAR", nom:"Farense",                stade:"Estádio de São Luís",                             cap:7000,   pres:3, budget:13e6},
+ {id:"FAT", nom:"Fátima",                 stade:"Estádio Municipal de Fátima",                     cap:1545,   pres:1, budget:6e6},
+ {id:"FCM", nom:"FC Maia",                stade:"Estádio Dr. José Vieira de Carvalho",             cap:12000,  pres:1, budget:6e6},
+ {id:"FCP", nom:"FC Porto",               stade:"Estádio das Antas",                               cap:95000,  pres:9, budget:75e6},
+ {id:"FEI", nom:"Feirense",               stade:"Estádio Marcolino de Castro",                     cap:5401,   pres:1, budget:6e6},
+ {id:"FEL", nom:"Felgueiras",             stade:"Estádio Dr. Machado de Matos",                    cap:7540,   pres:1, budget:6e6},
+ {id:"FMU", nom:"Freamunde",              stade:"Complexo Desportivo do SC Freamunde",             cap:3919,   pres:1, budget:6e6},
+ {id:"GDC", nom:"Chaves",                 stade:"Estádio Municipal de Chaves",                     cap:8400,   pres:3, budget:13e6},
+ {id:"GON", nom:"Gondomar",               stade:"Estádio de São Miguel",                           cap:2450,   pres:1, budget:6e6},
+ {id:"GVI", nom:"Gil Vicente",            stade:"Estádio Adelino Ribeiro Novo",                    cap:8500,   pres:2, budget:8e6},
+ {id:"IMO", nom:"Imortal",                stade:"Estádio Municipal de Albufeira",                  cap:3500,   pres:1, budget:6e6},
+ {id:"LAM", nom:"União Lamas",            stade:"Estádio Comendador Henrique Amorim",              cap:9000,   pres:1, budget:6e6},
+ {id:"LCA", nom:"Leça",                   stade:"Estádio do Leça FC",                              cap:4529,   pres:1, budget:6e6},
+ {id:"LLT", nom:"Louletano",              stade:"Estádio Municipal de Loulé",                      cap:5000,   pres:1, budget:6e6},
+ {id:"LUS", nom:"Lusitano VRSA",          stade:"Estádio Municipal de Vila Real de Santo António", cap:2896,   pres:1, budget:6e6},
+ {id:"LXS", nom:"Leixões",                stade:"Estádio do Mar",                                  cap:6000,   pres:2, budget:8e6},
+ {id:"MOR", nom:"Moreirense",             stade:"Estádio Comendador Joaquim de Almeida Freitas",   cap:6150,   pres:1, budget:6e6},
+ {id:"MRC", nom:"Marco",                  stade:"Estádio Municipal de Marco de Canaveses",         cap:6000,   pres:1, budget:6e6},
+ {id:"MRT", nom:"Marítimo",               stade:"Estádio dos Barreiros",                           cap:17000,  pres:4, budget:18e6},
+ {id:"NAC", nom:"Nacional",               stade:"Estádio dos Barreiros",                           cap:17000,  pres:2, budget:8e6},
+ {id:"NAV", nom:"Naval",                  stade:"Estádio Municipal José Bento Pessoa",             cap:9000,   pres:1, budget:6e6},
+ {id:"OLH", nom:"Olhanense",              stade:"Estádio José Arcanjo",                            cap:5661,   pres:1, budget:6e6},
+ {id:"OLI", nom:"Oliveirense",            stade:"Estádio Carlos Osório",                           cap:1750,   pres:1, budget:6e6},
+ {id:"OLM", nom:"Olivais e Moscavide",    stade:"Estádio Alfredo Marques Augusto",                 cap:2730,   pres:1, budget:6e6},
+ {id:"OVA", nom:"Ovarense",               stade:"Estádio Marques da Silva",                        cap:3200,   pres:1, budget:6e6},
+ {id:"PAC", nom:"Paços de Ferreira",      stade:"Estádio da Mata Real",                            cap:5250,   pres:2, budget:8e6},
+ {id:"PNL", nom:"Penafiel",               stade:"Estádio Municipal 25 de Abril",                   cap:5230,   pres:2, budget:8e6},
+ {id:"PTM", nom:"Portimonense",           stade:"Estádio Municipal de Portimão",                   cap:4961,   pres:2, budget:8e6},
+ {id:"RIO", nom:"Rio Ave",                stade:"Estádio dos Arcos",                               cap:5300,   pres:2, budget:8e6},
+ {id:"SCC", nom:"Sporting Covilhã",       stade:"Estádio Municipal José dos Santos Pinto",         cap:3500,   pres:1, budget:6e6},
+ {id:"SGS", nom:"Salgueiros",             stade:"Estádio Engenheiro Vidal Pinheiro",               cap:11000,  pres:3, budget:13e6},
+ {id:"SPO", nom:"Sporting Portugal",      stade:"Estádio José Alvalade",                           cap:75000,  pres:7, budget:42e6},
+ {id:"STC", nom:"Santa Clara",            stade:"Estádio de São Miguel (Ponta Delgada)",           cap:12500,  pres:1, budget:6e6},
+ {id:"TIR", nom:"Tirsense",               stade:"Estádio Abel Alves de Figueiredo",                cap:8000,   pres:2, budget:8e6},
+ {id:"TOE", nom:"Torreense",              stade:"Estádio Manuel Marques",                          cap:2431,   pres:1, budget:6e6},
+ {id:"TRF", nom:"Trofense",               stade:"Estádio do CD Trofense",                          cap:5017,   pres:1, budget:6e6},
+ {id:"ULE", nom:"União Leiria",           stade:"Estádio Municipal de Leiria",                     cap:23888,  pres:2, budget:8e6},
+ {id:"UMA", nom:"União Madeira",          stade:"Estádio dos Barreiros",                           cap:17000,  pres:2, budget:8e6},
+ {id:"VGU", nom:"Vitória Guimarães",      stade:"Estádio Municipal de Guimarães",                  cap:15000,  pres:5, budget:26e6},
+ {id:"VIZ", nom:"Vizela",                 stade:"Estádio do FC Vizela",                            cap:6000,   pres:1, budget:6e6},
+ {id:"VRZ", nom:"Varzim",                 stade:"Estádio do Varzim SC",                            cap:7280,   pres:1, budget:6e6},
+ {id:"VSE", nom:"Vitória Setúbal",        stade:"Estádio do Bonfim",                               cap:15497,  pres:4, budget:18e6},
+];
+function metaClub(id){ return CLUBS.find(c=>c.id===id)||CLUBS_D2.find(c=>c.id===id)||CLUBS_EXTRA.find(c=>c.id===id)||CLUBS_ANG.find(c=>c.id===id)||CLUBS_ITA.find(c=>c.id===id)||CLUBS_ESP.find(c=>c.id===id)||CLUBS_DEU.find(c=>c.id===id)||CLUBS_POR.find(c=>c.id===id); }
 /* Le prestige des fiches est celui de 1995 : une carrière lancée à une autre saison prend celui de son époque
    ([à partir de, prestige] ; null rend la valeur de la fiche). Le budget suit dans la même proportion. */
 const PRES_EPOQUE={
@@ -7370,6 +7535,25 @@ const PRES_EPOQUE={
  VFB:[[1991,7],[1994,6],[2003,7]],
  WER:[[1995,5],[2003,7]],
  WOB:[[1997,3],[2001,4],[2009,6]],
+ /* --- Portugal (POR-A) : Benfica au creux de 2001 (sixième, sans Europe) puis champion en 2005, Porto au sommet
+    dès la Coupe UEFA de 2003, le Sporting champion en 2000, Boavista champion en 2001 puis relégué en 2008, Vitória
+    de Guimarães une saison en deuxième division (2006-07), Braga dans son nouveau stade, Belenenses descendu en
+    1991, l'Académica et Nacional entre les deux divisions, Farense et Salgueiros tombés en 2002. Des jugements, un
+    cran par vraie marche, l'année étant celle de la saison qui suit le fait. --- */
+ ACO:[[1997,3],[1999,2],[2002,3]],
+ BEL:[[1991,3],[1992,4]],
+ BEN:[[2001,7],[2005,9]],
+ BOA:[[2001,7],[2008,3]],
+ BRG:[[2003,5]],
+ FAR:[[2002,1]],
+ FCP:[[2003,10]],
+ GDC:[[1999,2]],
+ GVI:[[1999,3],[2006,2]],
+ NAC:[[2002,3],[2004,4]],
+ SGS:[[2002,1]],
+ SPO:[[2000,8]],
+ VGU:[[2006,3],[2007,5]],
+ VSE:[[1991,3],[1993,4]],
 };
 // le stade aussi : [à partir de, nom, places] ; null rend celui de la fiche (sources : Wikipédia, vérifié le 30/09/2026)
 const STADE_EPOQUE={
@@ -7532,6 +7716,26 @@ const STADE_EPOQUE={
  UNI:[[2008,"Friedrich-Ludwig-Jahn-Sportpark",19708],[2009,null]],
  VFB:[[1993,"Gottlieb-Daimler-Stadion",60058],[2008,"Mercedes-Benz Arena",60058]],
  WOB:[[2002,"Volkswagen Arena",30000]],
+ /* --- Portugal (POR-A) : les stades de l'Euro 2004 (la nouvelle Luz, le nouvel Alvalade, le Dragão, Braga,
+    Aveiro, le Bessa du XXIe siècle, Coimbra, Guimarães, puis l'Algarve en 2004 pour Farense et Louletano), datés par
+    la saison du premier match ; la Luz ramenée à 78 000 places en 1994, les Antas à 48 297 assises en 1997 ; Gil
+    Vicente à Barcelos (2004) ; Nacional quitte les Barreiros pour la Choupana (février 1999, saison 1998-99), qui
+    devient l'Estádio da Madeira en 2007 ; les Barreiros réduits à 5 000 places par les travaux de juillet 2009 ;
+    União quitte les Barreiros en 2008. --- */
+ ACO:[[2003,"Estádio Cidade de Coimbra",29622]],
+ BEM:[[2003,"Estádio Municipal de Aveiro",32830]],
+ BEN:[[1994,"Estádio da Luz",78000],[2003,"Estádio da Luz",68100]],
+ BOA:[[2003,"Estádio do Bessa Século XXI",28263]],
+ BRG:[[2003,"Estádio Municipal de Braga",30286]],
+ FAR:[[2004,"Estádio Algarve",30305]],
+ FCP:[[1997,"Estádio das Antas",48297],[2003,"Estádio do Dragão",50033]],
+ GVI:[[2004,"Estádio Cidade de Barcelos",12046]],
+ LLT:[[2004,"Estádio Algarve",30305]],
+ MRT:[[2009,"Estádio dos Barreiros",5000]],
+ NAC:[[1998,"Estádio Eng.º Rui Alves",2500],[2007,"Estádio da Madeira",5200]],
+ SPO:[[2003,"Estádio José Alvalade",50095]],
+ UMA:[[2008,"Campo Adelino Rodrigues",2000]],
+ VGU:[[2003,"Estádio D. Afonso Henriques",30029]],
 };
 function metaSaison(id, an){
   const c=metaClub(id); if(!c) return c;
@@ -41245,7 +41449,10 @@ function fabriqueMatch3D(THREE, o){
   { const neige = CIEL==='neige'?.5 : CIEL==='gel'?.22 : 0, boue = o.meteo==='boue'?.55 : CIEL==='pluie'?.18 : 0;
     if(neige||boue){ matPelouse.map.dispose(); matPelouse.map=texturePelouse(neige,boue); matPelouse.needsUpdate=true; }
     // la vitrine de l'écran Club : un voile léger (choix de l'auteur du 24/11/2026 : « diminue l'intensité du brouillard »)
-    if(CIEL==='brouillard') scene.fog = o.vitrine ? new THREE.Fog(0xb9bcc0, 285, 470) : new THREE.Fog(0xb9bcc0, 230, 330); }
+    // le direct (v3.98, choix de l'auteur du 24/12/2026 : « même les gens en tribune doivent pouvoir voir le match ») : la caméra est
+    // à 300 du point visé, donc environ 13 % de voile au rond central, 30 % au fond de la pelouse, 40 % en tribune d'en face, jamais opaque
+    if(CIEL==='brouillard') scene.fog = o.vitrine ? new THREE.Fog(0xb9bcc0, 285, 470) : new THREE.Fog(0xb9bcc0, 255, 590); }
+  const BRUME_NUIT = new THREE.Color(0x8e9bab);             // de nuit, la brume accroche les projecteurs : un voile clair, pas un voile noir
   function ambianceCible(){
     const a=AMB[HEURE], c=CIEL, gris = c==='pluie'?.55 : c==='neige'?.8 : c==='brouillard'?.65 : 1;
     return { fond:new THREE.Color(a.fond).lerp(new THREE.Color(HEURE==='nuit'?0x0d121c:0x9aa3a8),1-gris), sCol:new THREE.Color(a.soleil[0]), sI:a.soleil[1]*gris,
@@ -41822,7 +42029,8 @@ function fabriqueMatch3D(THREE, o){
     const c=ambianceCible(), k=Math.min(1,dt*(DEC.lumiere && HEURE!==HEURE0 ? .12 : 2));   // la nuit tombe doucement
     ambC.fond.lerp(c.fond,k); ambC.sCol.lerp(c.sCol,k); ambC.sI+=(c.sI-ambC.sI)*k; ambC.hCiel.lerp(c.hCiel,k); ambC.hSol.lerp(c.hSol,k);
     ambC.hI+=(c.hI-ambC.hI)*k; ambC.spots+=(c.spots-ambC.spots)*k; ambC.pos.lerp(c.pos,k);
-    scene.background=ambC.fond; if(scene.fog) scene.fog.color.copy(ambC.fond);
+    scene.background=ambC.fond; if(scene.fog){ scene.fog.color.copy(ambC.fond);
+      if(!o.vitrine) scene.fog.color.lerp(BRUME_NUIT, .7*(1-clamp((ambC.fond.r+ambC.fond.g+ambC.fond.b)/.9,0,1))); }
     soleil.color.copy(ambC.sCol); soleil.intensity=ambC.sI; soleil.position.copy(ambC.pos);
     hemi.color.copy(ambC.hCiel); hemi.groundColor.copy(ambC.hSol); hemi.intensity=ambC.hI;
     for(const s of pylones) s.intensity=ambC.spots;
