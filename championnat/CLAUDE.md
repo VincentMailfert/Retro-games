@@ -6832,7 +6832,7 @@ n'ayant de date d'avant le coup d'envoi ; **Arsenal et Portsmouth à trois attaq
 de Stoke : le piège d'Isaiah Osbourne (2007-08) rejoué. `_graphie` lui garde « Abdoulaye Faye ». Nicky Hunt (« N. Hunt », Derby) et Noel
 Hunt (Reading) sont deux hommes.
 
-**LE RELEVÉ REFAIT DATE PAR DATE (24/12/2026, choix de l'auteur).** Les quarante pages d'effectif Transfermarkt ont été relues par
+**LE RELEVÉ REFAIT DATE PAR DATE (v4.00, 24/12/2026, choix de l'auteur).** Les quarante pages d'effectif Transfermarkt ont été relues par
 Firecrawl (le terminal n'a pas accès au site ; l'auteur a donné son accord), recoupées avec les deux listes de transferts de la
 Wikipédia anglaise (été 2009, hiver 2009-10). **Cinquante-huit hommes du jeu portaient une date d'arrivée en cours de saison** (Vieira, Maxi Rodríguez,
 Wilshere, Gudjohnsen, Moses, Mido, Ilan…), et le relevé avait marqué « 0 » presque tous ceux arrivés entre le 1er et le 14 août (Darren
