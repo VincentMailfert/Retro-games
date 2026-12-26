@@ -8234,6 +8234,85 @@ glissé dans le plateau vingt (code inconnu, club allemand, fiche, stade, puis t
 réel par cas réel et avec une note (les doubles noms espagnols, comme « Martín » déjà noté en Italie).
 Gardé par **`harness-espagne.cjs`**.
 
+### LES CLUBS PORTUGAIS (POR-A, v3.99, tâche planifiée du 26/12/2026)
+Première étape du lot structure qui précède le Portugal, calquée sur DEU-A. **Choisie par l'ordre de priorité du
+11/12/2026 parce que tout ce qui la précède était arrêté** : FRA 2019-20 (première case française) a reçu la vérification
+humaine de Transfermarkt sur la page de temps de jeu du Paris SG, sur les trois domaines, au premier essai puis à trois
+reprises après dix minutes de pause, sans une seule page servie ; toutes les saisons françaises, anglaises, allemandes et
+espagnoles ont besoin de la même source ; ITA 2010-11 à 2017-18 attendent la décision de l'auteur sur le registre italien
+figé (Novara ou Varese en Serie B chaque saison de 2010-11 à 2017-18), et l'Italie d'après 2018 n'a pas de relevé de secours
+(calcio-seriea.net s'arrête en 2017-18). POR-A ne lit que Wikipédia. Comme les lots des autres pays, rien du moteur n'est
+touché, une seule ligne de code l'est (`metaClub`, qui cherche désormais aussi dans `CLUBS_POR`, **après** les tables
+française, anglaise, italienne, espagnole et allemande). Aucune saison portugaise n'est jouable.
+
+**Combien de clubs, et comment on l'a su : 64.** Les **quarante classements finaux** (première et deuxième division, de
+1990-91 à 2009-10) lus sur la Wikipédia anglaise (`teamN` et `name_XXX=[[…]]` des modules de classement) : « Primeira
+Divisão » jusqu'en 1998-99 puis « Primeira Liga », « Segunda Divisão de Honra » (née en 1990-91, avant elle la deuxième
+division se jouait en trois zones) puis « Segunda Liga » (1999-2005) et « Liga de Honra » (2005-2010). Contrôle : la
+première division compte 20 clubs en 1990-91, 18 de 1991-92 à 2005-06, **16 de 2006-07 à 2009-10** ; la deuxième 20 en
+1990-91, 18 ensuite, 16 dès 2006-07. Un club lié sous deux titres reste un club : Estrela da Amadora (l'article du club de
+1932 et celui d'aujourd'hui), Académico de Viseu (le club de 1914 et sa reprise de 2005), le Naval 1º de Maio, le Sporting de
+Covilhã, et les graphies avec ou sans points (« S.C. Braga », « SC Braga »).
+
+**Les identifiants : trois partages voulus, huit contournements.** `BEN`, `FCP` et `SPO` sont déjà dans le vivier d'Europe :
+même club, même code, même nom (« Benfica », « FC Porto », « Sporting Portugal »), et ils y gagnent leurs couleurs. Codes pris
+ailleurs, donc contournés : `AVC` Alverca, `DAV` Desportivo das Aves, `GDC` Chaves, `CPM` Campomaiorense, `FMU` Freamunde,
+`GVI` Gil Vicente, `RIO` Rio Ave, `TRF` Trofense. `POR` reste Portsmouth, `ACA` Ajaccio (l'Académica est `ACO`).
+
+**Les stades et les capacités** (Wikipédia anglaise, la portugaise puis la française quand l'anglaise manque, 26/12/2026).
+Le stade est celui de la première saison du club dans la fenêtre, sous le nom qu'il portait alors (Estádio Municipal de
+Coimbra, de Guimarães, de Chaves, de Leiria ; Estádio dos Arcos de Rio Ave ; Estádio da Mata Real de Paços ; Estádio Municipal
+22 de Junho de Famalicão). **Chiffres d'époque pris dans le texte** : la Luz à 120 000 (1985-1994) puis 78 000, les Antas à
+95 000 (décembre 1986) puis 48 297 assises (été 1997), le vieil Alvalade à 75 000 (« des années 80 à la fin des années 90 »),
+les Barreiros à 17 000, le vieux Coimbra à près de 15 000 places, le Municipal de Guimarães à 15 000 (le chiffre de 1965 :
+l'agrandissement de 1991 n'a pas de chiffre à la source), la Mata Real à 5 250 (avant les travaux de 2000-2013), la Choupana
+à 2 500 places (une seule tribune) en 1999. Sinon l'infobox. **Écarts écrits** : la jauge du Complexo Desportivo d'Alverca
+(6 932) est celle d'après les travaux de 2025, celle de Portimão (4 961) celle de 2011, celle du stade de Leiria (23 888)
+celle du stade reconstruit, faute de chiffre plus ancien ; Espinho (Estádio Comendador Manuel Violas, 7 500) est lu sur la
+Wikipédia française ; le stade de Fátima est nommé « Estádio Municipal de Fátima » (l'actuel porte le nom du pape François,
+élu en 2013) ; **le stade de Moreirense d'avant 2002 n'est nommé par aucune source** : le club garde celui de 2002 sur toute
+la fenêtre (sa première saison dans la fenêtre est 1995-96, en deuxième division) ; Vidal Pinheiro, fermé en 2005, reste le
+stade de Salgueiros (sorti de la fenêtre après 2003-04) ; Leiria a joué ailleurs deux saisons pendant les travaux de l'Euro
+(2001-2003, lieu non nommé par la source), non compté. Plancher du harnais : 1 000 places (Carregado).
+
+**Quatorze clubs déménagent ou voient leur stade changer** (`STADE_EPOQUE`), datés par la saison du premier match : la nouvelle
+Luz, le nouvel Alvalade, le Dragão, le Municipal de Braga, le Municipal d'Aveiro, le Bessa du XXIe siècle, la Cidade de Coimbra
+et le D. Afonso Henriques en 2003 (les stades de l'Euro 2004), l'Algarve en 2004 pour Farense et Louletano, Barcelos en 2004
+pour Gil Vicente, la Choupana de Nacional en 1998 (premier match le 13 février 1999) devenue l'Estádio da Madeira en 2007,
+les Barreiros réduits à 5 000 places par les travaux de juillet 2009, União sorti des Barreiros en 2008 (Campo Adelino
+Rodrigues).
+
+**Le standing** (`PRES_EPOQUE`, quatorze clubs) : Benfica de 9 à 7 en 2001 (sixième, sans Europe) puis 9 en 2005 (champion),
+Porto à 10 dès la Coupe UEFA de 2003, le Sporting à 8 après le titre de 2000, Boavista à 7 après le sien (2001) puis 3 en 2008
+(relégué), Vitória de Guimarães à 3 une saison (2006-07, deuxième division), Braga à 5 avec son stade, Belenenses descendu en
+1991, l'Académica et Nacional entre les deux divisions, Chaves en deuxième division de 1999 à 2006, Gil Vicente monté en 1999
+et redescendu en 2006, Vitória de Setúbal descendu en 1991, Farense et Salgueiros tombés en 2002. Des jugements, un cran par
+vraie marche, l'année étant celle de la saison qui suit le fait (comme Wolfsburg à 6 en 2009).
+
+**Les couleurs** : infobox (maillot, short, motif) et texte des Wikipédia anglaise et portugaise, ramenées à la palette maison
+**sans exception**. Les cerceaux (Sporting, Leça, Naval, Ovarense) sont rayés, comme ceux des QPR ; le damier de Boavista et
+la moitié noire de Farense sont coupés en deux ; le maillot tricolore d'Estrela (rouge, blanc, vert) est coupé rouge et vert.
+**Un maillot d'une seule couleur à la source** garde un liseré blanc, ou noir sur un écu blanc : c'est le trait du dessinateur
+(le liseré de l'écu uni), pas une couleur du club ; quatorze clubs sont dans ce cas, listés en commentaire au-dessus de leurs
+blasons. **Lusitano de Vila Real de Santo António n'a aucune couleur à la source** (une saison, 1990-91) : pas de blason, l'écu
+gris générique du dessinateur. **À relire par l'auteur** : Vitória de Setúbal et Vitória de Guimarães sont blancs à liseré
+noir faute de seconde couleur lue (l'infobox ne donne que le blanc), Gil Vicente rouge à liseré blanc (les seconds maillots
+« bleu et blanc » n'ont pas été pris).
+
+**Sept derbys**, tous relevés sur « List of association football club rivalries in Europe » (Wikipédia anglaise, section
+Portugal) : Lisbonne (Benfica-Sporting), l'Invicta (Porto-Boavista), le Minho (Braga-Guimarães), Madère (Marítimo-Nacional),
+l'Algarve (Farense-Olhanense), le Centre (Académica-Leiria) et la Mer (Varzim-Rio Ave). `RIVAL` étant un pour un, **O Clássico
+Benfica-Porto reste hors de la table** (Benfica prend Lisbonne, Porto l'Invicta), comme le Clásico et le Klassiker : choix à
+valider par l'auteur. Restent dehors : União dans le derby de Madère, Portimonense dans celui de l'Algarve, Beira-Mar dans
+celui du Centre, Leixões et Leça dans celui de la Mer, Porto-Sporting et Guimarães-Boavista.
+
+**Ce qui n'est pas fait, exprès.** La monnaie : l'item « escudos puis euros » de la ligne POR-A n'a plus d'objet, l'auteur a
+tranché le 12/11/2026 (ITA-B) que tous les championnats comptent en « M » sans devise. Les sponsors et équipementiers
+portugais : **liste arrêtée par l'auteur, elle l'attend** (rien d'écrit). La première division à 18 puis 16 clubs : la règle
+des divisions qui ne font pas vingt (repêchés de deuxième division, écrits au journal) s'appliquera aux saisons. Le reste du
+cadre local : POR-B.
+Gardé par **`harness-clubs-por.cjs`**.
+
 ### MOD-A — L'époque moderne (v3.60, tâche planifiée du 13/12/2026)
 
 L'étape de structure qui ouvre les saisons 2010-11 à 2025-26 (section « Après 2010 » de `chantier-saisons.md`).
