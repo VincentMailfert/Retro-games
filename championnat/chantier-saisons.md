@@ -449,8 +449,15 @@ La Primera passe à **22 clubs** de 1995 à 1997 avant de revenir à 20 : deux �
 
 Ajouté le 09/11/2026 à la demande de l'auteur : le Portugal suit l'Allemagne, puis l'Écosse.
 
-- [ ] **POR-A — Les clubs** : métadonnées, couleurs vérifiées, blasons, derbys (Lisbonne Benfica-Sporting,
+- [x] **POR-A — Les clubs** : métadonnées, couleurs vérifiées, blasons, derbys (Lisbonne Benfica-Sporting,
       O Clássico Porto-Benfica, le Minho Braga-Guimarães), escudos puis euros à l'affichage.
+      *Fait le 26/12/2026 (v3.99) par la tâche de nuit, choisie par l'ordre de priorité (FRA 2019-20 arrêtée par la
+      vérification humaine de Transfermarkt, au premier essai et à trois reprises ; ITA 2010-11 à 2017-18 en attente de
+      l'auteur pour Novara et Varese). `CLUBS_POR` : 64 clubs (les quarante classements de 1990-91 à 2009-10), trois codes
+      partagés avec le vivier d'Europe (BEN, FCP, SPO), huit contournés, les stades de l'Euro 2004 dans `STADE_EPOQUE`,
+      quatorze standings, sept derbys (O Clássico hors de la table, comme le Clásico). Lusitano VRSA sans couleurs à la
+      source (écu gris). Sponsors et équipementiers : ils attendent l'auteur. Voir « LES CLUBS PORTUGAIS » dans `CLAUDE.md`,
+      gardé par `harness-clubs-por.cjs`.*
 - [ ] **POR-B — Le cadre local** : première division / deuxième division (Divisão de Honra, puis Liga de
       Honra), Taça de Portugal, sièges européens portugais par saison, textes et sélection portugaise.
 - [ ] **POR-C — Le harnais** : `harness-portugal.cjs`.
