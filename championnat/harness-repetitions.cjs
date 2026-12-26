@@ -38,7 +38,7 @@ global.getComputedStyle = () => makeStub();
 global.requestAnimationFrame = (cb) => setTimeout(cb, 0);
 global.cancelAnimationFrame = (id) => clearTimeout(id);
 
-const epilogue = "\n;return {nouvellePartie,simuleMatch,simuleReste,genEvCoupe,clubById,COMM,MOTIFS_COMM,motifDe,monteeUn,monteeDeux,phaseTir,MONTEE_BUT,MONTEE_CONTRE,MONTEE_FRAPPE,MONTEE_LOIN,MONTEE_LOIN_FRAPPE,MONTEE_LOB,MONTEE_LOB_FRAPPE,MONTEE_ARRET,MONTEE_ARRET_FRAPPE,TIRS_LOIN,TIRS_LOB,TIRS_ARRET,TIRS_CF,MONTEE_VOIE,VOIES_TIR,voieTir,BUT_SANS_PASSE,BUT_CORNER_DIRECT,onze,CLUBS,getG:function(){return G;}};";
+const epilogue = "\n;return {nouvellePartie,simuleMatch,simuleReste,genEvCoupe,clubById,COMM,MOTIFS_COMM,motifDe,monteeUn,monteeDeux,phaseTir,MONTEE_BUT,MONTEE_CONTRE,MONTEE_FRAPPE,MONTEE_LOIN,MONTEE_LOIN_FRAPPE,MONTEE_LOB,MONTEE_LOB_FRAPPE,MONTEE_ARRET,MONTEE_ARRET_FRAPPE,TIRS_LOIN,TIRS_LOB,TIRS_ARRET,TIRS_CF,MONTEE_VOIE,VOIES_TIR,voieTir,BUT_SANS_PASSE,BUT_CORNER_DIRECT,ETAT,METEO,TEMPS_ADD,annonceTA,LIGNES_DATEES,dEpoque,anneeJeu,onze,CLUBS,getG:function(){return G;}};";
 const api = new Function(script + epilogue)();
 
 let FAILS = 0;
@@ -545,6 +545,44 @@ console.log("\nK) Le résumé de mi-temps");
   }
   if (!jugeesAMoitie) ok("après un changement de consigne avant la pause, aucun jugement sur une demi-mi-temps");
   else fail(jugeesAMoitie + " résumé(s) de mi-temps rendus sur une mi-temps vue à moitié");
+}
+
+/* ===== L) les lignes datées et l'hygiène des pools (lot 3, 26/12/2026) =====
+   Une ligne qui parle de pellicule, de transistor ou de téléphones qui filment ne sort que dans son époque (LIGNES_DATEES).
+   Et la règle d'écriture de toujours : un jeton par ligne au plus (fmtC ne remplace que le premier), aucun jeton dans les
+   ambiances, la météo et l'état du match (poussés sans fmtC), aucun tiret long, aucune ligne en double entre deux pools. */
+console.log("\nL) Les lignes datées et l'hygiène des pools");
+{
+  const nus = [...api.COMM.amb, ...api.ETAT.flatMap((e) => e.lignes), ...api.METEO.flatMap((e) => e.amb)];
+  const toutes = [...Object.values(api.COMM).flat(), ...api.ETAT.flatMap((e) => e.lignes), ...api.METEO.flatMap((e) => e.amb)];
+  const perdues = api.LIGNES_DATEES.filter((d) => toutes.filter((l) => l.startsWith(d[0])).length !== 1);
+  if (!perdues.length) ok("les " + api.LIGNES_DATEES.length + " lignes datées retrouvent chacune leur phrase");
+  else fail("ligne datée sans phrase (ou avec plusieurs) : « " + perdues[0][0] + " »");
+  const avecJeton = nus.filter((l) => /\{[A-Z]\}/.test(l)), deux = toutes.filter((l) => ["{A}", "{G}", "{D}"].some((j) => l.split(j).length > 2));
+  if (!avecJeton.length && !deux.length) ok("aucun jeton dans les lignes poussées telles quelles, aucun jeton répété ailleurs");
+  else fail("jeton qui s'afficherait en clair : « " + (avecJeton[0] || deux[0]).slice(0, 60) + "… »");
+  const tirets = toutes.filter((l) => /\u2014/.test(l)), doubles = toutes.filter((l, i) => toutes.indexOf(l) !== i);
+  if (!tirets.length && !doubles.length) ok(toutes.length + " phrases, aucun tiret long, aucune en double");
+  else fail("tiret long ou doublon : « " + (tirets[0] || doubles[0]).slice(0, 60) + "… »");
+  const base = G.anBase; let faux = 0, dites = 0;
+  for (const an of [1990, 1995, 2000, 2005, 2012, 2018]) {
+    G.anBase = an - (G.saisonIdx || 1) + 1;
+    for (let k = 0; k < 250; k++) {
+      const h = G.clubs[k % G.clubs.length], a = G.clubs[(k * 7 + 3) % G.clubs.length];
+      if (h === a) continue;
+      frais(h, a);
+      for (const e of api.simuleMatch(h, a, true).ev) {
+        const g = e.x && gabaritDe(e.x), d = g && api.LIGNES_DATEES.find((d) => g.ligne.startsWith(d[0]));
+        if (d) { dites++; if (an < d[1] || an > d[2]) faux++; }
+      }
+    }
+  }
+  G.anBase = base;
+  if (dites > 50 && !faux) ok(dites + " lignes datées dites de 1990 à 2018, toutes dans leur époque");
+  else fail(faux ? faux + " ligne(s) hors de leur époque" : "trop peu de lignes datées tirées (" + dites + ")");
+  const ta = api.TEMPS_ADD.map((_, k) => api.annonceTA(1 + (k % 2), k));
+  if (ta.every((t) => /temps additionnel/.test(t) && /\d minutes?/.test(t) && !/1 minutes/.test(t))) ok("les " + ta.length + " annonces du temps additionnel disent toutes « temps additionnel » et leur compte");
+  else fail("une annonce du temps additionnel ne se reconnaît plus");
 }
 
 /* ===== bilan ===== */
