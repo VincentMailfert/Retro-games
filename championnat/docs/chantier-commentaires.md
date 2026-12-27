@@ -3,6 +3,72 @@
 Demandé par Vincent le 23 décembre 2026, pour ses congés. Branche : `chantier/commentaires`. Rien ne part sur `main` sans son accord.
 Ce document tient l'avancement. Les textes des directs lus ne sont jamais recopiés ici ni dans le jeu : on note des procédés et des chiffres.
 
+## Quatrième passage (27 décembre 2026, le soir)
+
+**109 phrases neuves**, qui s'ajoutent aux 251 des passages précédents. Deux chantiers : les familles qui se répétaient le plus vite, et un
+fil qui remarque aussi ce qui revient hors des buts.
+
+| Famille | Avant | Après | Matchs avant redite, avant | après |
+|---|---|---|---|---|
+| carton jaune | 32 | 45 | 13 | 19 |
+| sauvetage d'un défenseur | 24 | 33 | 15 | 21 |
+| suite d'un corner | 21 | 25 | 17 | 20 |
+| coup franc | 23 | 27 | 18 | 21 |
+| action qui meurt | 20 | 26 | 19 | 24 |
+| hors-jeu | 17 | 23 | 19 | 26 |
+| ambiance | 46 | 52 | 19 | 22 |
+| choc et soins | 15 | 18 | 21 | 25 |
+| poteau | 8 | 10 | 22 | 27 |
+| but refusé | 7 | 8 | 27 | 30 |
+| temps clair | 6 | 8 | 18 | 23 |
+| pluie | 6 | 8 | 38 | 51 |
+| boue | 4 | 7 | 45 | 81 |
+| vent | 4 | 8 | 46 | 88 |
+| froid | 5 | 7 | 55 | 69 |
+| été indien | 4 | 10 | 56 | 157 |
+| brouillard | 3 | 7 | 67 | 158 |
+| neige | 4 | 7 | 174 | 318 |
+| le fil remarque (8 situations, ci-dessous) | 0 | 25 | | |
+| mi-temps à zéro à zéro avec des occasions | 4 | 8 | | |
+
+Mesure : 3 000 matchs avant, 3 000 après, même graine, toutes les journées de la saison. Plus aucune famille ne se redit en moins de 18 matchs.
+
+### Le fil remarque ce qui revient
+`APRES_OCC`, lu par `annoteFil`, glisse une phrase après une occasion, un corner ou un hors-jeu : l'entrant qui se montre tout de suite, le joueur
+qui a une deuxième puis une troisième occasion, le gardien qui arrête tout, l'équipe qui attaque sans marquer, les corners qui s'additionnent,
+l'attaque qui retombe dans le piège du hors-jeu. `APRES_JAUNE` gagne l'entrant averti à peine arrivé. En tout, 2,1 phrases de mémoire par match, contre 1,9 avant.
+
+### Dix exemples
+1. « {A} rate l'immanquable, tombe à genoux... puis aperçoit le drapeau. Hors-jeu : rarement un homme aura été aussi content de l'être. »
+2. « Le mur est à neuf mètres, dit l'arbitre. À sept, dit {A}. À côté, dit le ballon. »
+3. « {A} prend le ballon, l'homme et un bout de pelouse. L'arbitre met jaune, le jardinier aurait mis rouge. »
+4. « Un ailier est parti dans le couloir il y a deux minutes. On est toujours sans nouvelles. » (brouillard)
+5. « La mascotte a retiré sa tête pour respirer. Dans la tribune familiale, trois enfants viennent de grandir d'un coup. » (à partir de 1998)
+6. « {A} joue le une-deux avec l'arbitre, bien malgré lui. L'arbitre ne rend pas le ballon, et {D} non plus. »
+7. « Frappe de {A} contrée, reprise contrée, troisième essai contré. Devant le but de {D}, on a monté un mur sans permis. »
+8. « {A} est à terre, il a très mal. Le ballon passe tout près, et il n'a plus mal du tout. »
+9. « Les papiers gras de la tribune ont pris possession du rond central. Ils défendent bien, et en bloc. » (vent)
+10. « Encore Anderson. Il est dans tous les coups, il ne lui manque que le bon. »
+
+### Choix faits
+- **Une mi-temps pleine de frayeurs n'est plus « fermée ».** Le résumé ne comptait que les tirs. Il disait « les deux gardiens auraient pu lire le
+  journal » après une barre transversale et deux sauvetages. Il compte maintenant aussi les poteaux, les buts refusés, les sauvetages et les coups francs.
+- **Pas de chiffre quand il peut être faux.** Le fil dit « encore » plutôt que « le troisième corner », parce qu'un arrêt du gardien peut avoir
+  raconté un corner de plus sans l'annoncer.
+- **L'ancien fil de coupe est abandonné.** Les étapes précédentes voulaient l'enrichir. Vérification faite, les soirs de coupe passent déjà par le moteur
+  du championnat, mémoire du fil comprise. `genEvCoupe` ne sert plus qu'en secours. Ses six phrases plates (`COUPE_AMB`) sont remplacées par
+  l'ambiance du championnat. Au passage, un arrêt pouvait y porter la pastille d'un tir raté : c'est corrigé.
+- `const VERSION` et `CLAUDE.md` n'ont pas bougé. À la mise en ligne, `CLAUDE.md` devra mentionner `APRES_OCC` et la disparition de `COUPE_AMB`.
+
+### Vérifications
+- Les 128 harnais du dossier sont passés. Un seul a rougi, l'accord 3D : il prenait un « tacle glissé » de défenseur pour un carton. La phrase a été réécrite, et ce harnais relancé est vert.
+  Ont été relancés après cette retouche, tous verts : répétitions, principal, banc, blessure, coupes, multiplex, accord 3D, match 3D.
+- La section M du harnais répétitions recompte les nouvelles situations dans le fil affiché, et vérifie la minute d'entrée des remplaçants.
+- Buts par match, à graines égales, trois séries de 8 000 matchs : 2,357 puis 2,327 ; 2,202 puis 2,205 ; 2,370 puis 2,359. L'écart moyen est
+  de un centième, dans le bruit de la mesure. Aucune de ces phrases ne touche au score.
+- Fantôme : 20 carrières vertes (graine 20261228). Une deuxième série (graine 20261229) donne une anomalie, décrite dans « Repéré, pas touché ».
+- Six matchs relus en entier, tous de la saison 1995-96. La relecture sur une saison récente reste à faire.
+
 ## Troisième passage (26 décembre 2026, le soir)
 
 **109 phrases neuves**, qui s'ajoutent aux 142 ci-dessous. La nouveauté : le fil se souvient de ce qui vient de se passer.
@@ -131,7 +197,14 @@ Mesure : 3 000 matchs avant, 3 000 après. « Matchs avant redite » : variantes
 - https://www.sofoot.com/articles/en-direct-lyon-union-saint-gilloise
 - https://www.sofoot.com/articles/en-direct-lens-bodo-glimt
 - https://www.sofoot.com/articles/en-direct-aston-villa-psg-2026
-Le 26 décembre au soir, les dix directs de la page sont tous lus. Il faut attendre les prochains, ou remonter les pages suivantes.
+- https://www.sofoot.com/articles/en-direct-losc-bayern-munich
+- https://www.sofoot.com/articles/en-direct-olympique-lyonnais-lillestrom
+- https://www.sofoot.com/articles/en-direct-arsenal-manchester-city-2026-11
+- https://www.sofoot.com/articles/en-direct-auxerre-marseille-2026
+- https://www.sofoot.com/articles/en-direct-ol-monaco-2026
+
+La première page est toute lue. La deuxième se lit à l'adresse sofoot.com/lives/page/2 (« ?page=2 » rend la première). Il y reste
+Toulouse-PSG, PSG-Lorient, Marseille-Levski Sofia et PSG-Rome. Ces matchs peuvent avoir servi au lot 2, qui a dépouillé 55 directs sans noter leurs adresses.
 Les directs des lots 1 et 2 sont comptés dans `commentaires-lot1.md` et `commentaires-lot2.md`, sans leurs adresses.
 
 ## Procédés relevés, sans citation
@@ -151,27 +224,36 @@ Les directs des lots 1 et 2 sont comptés dans `commentaires-lot1.md` et `commen
 - La question posée au lecteur quand il ne se passe rien, et le but qui répond deux minutes plus tard.
 - Le héros du soir, nommé à chaque action jusqu'à en devenir un refrain.
 - Le contre-pied sur la passe facile manquée par celui qui réussissait tout.
+- Le changement commenté pour ce qu'il dit de l'entraîneur : un défenseur qui entre, annoncé comme une audace.
+- Le décompte des tirs cadrés, donné pour souligner l'ennui.
+- Le premier tir d'une équipe salué alors qu'il est raté : au moins, il compte.
+- L'information parfaitement inutile, donnée avec sérieux, puis assumée comme telle.
+- Les deux mêmes joueurs qui se cherchent depuis le coup d'envoi, suivis comme un feuilleton.
+- L'équipe à dix qui joue mieux qu'à onze.
 
 ## Situations que le jeu ne raconte pas encore
-- La série de corners ou de hors-jeu d'une même équipe (celle des cartons est faite).
-- Le tir raté, puis « il était hors-jeu de toute façon ».
-- L'homme du match qui revient dans chaque action (le fil a de quoi compter).
+- Le duel feuilleton : deux joueurs avertis l'un après l'autre, dans deux équipes différentes.
+- L'équipe réduite à dix qui tient le score, ou qui domine.
+- Le défenseur qui entre pour protéger un but d'avance, l'attaquant qui entre quand il faut égaliser.
+- Le premier tir d'une équipe qui arrive très tard.
 - Le ballon perdu bêtement sur une touche, juste après un carton.
-- Le remplaçant qui se montre dès son entrée sans marquer (celui qui marque est fait).
 - L'équipe enfermée dans son camp et le petit club en coupe, seulement quand c'est vrai.
 
 ## Familles encore pauvres
-- Les cartons jaunes : 32 phrases, mais 13 matchs avant redite. C'est la famille où l'on retombe le plus vite sur la même.
-- Le sauvetage d'un défenseur (15 matchs), le coup franc, l'action qui meurt et la suite d'un corner (18 matchs chacun).
-- Le brouillard (3), le vent, la neige, la boue et l'été indien (4 chacun).
+- Le but en jeu ouvert (47 phrases, 23 matchs) et le tir manqué (26 phrases, 25 matchs) n'ont pas bougé ce soir. Ce sont les lignes les plus lues.
+- Le corner d'un seul tenant (13 phrases, 23 matchs) et l'entame de match (3 phrases, 26 matchs).
+- L'arrêt du gardien (29 phrases, 29 matchs) et le zéro à zéro qui dure (3 phrases, 35 matchs).
 - Les changements sur blessure (4) et l'appel du gardien remplaçant (3).
-- L'ambiance des soirs de coupe dans l'ancien fil (`COUPE_AMB`) : 6 phrases, assez plates.
 
 ## Repéré, pas touché
 - Un but contre son camp peut recevoir une passe décisive.
+- Le fantôme a signalé, graine 20261229, carrière 11 (Toulouse 2013-14, journée 9), que Nantes « parle de sa Coupe d'Europe sans la jouer ». Cela vient des
+  déclarations de presse, que cette branche ne modifie pas. La cause n'a pas été cherchée. Le même tirage sur la version d'avant n'a rien signalé, mais
+  les carrières n'y sont pas les mêmes.
 
 ## Prochaine étape
-1. Les cartons jaunes et les sauvetages, les deux familles qui se répètent le plus vite.
-2. L'ambiance des soirs de coupe, et `annoteFil` pour l'ancien fil de coupe.
-3. La météo : brouillard, vent, neige, boue, été indien.
-4. La série de hors-jeu ou de corners, et le joueur qu'on retrouve dans toutes les actions.
+1. Les buts et les tirs manqués, voie par voie (règles du lot 2).
+2. L'entame, le zéro à zéro qui dure et le corner d'un seul tenant.
+3. Les changements qui disent quelque chose du score : sur blessure, pour défendre, pour attaquer.
+4. L'équipe à dix, et le duel feuilleton.
+5. Relire trois matchs d'une saison récente, en Angleterre ou en Italie.

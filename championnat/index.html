@@ -20282,7 +20282,7 @@ const COMM={
   "{A} frappe en force dans une forêt de jambes. Il y en avait une de trop, et elle jouait pour {D}.",
   "{A} a éliminé le gardien, il ne reste que le but... et un défenseur de {D}, que personne n'avait invité. Dégagé !",
   "{A} se voit déjà dans le journal du lendemain. Un défenseur glisse le pied devant sa frappe : ce sera pour une autre édition.",
-  "Tacle glissé devant {A}, ballon pris, ballon sorti, et pas un cheveu de travers. On en ferait une affiche.",
+  "Intervention au sol devant {A}, ballon pris, ballon sorti, et pas un cheveu de travers. On en ferait une affiche.",
   "{A} frappe, ça passe sous le gardien... et un défenseur de {D} sort le ballon du talon, sur la ligne ! Même l'arbitre a haussé un sourcil.",
   "{A} arme une frappe terrible. Elle finit dans le ventre d'un défenseur de {D}, qui fait signe que tout va bien. Tout ne va pas bien.",
   "Frappe de {A} contrée, reprise contrée, troisième essai contré. Devant le but de {D}, on a monté un mur sans permis.",
@@ -20522,7 +20522,7 @@ const MITEMPS=[
     (L,O)=>L+" a frappé à la porte toute la mi-temps. Chez "+O+", on a fait comme s'il n'y avait personne.",
     (L,O)=>"Aux occasions, "+L+" gagne largement. Au score, personne ne gagne, et "+O+" ne s'en plaindra pas.",
   ]},
-  {cle:"ferme", cond:(cL,cO,ecart,buts)=>buts===0 && cL+cO<=2, lignes:[
+  {cle:"ferme", cond:(cL,cO,ecart,buts,chauds)=>buts===0 && cL+cO+chauds<=3 && cL+cO<=2, lignes:[
     ()=>"Première période fermée, on a surtout vu le milieu de terrain. Il faudra mieux après la pause.",
     ()=>"Mi-temps sans éclat. Les deux équipes se sont surtout appliquées à ne rien donner.",
     ()=>"Quarante-cinq minutes de duels et de touches. Les deux gardiens auraient pu lire le journal.",
@@ -20541,6 +20541,10 @@ const MITEMPS=[
     ()=>"Score vierge à la mi-temps, mais le match n'a pas été triste pour autant.",
     ()=>"Zéro à zéro, mais les deux gardiens n'ont pas volé leur quart d'heure de repos.",
     ()=>"Des occasions, mais pas de but. Il manque juste la fin de l'histoire.",
+    ()=>"Zéro à zéro, et ce n'est pas faute d'avoir essayé.",
+    ()=>"Pas de but à la pause, mais assez de frayeurs pour nourrir la conversation à la buvette.",
+    ()=>"Qui ne verra que le score croira qu'il ne s'est rien passé. Il aura tort.",
+    ()=>"Zéro à zéro. Les entraîneurs parlent de réalisme, les attaquants préfèrent parler d'autre chose.",
   ]},
 ];
 // « d'Auxerre », « de Nantes » : l'élision devant une voyelle (retour de l'auteur, v2.48). Pas deClub ici : les clubs
@@ -20549,10 +20553,10 @@ const deMT=nom=>{ const t="de "+nom, r=accorde(t); // « de l'AS Monaco », « d
   return r!==t ? r : (/^[AEIOUYÂÉÈÊÎÔ]/i.test(nom)?"d'":"de ")+nom; };
 // ev = ce qui a défilé ; idH/idA = les camps (`cote`) ; nomH/nomA = ce qu'on écrit
 function resumeMiTemps(ev, idH, nomH, idA, nomA, sh, sa, vus){
-  let cH=0, cA=0;
-  for(const e of ev){ if(e.m>45) continue; const i=e.g||e.q; if(!i) continue; if(i.cote===idH) cH++; else if(i.cote===idA) cA++; }
+  let cH=0, cA=0, chauds=0; // chauds (27/12/2026) : poteau, but refusé, sauvetage, coup franc. Une mi-temps qui en est pleine n'est pas « fermée »
+  for(const e of ev){ if(e.m>45) continue; if(/^(poteau|refuse|sauve|cf)$/.test(e.sc||"")) chauds++; const i=e.g||e.q; if(!i) continue; if(i.cote===idH) cH++; else if(i.cote===idA) cA++; }
   const hMene=sh>sa||(sh===sa && cH>=cA), cL=hMene?cH:cA, cO=hMene?cA:cH, L=hMene?nomH:nomA, O=hMene?nomA:nomH;
-  const r=MITEMPS.find(x=>x.cond(cL,cO,Math.abs(sh-sa),sh+sa));
+  const r=MITEMPS.find(x=>x.cond(cL,cO,Math.abs(sh-sa),sh+sa,chauds));
   return {m:45,t:"amb",mt:r.cle,x:pickNR(r.lignes,vus||[])(L,O)};
 }
 const ETAT=[
