@@ -974,7 +974,7 @@ body.mode-direct.direct-fini .stDirect:not(.plein){width:min(100%, 64vh);margin:
    ~97% de vrais noms ; complétés à la marge par génération procédurale).
    ===================================================================== */
 
-const VERSION = "4.00"; // numéro de version — affiché en pied de page (accueil ET jeu)
+const VERSION = "4.01"; // numéro de version — affiché en pied de page (accueil ET jeu)
 const FMT = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");
 const MF  = n => Number.isFinite(n) ? (Math.round(n/1e5)/10).toLocaleString("fr-FR")+" M" : "-"; // repli : un montant absent s'écrit —, jamais « NaN M »
 /* ---------- LES PAYS (ANG-A, v1.80) ----------
@@ -1055,6 +1055,27 @@ const PAYS={
     nat:"ESP", titre:"Champion d'Espagne", triomphe:"L'ESPAGNE SACRÉE", drapeau:'<svg class="drap" viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height="2" fill="#aa151b"/><rect y="0.5" width="3" height="1" fill="#f1bf00"/></svg>',
     div1:()=>"Primera División", div2:()=>"Segunda División", tag1:()=>"PD", tag2:()=>"SD",
     coupe:"Copa del Rey", coupeLigue:"Supercopa", champion:"champion d'Espagne",
+    taux:1, unite:"", millions:"M", monNom:"millions", piece:"" },
+  /* LE PORTUGAL ENTRE DANS LA TABLE AVEC SON CADRE (POR-B, v4.01, tâche de nuit du 28/12/2026), avant ses
+     saisons, selon la règle de la v2.68 : drapeau grisé et « bientôt » à l'accueil tant qu'aucune saison
+     POR- n'est dans SAISONS. Les libellés suivent l'année, comme en France et en Angleterre, d'après les titres des
+     pages de saison de la Wikipédia anglaise et l'article « Liga Portugal 2 » (lus le 28/12/2026) :
+     • l'élite est la Primeira Divisão jusqu'en 1998-99, la Primeira Liga à partir de 1999-2000 (la Liga
+       professionnelle prend les deux divisions nationales en main) ; « Liga Portugal » est un nom de parrainage
+       récent et n'est pas retenu, comme les noms de sponsors (SuperLiga Galp, Liga Sagres…) ;
+     • l'échelon du dessous est né en 1990-91 : Divisão de Honra (« Segunda Divisão de Honra ») jusqu'en 1998-99,
+       Segunda Liga de 1999-2000 à 2004-05, Liga de Honra de 2005-06 à 2011-12, de nouveau Segunda Liga de 2012-13
+       à 2014-15, LigaPro de 2015-16 à 2019-20, Liga Portugal 2 à partir de 2020-21.
+     La coupe est la Taça de Portugal ; la Taça da Liga (née en 2007) n'est lue par aucun écran. Montants en « M »,
+     sans devise, comme partout (v2.73) : ni escudos ni euros. Le drapeau : vert au battant, rouge, et la sphère
+     armillaire jaune réduite à un disque, sans l'écu. */
+  POR:{ code:"POR", nom:"Portugal", adj:"portugaise", adjM:"portugais", le:"le Portugal", du:"du Portugal",
+    nat:"POR", titre:"Champion du Portugal", triomphe:"LE PORTUGAL SACRÉ", drapeau:'<svg class="drap" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#da291c"/><rect width="12" height="20" fill="#046a38"/><circle cx="12" cy="10" r="4" fill="#ffe900"/><circle cx="12" cy="10" r="2.2" fill="#da291c"/></svg>',
+    div1:an=>an>=1999?"Primeira Liga":"Primeira Divisão",
+    div2:an=>an>=2020?"Liga Portugal 2":an>=2015?"LigaPro":an>=2012?"Segunda Liga":an>=2005?"Liga de Honra":an>=1999?"Segunda Liga":"Divisão de Honra",
+    tag1:an=>an>=1999?"PL":"PD",
+    tag2:an=>an>=2020?"LP2":an>=2015?"LPRO":an>=2012?"SL":an>=2005?"LH":an>=1999?"SL":"DH",
+    coupe:"Taça de Portugal", coupeLigue:"Taça da Liga", champion:"champion du Portugal",
     taux:1, unite:"", millions:"M", monNom:"millions", piece:"" },
 };
 /* LE PAYS REGARDÉ, et non le pays joué. L'accueil affiche des libellés et des montants avant qu'aucune
@@ -1544,6 +1565,32 @@ const HONNEURS_PAYS={
     2023:"HIVER 2022 · Coupe du monde au Qatar, jouée en décembre en pleine saison : l'Argentine de Messi sacrée aux tirs au but contre la France. L'Espagne avait mis sept buts au Costa Rica, puis tombe en huitièmes contre le Maroc, aux tirs au but, sans en réussir un seul.",
     2024:"ÉTÉ 2024 · EURO EN ALLEMAGNE : L'ESPAGNE SACRÉE À BERLIN ! Nico Williams ouvre le score en finale, Oyarzabal marque le but du titre contre l'Angleterre, 2-1. Sept victoires en sept matchs, Lamine Yamal a dix-sept ans, et c'est le quatrième titre européen du pays, un record.",
   },
+  /* Le Portugal de 1992 à 2024 (POR-B, v4.01), dix-sept étés vérifiés le 28/12/2026 sur la Wikipédia anglaise
+     (« Portugal at the FIFA World Cup » et « Portugal at the UEFA European Championship » : chaque match, adversaire,
+     score et buteurs, les stades lus sur la page rendue de l'Euro), les vainqueurs étant ceux que les autres pays
+     racontent déjà. Absent en 1992, 1994 et 1998 (le tableau des participations le dit, sans plus : le détail des
+     qualifications n'a pas pu être relu, Wikimédia limitant le débit). UN SEUL SACRE, et c'est le seul
+     été qui porte « LE PORTUGAL SACRÉ » : l'Euro 2016 (Éder au Stade de France). La finale perdue à domicile en 2004
+     se raconte sans marqueur. Le Mondial 2026 viendra avec la saison 2025-26, comme pour les autres pays. */
+  POR:{
+    1992:"ÉTÉ 92 · Euro en Suède : le Danemark, repêché quinze jours avant le coup d'envoi, soulève le trophée. Le Portugal regarde à la télévision, comme quatre ans plus tôt : il n'a plus joué une phase finale depuis la Coupe du monde 1986 au Mexique.",
+    1994:"ÉTÉ 94 · Coupe du monde aux États-Unis : le Brésil sacré aux tirs au but contre l'Italie. Le Portugal n'est pas du voyage, sorti dès les qualifications : il attend toujours sa première phase finale depuis 1986.",
+    1996:"ÉTÉ 96 · Euro en Angleterre : l'Allemagne sacrée à Wembley, but en or de Bierhoff. Le Portugal retrouve un grand tournoi et gagne son groupe, 3-0 contre la Croatie avec Figo, João Pinto et Domingos, puis tombe en quarts à Birmingham, 1-0 contre les Tchèques, un but de Poborský.",
+    1998:"ÉTÉ 98 · Coupe du monde en France : la France championne du monde chez elle. Le Portugal la regarde de loin, sorti dès les qualifications, deux ans après son quart de finale de l'Euro anglais.",
+    2000:"ÉTÉ 2000 · Euro en Belgique et aux Pays-Bas : la France réalise le doublé, et c'est elle qui sort le Portugal en demi-finale à Bruxelles. Nuno Gomes avait ouvert le score, Henry égalise, et Zidane marque un penalty en or à la 117e minute. Avant, un 3-2 contre l'Angleterre et un triplé de Sérgio Conceição contre l'Allemagne.",
+    2002:"ÉTÉ 2002 · Coupe du monde en Asie : le Brésil de Ronaldo sacré. Le Portugal rentre dès le premier tour : battu 3-2 d'entrée par les États-Unis, il colle quatre buts à la Pologne, dont trois de Pauleta, puis tombe 1-0 contre la Corée du Sud, pays hôte.",
+    2004:"ÉTÉ 2004 · Euro au Portugal : la Grèce stupéfie l'Europe entière, et c'est le pays hôte qui en pleure. Battu par les Grecs en ouverture au Dragão, le Portugal sort l'Angleterre aux tirs au but à la Luz, les Pays-Bas à Alvalade, puis perd la finale 1-0 à la Luz, un but de Charisteas.",
+    2006:"ÉTÉ 2006 · Coupe du monde en Allemagne : l'Italie sacrée à Berlin. Le Portugal gagne ses trois matchs de groupe, sort les Pays-Bas 1-0 sur un but de Maniche, puis l'Angleterre aux tirs au but ; la France l'arrête en demi-finale, 1-0, et l'Allemagne lui prend la troisième place, 3-1.",
+    2008:"ÉTÉ 2008 · Euro en Autriche et en Suisse : l'Espagne sacrée à Vienne. Le Portugal gagne ses deux premiers matchs, contre la Turquie et les Tchèques, puis tombe en quarts à Bâle contre l'Allemagne, 3-2, malgré les buts de Nuno Gomes et de Postiga.",
+    2010:"ÉTÉ 2010 · Coupe du monde en Afrique du Sud : l'Espagne sacrée à Johannesburg, un but d'Iniesta. Le Portugal colle sept buts à la Corée du Nord, ne prend pas un but en trois matchs de groupe, puis tombe en huitièmes contre ces Espagnols, 1-0.",
+    2012:"ÉTÉ 2012 · Euro en Pologne et en Ukraine : l'Espagne sacrée à Kiev, 4-0 contre l'Italie. Le Portugal, battu d'entrée par l'Allemagne, se relève, sort les Tchèques en quarts sur un but de Ronaldo, puis tombe en demi-finale à Donetsk contre l'Espagne, aux tirs au but après un 0-0.",
+    2014:"ÉTÉ 2014 · Coupe du monde au Brésil : l'Allemagne sacrée au Maracanã, un but de Götze en prolongation. Le Portugal rentre dès le premier tour : écrasé 4-0 par ces Allemands à Salvador, tenu 2-2 par les États-Unis, une victoire sur le Ghana n'y change rien.",
+    2016:"ÉTÉ 2016 · EURO EN FRANCE : LE PORTUGAL SACRÉ AU STADE DE FRANCE ! Éder marque à la 109e minute de la finale, 1-0 contre le pays hôte. Trois nuls en groupe, la Croatie en prolongation, la Pologne aux tirs au but, le pays de Galles 2-0 : le premier grand trophée de l'histoire du pays.",
+    2018:"ÉTÉ 2018 · Coupe du monde en Russie : la France championne du monde, 4-2 contre la Croatie à Moscou. Le Portugal ouvre par un 3-3 contre l'Espagne, trois buts de Ronaldo, puis tombe en huitièmes contre l'Uruguay, 2-1, malgré un but de Pepe.",
+    2021:"ÉTÉ 2021 · Euro 2020, joué un an plus tard pour cause de pandémie : l'Italie sacrée à Wembley. Le Portugal, tenant du titre, sort troisième d'un groupe de fer, battu 4-2 par l'Allemagne à Munich, puis tombe en huitièmes à Séville contre la Belgique, 1-0, un but de Thorgan Hazard.",
+    2023:"HIVER 2022 · Coupe du monde au Qatar, jouée en décembre en pleine saison : l'Argentine de Messi sacrée aux tirs au but contre la France. Le Portugal colle six buts à la Suisse en huitièmes, dont trois de Gonçalo Ramos, puis tombe en quarts contre le Maroc, 1-0.",
+    2024:"ÉTÉ 2024 · Euro en Allemagne : l'Espagne sacrée pour la quatrième fois, 2-1 contre l'Angleterre à Berlin. Le Portugal passe la Slovénie aux tirs au but à Francfort, puis tombe en quarts à Hambourg contre la France, encore aux tirs au but après un 0-0.",
+  },
 };
 function honneurEte(an){ const t=HONNEURS_PAYS[paysVu().code]||HONNEURS_PAYS.FR; return t[an]; }
 /* LES MONTANTS. Le moteur compte en francs ; chaque pays convertit au moment d'écrire, par son taux.
@@ -1966,16 +2013,36 @@ const NOMS_ESP=["Alcubierre","Aldazábal","Almoguera","Arcediano","Arribalzaga",
  "Valderrábano","Villacañas","Zabalegui","Zamarreño","Arenillas","Calahorra","Garrigosa","Gascueña","Mazarías",
  "Redondela","Tobarra","Valdeolmos","Ballestrino"];
 const PRENOMS_ESP=["A.","B.","C.","D.","E.","F.","G.","H.","I.","J.","L.","M.","N.","O.","P.","R.","S.","T.","V."];
-const NOMS_PAYS={FR:NOMS, ANG:NOMS_ANG, ITA:NOMS_ITA, DEU:NOMS_DEU, ESP:NOMS_ESP};
-const PRENOMS_PAYS={FR:PRENOMS, ANG:PRENOMS_ANG, ITA:PRENOMS_ITA, DEU:PRENOMS_DEU, ESP:PRENOMS_ESP};
+/* LE VIVIER PORTUGAIS (POR-B, v4.01). Même règle que les autres pays : la génération pioche dans le pays de la
+   carrière, la lecture travaille sur l'union (NOMS_LUS). Des noms de lieux du Portugal devenus noms de famille, du
+   Minho à l'Algarve et de la Beira à l'Alentejo, et AUCUN n'est porté par un footballeur dans Wikidata, vérifié le
+   28/12/2026 de deux façons par le service SPARQL : aucun footballeur (métier Q937857) n'a ce nom de famille (P734,
+   libellé portugais, anglais ou multilingue), et la recherche plein texte « nom + métier footballeur » ne rend rien
+   (cent cinquante et un candidats ; Lacerda, Redondo, Tolosa et Avelar écartés d'abord, déjà portés par un homme du
+   fichier ou d'un relevé ; quarante sortis par Wikidata, de Loureiro à Mesquita ; Alcoforado écarté, porté par une
+   religieuse célèbre). Aucun n'est un nom curé du fichier ni d'un relevé (harness-textes-por.cjs le contrôle à chaque
+   passage). Si un vrai joueur venait à le porter, on remplace le patronyme fabriqué, jamais le vrai. Initiales : pas de
+   K, Q, U, W, X, Y, Z. */
+const NOMS_POR=["Alcanena","Alcaravela","Alcoentre","Alcoutim","Alfarrobeira","Aljezur","Almograve","Alpiarça","Alvaiázere",
+ "Arganil","Arraiolos","Arrifana","Arronches","Azambujeira","Azinhaga","Benafim","Bensafrim","Cabrela",
+ "Canhestros","Carapinheira","Cardigos","Carrapateira","Carrazeda","Carvalhais","Casével","Cortegaça",
+ "Envendos","Ervedal","Escalhão","Espadanal","Fajarda","Ferreirim","Figueirola","Folgosinho","Fornelos",
+ "Freixedas","Gandufe","Garvão","Gondelim","Ladoeiro","Lagoaça","Lardosa","Longroiva","Marmeleira","Medelim",
+ "Meimoa","Messejana","Montargil","Montoito","Mouriscas","Nespereira","Oliveirinha","Orvalho","Pardilhó",
+ "Pinhovelo","Raposeira","Ribafeita","Sabacheira","Santulhão","Serzedelo","Tramagal","Urqueira","Valdigem",
+ "Vilarandelo","Zambujeira","Zebreira"];
+const PRENOMS_POR=["A.","B.","C.","D.","E.","F.","G.","H.","I.","J.","L.","M.","N.","O.","P.","R.","S.","T.","V."];
+const NOMS_PAYS={FR:NOMS, ANG:NOMS_ANG, ITA:NOMS_ITA, DEU:NOMS_DEU, ESP:NOMS_ESP, POR:NOMS_POR};
+const PRENOMS_PAYS={FR:PRENOMS, ANG:PRENOMS_ANG, ITA:PRENOMS_ITA, DEU:PRENOMS_DEU, ESP:PRENOMS_ESP, POR:PRENOMS_POR};
 const NOMS_TOUS=NOMS.concat(NOMS_ANG);
 /* NOMS_TOUS reste l'union française et anglaise d'ANG-D (harness-textes-ang la compte telle quelle) ; la
    LECTURE d'un prénom, elle, balaie tous les viviers, Italie et Allemagne comprises, par NOMS_LUS. */
-const NOMS_LUS=new Set(NOMS_TOUS.concat(NOMS_ITA, NOMS_DEU, NOMS_ESP)); // l'Espagne y entre avec ESP-B (v3.96)
+const NOMS_LUS=new Set(NOMS_TOUS.concat(NOMS_ITA, NOMS_DEU, NOMS_ESP, NOMS_POR)); // l'Espagne y entre avec ESP-B (v3.96), le Portugal avec POR-B (v4.01)
 const NOMS_ANG_SET=new Set(NOMS_ANG);
 const NOMS_ITA_SET=new Set(NOMS_ITA);
 const NOMS_DEU_SET=new Set(NOMS_DEU);
 const NOMS_ESP_SET=new Set(NOMS_ESP);
+const NOMS_POR_SET=new Set(NOMS_POR);
 function nomsGen(){ return NOMS_PAYS[paysVu().code]||NOMS; }
 function prenomsGen(){ return PRENOMS_PAYS[paysVu().code]||PRENOMS; }
 
@@ -2030,6 +2097,13 @@ const ORIGINES={
      "fils d'un mineur des Asturies","élevé dans un village des Canaries, face à l'Atlantique",
      "monté d'Andalousie à Barcelone à quinze ans, une valise pour tout bagage","pur produit du club de son quartier de Valence",
      "fils d'un cheminot de Saragosse, biberonné aux tribunes de la Romareda","formé dans un club de banlieue de Séville, entre deux orangers"],
+ /* Le Portugal (POR-B) : une origine à part de « luso » (qui reste celle des Da Silva du vivier français, du Brésil
+    à Lisbonne), du Minho aux Açores, et le récit dit d'où. */
+ por:["fils d'un pêcheur de Póvoa de Varzim, formé sur la plage","passé par l'école de football d'un quartier ouvrier de Porto",
+     "repéré dans un club de village de l'Alentejo, entre deux chênes-lièges","grandi dans un bairro de la banlieue de Lisbonne, un ballon contre le mur",
+     "fils d'un vigneron du Douro","élevé dans un village des Açores, face à l'Atlantique",
+     "monté de Trás-os-Montes à Lisbonne à quinze ans, une valise pour tout bagage","pur produit du club de son quartier de Braga",
+     "fils d'un cheminot de Coimbra, biberonné aux tribunes du vieux stade municipal","formé dans un club de l'Algarve, entre deux orangeraies"],
 };
 function origineDuNom(nom){
   const fam=nom.split(" ").slice(1).join(" ")||nom;
@@ -2041,6 +2115,7 @@ function origineDuNom(nom){
   if(NOMS_ITA_SET.has(fam)) return "ita";
   if(NOMS_DEU_SET.has(fam)) return "deu";
   if(NOMS_ESP_SET.has(fam)) return "esp";
+  if(NOMS_POR_SET.has(fam)) return "por";
   return "fr";
 }
 const ANECDOTES=["On dit qu'il n'a jamais manqué un entraînement.","Sa grand-mère assiste à tous ses matchs, pluie comprise.",
@@ -5479,6 +5554,11 @@ const PRENOMS_GEN={
       "Ignacio","Iván","Iker","Javier","Jorge","José","Juan","Luis","Lorenzo","Manuel","Miguel","Marcos","Mario",
       "Nicolás","Néstor","Octavio","Oriol","Pablo","Pedro","Rafael","Raúl","Ricardo","Rubén","Sergio","Santiago",
       "Salvador","Tomás","Teodoro","Vicente","Víctor"],
+ /* Le Portugal (POR-B) : des prénoms d'hommes nés entre 1960 et 2005, au moins un par initiale de PRENOMS_POR. */
+ por:["André","António","Armando","Bruno","Bernardo","Carlos","Cristiano","Custódio","Diogo","Daniel","Duarte","Eduardo",
+      "Emanuel","Fernando","Filipe","Fábio","Gonçalo","Gaspar","Guilherme","Hugo","Hélder","Ivo","Ilídio","João","Jorge",
+      "José","Luís","Leonardo","Miguel","Manuel","Mário","Nuno","Nélson","Óscar","Orlando","Pedro","Paulo","Rui","Ricardo",
+      "Rafael","Sérgio","Simão","Silvestre","Tiago","Tomás","Telmo","Vítor","Vasco","Valter"],
 };
 function hacheNom(s){ let h=7; for(let i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))>>>0; return h; }
 function prenomDe(nom){
@@ -5871,8 +5951,21 @@ const JAMAIS_CHAMPION_ESP=new Set([
  "VEC","VIL","VLB","VLL","XER","ZAR"
 ]);
 const PREMIER_TITRE_ESP={DEP:1999};
-const JAMAIS_CHAMPION_PAYS={FR:JAMAIS_CHAMPION, ANG:JAMAIS_CHAMPION_ANG, ITA:JAMAIS_CHAMPION_ITA, DEU:JAMAIS_CHAMPION_DEU, ESP:JAMAIS_CHAMPION_ESP};
-const PREMIER_TITRE_PAYS={FR:PREMIER_TITRE, ANG:{}, ITA:PREMIER_TITRE_ITA, DEU:PREMIER_TITRE_DEU, ESP:PREMIER_TITRE_ESP};
+/* LES ÉTERNELS SECONDS PORTUGAIS (POR-B, v4.01). Quatre des soixante-quatre clubs de POR-A ont été champions du
+   Portugal avant 1990, d'après le tableau « Performance by club » de « List of Portuguese football champions »
+   (Wikipédia anglaise, lu le 28/12/2026, le championnat national seul, pas l'ancien Campeonato de Portugal à
+   élimination directe de 1922 à 1938) : Benfica, Porto, le Sporting et Belenenses (1945-46). Les soixante autres ne
+   l'ont jamais été. UN SEUL PREMIER TITRE TOMBE DANS LA FENÊTRE : Boavista, champion en 2000-01 (PREMIER_TITRE_POR) ;
+   personne d'autre jusqu'en 2025-26 d'après la même source (Braga n'a qu'une deuxième place, en 2009-10). */
+const JAMAIS_CHAMPION_POR=new Set([
+ "ACO","ACV","AGU","AMO","AVC","BCB","BEM","BJA","BOA","BRG","BRR","CPM","CRG","DAV","EAM","ELV","EPR","ESD",
+ "ESN","FAM","FAR","FAT","FCM","FEI","FEL","FMU","GDC","GON","GVI","IMO","LAM","LCA","LLT","LUS","LXS","MOR",
+ "MRC","MRT","NAC","NAV","OLH","OLI","OLM","OVA","PAC","PNL","PTM","RIO","SCC","SGS","STC","TIR","TOE","TRF",
+ "ULE","UMA","VGU","VIZ","VRZ","VSE"
+]);
+const PREMIER_TITRE_POR={BOA:2000};
+const JAMAIS_CHAMPION_PAYS={FR:JAMAIS_CHAMPION, ANG:JAMAIS_CHAMPION_ANG, ITA:JAMAIS_CHAMPION_ITA, DEU:JAMAIS_CHAMPION_DEU, ESP:JAMAIS_CHAMPION_ESP, POR:JAMAIS_CHAMPION_POR};
+const PREMIER_TITRE_PAYS={FR:PREMIER_TITRE, ANG:{}, ITA:PREMIER_TITRE_ITA, DEU:PREMIER_TITRE_DEU, ESP:PREMIER_TITRE_ESP, POR:PREMIER_TITRE_POR};
 function jamaisChampion(id, an){
   const c=paysVu().code;
   const set=JAMAIS_CHAMPION_PAYS[c]||JAMAIS_CHAMPION, pt=PREMIER_TITRE_PAYS[c]||PREMIER_TITRE;
@@ -23114,6 +23207,23 @@ const INCIDENTS=[
    {lib:"Le libérer pour réviser", issue:j=>{const ok=Math.random()<0.75; if(ok){eff(j,{moral:+8,groupe:+2}); G.buzz=Math.min(4,(G.buzz||0)+1); return `Admis à l'université ! La grada chante son nom à son retour, et sa mère vous envoie une tortilla.`;} else {eff(j,{moral:+4}); return `Recalé d'un point en histoire, mais reconnaissant. « Je me rattraperai sur le terrain, coach. »`;}}},
    {lib:"Dans le groupe, révisions dans le bus", issue:j=>{eff(j,{moral:-3}); return `Fiches de révision entre deux causeries. Cervantes à l'aller, 4-4-2 au retour.`;}},
   ]},
+ /* Les jumeaux portugais (POR-B, v4.01) : le secret du vestiaire part au quotidien sportif de Lisbonne, celui qu'on lit
+    au café dès sept heures (la phrase ne nomme aucun titre) ; et les exames nacionais, les examens de fin de lycée qui
+    ouvrent l'université, en juin, avec la même mère au téléphone. Mêmes poids, mêmes conditions, mêmes effets que
+    leurs jumeaux des cinq autres pays. */
+ {id:"toupeira", poids:0.5, pays:"POR", test:j=>(j.venal||5)>=6,
+  txt:j=>`Stupeur : la « taupe » qui vend les secrets du vestiaire au quotidien sportif de Lisbonne, compos, embrouilles, surnoms du staff, n'est autre que ${j.nom}. Le journal en a fait sa une, et tout le pays la lit au café dès sept heures.`,
+  choix:[
+   {lib:"Le démasquer devant tout le groupe", issue:j=>{eff(j,{arg:+0.5e6,moral:-9,groupe:+3,conf:+2}); return `Amende salée et carnet de notes confisqué. Le vestiaire savoure la chute de la taupe.`;}},
+   {lib:"Racheter son silence... et sa tribune du lundi", issue:j=>{eff(j,{arg:-0.4e6,moral:+3}); return `Le club a désormais sa tribune dans le journal du lundi. On n'y lit plus que des éloges.`;}},
+   {lib:"En faire votre attaché de presse officieux", issue:j=>{eff(j,{moral:+5,groupe:-3}); G.buzz=Math.min(4,(G.buzz||0)+1); return `Les fausses rumeurs savamment distillées affolent la salle de presse. Machiavélique, mais au vestiaire, plus personne ne se confie.`;}},
+  ]},
+ {id:"exames", poids:0.6, bon:true, pondJeune:2, pays:"POR", test:j=>j.age<=19,
+  txt:j=>`${j.nom} passe les exames nacionais la semaine du déplacement. Sa mère a appelé le club : « le foot, d'accord, mais le diplôme d'abord ». Le gamin n'ose rien demander.`,
+  choix:[
+   {lib:"Le libérer pour réviser", issue:j=>{const ok=Math.random()<0.75; if(ok){eff(j,{moral:+8,groupe:+2}); G.buzz=Math.min(4,(G.buzz||0)+1); return `Admis à l'université ! La bancada chante son nom à son retour, et sa mère vous envoie des pastéis de nata.`;} else {eff(j,{moral:+4}); return `Recalé d'un point en histoire, mais reconnaissant. « Je me rattraperai sur le terrain, coach. »`;}}},
+   {lib:"Dans le groupe, révisions dans le bus", issue:j=>{eff(j,{moral:-3}); return `Fiches de révision entre deux causeries. Camões à l'aller, 4-4-2 au retour.`;}},
+  ]},
 ];
 function anneeJeu(){ return (G.anBase||1995)+(G.saisonIdx||1)-1; } // année civile de DÉBUT de la saison en cours ; anBase = 1re saison de la carrière (1995 par défaut, 1996 si départ en 96/97…)
 function recoitAuProchainMatch(){
@@ -29357,7 +29467,43 @@ const CLUBS_AMATEURS_ESP=[
   {id:"mensaj",  nom:"CD Mensajero",                   ville:"Santa Cruz de La Palma",      force:41},
   {id:"izarra",  nom:"CD Izarra",                      ville:"Estella",                     force:41},
 ];
-const AMATEURS_PAYS={FR:CLUBS_AMATEURS, ANG:CLUBS_AMATEURS_ANG, ITA:CLUBS_AMATEURS_ITA, DEU:CLUBS_AMATEURS_DEU, ESP:CLUBS_AMATEURS_ESP};
+/* LES PETITS CLUBS DE LA TAÇA DE PORTUGAL (POR-B, v4.01). Vingt-sept vrais clubs portugais des divisions du dessous
+   (troisième division, Campeonato de Portugal, ligues de district), du Minho aux Açores et à Madère, chacun retrouvé
+   sur sa page de la Wikipédia anglaise le 28/12/2026, ville comprise (l'infobox ou la première phrase). AUCUN n'est
+   dans CLUBS_POR, l'union des quarante classements de première et de deuxième division de la fenêtre : aucun n'a
+   donc joué l'un des deux premiers échelons entre 1990-91 et 2009-10 (Arouca, Tondela ou Casa Pia y monteront
+   après). Les forces reprennent la fourchette française (41 à 50) ; ce sont des jugements de rang, pas des relevés.
+   La règle des 24 vaut ici comme ailleurs. Pas d'apostrophe dans les noms. */
+const CLUBS_AMATEURS_POR=[
+  {id:"atlcp",    nom:"Atlético CP",                 ville:"Lisbonne",                force:48},
+  {id:"casapia",  nom:"Casa Pia",                    ville:"Lisbonne",                force:47},
+  {id:"arouca",   nom:"FC Arouca",                   ville:"Arouca",                  force:47},
+  {id:"tondela",  nom:"CD Tondela",                  ville:"Tondela",                 force:47},
+  {id:"fafe",     nom:"AD Fafe",                     ville:"Fafe",                    force:46},
+  {id:"mafra",    nom:"CD Mafra",                    ville:"Mafra",                   force:46},
+  {id:"oriental", nom:"Clube Oriental de Lisboa",    ville:"Lisbonne",                force:46},
+  {id:"lourosa",  nom:"Lusitânia de Lourosa",        ville:"Lourosa",                 force:45},
+  {id:"sanjoan",  nom:"AD Sanjoanense",              ville:"São João da Madeira",     force:45},
+  {id:"amarant",  nom:"Amarante FC",                 ville:"Amarante",                force:45},
+  {id:"covapie",  nom:"CD Cova da Piedade",          ville:"Almada",                  force:45},
+  {id:"caldas",   nom:"Caldas SC",                   ville:"Caldas da Rainha",        force:44},
+  {id:"vilafra",  nom:"UD Vilafranquense",           ville:"Vila Franca de Xira",     force:44},
+  {id:"lusitev",  nom:"Lusitano de Évora",           ville:"Évora",                   force:44},
+  {id:"juvevor",  nom:"Juventude de Évora",          ville:"Évora",                   force:43},
+  {id:"anadia",   nom:"Anadia FC",                   ville:"Anadia",                  force:44},
+  {id:"sintren",  nom:"SU Sintrense",                ville:"Sintra",                  force:43},
+  {id:"pinhaln",  nom:"CD Pinhalnovense",            ville:"Pinhal Novo",             force:43},
+  {id:"sertan",   nom:"Sertanense FC",               ville:"Sertã",                   force:43},
+  {id:"vilaver",  nom:"Vilaverdense FC",             ville:"Vila Verde",              force:43},
+  {id:"praiens",  nom:"SC Praiense",                 ville:"Praia da Vitória",        force:42},
+  {id:"camacha",  nom:"AD Camacha",                  ville:"Santa Cruz (Madère)",     force:42},
+  {id:"merelin",  nom:"Merelinense FC",              ville:"Braga",                   force:42},
+  {id:"ribeirao", nom:"GD Ribeirão",                 ville:"Vila Nova de Famalicão",  force:42},
+  {id:"coimbro",  nom:"SC Coimbrões",                ville:"Vila Nova de Gaia",       force:42},
+  {id:"padroen",  nom:"Padroense FC",                ville:"Matosinhos",              force:41},
+  {id:"touriz",   nom:"GD Tourizense",               ville:"Touriz",                  force:41},
+];
+const AMATEURS_PAYS={FR:CLUBS_AMATEURS, ANG:CLUBS_AMATEURS_ANG, ITA:CLUBS_AMATEURS_ITA, DEU:CLUBS_AMATEURS_DEU, ESP:CLUBS_AMATEURS_ESP, POR:CLUBS_AMATEURS_POR};
 /* La LECTURE balaie toutes les listes (une sauvegarde française relue doit retrouver ses villages quel
    que soit le pays regardé) ; le TIRAGE, lui, ne prend que ceux du pays de la carrière. */
 const AMATEURS_TOUS=CLUBS_AMATEURS.concat(CLUBS_AMATEURS_ANG, CLUBS_AMATEURS_ITA);
@@ -29369,6 +29515,9 @@ const AMATEURS_LUS=AMATEURS_TOUS.concat(CLUBS_AMATEURS_DEU);
    balaie aussi l'Espagne par AMATEURS_LECTURE (ESP-B, v3.96, même règle : on ajoute un étage, on ne touche pas à
    ce qu'un harnais compte). */
 const AMATEURS_LECTURE=AMATEURS_LUS.concat(CLUBS_AMATEURS_ESP);
+/* AMATEURS_LECTURE reste l'union d'ESP-B (harness-textes-esp la compte telle quelle, AMATEURS_LUS plus l'Espagne) ;
+   la LECTURE balaie aussi le Portugal par AMATEURS_LECTURE_POR (POR-B, v4.01, même règle : un étage de plus). */
+const AMATEURS_LECTURE_POR=AMATEURS_LECTURE.concat(CLUBS_AMATEURS_POR);
 function clubsAmateurs(){ return AMATEURS_PAYS[paysVu().code]||CLUBS_AMATEURS; }
 const COUPE_TOURS=[ // tours intercalés en semaine ; j = valeur de G.journee à laquelle le tour se joue
   {nom:"32es de finale",  court:"32es",   j:10},
@@ -29426,8 +29575,8 @@ const COUPE_DOTATION=[0.3e6, 0.6e6, 1.0e6, 1.8e6, 3.0e6, 5.0e6]; // 32es · 16es
 const COUPE_DOTATION_VAINQUEUR=8e6;  // dotation du vainqueur de la Coupe de France
 
 function melange(a){ for(let i=a.length-1;i>0;i--){ const k=Math.floor(Math.random()*(i+1)); const t=a[i]; a[i]=a[k]; a[k]=t; } return a; }
-function estAmateur(id){ return AMATEURS_LECTURE.some(a=>a.id===id); }
-function amaById(id){ return AMATEURS_LECTURE.find(a=>a.id===id); }
+function estAmateur(id){ return AMATEURS_LECTURE_POR.some(a=>a.id===id); }
+function amaById(id){ return AMATEURS_LECTURE_POR.find(a=>a.id===id); }
 function nomCoupe(id){ if(estAmateur(id)) return amaById(id).nom; const c=clubById(id); return c?c.nom:id; }
 function villeCoupe(id){ if(estAmateur(id)) return amaById(id).ville; const c=clubById(id); return c?c.nom:id; }
 function niveauCoupe(id){ // 0 amateur · 1 D2 · 2 D1 — sert à savoir qui reçoit
@@ -30218,7 +30367,44 @@ const SIEGES_ESP={
   2008:{C1:["RMA","VIL","BAR","ATM"], C2:[],          C3:["SEV","RAC","VCF","DEP"]},
   2009:{C1:["BAR","RMA","SEV","ATM"], C2:[],          C3:["VIL","VCF","ATH"]},
 };
-const SIEGES_PAYS={ FR:null, ANG:SIEGES_ANG, ITA:SIEGES_ITA, DEU:SIEGES_DEU, ESP:SIEGES_ESP };
+/* LES SIÈGES EUROPÉENS PORTUGAIS, SAISON PAR SAISON (POR-B, v4.01). Même format et mêmes règles que SIEGES_ESP :
+   l'année de DÉBUT de la saison, les clubs qui ont VRAIMENT joué chaque coupe cette saison-là. Relevé le 27/12/2026
+   (tâche de nuit, gardé sur la branche secours/2026-12-27) sur les quarante-neuf pages d'édition de la Wikipédia
+   anglaise, par le drapeau portugais des tableaux de participants et de matchs et par le motif entre parenthèses
+   (rang, vainqueur ou finaliste de la coupe, Intertoto), jamais de mémoire. Pour 1991, 1992 et 1993, les tableaux de
+   participants ne donnent pas le rang : l'ordre est pris aux classements finaux de la saison d'avant. Quatre choses :
+   • LES TROIS LISTES SONT DISJOINTES : un club reversé de la C1 en Coupe UEFA n'est listé QUE en C1 (Porto 2000,
+     Boavista 2002, Benfica 2003, 2004, 2006 et 2007, le Sporting 2002, 2005, 2007 et 2009, Guimarães 2008).
+   • La Coupe UEFA compte les finalistes de la coupe quand le vainqueur jouait la C1 (Leixões en 2002-03, depuis la
+     troisième division, derrière le Sporting du doublé) et les clubs de l'Intertoto.
+   • C2 est VIDE à partir de 1999 : Braga joue la dernière Coupe des Coupes (1998-99), finaliste de la Taça derrière
+     Porto, vainqueur du doublé ; l'Estrela da Amadora la joue en 1990-91, vainqueur de la Taça 1990.
+   • Beira-Mar joue la Coupe UEFA 1999-2000 comme vainqueur de la Taça 1999.
+   Les codes partagés avec le vivier d'Europe (BEN, FCP, SPO) en sortent dès que le Portugal est joué. La délégation
+   va de quatre clubs (2000 à 2003) à sept (2007, 2008). */
+const SIEGES_POR={
+  1990:{C1:["FCP"],             C2:["EAM"], C3:["BEN","SPO","VGU"]},
+  1991:{C1:["BEN"],             C2:["FCP"], C3:["SPO","BOA","SGS"]},
+  1992:{C1:["FCP"],             C2:["BOA"], C3:["BEN","SPO","VGU"]},
+  1993:{C1:["FCP"],             C2:["BEN"], C3:["SPO","BOA","MRT"]},
+  1994:{C1:["BEN"],             C2:["FCP"], C3:["SPO","BOA","MRT"]},
+  1995:{C1:["FCP"],             C2:["SPO"], C3:["BEN","VGU","FAR"]},
+  1996:{C1:["FCP"],             C2:["BEN"], C3:["SPO","BOA","VGU"]},
+  1997:{C1:["FCP","SPO"],       C2:["BOA"], C3:["BEN","BRG","VGU"]},
+  1998:{C1:["FCP","BEN"],       C2:["BRG"], C3:["VGU","SPO","MRT"]},
+  1999:{C1:["FCP","BOA"],       C2:[],      C3:["BEN","SPO","VSE","BEM"]},
+  2000:{C1:["SPO","FCP"],       C2:[],      C3:["BEN","BOA"]},
+  2001:{C1:["BOA","FCP"],       C2:[],      C3:["SPO","MRT"]},
+  2002:{C1:["SPO","BOA"],       C2:[],      C3:["FCP","LXS"]},
+  2003:{C1:["FCP","BEN"],       C2:[],      C3:["SPO","ULE"]},
+  2004:{C1:["FCP","BEN"],       C2:[],      C3:["SPO","NAC","BRG","MRT"]},
+  2005:{C1:["BEN","FCP","SPO"], C2:[],      C3:["BRG","VGU","VSE"]},
+  2006:{C1:["FCP","SPO","BEN"], C2:[],      C3:["BRG","NAC","VSE"]},
+  2007:{C1:["FCP","SPO","BEN"], C2:[],      C3:["BRG","BEL","PAC","ULE"]},
+  2008:{C1:["FCP","SPO","VGU"], C2:[],      C3:["BEN","MRT","VSE","BRG"]},
+  2009:{C1:["FCP","SPO"],       C2:[],      C3:["BEN","NAC","BRG","PAC"]},
+};
+const SIEGES_PAYS={ FR:null, ANG:SIEGES_ANG, ITA:SIEGES_ITA, DEU:SIEGES_DEU, ESP:SIEGES_ESP, POR:SIEGES_POR };
 function siegesDuPays(){ // la ligne de sièges de l'année de départ, ou null (France : siège historique)
   const t=SIEGES_PAYS[(typeof G!=="undefined"&&G&&G.pays)||"FR"]; if(!t) return null;
   const ans=Object.keys(t).map(Number), an=Math.min(Math.max((G&&G.anBase)||1995, Math.min(...ans)), Math.max(...ans));
