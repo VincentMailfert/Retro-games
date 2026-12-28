@@ -5957,7 +5957,12 @@ const PREMIER_TITRE_ESP={DEP:1999};
    élimination directe de 1922 à 1938) : Benfica, Porto, le Sporting et Belenenses (1945-46). Les soixante autres ne
    l'ont jamais été. UN SEUL PREMIER TITRE TOMBE DANS LA FENÊTRE : Boavista, champion en 2000-01 (PREMIER_TITRE_POR) ;
    personne d'autre jusqu'en 2025-26 d'après la même source (Braga n'a qu'une deuxième place, en 2009-10). */
-const JAMAIS_CHAMPION_POR=new Set(CLUBS_POR.map(c=>c.id).filter(id=>!["BEN","FCP","SPO","BEL"].includes(id)));
+const JAMAIS_CHAMPION_POR=new Set([
+ "ACO","ACV","AGU","AMO","AVC","BCB","BEM","BJA","BOA","BRG","BRR","CPM","CRG","DAV","EAM","ELV","EPR","ESD",
+ "ESN","FAM","FAR","FAT","FCM","FEI","FEL","FMU","GDC","GON","GVI","IMO","LAM","LCA","LLT","LUS","LXS","MOR",
+ "MRC","MRT","NAC","NAV","OLH","OLI","OLM","OVA","PAC","PNL","PTM","RIO","SCC","SGS","STC","TIR","TOE","TRF",
+ "ULE","UMA","VGU","VIZ","VRZ","VSE"
+]);
 const PREMIER_TITRE_POR={BOA:2000};
 const JAMAIS_CHAMPION_PAYS={FR:JAMAIS_CHAMPION, ANG:JAMAIS_CHAMPION_ANG, ITA:JAMAIS_CHAMPION_ITA, DEU:JAMAIS_CHAMPION_DEU, ESP:JAMAIS_CHAMPION_ESP, POR:JAMAIS_CHAMPION_POR};
 const PREMIER_TITRE_PAYS={FR:PREMIER_TITRE, ANG:{}, ITA:PREMIER_TITRE_ITA, DEU:PREMIER_TITRE_DEU, ESP:PREMIER_TITRE_ESP, POR:PREMIER_TITRE_POR};

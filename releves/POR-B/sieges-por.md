@@ -11,7 +11,7 @@ Coupe UEFA n'est listé qu'en C1 : Porto 2000, Boavista 2002, Benfica 2003, 2004
 2007 et 2009, Benfica 2007, Vitória de Guimarães 2008) ; le classement d'abord, puis la coupe (CW ou CR),
 puis l'Intertoto (IC).
 
-À NE PAS ENCORE ÉCRIRE DANS index.html : POR-B n'est pas fini (voir le journal du 27/12/2026).
+Écrit dans index.html le 28/12/2026 (v4.01, POR-B fini : voir « LE CADRE PORTUGAIS » dans championnat/CLAUDE.md).
 
 ```
 const SIEGES_POR={
