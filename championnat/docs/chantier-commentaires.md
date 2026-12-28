@@ -3,6 +3,71 @@
 Demandé par Vincent le 23 décembre 2026, pour ses congés. Branche : `chantier/commentaires`. Rien ne part sur `main` sans son accord.
 Ce document tient l'avancement. Les textes des directs lus ne sont jamais recopiés ici ni dans le jeu : on note des procédés et des chiffres.
 
+## Cinquième passage (28 décembre 2026, le soir)
+
+**121 phrases neuves**, qui s'ajoutent aux 360 des passages précédents. D'abord les lignes les plus lues (buts, tirs manqués, arrêts), puis les
+familles restées pauvres, puis ce que le fil ne disait pas encore : l'expulsion, l'équipe à dix, l'équipe enfermée dans son camp.
+
+| Famille | Avant | Après | Matchs avant redite, avant | après |
+|---|---|---|---|---|
+| but en jeu ouvert | 47 | 60 | 23 | 29 |
+| tir manqué | 26 | 39 | 27 | 40 |
+| arrêt du gardien | 29 | 38 | 30 | 39 |
+| corner d'un seul tenant | 13 | 22 | 21 | 37 |
+| suite d'un corner | 25 | 29 | 20 | 23 |
+| carton jaune | 45 | 52 | 19 | 22 |
+| sauvetage d'un défenseur | 33 | 37 | 20 | 23 |
+| ambiance | 52 | 58 | 22 | 25 |
+| coup franc | 27 | 31 | 22 | 25 |
+| action qui meurt | 26 | 29 | 24 | 27 |
+| choc et soins | 18 | 20 | 25 | 28 |
+| but sur contre | 9 | 11 | 35 | 41 |
+| contre arrêté | 7 | 9 | 54 | 70 |
+| contre raté | 9 | 12 | 75 | 90 |
+| entame de match | 3 | 8 | 27 | 66 |
+| zéro à zéro qui dure | 3 | 7 | 39 | 85 |
+| fin serrée à égalité | 5 | 7 | 90 | 107 |
+| temps clair | 8 | 11 | 24 | 32 |
+| le fil, après une occasion (4 situations) | 0 | 12 | | |
+| le fil, après un rouge (7 situations) | 0 | 14 | | |
+
+Mesure : 2 850 matchs avant, 2 850 après, même graine. Plus aucune famille ne se redit en moins de 22 matchs, contre 19 avant.
+
+### Ce que le fil remarque de nouveau
+- **Après un rouge** (`APRES_ROUGE`) : le deuxième expulsé de la même équipe, un expulsé de chaque côté, l'expulsion dans la première demi-heure,
+  celle des dix dernières minutes, l'équipe réduite qui mène, qui perd, ou qui est à égalité. Rien pour un gardien : la ligne suivante dit déjà qui prend les gants.
+- **Après une occasion** (`APRES_OCC`) : l'équipe à dix qui tient (un match sur 31), l'équipe à dix qui attaque (un sur 31), la première occasion
+  qui arrive après la 35e minute (un sur 11), et l'équipe enfermée dans son camp (un sur 18). Cette dernière demande quatre actions d'un côté et aucune de l'autre en douze minutes.
+
+### Dix exemples
+1. « Crochet de {A}. Le défenseur part acheter le journal, le ballon part au fond. BUUUT ! »
+2. « Face à face, {A} attend que le gardien bouge. Le gardien bouge. BUT ! »
+3. « {A} frappe de toutes ses forces. Le ballon quitte le terrain, puis la tribune, puis probablement la commune. »
+4. « Seul devant le gardien, {A} essaie de passer entre les jambes. Elles étaient fermées. »
+5. « Le rebond est pour {A}, tout près du but. Il l'envoie en tribune, comme un très bon défenseur. »
+6. « Un spectateur avait promis un festival à son beau-frère. Il y a zéro à zéro, et le beau-frère ne dit rien, mais il regarde. »
+7. « {A} demande le une-deux. Il donne le un, il n'y a pas de deux. Ballon pour {D}. »
+8. « Un virage a sorti une immense banderole. Elle est à l'envers, et personne ne veut être le premier à le dire. »
+9. « Saint-Étienne a un joueur de plus et ne sait pas encore où le mettre. »
+10. « Se faire expulser si près de la fin, c'est quitter le restaurant juste avant le dessert. »
+
+### Choix faits
+- **Les changements ne disent toujours rien du score.** Le jeu remplace poste pour poste. « Un défenseur entre pour protéger l'avance » serait donc
+  presque toujours faux. L'idée est abandonnée, sauf si le banc change un jour de règle.
+- **Le duel feuilleton est abandonné** : le jeu ne sait pas quels joueurs se marquent, la phrase inventerait.
+- **On ne dit pas « à neuf »** après un deuxième rouge : un blessé non remplacé rendrait le compte faux.
+- **Trois phrases anciennes corrigées.** « Laisse les siens à dix » pouvait sortir sur le deuxième expulsé. « Face à le gardien » n'est pas français.
+  « Plus que Auxerre » non plus.
+- `const VERSION` et `CLAUDE.md` n'ont pas bougé. À la mise en ligne, `CLAUDE.md` devra mentionner `APRES_ROUGE`.
+
+### Vérifications
+- Les 129 harnais du dossier sont passés, tous verts. Quatre phrases ont été retouchées ensuite. Les six demandés, l'accord 3D et le match 3D
+  ont été relancés, tous verts.
+- La section M du harnais répétitions recompte les onze nouvelles situations dans le fil affiché, sans passer par le code du jeu.
+- Buts par match, à graines égales, trois séries de 8 550 matchs : 2,460 puis 2,452 ; 2,246 puis 2,244 ; 2,295 puis 2,287. Pas d'écart réel.
+- Fantôme : deux fois 20 carrières (graines 20261230 et 20261231), tout est vert.
+- Six matchs relus en entier, dont cinq de 2003 à 2017, en France, en Angleterre et en Italie. Plus trois extraits de chaque nouvelle situation.
+
 ## Quatrième passage (27 décembre 2026, le soir)
 
 **109 phrases neuves**, qui s'ajoutent aux 251 des passages précédents. Deux chantiers : les familles qui se répétaient le plus vite, et un
@@ -202,9 +267,14 @@ Mesure : 3 000 matchs avant, 3 000 après. « Matchs avant redite » : variantes
 - https://www.sofoot.com/articles/en-direct-arsenal-manchester-city-2026-11
 - https://www.sofoot.com/articles/en-direct-auxerre-marseille-2026
 - https://www.sofoot.com/articles/en-direct-ol-monaco-2026
+- https://www.sofoot.com/articles/en-direct-marseille-le-mans
+- https://www.sofoot.com/articles/en-direct-rb-leipzig-lens
+- https://www.sofoot.com/articles/en-direct-psg-as-roma
+- https://www.sofoot.com/articles/en-direct-toulouse-paris-saint-germain
 
-La première page est toute lue. La deuxième se lit à l'adresse sofoot.com/lives/page/2 (« ?page=2 » rend la première). Il y reste
-Toulouse-PSG, PSG-Lorient, Marseille-Levski Sofia et PSG-Rome. Ces matchs peuvent avoir servi au lot 2, qui a dépouillé 55 directs sans noter leurs adresses.
+La première page est toute lue. La deuxième se lit à l'adresse sofoot.com/lives/page/2 (« ?page=2 » rend la première). Il y reste PSG-Lorient et
+Marseille-Levski Sofia. En page 3 : Lille-Lyon, Nice-PSG, France-Turquie, Italie-France, Atlético-Barcelone, Lens-Marseille, Rennes-Lille et PSG-Troyes.
+Ces matchs peuvent avoir servi au lot 2, qui a dépouillé 55 directs sans noter leurs adresses.
 Les directs des lots 1 et 2 sont comptés dans `commentaires-lot1.md` et `commentaires-lot2.md`, sans leurs adresses.
 
 ## Procédés relevés, sans citation
@@ -230,20 +300,26 @@ Les directs des lots 1 et 2 sont comptés dans `commentaires-lot1.md` et `commen
 - L'information parfaitement inutile, donnée avec sérieux, puis assumée comme telle.
 - Les deux mêmes joueurs qui se cherchent depuis le coup d'envoi, suivis comme un feuilleton.
 - L'équipe à dix qui joue mieux qu'à onze.
+- La question absurde posée en plein temps mort, dont la réponse tombe deux minutes plus tard, sur une vraie action.
+- Le compliment à l'envers : saluer la technique d'une passe qui finit hors du terrain.
+- L'anecdote sans rapport, suivie d'excuses parce qu'il n'y a pas d'occasions.
+- Le petit promu mené de deux buts qui continue de jouer, pris au sérieux de plus en plus tard.
+- L'image qui résume une mi-temps entière : un long débordement pour gagner une simple touche.
+- Le joueur qui fête un corner concédé comme un but.
+- Le carton pris par un joueur remplacé dans la minute.
 
 ## Situations que le jeu ne raconte pas encore
-- Le duel feuilleton : deux joueurs avertis l'un après l'autre, dans deux équipes différentes.
-- L'équipe réduite à dix qui tient le score, ou qui domine.
-- Le défenseur qui entre pour protéger un but d'avance, l'attaquant qui entre quand il faut égaliser.
-- Le premier tir d'une équipe qui arrive très tard.
+- L'équipe menée de deux buts à la pause qui revient : le fil salue l'égalisation, pas la remontée entière.
+- Le penalty du match, raconté avant et après (il n'existe qu'à la 90e).
+- Les trois changements faits, quand il reste vingt minutes à tenir.
 - Le ballon perdu bêtement sur une touche, juste après un carton.
-- L'équipe enfermée dans son camp et le petit club en coupe, seulement quand c'est vrai.
+- Le petit club en coupe, seulement quand c'est vrai.
 
 ## Familles encore pauvres
-- Le but en jeu ouvert (47 phrases, 23 matchs) et le tir manqué (26 phrases, 25 matchs) n'ont pas bougé ce soir. Ce sont les lignes les plus lues.
-- Le corner d'un seul tenant (13 phrases, 23 matchs) et l'entame de match (3 phrases, 26 matchs).
-- L'arrêt du gardien (29 phrases, 29 matchs) et le zéro à zéro qui dure (3 phrases, 35 matchs).
+- Le carton jaune (52 phrases, 22 matchs), le sauvetage (37, 23 matchs) et la suite d'un corner (29, 23 matchs) restent les plus vite redites.
+- Le hors-jeu (23, 26 matchs), le poteau (10, 27 matchs) et le but refusé (8, 30 matchs) n'ont pas bougé ce soir.
 - Les changements sur blessure (4) et l'appel du gardien remplaçant (3).
+- Les phrases du fil sous un but (2 à 5 par situation) : l'égalisation, l'ouverture du score et le but des visiteurs sortent un match sur sept.
 
 ## Repéré, pas touché
 - Un but contre son camp peut recevoir une passe décisive.
@@ -252,8 +328,8 @@ Les directs des lots 1 et 2 sont comptés dans `commentaires-lot1.md` et `commen
   les carrières n'y sont pas les mêmes.
 
 ## Prochaine étape
-1. Les buts et les tirs manqués, voie par voie (règles du lot 2).
-2. L'entame, le zéro à zéro qui dure et le corner d'un seul tenant.
-3. Les changements qui disent quelque chose du score : sur blessure, pour défendre, pour attaquer.
-4. L'équipe à dix, et le duel feuilleton.
-5. Relire trois matchs d'une saison récente, en Angleterre ou en Italie.
+1. Doubler les phrases du fil sous un but : égalisation, ouverture du score, visiteurs, écart de deux buts.
+2. Le hors-jeu, le poteau et le but refusé.
+3. Les changements sur blessure et le gardien remplaçant.
+4. La remontée de deux buts, et les trois changements déjà faits.
+5. Relire à la suite tous les commentaires écrits depuis le 25 décembre, et jeter les moins bons.

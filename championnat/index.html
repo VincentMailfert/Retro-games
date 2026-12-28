@@ -20271,7 +20271,7 @@ const COMM={
   "{A} hésite à faire la faute, puis la fait avec une seconde de retard. Carton jaune, et aucun bénéfice.",
  ],
  cr:[ // ROUGE DIRECT (faute grave) — jamais de « deuxième jaune » ici (cf. cr2j)
-  "CARTON ROUGE ! {A} laisse les siens à dix après un geste d'humeur !",
+  "CARTON ROUGE ! {A} laisse les siens avec un homme de moins après un geste d'humeur !",
   "Expulsion de {A} pour une semelle dangereuse ! Le stade gronde.",
   "CARTON ROUGE ! Le tacle de {A} arrive à hauteur du genou, l'arbitre n'a pas hésité une seconde !",
   "ROUGE DIRECT ! {A} s'essuie les crampons sur le mollet adverse, et il peut prendre la direction des vestiaires sans discuter !",
@@ -20525,7 +20525,7 @@ const COMM={
   "{A} l'envoie si haut que chacun a le temps de changer d'adversaire. {D} récupère.",
   "Ballon dévié, dévié encore, puis perdu de vue. C'est {D} qui le retrouve.",
   "Le gardien monte plus haut que tout le monde, capte le ballon et le serre comme un doudou.",
-  "{A} cherche le plus grand. C'est le plus petit qui l'a, et il ne joue pas avec lui.",
+  "{A} cherche le plus grand. C'est le plus petit qui l'a, et il porte l'autre maillot.",
  ],
  hj:[ // le hors-jeu — {A} = l'attaquant signalé
   "{A} part au but, seul... le drapeau se lève ! Hors-jeu d'une demi-semelle, et le banc de {D} respire.",
@@ -20602,7 +20602,7 @@ const COMM={
   ...RATE_CONTRE_LOIN,
  ],
  arretContre:[ // contre STOPPÉ par le gardien
-  "Le contre est tranchant, {A} se présente face à {G}... et le portier ferme l'angle ! Quelle sortie !",
+  "Le contre est tranchant, {A} se présente devant {G}... et le portier ferme l'angle ! Quelle sortie !",
   "{A} conclut le contre d'une frappe croisée... {G} détourne du bout des gants en corner !",
   "Contre à toute vitesse, {A} arme sans réfléchir... et {G} se détend pour repousser ! Il a sauvé les siens.",
   "{A} arrive seul au bout du contre... mais {G} sort loin de sa cage et gagne le duel !",
@@ -20672,7 +20672,7 @@ const MITEMPS=[
     (L,O)=>L+" mène à la pause, mais c'est "+O+" qui a eu le plus d'occasions. Le score est sévère.",
     (L,O)=>O+" a poussé, "+L+" a marqué. Le football n'a jamais promis d'être juste.",
     (L,O)=>"Avantage "+L+" à la mi-temps, contre le cours du jeu. "+O+" rentre au vestiaire en se demandant comment.",
-    (L,O)=>O+" a tout fait dans cette mi-temps, sauf marquer plus que "+L+". Le détail a son importance.",
+    (L,O)=>O+" a tout fait dans cette mi-temps, sauf mener. "+L+" s'en est chargé.",
     (L,O)=>"À l'applaudimètre, "+O+" serait devant. Au tableau d'affichage, c'est "+L+".",
   ]},
   {cle:"large", cond:(cL,cO,ecart)=>ecart>=2, lignes:[
@@ -21235,13 +21235,13 @@ const APRES_OCC=[
     (L,O)=>"Il en manque un chez "+O+", et on cherche toujours l'endroit où ça se voit.",
   ]},
   {cle:"dixAttaque", p:.6, cond:f=>f.quoi==="occ" && f.nRougeL===1 && !f.nRougeO && f.m-f.rougeL>=5, lignes:[
-    (L,O)=>"On ne dirait pas que "+L+" a un homme de moins. Chez "+O+", on recompte.",
+    (L,O)=>L+" a un homme de moins, et ça ne se voit pas du tout. Chez "+O+", on recompte.",
     L=>L+" attaque en infériorité numérique. Personne ne leur a dit que ça ne se faisait pas.",
   ]},
   {cle:"premierTir", p:.9, cond:f=>f.quoi==="occ" && f.vuL===1 && f.m>=35, lignes:[
     (L,O,B,f)=>"Première occasion pour "+L+", à la "+f.m+"e minute. Ils ne voulaient sans doute déranger personne.",
     L=>L+" se montre enfin devant le but. Leur propre gardien s'est levé pour regarder.",
-    (L,O)=>"On avait presque oublié que "+L+" pouvait attaquer. "+O+" aussi.",
+    (L,O)=>L+" sait donc attaquer. On l'avait presque oublié, et "+O+" aussi.",
   ]},
   {cle:"siege", p:.7, cond:f=>(f.quoi==="occ"||f.quoi==="corner") && !f.contre && f.vague>=4 && !f.vagueO, lignes:[
     (L,O)=>"Ça n'arrête plus. "+O+" n'a pas revu le milieu de terrain depuis un moment.",
@@ -21318,7 +21318,7 @@ const APRES_ROUGE=[
   ]},
   {cle:"rougeMene", p:.9, cond:f=>f.nL===1 && f.sL>f.sO, lignes:[
     L=>L+" a l'avantage au score, et un homme de moins pour le garder.",
-    L=>L+" mène toujours. Ceux qui restent viennent de comprendre le programme de la soirée.",
+    L=>L+" mène toujours. Ceux qui restent viennent de comprendre à quoi ressemblera la suite.",
   ]},
   {cle:"rougePerd", p:.9, cond:f=>f.nL===1 && f.sL<f.sO, lignes:[
     L=>L+" courait déjà après le score. Il va falloir courir pour un de plus.",
