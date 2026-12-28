@@ -61,7 +61,7 @@ Mesure : 2 850 matchs avant, 2 850 après, même graine. Plus aucune famille ne 
 - `const VERSION` et `CLAUDE.md` n'ont pas bougé. À la mise en ligne, `CLAUDE.md` devra mentionner `APRES_ROUGE`.
 
 ### Vérifications
-- Les 129 harnais du dossier sont passés, tous verts. Quatre phrases ont été retouchées ensuite. Les six demandés, l'accord 3D et le match 3D
+- Les 129 harnais du dossier sont passés, tous verts. Cinq phrases ont été retouchées ensuite. Les six demandés, l'accord 3D et le match 3D
   ont été relancés, tous verts.
 - La section M du harnais répétitions recompte les onze nouvelles situations dans le fil affiché, sans passer par le code du jeu.
 - Buts par match, à graines égales, trois séries de 8 550 matchs : 2,460 puis 2,452 ; 2,246 puis 2,244 ; 2,295 puis 2,287. Pas d'écart réel.
