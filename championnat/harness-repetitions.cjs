@@ -38,7 +38,7 @@ global.getComputedStyle = () => makeStub();
 global.requestAnimationFrame = (cb) => setTimeout(cb, 0);
 global.cancelAnimationFrame = (id) => clearTimeout(id);
 
-const epilogue = "\n;return {annoteFil,APRES_BUT,APRES_JAUNE,APRES_OCC,SUBS_ANNONCE,rejoueDepuis,setChg(c){CHANGEMENTS=c},nouvellePartie,simuleMatch,simuleReste,genEvCoupe,clubById,COMM,MOTIFS_COMM,motifDe,monteeUn,monteeDeux,phaseTir,MONTEE_BUT,MONTEE_CONTRE,MONTEE_FRAPPE,MONTEE_LOIN,MONTEE_LOIN_FRAPPE,MONTEE_LOB,MONTEE_LOB_FRAPPE,MONTEE_ARRET,MONTEE_ARRET_FRAPPE,TIRS_LOIN,TIRS_LOB,TIRS_ARRET,TIRS_CF,MONTEE_VOIE,VOIES_TIR,voieTir,BUT_SANS_PASSE,BUT_CORNER_DIRECT,ETAT,METEO,TEMPS_ADD,annonceTA,LIGNES_DATEES,dEpoque,anneeJeu,onze,CLUBS,getG:function(){return G;}};";
+const epilogue = "\n;return {annoteFil,APRES_BUT,APRES_JAUNE,APRES_OCC,APRES_ROUGE,SUBS_ANNONCE,rejoueDepuis,setChg(c){CHANGEMENTS=c},nouvellePartie,simuleMatch,simuleReste,genEvCoupe,clubById,COMM,MOTIFS_COMM,motifDe,monteeUn,monteeDeux,phaseTir,MONTEE_BUT,MONTEE_CONTRE,MONTEE_FRAPPE,MONTEE_LOIN,MONTEE_LOIN_FRAPPE,MONTEE_LOB,MONTEE_LOB_FRAPPE,MONTEE_ARRET,MONTEE_ARRET_FRAPPE,TIRS_LOIN,TIRS_LOB,TIRS_ARRET,TIRS_CF,MONTEE_VOIE,VOIES_TIR,voieTir,BUT_SANS_PASSE,BUT_CORNER_DIRECT,ETAT,METEO,TEMPS_ADD,annonceTA,LIGNES_DATEES,dEpoque,anneeJeu,onze,CLUBS,getG:function(){return G;}};";
 const api = new Function(script + epilogue)();
 
 let FAILS = 0;
@@ -602,18 +602,27 @@ console.log("\nM) Le fil se souvient");
     serie: (c) => c.jn[c.L] === 3 || c.jn[c.L] === 5, parite: (c) => c.m - c.jm[c.O] <= 3, premier: (c) => c.nc === 1, frais: () => true, entrantVu: (c) => c.es[c.qui] === 1 && !c.bu[c.qui],
     heros: (c) => c.es[c.qui] === 3 && !c.bu[c.qui], muraille: (c) => c.ar[c.O] === 3 && c.s[c.L] <= 1 && !c.rg[c.O],
     sterile: (c) => c.s[c.L] === 0 && c.oc[c.L] === 4, insiste: (c) => c.es[c.qui] === 2 && !c.bu[c.qui], corners: (c) => c.co[c.L] === 3, piege: (c) => c.hj[c.L] === 2,
+    // 28/12/2026 : l'équipe à dix, la première occasion tardive, l'équipe enfermée, et ce qu'un rouge change
+    dixTient: (c) => c.rg[c.O] === 1 && !c.rg[c.L] && c.m - c.rm[c.O] >= 8 && c.s[c.O] >= c.s[c.L], dixAttaque: (c) => c.rg[c.L] === 1 && !c.rg[c.O] && c.m > c.rm[c.L],
+    premierTir: (c, x) => c.at[c.L] === 1 && c.s[c.L] === 0 && c.m >= 35 && (!/minute/.test(x) || x.includes("la " + c.m + "e minute")),
+    siege: (c) => c.vg.filter((v) => v[0] === c.L && c.m - v[1] <= 12).length >= 4 && !c.vg.some((v) => v[0] === c.O && c.m - v[1] <= 12),
+    rougeEncore: (c) => c.rg[c.L] === 2, rougePartout: (c) => c.rg[c.L] === 1 && c.rg[c.O] === 1, rougeTot: (c) => c.rg[c.L] === 1 && c.m <= 30, rougeTard: (c) => c.rg[c.L] === 1 && c.m >= 80,
+    rougeMene: (c) => c.rg[c.L] === 1 && c.s[c.L] > c.s[c.O], rougePerd: (c) => c.rg[c.L] === 1 && c.s[c.L] < c.s[c.O], rougeNul: (c) => c.rg[c.L] === 1 && c.s[c.L] === c.s[c.O] && c.m > 30,
   };
   const relit = (ev, h) => {
-    const c = { s: { h: 0, a: 0 }, oc: { h: 0, a: 0 }, rg: { h: 0, a: 0 }, rm: {}, db: {}, mene: {}, jn: { h: 0, a: 0 }, jm: {}, nc: 0, es: {}, bu: {}, ar: { h: 0, a: 0 }, co: { h: 0, a: 0 }, hj: { h: 0, a: 0 } };
+    const c = { s: { h: 0, a: 0 }, oc: { h: 0, a: 0 }, rg: { h: 0, a: 0 }, rm: {}, db: {}, mene: {}, jn: { h: 0, a: 0 }, jm: {}, nc: 0, es: {}, bu: {}, ar: { h: 0, a: 0 }, co: { h: 0, a: 0 }, hj: { h: 0, a: 0 }, at: { h: 0, a: 0 }, vg: [] };
     ev.forEach((e, i) => {
       if (c.attente && !e.fil) { c.oc[c.attente]++; c.attente = null; }
       const cote = (x) => (x.cote === h.id ? "h" : "a"), autre = (x) => (x === "h" ? "a" : "h");
       if (e.fil) {
         const p = ev[i - 1]; dites++; parCle[e.fil] = (parCle[e.fil] || 0) + 1;
-        const bon = p && p.m === e.m && (p.g || p.q || p.sc === "corner" || p.sc === "hj" || (p.c && !p.c.rouge)) && VRAI[e.fil] && VRAI[e.fil](c) && !/\u2014|undefined|NaN/.test(e.x);
+        const bon = p && p.m === e.m && (p.g || p.q || p.sc === "corner" || p.sc === "hj" || (p.c && p.c.rouge === /^rouge/.test(e.fil))) && VRAI[e.fil] && VRAI[e.fil](c, e.x) && !/\u2014|undefined|NaN/.test(e.x);
         if (!bon) { faux++; exemple = exemple || e.fil + " : " + (p && p.x) + " / " + e.x; }
         return;
       }
+      // toute action montrée, d'où qu'elle vienne : c'est ce que le lecteur a vu de l'attaque de chaque camp
+      const code = e.t === "occ" && e.sc && (e.x.match(/\((\w+)\)$/) || [])[1], att = e.g ? cote(e.g) : e.q ? cote(e.q) : code ? (code === h.id ? "h" : "a") : null;
+      if (att) { c.vg.push([att, e.m]); if (!/^(hj|meurt|corner)$/.test(e.sc || "")) c.at[att]++; }
       if (e.g) { const L = c.L = cote(e.g), O = c.O = autre(L); c.s[L]++; c.m = e.m; c.l = c.s[L]; c.o = c.s[O];
         if (c.l > c.o) c.mene[O] = true;
         c.db[L] = e.m; c.attente = L; c.bu[L + e.g.but] = 1; } // le but ne compte comme occasion qu'une fois sa phrase lue
@@ -637,7 +646,7 @@ console.log("\nM) Le fil se souvient");
     if (r.ev.slice(0, from).map((e) => e.x).join("|") !== lu) bouge++;
     relit(r.ev, h);
   }
-  const muettes = [...api.APRES_BUT, ...api.APRES_JAUNE, ...api.APRES_OCC].map((x) => x.cle).filter((c) => !/^(entrant|entrantVu|frais)$/.test(c) && !parCle[c]);
+  const muettes = [...api.APRES_BUT, ...api.APRES_JAUNE, ...api.APRES_OCC, ...api.APRES_ROUGE].map((x) => x.cle).filter((c) => !/^(entrant|entrantVu|frais)$/.test(c) && !parCle[c]);
   if (dites > 2000 && !faux) ok(dites + " phrases de mémoire, toutes vraies au moment où elles sortent");
   else fail(faux ? faux + " phrase(s) fausse(s), ex. " + exemple.slice(0, 220) : "trop peu de phrases (" + dites + ")");
   if (!muettes.length) ok("chaque situation finit par se dire (" + Object.entries(parCle).map(([c, n]) => c + " " + n).join(", ") + ")");
@@ -658,7 +667,7 @@ console.log("\nM) Le fil se souvient");
     if (vus > 300 && !mal) ok(vus + " entrants salués à la bonne minute, jamais un titulaire ni un entrant de longue date");
     else fail(mal ? mal + " entrant(s) mal annoncés" : "l'entrant n'est jamais salué");
   }
-  const lignes = [...api.APRES_BUT, ...api.APRES_JAUNE, ...api.APRES_OCC].flatMap((x) => x.lignes).map((l) => String(l));
+  const lignes = [...api.APRES_BUT, ...api.APRES_JAUNE, ...api.APRES_OCC, ...api.APRES_ROUGE].flatMap((x) => x.lignes).map((l) => String(l));
   if (!lignes.some((l) => /hors-jeu|juge de touche|\u2014/i.test(l))) ok("aucune ne parle de hors-jeu (la maquette 3D le montrerait), aucun tiret long");
   else fail("une phrase de mémoire tromperait la maquette 3D");
   if (api.SUBS_ANNONCE.every((l) => /\{C\}/.test(l) && / : $/.test(l))) ok("les annonces de changement nomment toutes le club et s'arrêtent sur deux points");
