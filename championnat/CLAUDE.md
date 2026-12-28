@@ -8325,6 +8325,77 @@ des divisions qui ne font pas vingt (repêchés de deuxième division, écrits a
 cadre local : POR-B.
 Gardé par **`harness-clubs-por.cjs`**.
 
+### LE CADRE PORTUGAIS (POR-B, v4.01, tâches planifiées du 27 et du 28/12/2026)
+Deuxième étape du lot structure qui précède le Portugal, calquée sur ESP-B. **Choisie parce que rien de plus prioritaire ne
+pouvait se faire** : FRA 2019-20 s'est arrêtée une cinquième nuit sur Transfermarkt (le temps de jeu du Paris SG a reçu la
+vérification humaine sur les trois domaines, puis, après la pause de dix minutes, l'environnement a refusé la reprise sur
+`.com`) ; toutes les saisons françaises, anglaises, allemandes et espagnoles ont besoin de cette page, et ITA 2010-11 à 2017-18
+attendent la décision de l'auteur sur le registre italien figé. POR-B ne lit que Wikipédia et Wikidata. **Commencée le 27/12**
+(les sièges, gardés sur `secours/2026-12-27`, `releves/POR-B/sieges-por.md`), arrêtée ce soir-là par la limite de débit de
+Wikimédia ; **finie le 28/12**. L'API de Wikipédia et celle de Wikidata ont de nouveau répondu « trop de requêtes » : les pages
+ont été lues en texte brut (`action=raw`) et Wikidata par son service SPARQL, une requête toutes les cinq à douze secondes.
+**Aucune saison portugaise n'est jouable**, et aucune ligne du moteur n'est touchée hors deux lectures (`estAmateur`,
+`amaById`) : une entrée de `PAYS` et des tables nouvelles, rangées dans les tables par pays.
+
+**0. `PAYS.POR`** : le nom est « Portugal », exactement celui que le vivier d'Europe porte (`memePays` compare les noms : BEN,
+FCP et SPO sortent du vivier dès que le Portugal est joué). **Les libellés suivent l'année**, comme en France et en Angleterre,
+d'après les titres des pages de saison de la Wikipédia anglaise et l'article « Liga Portugal 2 » : Primeira Divisão jusqu'en
+1998-99, Primeira Liga ensuite (`PD`, `PL`) ; dessous, Divisão de Honra (1990-91 à 1998-99, `DH`), Segunda Liga (1999-2000 à
+2004-05, `SL`), Liga de Honra (2005-06 à 2011-12, `LH`), Segunda Liga (2012-13 à 2014-15), LigaPro (2015-16 à 2019-20, `LPRO`),
+Liga Portugal 2 (dès 2020-21, `LP2`). **Une divergence de source, notée** : l'article « Primeira Liga » date le changement de nom
+de 1994-95 ou 1995 selon le paragraphe, mais les pages de saison s'appellent « Primeira Divisão » jusqu'en 1998-99 ; on suit les
+pages de saison, comme POR-A. Les noms de parrainage (SuperLiga Galp, Liga Sagres, Liga Vitalis…) ne sont pas retenus. Taça de
+Portugal, Taça da Liga (aucun écran ne la lit), nationalité `POR` (celle que portent déjà les Portugais du fichier), marqueur
+« LE PORTUGAL SACRÉ », drapeau vert et rouge à la sphère réduite à un disque jaune.
+
+**1. Les sièges européens (`SIEGES_POR`, branché dans `SIEGES_PAYS`)**, relevés le 27/12 (voir le fichier de relevé) : de quatre
+clubs (2000 à 2003) à sept (2007, 2008), listes disjointes (Porto 2000, Boavista 2002, Benfica 2003, 2004, 2006 et 2007, le
+Sporting 2002, 2005, 2007 et 2009, Guimarães 2008, reversés de la C1, ne sont listés qu'en C1). L'Estrela da Amadora en Coupe des
+Coupes 1990-91, Braga à la dernière (1998-99), Beira-Mar en Coupe UEFA 1999-2000 (vainqueur de la Taça), Leixões en 2002-03
+depuis la troisième division. Pour 1991, 1992 et 1993, l'ordre vient des classements finaux, les tableaux de participants ne
+donnant pas le rang.
+
+**2. Les étés (`HONNEURS_PAYS.POR`)**, les dix-sept étés de 1992 à 2024, d'après « Portugal at the FIFA World Cup » et
+« Portugal at the UEFA European Championship » (adversaire, score et buteurs de chaque match ; les stades de l'Euro lus sur la
+page rendue). **Un seul sacre, l'Euro 2016**, et c'est le seul été qui porte le marqueur (Éder à la 109e minute, au Stade de
+France). La finale perdue à la Luz en 2004 (Charisteas), les demi-finales de 2000 (Bruxelles, Zidane), 2006 et 2012 (Donetsk)
+se racontent sans marqueur. Absent en 1992, 1994 et 1998 : la page des participations le dit, sans plus ; **le détail des
+qualifications n'a pas été écrit**, la page du groupe de 1998 étant revenue vide sous la limite de débit. Six détails de
+première rédaction qu'aucune des deux pages ne donnait (un lob, des têtes, une frappe de loin, un groupe de qualification) ont
+été retirés avant l'écriture.
+
+**3. Les noms (`NOMS_POR`, `PRENOMS_POR`, origine `por`).** Soixante-six noms de lieux du Portugal devenus noms de famille, sur
+cent cinquante et un candidats : Lacerda, Redondo, Tolosa (dans `index.html`) et Avelar (dans un relevé) écartés d'abord ;
+**aucun footballeur dans Wikidata**, vérifié de deux façons par le service SPARQL (nom de famille P734 au libellé portugais,
+anglais ou multilingue d'un footballeur Q937857, et recherche plein texte « nom + métier footballeur » par le service `mwapi`),
+quarante sortis (Loureiro, Mesquita, Pimentel, Castanheira, Bacelar…) ; Alcoforado écarté parce qu'une religieuse célèbre le
+porte. L'origine est **`por`**, distincte de `luso` (les Da Silva du vivier français, du Brésil à Lisbonne). Dix-neuf initiales,
+quarante-neuf prénoms, dix récits de Póvoa de Varzim aux Açores. Le pays entre dans `NOMS_LUS`, pas dans `NOMS_TOUS`.
+
+**4. Les petits clubs de la Taça (`CLUBS_AMATEURS_POR`)** : vingt-sept vrais clubs des divisions du dessous, chacun retrouvé sur sa
+page de la Wikipédia anglaise avec sa ville, aucun dans `CLUBS_POR` (Atlético CP, Casa Pia, Arouca, Tondela, Fafe, Mafra,
+l'Oriental, Lusitânia de Lourosa, Sanjoanense, Amarante… jusqu'à Praiense aux Açores et Camacha à Madère). Cinq candidats
+renvoyés vers une autre page (Vianense, Mirandela, 1º Dezembro, Real SC, Operário) et deux pages absentes ou non servies
+(Montalegre, Marinhense) n'ont pas été pris. **Même piège qu'ESP-B, même parade** : `harness-textes-esp.cjs` compte
+`AMATEURS_LECTURE` comme `AMATEURS_LUS` plus l'Espagne, exactement ; la lecture passe donc par un étage de plus,
+**`AMATEURS_LECTURE_POR`**. Le pays suivant fera de même.
+
+**5. Les incidents** : la **taupe du quotidien sportif de Lisbonne** (`toupeira`, sans nommer de titre) et les **exames nacionais**
+(`exames`), jumeaux des cartes des cinq autres pays, mêmes poids, conditions et effets.
+
+**6. Les éternels seconds (`JAMAIS_CHAMPION_POR`, `PREMIER_TITRE_POR`)**, d'après le tableau « Performance by club » de « List of
+Portuguese football champions » : quatre clubs champions avant 1990 (Benfica, Porto, le Sporting, Belenenses en 1945-46), le
+championnat national seul (l'ancien Campeonato de Portugal à élimination directe, 1922-1938, n'est pas compté : c'est l'ancêtre
+de la Taça), soixante jamais. **Boavista décroche le seul premier titre de la fenêtre** (2000-01, `{BOA:2000}`) ; personne
+d'autre jusqu'en 2025-26.
+
+**Ce qui N'EST PAS fait, et reste ouvert** : le recruteur portugais et le mot des clubs (`MALEDICTIONS`), comme pour l'Espagne ;
+la première division à 18 puis 16 clubs (règle des divisions qui ne font pas vingt, aux saisons) ; les **équipes B** des grands
+clubs en deuxième division après 2012 (hors fenêtre des vingt saisons, à voir avec l'auteur le moment venu) ; les sponsors et
+équipementiers portugais, qui attendent l'auteur. Le harnais de pays `harness-portugal.cjs` est POR-C.
+Gardé par **`harness-textes-por.cjs`** (dix sections, de A à J, cent douze contrôles, une saison portugaise entière jouée sur un
+plateau d'essai, et les libellés des divisions année par année).
+
 ### MOD-A — L'époque moderne (v3.60, tâche planifiée du 13/12/2026)
 
 L'étape de structure qui ouvre les saisons 2010-11 à 2025-26 (section « Après 2010 » de `chantier-saisons.md`).
