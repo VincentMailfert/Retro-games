@@ -23894,13 +23894,80 @@ const INCIDENTS=[
    {lib:"Le libérer pour réviser", issue:j=>{const ok=Math.random()<0.75; if(ok){eff(j,{moral:+8,groupe:+2}); G.buzz=Math.min(4,(G.buzz||0)+1); return `Admis à l'université ! La bancada chante son nom à son retour, et sa mère vous envoie des pastéis de nata.`;} else {eff(j,{moral:+4}); return `Recalé d'un point en histoire, mais reconnaissant. « Je me rattraperai sur le terrain, coach. »`;}}},
    {lib:"Dans le groupe, révisions dans le bus", issue:j=>{eff(j,{moral:-3}); return `Fiches de révision entre deux causeries. Camões à l'aller, 4-4-2 au retour.`;}},
   ]},
+ /* ---------- Les histoires de décembre 2026 (chantier/histoires) : chacune part d'un fait de la partie en cours,
+    et tout ce qui est ridicule ou louche y est porté par un personnage inventé, jamais par un joueur. ---------- */
+ // le journal qui chambre : au lendemain d'une défaite, au bout de trois matchs sans victoire
+ {id:"caricature", poids:1.2, club:true, test:()=>{ const f=clubById(G.monClub).forme.slice(-3), d=dernierMatchClub(); return f.length===3 && !f.includes(1) && !!d && d.mes<d.ses; },
+  txt:()=>{ const d=dernierMatchClub(); return `Au lendemain du ${d.ses} - ${d.mes} encaissé contre ${d.adv}, le dessinateur du journal local a croqué votre défense en nains de jardin. Légende : « Eux, au moins, gardent quelque chose. » Le dessin est déjà scotché à la boulangerie.`; },
+  choix:[
+   {lib:"L'afficher dans le vestiaire, sans un mot", issue:()=>{ if(Math.random()<0.55){ effClub({moral:+4}); return `Personne n'a rien dit. Mais à l'entraînement, plus personne n'est passé. Le nain de gauche a même taclé.`; } effClub({moral:-4}); return `Le lendemain, le dessin a disparu et la bonne humeur avec. Il y a des humours qui demandent trois points d'avance.`; }},
+   {lib:()=>`Racheter tout le tirage avant l'aube (${MM(0.2e6)})`, issue:()=>{ if(Math.random()<0.6){ effClub({arg:-0.2e6,moral:+3}); return `Quatre mille journaux dorment dans le local à ballons. Le groupe n'a rien vu, et le jardinier a de quoi allumer son poêle jusqu'en mai.`; } effClub({arg:-0.2e6,buzz:+1,reput:-3},"le tirage racheté"); return `Le kiosquier a parlé. Le lendemain, tirage double, et cette fois le nain du milieu porte votre costume.`; }},
+   {lib:"Inviter le dessinateur à garder les buts une heure", issue:()=>{ effClub({moral:+2,buzz:+1,reput:+3,conf:-4},"le dessinateur dans les buts"); return `Quatorze ballons au fond, une paire de lunettes en moins, et un dessin d'excuses en une. Le président, lui, demande si c'est comme ça qu'on prépare un match.`; }},
+  ]},
+ // l'entraîneur viré, en tribune, quand votre propre siège n'est plus très stable
+ {id:"cabestan", poids:1.2, club:true, test:()=>G.confiance<50 && G.journee>=8,
+  txt:()=>`Edmond Cabestan, limogé de trois clubs en deux ans, s'est installé dans votre tribune avec un thermos et un calepin. Il dit qu'il passait par là. Le président est allé le saluer. Deux fois.`,
+  choix:[
+   {lib:"Descendre lui serrer la main, devant tout le monde", issue:()=>{ if(Math.random()<0.55){ effClub({conf:+5,reput:+1},"une poignée de main"); return `La photo est parfaite : vous souriez, il renverse son thermos. Le président trouve que vous avez de la tenue.`; } effClub({conf:-5}); return `Il garde votre main, sort son calepin et corrige votre système devant le président. Au stylo rouge.`; }},
+   {lib:()=>`Lui trouver un poste, loin (${MM(0.4e6)})`, issue:()=>{ effClub({arg:-0.4e6,conf:+3}); return `Le voilà conseiller technique sur une île où l'on joue surtout aux boules. Il envoie une carte postale au président. Le timbre met trois semaines.`; }},
+   {lib:"Faire comme s'il n'existait pas", issue:()=>{ effClub({conf:-4,moral:+3}); return `Le vestiaire a compris, et il se serre les coudes : on ne change pas de coach pour un thermos. Le président, lui, a pris un café avec lui.`; }},
+  ]},
+ // le conflit : la prime promise par un président grisé, après trois victoires de rang
+ {id:"prime_radio", poids:2, club:true, test:()=>{ const f=clubById(G.monClub).forme.slice(-3); return f.length===3 && f.every(x=>x===1); },
+  txt:()=>`Grisé par la série de victoires, le président a promis une double prime à la radio, un soir, entre deux chansons. Le lendemain, il n'en a « aucun souvenir ». Le vestiaire, lui, a enregistré l'émission.`,
+  choix:[
+   {lib:()=>`Payer la prime sur la caisse du club (${MM(1.2e6)})`, issue:()=>{ effClub({arg:-1.2e6,moral:+6,conf:-2}); return `Les enveloppes sont distribuées, on chante jusque dans le car. Le président découvre la dépense et retrouve d'un coup la mémoire des chiffres.`; }},
+   {lib:"Couvrir le président : « une blague d'antenne »", issue:()=>{ effClub({conf:+6,moral:-6}); return `Le président vous tape sur l'épaule. Dans le vestiaire, on ne vous tape plus sur rien du tout.`; }},
+   {lib:"Passer l'enregistrement dans la cour du siège, très fort", issue:()=>{ if(Math.random()<0.5){ effClub({arg:-0.6e6,moral:+5,conf:-1}); return `Au troisième passage, une fenêtre s'ouvre : il paiera la moitié, et le club l'autre. Le vestiaire réclame déjà le refrain.`; } effClub({moral:+2,conf:-7}); return `Le président ne paiera rien, et il a reconnu votre autoradio. Les joueurs, au moins, ont apprécié le geste.`; }},
+  ]},
+ // la rumeur de transfert, version piquet de bois
+ {id:"panneau", poids:1, test:j=>j.note>=76 && !j.pretIn && !j.pretOut && !j.legende && !refusDepart(clubById(G.monClub), j),
+  txt:j=>`Un panneau « À VENDRE » a poussé devant la maison de ${j.nom}, et des supporters y ont déjà déposé des fleurs. L'agent immobilier, un certain Me Fourchon, refuse de dire qui l'a planté là.`,
+  choix:[
+   {lib:()=>`Racheter la maison au nom du club (${MM(0.9e6)})`, issue:j=>{ eff(j,{arg:-0.9e6,moral:+10,groupe:-1}); return `${j.nom} n'avait aucune envie de partir, mais le geste le touche. Me Fourchon a pris sa commission, et trois coéquipiers demandent le prix d'un panneau.`; }},
+   {lib:"Lui poser la question en face", issue:j=>{ if(Math.random()<0.55){ eff(j,{moral:+5}); return `Fausse alerte : Me Fourchon s'était trompé de portail. ${j.nom} garde les fleurs et l'histoire fait rire tout le quartier.`; } eff(j,{moral:-7}); return `C'est la maison d'à côté qui est à vendre. ${j.nom} aurait aimé qu'on lui fasse confiance avant de lire les panneaux.`; }},
+   {lib:"Puisque le téléphone sonne, écouter les offres", issue:j=>{ const r=refusDepart(clubById(G.monClub), j); if(r){ eff(j,{moral:-5}); return `Vous avez écouté, puis compté vos joueurs, puis raccroché. ${j.nom} l'a su, bien sûr.`; } eff(j,{vend:1,groupe:-3}); return `${j.nom} s'en va, au prix du marché. Le panneau disait donc vrai, avec trois jours d'avance. Me Fourchon demande si le stade est à vous.`; }},
+  ]},
+ // la star, la bonne cause, et le tacle de l'adjoint aux sports
+ {id:"gala", poids:0.8, bon:true, test:j=>j.note>=74 && !j.pretOut && dispo(j),
+  txt:j=>`Jeudi, le maire organise un match de bienfaisance pour refaire le toit de la crèche. Il veut ${j.nom} en tête d'affiche. L'affiche est déjà imprimée.`,
+  choix:[
+   {lib:j=>`Envoyer ${j.nom}`, issue:j=>{ if(Math.random()<0.7){ eff(j,{moral:+5}); effClub({reput:+4},"le gala de la crèche"); return `Un score de tennis, deux cents autographes et un toit tout neuf. ${j.nom} rentre avec un dessin d'enfant plus grand que son sac.`; } eff(j,{bless:RNDI(2,3)}); effClub({reput:+4,conf:-2},"le gala de la crèche"); return `Le toit est payé, mais l'adjoint aux sports a taclé comme pour une finale. ${j.nom} boite, l'adjoint raconte l'action à qui veut l'entendre.`; }},
+   {lib:"Envoyer les remplaçants", issue:j=>{ effClub({conf:-3,moral:+2,reput:-1},"l'affiche du gala corrigée au feutre"); return `Le maire a barré l'affiche au feutre. Les remplaçants, eux, ont adoré jouer devant une fanfare, et personne ne s'est fait mal.`; }},
+   {lib:"Y aller vous-même, crampons aux pieds", issue:j=>{ effClub({moral:+3,buzz:+1,reput:+1,conf:-4},"le coach au gala"); return `Quarante minutes, une crampe, un but contre votre camp salué debout. Le vestiaire a gardé les images. Le président aussi, hélas.`; }},
+  ]},
+ // le compte officiel : avant 2010, personne n'a de réseaux sociaux à surveiller
+ {id:"stagiaire", poids:1, de:2010, club:true, test:()=>!!prochainMatchDe(G),
+  txt:()=>`Le stagiaire s'est trompé de compte : c'est le club, et non lui, qui vient de traiter ${prochainMatchDe(G).nom} de « club de pétanque ». Quarante mille partages avant le petit déjeuner, et c'est votre prochain adversaire.`,
+  choix:[
+   {lib:"Effacer, s'excuser, envoyer des fleurs", issue:()=>{ effClub({reput:+3,moral:-3},"des excuses fleuries"); return `Les fleurs sont arrivées avec une carte très digne. Vos joueurs, qui avaient déjà changé leur photo de profil pour un cochonnet, sont un peu déçus.`; }},
+   {lib:"Assumer, et poster une photo de boules", issue:()=>{ effClub({moral:+4,buzz:+1,reput:-5},"la photo de boules"); return `Le vestiaire est hilare, la billetterie aussi. Les instances du football, qui ont peu d'humour et beaucoup de papier à en-tête, ont écrit.`; }},
+   {lib:()=>`Confier tous les réseaux au stagiaire (${MM(0.1e6)})`, issue:()=>{ if(Math.random()<0.5){ effClub({arg:-0.1e6,buzz:+2,reput:+2},"le ton du stagiaire"); return `Il a du talent, le bougre : on vient lire le club de très loin. Il a demandé un bureau, puis une fenêtre.`; } effClub({arg:-0.1e6,buzz:+1,reput:-4,conf:-3},"le stagiaire a recommencé"); return `Dès le mardi, il traite le président de « monsieur du buffet ». Sur le bon compte, cette fois.`; }},
+  ]},
 ];
+/* Le dernier match du club, relu dans l'historique : null si le club ne jouait pas ce week-end-là. */
+function dernierMatchClub(){
+  const h=G.histo||[], jour=h[h.length-1], m=jour&&jour.find&&jour.find(x=>x&&(x.h===G.monClub||x.a===G.monClub));
+  if(!m) return null;
+  const dom=m.h===G.monClub, adv=clubById(dom?m.a:m.h);
+  return adv?{mes:dom?m.sh:m.sa, ses:dom?m.sa:m.sh, adv:adv.nom}:null;
+}
+/* Un effet sur tout le club (argent, moral du groupe, confiance, buzz) : effArc le fait déjà, la réputation dit seulement pourquoi. */
+function effClub(e, raison){ effArc(Object.assign({}, e, {reput:0})); if(e.reput) majReput(e.reput, raison); }
+function libChoix(c, j, k){ return typeof c.lib==="function"?c.lib(j,k):c.lib; } // un libellé peut citer un montant ou un nom
 function anneeJeu(){ return (G.anBase||1995)+(G.saisonIdx||1)-1; } // année civile de DÉBUT de la saison en cours ; anBase = 1re saison de la carrière (1995 par défaut, 1996 si départ en 96/97…)
 function recoitAuProchainMatch(){
   const jour=G.calendrier&&G.calendrier[G.journee];
   if(!jour) return false;
   const paire=jour.find(([x,y])=>x===G.monClub||y===G.monClub);
   return paire && paire[0]===G.monClub; // le club à domicile est le premier de la paire
+}
+/* Une carte en attente, relue d'une sauvegarde, a perdu ses fonctions (JSON ne les garde pas) et son joueur n'est plus
+   qu'une copie : on reprend la carte au catalogue et l'homme dans l'effectif. L'un des deux manque : pas de carte. */
+function relieIncident(x){
+  const inc=x&&x.inc&&INCIDENTS.find(i=>i.id===x.inc.id); if(!inc) return null;
+  const vrai=y=>y&&clubById(G.monClub).joueurs.find(z=>z.uid===y.uid), j=vrai(x.j), k=vrai(x.k);
+  return j&&(!inc.duo||k)?(k?{inc,j,k}:{inc,j}):null;
 }
 function tireIncident(){
   const moi=clubById(G.monClub);
@@ -32028,9 +32095,9 @@ function migre(){
   migreCampus(); G.offreExt=G.offreExt||null; G.offrePret=G.offrePret||null;
   G.flash=G.flash||null; G.intro=(G.intro==null?null:G.intro); // occasion de la semaine + mot d'ouverture de saison
   G.multiplex=G.multiplex||null; G.rangAv=G.rangAv||null; // le multiplex de fin de journée (v1.17) : absent des carrières d'avant
-  G.notifs=G.notifs||[]; G.declar=G.declar||null; G.buzz=G.buzz||0; G.incident=G.incident||null;
+  G.notifs=G.notifs||[]; G.declar=G.declar||null; G.buzz=G.buzz||0; G.incident=relieIncident(G.incident);
   G.confPresse=G.confPresse||null; G.confRecents=G.confRecents||[];
-  G.arc=G.arc||null; G._arcFait=!!G._arcFait; // arc narratif de saison
+  G.arc=G.arc||null; G._arcFait=!!G._arcFait; G.arcsVus=G.arcsVus||{}; // arc narratif de saison, et ceux des saisons passées
   G.affHist=G.affHist||[]; // mémoire glissante du remplissage à domicile (jauge écran Club)
   G.hdm=G.hdm||null; G.alm=G.alm||{phrase:null,depeche:null}; // homme du match de la journée + almanach de la saison
   G.records=G.records||{}; G.serieInv=+G.serieInv||0;          // le mur du club + la série sans défaite en cours
@@ -36384,24 +36451,27 @@ function ouvreIncident(suite){
     ammoniaque:"🧪 VESTIAIRE « MAL LAVÉ »",chauffage:"🔥 SAUNA POUR L'ADVERSAIRE",marabout:"🔮 PROPOSITION SURNATURELLE",
     compteurs:"🚗 COMPTEURS SOUS SURVEILLANCE",piscine:"🏊 RÊVES DE RECONVERSION",
     telecommande:"📺 BLESSURE DE CANAPÉ",manette:"🎮 TENDINITE SUSPECTE",celebration:"🤸 CÉLÉBRATION ACROBATIQUE",bebe_celebration:"👶 LE BUT DÉDIÉ",
-    maillot_jete:"👕 MAILLOT JETÉ AU SOL",porte:"🚪 COUP DE SANG AUX VESTIAIRES",sanspermis:"🚗 LA VOITURETTE DE LA HONTE",barbecue:"🍖 BARBECUE DE LA COHÉSION"};
+    maillot_jete:"👕 MAILLOT JETÉ AU SOL",porte:"🚪 COUP DE SANG AUX VESTIAIRES",sanspermis:"🚗 LA VOITURETTE DE LA HONTE",barbecue:"🍖 BARBECUE DE LA COHÉSION",
+    caricature:"✏️ LE JOURNAL VOUS CHAMBRE",cabestan:"🧢 UN COLLÈGUE EN TRIBUNE",prime_radio:"📻 LA PRIME DU PRÉSIDENT",panneau:"🏠 MAISON À VENDRE",
+    gala:"🎈 UN TOIT POUR LA CRÈCHE",stagiaire:"📱 LE MAUVAIS COMPTE"};
   const corps=inc.duo?inc.txt(j,k):inc.txt(j);
   fiche.innerHTML=`<div class="fbox" style="max-width:470px;background:#0b1626;border:2px solid ${inc.bon?"#62c462":"#ffd24a"};box-shadow:0 0 40px rgba(0,0,0,.85);padding:14px">
     <h2 style="color:${inc.bon?"#62c462":"#ffd24a"}">${titres[inc.id]||"VIE DU CLUB"}</h2>
     ${IMG_MOMENT["inc_"+inc.id]?`<img class="momImg" src="${PICK(IMG_MOMENT["inc_"+inc.id])}" alt="">`:""}
     <p style="margin:6px 0">${esc(corps)}</p>
-    <div id="incChoix">${inc.choix.map((c,i)=>`<button class="big incBtn" data-i="${i}" style="display:block;width:100%;margin:6px 0;text-align:left;padding:10px 12px">${esc(c.lib)}</button>`).join("")}</div>
+    <div id="incChoix">${inc.choix.map((c,i)=>`<button class="big incBtn" data-i="${i}" style="display:block;width:100%;margin:6px 0;text-align:left;padding:10px 12px">${esc(libChoix(c,j,k))}</button>`).join("")}</div>
     <div id="incRes"></div></div>`;
   fiche.style.display="flex";
   window._penEnCours=true; // on ne ferme pas par Échap tant qu'on n'a pas tranché
   fiche.querySelectorAll(".incBtn").forEach(b=>b.onclick=()=>{
     const c=inc.choix[+b.dataset.i];
+    const lib=libChoix(c,j,k); // lu avant l'effet : le joueur nommé peut quitter le club
     const issue=inc.duo?c.issue(j,k):c.issue(j);
     const coul=inc.bon?"#62c462":"#ffd24a";
     // on remplace la liste de choix par le seul choix retenu, mis en valeur
     document.getElementById("incChoix").innerHTML=
       `<div style="display:block;width:100%;margin:6px 0;padding:10px 12px;border:2px solid ${coul};border-radius:4px;background:rgba(255,255,255,.04)">
-         <span style="color:${coul}">✓ Votre décision :</span> <b>${esc(c.lib)}</b></div>`;
+         <span style="color:${coul}">✓ Votre décision :</span> <b>${esc(lib)}</b></div>`;
     document.getElementById("incRes").innerHTML=`<p class="dim" style="font-style:italic;margin-top:8px">${esc(issue)}</p>
       <p style="margin-top:10px"><button class="big" id="bIncOk">Continuer</button></p>`;
     document.getElementById("bIncOk").onclick=()=>{ window._penEnCours=false; G.incident=null; fermeFiche(); if(suite) suite(); };
@@ -36432,6 +36502,7 @@ function effArc(e, a){
     if(e.egoJ)   j.ego=Math.max(1,Math.min(10,(j.ego||5)+e.egoJ));
     if(e.moralJ) j.moral=Math.max(5,Math.min(100,(j.moral==null?65:j.moral)+e.moralJ));
     if(e.noteJ){ j.note=Math.max(40,j.note+e.noteJ); if(e.noteJ>0&&j.pot<j.note)j.pot=j.note; }
+    if(e.blessJ) j.bless=Math.max(0,(j.bless||0)+e.blessJ); // journées d'infirmerie en plus ou en moins
   }}
 }
 // applique le descriptif renvoyé par un choix : effets (dont ciblés), vente éventuelle, mutations de données.
@@ -36470,14 +36541,15 @@ function _momeOffre(a){ const brille=a.vitrine && _momeStat(a)>(a.statMark||0); 
 function armeArc(){
   if(EN_TEST() || G.arc || G._arcFait) return;
   if(G.journee<4 || G.journee>30) return; // laisser de la place aux 3 chapitres
-  const elig=Object.keys(ARCS).filter(id=>{ try{ return ARCS[id].cond(); }catch(_){ return false; } });
+  G.arcsVus=G.arcsVus||{}; // un feuilleton déjà vécu ne revient pas avant trois saisons
+  const elig=Object.keys(ARCS).filter(id=>{ if(G.arcsVus[id] && (G.saisonIdx||1)-G.arcsVus[id]<3) return false; try{ return ARCS[id].cond(); }catch(_){ return false; } });
   if(!elig.length || Math.random()>=0.5) return;
   const id=PICK(elig), A=ARCS[id];
   let data=A.start?A.start():{};
   if(!data) return; // arc momentanément non armable (ex : la pépite a filé) — on réessaiera
   data.mark=clubById(G.monClub).forme.length;
   G.arc={id, beat:"b1", prochaine:G.journee, data};
-  G._arcFait=true;
+  G._arcFait=true; G.arcsVus[id]=G.saisonIdx||1;
 }
 // affiche le chapitre mûr (même flux/modale que ouvreIncident : choix → résultat mis en valeur → Continuer)
 function ouvreArc(suite){
@@ -36664,7 +36736,113 @@ const ARCS={
      ]}),
   },
  },
+ /* Le rebouteux du chapiteau (chantier/histoires) : l'un de vos trois meilleurs hommes est VRAIMENT à l'infirmerie pour
+    quatre journées au moins. Le blessé n'y dit rien et n'y fait rien de travers : les deux rigolos sont le docteur et l'homme du cirque. */
+ chapiteau:{
+  titre:"🎪 LE REBOUTEUX DU CHAPITEAU",
+  couleur:"#f2f5fa",
+  cond:()=>G.journee>=4 && G.journee<=28 && !!_etoileBlessee(),
+  start:()=>{ const j=_etoileBlessee(); return j?{uid:j.uid, nom:j.nom, octave:false, route:null}:null; },
+  beats:{
+   b1:(a)=>{ const j=_joueurArc(a); if(!j || !(j.bless>0)) return _chapiteauParti(a); return {
+     txt:a.nom+" est à l'infirmerie pour encore "+j.bless+" journée"+(j.bless>1?"s":"")+". Or un cirque vient de planter son chapiteau sur le parking du stade. Son soigneur, le Grand Octave, moustache cirée et mains de boulanger, demande à voir le blessé : « Un trapéziste, je le remets en l'air en neuf jours. » Le docteur Pinson, médecin du club, demande à voir son diplôme.",
+     choix:[
+       {lib:"Laisser Octave essayer ("+MM(0.2e6)+")", go:a=>Math.random()<0.6
+           ? {res:"Ça a craqué, tout le monde a fermé les yeux, et le blessé s'est relevé en plaisantant. Deux journées de gagnées. Le docteur Pinson est rentré chez lui sans dire au revoir.", eff:{arg:-0.2e6, blessJ:-2, moralJ:4, conf:-2}, data:{octave:true}, next:"b2", gap:2}
+           : {res:"Octave a surtout beaucoup parlé d'un lion qu'il a guéri en 1974. Rien de cassé, rien de réparé, et le docteur Pinson a tout noté.", eff:{arg:-0.2e6, moralJ:-4, conf:-2}, data:{octave:true}, next:"b2", gap:2}},
+       {lib:"Le docteur Pinson, et personne d'autre", go:a=>({res:"Pinson sort son calendrier, son échelle et ses poids de fonte. C'est long, c'est sérieux, c'est triste comme un dimanche. Le président est rassuré, le blessé regarde le chapiteau par la fenêtre.", eff:{conf:3, moralJ:-5}, next:"b2", gap:2})},
+       {lib:"Emmener tout le monde au spectacle ("+MM(0.1e6)+")", go:a=>({res:"Le vestiaire au premier rang, le blessé à côté de la barbe à papa. Il ne guérira pas plus vite, mais il a ri. Le lendemain, votre photo avec un nez rouge est dans le journal.", eff:{arg:-0.1e6, moral:2, moralJ:4, reput:-2}, next:"b2", gap:2})},
+     ]}; },
+   b2:(a)=>{
+     const j=_joueurArc(a); if(!j) return _chapiteauParti(a);
+     if(!(j.bless>0)) return {
+       txt:a.nom+" est déjà debout. "+(a.octave?"Octave parle de miracle, le docteur Pinson de coïncidence.":"Le docteur Pinson parle de science. Octave, lui, jure qu'il l'a soigné à distance, à travers la fenêtre.")+" Ils ont tous les deux demandé rendez-vous, à la même heure, dans votre bureau.",
+       choix:[
+         {lib:"Donner raison à Octave, et son nom sur le programme", go:a=>({res:"« Soins : le Grand Octave », en lettres dorées, juste au-dessus de la charcuterie. Les tribunes adorent. Pinson a retourné la photo du club qu'il avait sur son bureau.", eff:{buzz:1, moral:2, conf:-3}, data:{route:"octave"}, next:"b3", gap:2})},
+         {lib:"Donner raison au docteur Pinson", go:a=>({res:"Pinson a rougi, puis il a encadré votre lettre. Octave s'incline, très bas, avec un temps de trop. Les joueurs, qui l'aimaient bien, font la moue.", eff:{conf:3, moral:-2}, data:{route:"pinson"}, next:"b3", gap:2})},
+       ]};
+     const k=j.bless, gagne=_arcGagneDepuis(a);
+     return {
+       txt:(gagne
+         ? "L'équipe a gagné sans "+a.nom+", et le virage chante déjà le nom de celui qui a pris sa place."
+         : "Toujours pas de victoire sans "+a.nom+". Le président a fait porter un ballon à l'infirmerie, avec un mot : « À samedi ? »")
+         +" Le docteur Pinson compte encore "+(k>1?k+" journées":"une journée")+" d'absence. Octave a un bandage à lui, qui sent le cheval, et il dit que ça peut tenir.",
+       choix:[
+         {lib:"Le bandage d'Octave : il sera apte tout de suite", go:a=>{ const lache=Math.random()<(a.octave?0.4:0.5);
+             return {res:a.nom+" est déclaré apte. Le bandage tient, le vestiaire retient son souffle, et se bouche un peu le nez. Le docteur Pinson a fait signer une décharge à tout le monde, y compris au jardinier.", eff:{blessJ:-k, moralJ:5, conf:gagne?-2:2}, data:{route:"force", lache, rechute:RNDI(3,5)}, next:"b3", gap:2}; }},
+         {lib:"Attendre le feu vert du docteur Pinson", go:a=>({res:"Vous rendez le bandage à Octave. "+(gagne?"Le président trouve que vous avez raison, puisque ça gagne.":"Le président trouve que la patience est une qualité de club bien classé."), eff:{moralJ:3, conf:gagne?1:-4}, data:{route:"patience"}, next:"b3", gap:Math.min(5,k)})},
+         {lib:"L'asseoir à côté de vous, adjoint d'un soir", go:a=>({res:a.nom+" a un sifflet, un carnet et un avis sur tout. Le groupe l'écoute. Votre véritable adjoint, un peu moins : il a demandé si le sifflet était pour longtemps.", eff:{moral:2, moralJ:7, egoJ:1, conf:-1}, data:{route:"patience", sifflet:true}, next:"b3", gap:Math.min(5,k)})},
+       ]};
+   },
+   b3:(a)=>{
+     const j=_joueurArc(a); if(!j) return _chapiteauParti(a);
+     const gagne=_arcGagneDepuis(a), nous=clubById(G.monClub).nom;
+     const deja=j.bless||0, plus=deja?0:a.rechute; // s'est-il déjà reblessé en match ? alors la rechute est là, on n'en rajoute pas
+     if(a.route==="force" && (a.lache || deja)) return {
+       txt:(deja ? "Rechute. "+a.nom+" est de nouveau à l'infirmerie, pour "+(deja>1?deja+" journées":"une journée")+". Octave jure que son bandage n'y est pour rien. Le chapiteau, curieusement, est en train d'être démonté."
+         : "Le bandage a lâché. Pas pendant un match, non : dans l'escalier, avec un bruit de fermeture éclair. "+a.nom+" repart à l'infirmerie pour "+a.rechute+" journées, et le chapiteau, curieusement, est en train d'être démonté."),
+       choix:[
+         {lib:"Prendre la faute pour vous, devant les micros", go:a=>({res:"« C'est moi qui l'ai voulu sur le terrain. » Le président aurait préféré un autre coupable. Le vestiaire, lui, n'oubliera pas.", eff:{blessJ:plus, conf:-6, moral:3, moralJ:8, reput:2, presse:"À "+nous+", l'entraîneur assume : le bandage, c'était lui."}})},
+         {lib:"Tout mettre sur le dos du cirque", go:a=>({res:"Octave ne se défend pas. Il vous envoie juste deux places pour la prochaine ville, au dernier rang, derrière un poteau. Dans le vestiaire, personne ne trouve ça glorieux.", eff:{blessJ:plus, conf:1, moral:-3, moralJ:-4, reput:-3}})},
+         {lib:"Le rattraper sur le parking, foutu pour foutu ("+MM(0.3e6)+")", go:a=>Math.random()<0.5
+             ? {res:"Octave retire sa veste, crache dans ses mains et recommence. Voilà du temps de gagné sur la facture. Puis il monte dans le dernier camion, sans se retourner, comme au cinéma.", eff:{arg:-0.3e6, blessJ:deja?-Math.min(2,deja):a.rechute-2, moralJ:4, buzz:1, reput:-1}}
+             : {res:"Octave a mis plus de cheval. Ça n'a rien arrangé : une journée d'infirmerie en plus, et le docteur Pinson a demandé une étagère pour ranger ses décharges.", eff:{arg:-0.3e6, blessJ:plus+1, conf:-4, moralJ:-3}}},
+       ]};
+     if(a.route==="force") return {
+       txt:"Le bandage a tenu. "+(gagne?"Il y a même eu une victoire, et des gamins viennent au stade avec du sparadrap autour du genou.":"Les résultats, eux, tiennent moins bien : pas une victoire depuis ce retour.")+" Le cirque s'en va demain. Octave attend un mot de vous, au milieu du vestiaire.",
+       choix:[
+         {lib:"Saluer le courage de "+a.nom+" devant tout le groupe", go:a=>({res:"Ovation, bouchons, et le bandage encadré au club-house, sous verre, heureusement. Ceux qui ont joué pendant son absence applaudissent aussi, un peu moins fort.", eff:{moralJ:9, egoJ:1, moral:-2, buzz:1, reput:1, presse:"À "+nous+", le retour express de "+a.nom+" fait déjà partie de la légende."}})},
+         {lib:"Saluer ceux qui ont tenu la baraque sans lui", go:a=>({res:"Les remplaçants se redressent d'un coup, comme des tournesols. "+a.nom+" applaudit avec les autres, et refait son bandage tout seul.", eff:{moral:4, moralJ:-6, conf:1}})},
+         {lib:"Engager Octave à l'année ("+MM(0.8e6)+")", go:a=>({res:"Le docteur Pinson démissionne à midi et revient à quatorze heures. Le Grand Octave a son casier, entre les chasubles et le savon. Il a demandé si on pouvait loger un poney.", eff:{arg:-0.8e6, moral:6, conf:-6, buzz:1, reput:-2}})},
+       ]};
+     if(a.route==="octave") return {
+       txt:"Le programme a fait son effet : quarante personnes attendent devant l'infirmerie du stade, dont une dame avec un chien qui boite. Octave a mis une cape. Le docteur Pinson a mis son manteau.",
+       choix:[
+         {lib:"Garder Octave, laisser partir Pinson ("+MM(0.8e6)+")", go:a=>({res:"Le vestiaire n'a jamais été aussi détendu, ni aussi mal soigné sur le papier. Le président signe le contrat en tenant le stylo du bout des doigts. Le chien, lui, remarche.", eff:{arg:-0.8e6, moral:6, conf:-5, buzz:1, reput:-1}})},
+         {lib:"Garder Pinson, raccompagner Octave au camion", go:a=>({res:"Octave salue les tribunes vides, rang par rang. Pinson retourne la photo du club à l'endroit. Les joueurs ont gardé la cape.", eff:{conf:4, moral:-4, reput:2}})},
+         {lib:"Le recommander chaudement à vos concurrents", go:a=>({res:"Trois clubs l'ont rappelé dans la journée. On ne sait pas encore s'il faut en rire, mais au vestiaire, on n'a pas attendu de savoir.", eff:{moral:4, buzz:1, reput:-4}})},
+       ]};
+     if(a.route==="pinson") return {
+       txt:"Votre lettre lui est montée à la tête. Le docteur Pinson a repeint l'infirmerie en blanc et réclame une machine suisse à "+MM(1e6)+", qui fait un bruit de lave-vaisselle. "+(gagne?"« On ne discute pas avec une équipe qui gagne », ajoute-t-il.":"« C'est sûrement pour ça qu'on ne gagne plus », ajoute-t-il."),
+       choix:[
+         {lib:"Acheter la machine ("+MM(1e6)+")", go:a=>({res:"Personne ne sait ce qu'elle fait, mais "+a.nom+" en ressort plus solide qu'avant, et avec un point de plus sur la fiche. Le président cherche encore la prise.", eff:{arg:-1e6, noteJ:1, moralJ:5, conf:-3}})},
+         {lib:"Refuser, et lui offrir une échelle neuve", go:a=>({res:"Il l'a acceptée avec dignité, puis il a soigné tout le monde à l'eau froide pendant une semaine. Les comptes vont bien. Les mollets, un peu moins.", eff:{conf:3, moral:-3}})},
+       ]};
+     // la patience : il est guéri, ou presque
+     const k=j.bless||0;
+     if(k>0) return {
+       txt:"Le chapiteau a levé le camp cette nuit. "+a.nom+" devra patienter encore "+(k>1?k+" journées":"une journée")+", et le docteur Pinson ne lève même plus les yeux de son calendrier. Sur le parking, il reste un rond de sciure et le bandage d'Octave, plié au carré.",
+       choix:[
+         {lib:"Garder le bandage dans un tiroir", go:a=>({res:"On ne sait jamais. Le docteur Pinson a trouvé le tiroir, il n'a rien dit, il a seulement ouvert la fenêtre.", eff:{moralJ:3, moral:2, conf:-2}})},
+         {lib:"Le jeter, et afficher le calendrier au mur", go:a=>({res:"Une croix chaque matin, devant tout le monde. C'est très sérieux, le président aime beaucoup. Le blessé, un peu moins.", eff:{conf:3, moralJ:-4}})},
+       ]};
+     return {
+       txt:"Le docteur Pinson a donné son feu vert, tamponné en trois exemplaires. "+a.nom+" est de retour. "+(gagne
+         ?"Seulement voilà : l'équipe a gagné sans lui, et celui qui le remplaçait a déjà mis son nom sur le porte-manteau."
+         :"Il était temps : sans lui, l'équipe n'a plus gagné, et le président a sorti la fanfare.")
+         +(a.sifflet?" Il a aussi gardé le sifflet.":""),
+       choix:[
+         {lib:"Lui rendre sa place et son porte-manteau", go:a=>({res:"Les grands joueurs ne font pas la queue. "+(gagne?"Le remplaçant décolle son étiquette sans un mot, et quelques-uns regardent leurs chaussures.":"La fanfare joue faux, mais tout le monde reprend en chœur, sauf ceux du banc."), eff:{moralJ:8, egoJ:1, moral:gagne?-4:-1, conf:gagne?0:2, buzz:gagne?0:1}})},
+         {lib:"Sa place, il la regagnera à l'entraînement", go:a=>({res:"Le message fait le tour du vestiaire en huit secondes. Tout le monde court plus vite le lendemain, lui compris. Il a seulement oublié de vous dire bonjour.", eff:{moral:gagne?5:3, moralJ:-7, conf:gagne?1:-3}})},
+         {lib:"Le faire travailler une semaine de plus avec Pinson", go:a=>Math.random()<0.5
+             ? {res:"Une semaine d'échelle, de fonte et de silence. "+a.nom+" en sort plus fort qu'il n'était entré. Pinson a souri, on a des témoins.", eff:{noteJ:1, moralJ:-3, blessJ:1, reput:1}}
+             : {res:"Une semaine d'échelle, de fonte et de silence, pour rien. "+a.nom+" connaît désormais par cœur le papier peint de l'infirmerie.", eff:{moralJ:-6, blessJ:1}}},
+       ]};
+   },
+  },
+ },
 };
+// l'un des trois meilleurs hommes de l'effectif, arrêté pour quatre journées au moins (null sinon)
+function _etoileBlessee(){ return clubById(G.monClub).joueurs.filter(j=>!j.pretOut).sort((x,y)=>y.note-x.note).slice(0,3).find(j=>(j.bless||0)>=4)||null; }
+// le joueur du feuilleton, s'il est encore dans VOTRE effectif
+function _joueurArc(a){ return clubById(G.monClub).joueurs.find(j=>j.uid===a.uid && !j.pretOut)||null; }
+// le blessé n'est plus là (vendu, prêté) ou n'est plus blessé avant le premier chapitre : le cirque plie bagage
+function _chapiteauParti(a){ const j=_joueurArc(a); return {
+  txt:"Le cirque installé sur le parking du stade replie son chapiteau. Son soigneur, le Grand Octave, voulait s'occuper de "+a.nom+(j?", mais il n'y a plus rien à soigner.":", mais "+a.nom+" n'est plus là.")+" Alors, par habitude, il a massé le banc de touche.",
+  choix:[
+    {lib:"Lui offrir un café et le regarder partir", go:a=>({res:"Le banc de touche n'a jamais été aussi souple. Les remplaçants ne tarissent pas d'éloges.", eff:{moral:2}})},
+    {lib:"Lui réclamer le prix du parking", go:a=>({res:"Il paie en billets de loterie et en pop-corn. Le président compte deux fois.", eff:{arg:0.05e6, conf:1, moral:-1}})},
+  ]}; }
 
 /* ---------- LE MULTIPLEX DE FIN DE JOURNÉE (v1.17) ----------
    Retour de playtest : « après chaque match ça passe à la journée suivante, et je ne suis même pas sûr
