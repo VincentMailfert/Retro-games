@@ -8396,6 +8396,41 @@ clubs en deuxième division après 2012 (hors fenêtre des vingt saisons, à voi
 Gardé par **`harness-textes-por.cjs`** (dix sections, de A à J, cent douze contrôles, une saison portugaise entière jouée sur un
 plateau d'essai, et les libellés des divisions année par année).
 
+### LE HARNAIS DE PAYS PORTUGAIS (POR-C, 29/12/2026, sans changement de version)
+Troisième et dernière étape du lot structure qui précède le Portugal, faite par la tâche de nuit du 29/12/2026. **Choisie
+parce que rien de plus prioritaire ne pouvait se faire** : FRA 2019-20 s'est arrêtée une sixième nuit sur Transfermarkt (le temps
+de jeu du Paris SG a reçu la vérification humaine sur les trois domaines, au premier essai puis à trois reprises séparées par des
+pauses de dix minutes), et toutes les saisons françaises, anglaises, allemandes et espagnoles ont besoin de cette page ; ITA
+2010-11 à 2017-18 attendent la décision de l'auteur sur le registre italien figé.
+**`harness-portugal.cjs` est la copie fidèle de `harness-espagne.cjs`** (voir « LE HARNAIS DE PAYS ESPAGNOL ») : il balaie
+`SAISONS` à la recherche des entrées `pays:"POR"` et joue la batterie sur chacune ; tant qu'il n'y en a aucune, il tourne en
+**répétition générale** sur le plateau d'essai de `harness-textes-por.cjs` (mêmes vingt clubs de première division, dont les
+trois codes partagés ; dessous, vingt autres clubs de POR-A). POR 1990-91 y entrera toute seule, sans qu'on touche au harnais.
+Mêmes sept sections, A à G, 211 contrôles (treize se taisent en répétition générale).
+**Ce qui change par rapport à l'Espagne, et pourquoi.** (1) Section B : **aucun club espagnol non plus** dans un plateau
+portugais, et la fiche résolue par `metaClub` doit être **celle de `CLUBS_POR`** ; la taille de l'élite se lit dans
+`tailleD1("POR", an)` (vingt : la première division à dix-huit puis seize se joue à vingt tant que l'auteur n'a rien décidé).
+La garde des réserves devient : **aucune équipe B dans `CLUBS_POR`** (aucun nom finissant par « B »). Elle rougira exprès le jour
+où une équipe B entre au registre (deuxième division après 2012-13, question ouverte par POR-B) : il faudra alors écrire
+« aucune équipe B à l'élite », comme l'Espagne. (2) Section E : trois codes partagés (`BEN`, `FCP`, `SPO`), et cinq années
+d'épreuve : **1990** (l'Estrela da Amadora en Coupe des Coupes), **1997** (deux clubs en C1 pour la première fois), **1998** (la
+dernière Coupe des Coupes, Braga), **2002** (Leixões en Coupe UEFA depuis la troisième division, hors du plateau d'essai) et
+**2005** (trois clubs en C1). (3) Section F : en répétition générale le cadre se joue sur **1990, 1994, 2002 et 2004** ; les
+libellés lus en partie doivent être **ceux de l'année** (`PAYS.POR.div1(an)`, `div2`, `tag1`, `tag2` : Primeira Divisão et
+Divisão de Honra les deux premières, Primeira Liga et Segunda Liga ensuite), et l'été « an + 2 » tombe sur 1992, 1996, **2004**
+et 2006, aucun marqueur. **Le seul sacre, 2016**, se relit dans `HONNEURS_PAYS.POR` : « LE PORTUGAL SACRÉ » sur cet été et nulle
+part ailleurs, et l'été 2004 (la finale perdue contre la Grèce à Lisbonne) doit exister sans le marqueur. Les petits clubs de
+la Taça ne doivent compter aucun village des cinq autres pays. (4) Section G : **les libellés bougent**. Une carrière d'épreuve
+partie de 1997 en répétition générale (de la première saison du registre sinon) joue quatre saisons ; à chaque coup d'envoi,
+les mots de l'année, la Taça qui ne change pas, et en répétition les deux noms de l'élite vus (l'été 1999 traversé).
+**Calibrage** : 2,518 buts par match sur 6 840 matchs, dans la plage du moteur. **Prouvé rouge** sur trois mutations faites hors
+du dépôt : l'élite figée en « Primeira Divisão » rend trois échecs (le cadre de 2002 et 2004, la carrière d'épreuve), l'été 2004
+marqué d'un sacre trois, le Real Madrid glissé dans le plateau d'essai rend un code inconnu, un club espagnol et une fiche qui
+n'est pas portugaise, puis le reste. **Aucune ligne du jeu n'a bougé**, d'où aucune version neuve (4.01).
+**La liste des particules (section D) est celle de l'Espagne au jour de POR-C** : les saisons portugaises la compléteront, cas
+réel par cas réel et avec une note (les noms portugais composés, « Dos », « Das » et « Da » y sont déjà).
+Gardé par **`harness-portugal.cjs`**.
+
 ### MOD-A — L'époque moderne (v3.60, tâche planifiée du 13/12/2026)
 
 L'étape de structure qui ouvre les saisons 2010-11 à 2025-26 (section « Après 2010 » de `chantier-saisons.md`).
