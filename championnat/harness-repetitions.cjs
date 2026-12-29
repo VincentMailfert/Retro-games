@@ -38,7 +38,7 @@ global.getComputedStyle = () => makeStub();
 global.requestAnimationFrame = (cb) => setTimeout(cb, 0);
 global.cancelAnimationFrame = (id) => clearTimeout(id);
 
-const epilogue = "\n;return {annoteFil,APRES_BUT,APRES_JAUNE,APRES_OCC,APRES_ROUGE,SUBS_ANNONCE,rejoueDepuis,setChg(c){CHANGEMENTS=c},nouvellePartie,simuleMatch,simuleReste,genEvCoupe,clubById,COMM,MOTIFS_COMM,motifDe,monteeUn,monteeDeux,phaseTir,MONTEE_BUT,MONTEE_CONTRE,MONTEE_FRAPPE,MONTEE_LOIN,MONTEE_LOIN_FRAPPE,MONTEE_LOB,MONTEE_LOB_FRAPPE,MONTEE_ARRET,MONTEE_ARRET_FRAPPE,TIRS_LOIN,TIRS_LOB,TIRS_ARRET,TIRS_CF,MONTEE_VOIE,VOIES_TIR,voieTir,BUT_SANS_PASSE,BUT_CORNER_DIRECT,ETAT,METEO,TEMPS_ADD,annonceTA,LIGNES_DATEES,dEpoque,anneeJeu,onze,CLUBS,getG:function(){return G;}};";
+const epilogue = "\n;return {annoteFil,annoteBanc,APRES_BANC,APRES_BUT,APRES_JAUNE,APRES_OCC,APRES_ROUGE,SUBS_ANNONCE,rejoueDepuis,setChg(c){CHANGEMENTS=c},nouvellePartie,simuleMatch,simuleReste,genEvCoupe,clubById,COMM,MOTIFS_COMM,motifDe,monteeUn,monteeDeux,phaseTir,MONTEE_BUT,MONTEE_CONTRE,MONTEE_FRAPPE,MONTEE_LOIN,MONTEE_LOIN_FRAPPE,MONTEE_LOB,MONTEE_LOB_FRAPPE,MONTEE_ARRET,MONTEE_ARRET_FRAPPE,TIRS_LOIN,TIRS_LOB,TIRS_ARRET,TIRS_CF,MONTEE_VOIE,VOIES_TIR,voieTir,BUT_SANS_PASSE,BUT_CORNER_DIRECT,ETAT,METEO,TEMPS_ADD,annonceTA,LIGNES_DATEES,dEpoque,anneeJeu,onze,CLUBS,getG:function(){return G;}};";
 const api = new Function(script + epilogue)();
 
 let FAILS = 0;
@@ -592,10 +592,14 @@ console.log("\nL) Les lignes datées et l'hygiène des pools");
 console.log("\nM) Le fil se souvient");
 {
   const parCle = {}; let faux = 0, exemple = "", dites = 0, bouge = 0, reprises = 0;
+  const compte = (c, x) => { const n = /(?:menait de|Menés de|Il y avait|avance de) (\S+) buts/.exec(x); return !n || n[1] === ["zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept"][c.pire[c.L]]; };
   const VRAI = {
     entrant: () => true, dix: (c) => c.rg[c.L] === 1 && !c.rg[c.O], puni: (c) => c.rg[c.O] > 0 && !c.rg[c.L] && c.m - c.rm[c.O] <= 15,
     tardNul: (c) => c.m >= 86 && c.l === c.o, tardDevant: (c) => c.m >= 86 && c.l === c.o + 1,
-    reponse: (c) => c.m - c.db[c.O] <= 4, retourne: (c) => c.mene[c.L] && c.l === c.o + 1, cours: (c) => c.oc[c.O] >= c.oc[c.L] + 3,
+    reponse: (c) => c.m - c.db[c.O] <= 4,
+    // 29/12/2026 : la remontée de deux buts et plus (le compte annoncé est le bon), et le but sur la première occasion
+    remontee: (c, x) => c.pire[c.L] >= 2 && c.l === c.o && compte(c, x), remontada: (c, x) => c.pire[c.L] >= 2 && c.l === c.o + 1 && compte(c, x), premiere: (c) => c.at[c.L] === 1 && c.l === 1 && c.m >= 25,
+    retourne: (c) => c.mene[c.L] && c.l === c.o + 1, cours: (c) => c.oc[c.O] >= c.oc[c.L] + 3,
     reprise: (c) => c.m >= 46 && c.m <= 49, pause: (c) => c.m >= 43 && c.m <= 45, addition: (c) => c.l >= c.o + 4,
     honneur: (c) => c.l === 1 && c.o >= 3, egalise: (c) => c.l === c.o, entame: (c) => c.l + c.o === 1 && c.m <= 10,
     visiteurs: (c) => c.L === "a" && c.l === c.o + 1, ouvre: (c) => c.l === 1 && c.o === 0, creuse: (c) => c.l === c.o + 2, reduit: (c) => c.l === c.o - 1,
@@ -610,7 +614,7 @@ console.log("\nM) Le fil se souvient");
     rougeMene: (c) => c.rg[c.L] === 1 && c.s[c.L] > c.s[c.O], rougePerd: (c) => c.rg[c.L] === 1 && c.s[c.L] < c.s[c.O], rougeNul: (c) => c.rg[c.L] === 1 && c.s[c.L] === c.s[c.O] && c.m > 30,
   };
   const relit = (ev, h) => {
-    const c = { s: { h: 0, a: 0 }, oc: { h: 0, a: 0 }, rg: { h: 0, a: 0 }, rm: {}, db: {}, mene: {}, jn: { h: 0, a: 0 }, jm: {}, nc: 0, es: {}, bu: {}, ar: { h: 0, a: 0 }, co: { h: 0, a: 0 }, hj: { h: 0, a: 0 }, at: { h: 0, a: 0 }, vg: [] };
+    const c = { s: { h: 0, a: 0 }, oc: { h: 0, a: 0 }, rg: { h: 0, a: 0 }, rm: {}, db: {}, mene: {}, pire: { h: 0, a: 0 }, jn: { h: 0, a: 0 }, jm: {}, nc: 0, es: {}, bu: {}, ar: { h: 0, a: 0 }, co: { h: 0, a: 0 }, hj: { h: 0, a: 0 }, at: { h: 0, a: 0 }, vg: [] };
     ev.forEach((e, i) => {
       if (c.attente && !e.fil) { c.oc[c.attente]++; c.attente = null; }
       const cote = (x) => (x.cote === h.id ? "h" : "a"), autre = (x) => (x === "h" ? "a" : "h");
@@ -625,6 +629,7 @@ console.log("\nM) Le fil se souvient");
       if (att) { c.vg.push([att, e.m]); if (!/^(hj|meurt|corner)$/.test(e.sc || "")) c.at[att]++; }
       if (e.g) { const L = c.L = cote(e.g), O = c.O = autre(L); c.s[L]++; c.m = e.m; c.l = c.s[L]; c.o = c.s[O];
         if (c.l > c.o) c.mene[O] = true;
+        c.pire[O] = Math.max(c.pire[O], c.l - c.o);
         c.db[L] = e.m; c.attente = L; c.bu[L + e.g.but] = 1; } // le but ne compte comme occasion qu'une fois sa phrase lue
       else if (e.q) { const L = c.L = cote(e.q); c.O = autre(L); c.m = e.m; c.qui = L + e.q.but; c.oc[L]++;
         c.es[c.qui] = (c.es[c.qui] || 0) + 1; if (e.ic === "arret") c.ar[c.O]++; }
@@ -666,6 +671,24 @@ console.log("\nM) Le fil se souvient");
     api.setChg({});
     if (vus > 300 && !mal) ok(vus + " entrants salués à la bonne minute, jamais un titulaire ni un entrant de longue date");
     else fail(mal ? mal + " entrant(s) mal annoncés" : "l'entrant n'est jamais salué");
+  }
+  // le troisième changement (29/12/2026) : une fois par match au plus, juste sous la troisième entrée d'une même équipe, avec le bon compte de minutes
+  { const h = G.clubs[0], a = G.clubs[1], J = G.journee; let vus = 0, mal = 0, muets = 0;
+    const sub = (c, m) => ({ m, t: "occ", ic: "sub", cote: c.id, uid: 1, x: "x" });
+    for (let j = 1; j <= 38; j++) for (const m of [50, 57, 66, 73, 80, 84]) for (const trois of [true, false]) {
+      G.journee = j;
+      const ev = [sub(h, 46), sub(a, 46), sub(h, 48), sub(a, 49), sub(trois ? h : a, m), sub(trois ? a : a, 88)].slice(0, trois ? 6 : 4);
+      const avant = ev.length; api.annoteBanc(ev, h, a, 0); api.annoteBanc(ev, h, a, 0);
+      const dits = ev.filter((e) => e.fil === "bancVide");
+      if (!dits.length) { muets++; continue; }
+      vus++; const k = ev.indexOf(dits[0]), n = /reste (\d+) minutes/.exec(dits[0].x);
+      if (!trois || dits.length > 1 || ev.length !== avant + 1 || k !== 5 || m < 55 || m > 80 || !dits[0].x.includes(h.nom.split(" ").pop()) || (n && +n[1] !== 90 - m)) mal++;
+      const lu = [sub(h, 46), sub(h, 48), sub(h, m)]; api.annoteBanc(lu, h, a, 3); if (lu.length !== 3) mal++; // le fil déjà lu ne bouge pas
+    }
+    G.journee = J;
+    if (vus > 30 && muets > vus && !mal) ok(vus + " bancs vides remarqués, toujours sous la troisième entrée de l'équipe, une fois par match");
+    else fail(mal ? mal + " banc(s) vide(s) annoncés à tort" : "banc vide : " + vus + " dits, " + muets + " muets");
+    if (api.APRES_BANC.some((l) => /\u2014|hors-jeu/.test(String(l)))) fail("tiret long ou hors-jeu dans APRES_BANC");
   }
   const lignes = [...api.APRES_BUT, ...api.APRES_JAUNE, ...api.APRES_OCC, ...api.APRES_ROUGE].flatMap((x) => x.lignes).map((l) => String(l));
   if (!lignes.some((l) => /hors-jeu|juge de touche|\u2014/i.test(l))) ok("aucune ne parle de hors-jeu (la maquette 3D le montrerait), aucun tiret long");
