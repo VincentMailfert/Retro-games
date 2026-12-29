@@ -1,7 +1,9 @@
 # Chantier : de nouvelles histoires pendant la saison
 
 Demandé par Vincent le 23 décembre 2026, pour ses congés. Branche : `chantier/histoires`. Rien ne part sur `main` sans son accord.
-Les passages du 23 au 28 décembre n'avaient rien laissé sur GitHub. Celui du 29 au soir est donc le premier.
+Les passages du 23 au 28 décembre n'avaient rien laissé sur GitHub. Celui du 29 au soir est donc le premier sur cette branche.
+
+**À réunir.** D'après ta base Boucles ouvertes, deux passages ont laissé leur travail en pièce jointe dans leur conversation : `chantier-histoires.patch` (25 décembre) et `chantier-histoires-2026-12-28.patch` (28 décembre). Je n'y ai pas accès d'ici, et je ne l'ai su qu'à la fin. Les histoires de ce soir ont donc été écrites sans les connaître : certaines peuvent se ressembler, et la partie qui se bloque au retour y est peut-être déjà corrigée. Il faudra les comparer avant de tout réunir.
 
 ## Premier passage (29 décembre 2026, le soir)
 
@@ -57,7 +59,7 @@ La fréquence des fenêtres n'a donc pas augmenté. En revanche, le joueur revoi
 
 ## Ce qui attend un avis de Vincent
 
-1. **Mettre ce lot en ligne ?** La branche est prête.
+1. **Mettre ce lot en ligne ?** La branche est prête. Mieux vaut d'abord joindre les deux fichiers du 25 et du 28 décembre, pour choisir les meilleures histoires.
 2. **Faire passer d'abord les cartes jamais vues ?** Une carte déjà sortie dans la carrière deviendrait plus rare. C'est ce qui réduirait le plus les redites. Je ne l'ai pas fait, car cela change le tirage de toutes les cartes.
 3. **De vieilles cartes prêtent des affaires gênantes à de vrais joueurs** : dopage, liaison, paris truqués, casino, boîte de nuit. La règle de ce chantier l'interdit pour les nouvelles. Faut-il revoir les anciennes ?
 4. **Deux phrases fausses repérées, laissées telles quelles.** Refuser le coup de l'ammoniaque fait dire « La Meinau respire un air pur » à tous les clubs. Et le diamant brut annonce que « l'arrêt Bosman vient de tomber » quelle que soit l'année.
