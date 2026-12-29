@@ -75,7 +75,7 @@ Mesure : 3 040 matchs avant, 3 040 après, même graine. D'une mesure à l'autre
 - La section M du harnais répétitions recompte la remontée et la première occasion dans le fil affiché, et vérifie le troisième changement.
 - Buts par match, trois séries de 9 120 matchs, avant puis après : 2,317 et 2,306 ; 2,323 et 2,346 ; 2,344 et 2,316. Pas d'écart réel.
 - Fantôme : 20 carrières vertes (graine 20261232). La graine 20261229 redonne l'anomalie de Nantes déjà décrite dans « Repéré, pas touché ».
-- Six matchs relus en entier, de 1991 à 2013, en France, en Angleterre et en Italie, plus toutes les phrases du fil retouchées, avec des noms de clubs difficiles.
+- Sept matchs relus en entier, de 1991 à 2013, en France, en Angleterre et en Italie, plus toutes les phrases du fil retouchées, avec des noms de clubs difficiles.
 
 ## Cinquième passage (28 décembre 2026, le soir)
 
