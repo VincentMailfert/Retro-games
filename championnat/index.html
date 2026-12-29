@@ -23954,7 +23954,7 @@ function dernierMatchClub(){
 }
 /* Un effet sur tout le club (argent, moral du groupe, confiance, buzz) : effArc le fait déjà, la réputation dit seulement pourquoi. */
 function effClub(e, raison){ effArc(Object.assign({}, e, {reput:0})); if(e.reput) majReput(e.reput, raison); }
-function libChoix(c, j, k){ return typeof c.lib==="function"?c.lib(j,k):c.lib; } // un libellé peut citer un montant ou un nom
+function libChoix(c, j, k){ return typeof c.lib==="function"?c.lib(j,k).replace(/(\d) M\b/,"$1\u00a0M"):c.lib; } // un libellé peut citer un montant ou un nom
 function anneeJeu(){ return (G.anBase||1995)+(G.saisonIdx||1)-1; } // année civile de DÉBUT de la saison en cours ; anBase = 1re saison de la carrière (1995 par défaut, 1996 si départ en 96/97…)
 function recoitAuProchainMatch(){
   const jour=G.calendrier&&G.calendrier[G.journee];

@@ -1,0 +1,77 @@
+# Chantier : de nouvelles histoires pendant la saison
+
+Demandé par Vincent le 23 décembre 2026, pour ses congés. Branche : `chantier/histoires`. Rien ne part sur `main` sans son accord.
+Les passages du 23 au 28 décembre n'avaient rien laissé sur GitHub. Celui du 29 au soir est donc le premier.
+
+## Premier passage (29 décembre 2026, le soir)
+
+Un feuilleton, six incidents, un défaut corrigé. Tout est vérifié et poussé sur la branche.
+
+### Le feuilleton : le rebouteux du chapiteau
+
+**La situation.** L'un de vos trois meilleurs joueurs est vraiment à l'infirmerie, pour quatre journées ou plus. Un cirque s'installe sur le parking du stade. Son soigneur, le Grand Octave, promet de remettre le blessé debout. Le docteur Pinson, médecin du club, n'est pas d'accord.
+**Les choix et les effets.** Laisser faire Octave peut faire gagner deux journées. Son bandage rend le joueur apte tout de suite, mais il lâche presque une fois sur deux, et c'est trois à cinq journées de plus. Attendre protège le joueur et agace le président quand l'équipe ne gagne pas. L'histoire compte trois chapitres, réagit aux victoires et aux vraies rechutes, et finit de plus de trente façons selon les choix et la chance. Si le joueur est vendu entre-temps, le cirque plie bagage.
+
+### Les six incidents
+
+1. **Le journal vous chambre.** Trois matchs sans victoire et une défaite toute fraîche : le journal dessine votre défense en nains de jardin, avec le vrai score et le vrai adversaire.
+   Afficher le dessin (le groupe se réveille ou se vexe), racheter tout le tirage (0,2 M, et le kiosquier peut parler), ou mettre le dessinateur dans les buts (le public adore, le président non).
+2. **Un collègue en tribune.** La confiance du président passe sous 50. Edmond Cabestan, entraîneur viré de trois clubs, s'installe dans votre tribune avec un thermos.
+   Lui serrer la main (confiance en hausse ou en baisse), lui trouver un poste très loin (0,4 M), ou l'ignorer (le vestiaire se soude, le président doute).
+3. **La prime du président.** Après trois victoires de rang, le président promet une double prime à la radio, puis l'oublie. C'est le conflit du lot.
+   Payer (1,2 M, le vestiaire chante), couvrir le président (il vous adore, le vestiaire non), ou passer l'enregistrement sous sa fenêtre (une chance sur deux).
+4. **Maison à vendre.** Un panneau pousse devant la maison d'un bon joueur. C'est la rumeur de transfert.
+   Racheter la maison (0,9 M), lui poser la question (soulagé ou vexé), ou écouter les offres : il part alors pour de bon, au prix du marché.
+5. **Un toit pour la crèche.** Le maire veut l'un de vos bons joueurs pour un match de bienfaisance.
+   L'envoyer (belle réputation, mais il se blesse trois fois sur dix), envoyer les remplaçants, ou y aller vous-même.
+6. **Le mauvais compte.** À partir de 2010 seulement. Le stagiaire insulte votre prochain adversaire depuis le compte officiel du club.
+   S'excuser, assumer, ou lui confier tous les réseaux (0,1 M, une chance sur deux).
+
+Les personnages ridicules ou louches sont tous inventés : Octave, Pinson, Cabestan, Fourchon, le stagiaire. Aucun vrai joueur ne dit ni ne fait quoi que ce soit de gênant dans ces histoires.
+
+### Ce que j'ai décidé seul
+
+- **Un feuilleton vécu ne revient pas avant trois saisons.** Avant, le même pouvait revenir l'année suivante. Cela compense aussi l'arrivée du quatrième feuilleton.
+- **Une partie fermée au mauvais moment se bloquait.** Si on quittait le jeu alors qu'un incident attendait, l'écran du match ne s'ouvrait plus au retour. C'est un défaut d'avant ce chantier, vérifié sur la version en ligne. Il est corrigé ici.
+- Les six incidents n'ont pas d'image. Les autres cartes en ont souvent une.
+
+## Ce qui existait déjà (à ne pas refaire)
+
+**Incidents, 53 cartes** (une partie ne sort que dans un pays ou à une époque) : naissance, boîte de nuit, Ibiza, geste pour le quartier, offre salariale, bagarre, pépin à l'entraînement, amour du club, critique dans la presse, voiture de sport, brassard, ras-le-bol du banc, rumeur de départ, jeune du centre, liaison, casino, maillot porte-bonheur, imitation du coach, chat adopté, after-shave, greffe de barbe, paris truqués, dopage, séance photo, vestiaire à l'ammoniaque, chauffage à fond, marabout, compteurs des voitures, piscines, télécommande, console, salto, but dédié, maillot jeté, porte frappée, voiturette, barbecue, cassette espionne, taupe du vestiaire (une version par pays), Loto, chasse, sosie, examen du gamin (une version par pays).
+**Feuilletons, 3** : le sortilège de la buvette, le diamant brut, le sac Shopi.
+**Conférences de presse** : provocation adverse, match arrangé, derby, séries, zone rouge, titre, président qui doute.
+
+## Combien de fois revoit-on les mêmes cartes ?
+
+Quatre-vingts carrières de cinq saisons, jouées par l'ordinateur, avant et après ce passage.
+
+| | Avant | Après |
+|---|---|---|
+| Fenêtres par saison (incidents, conférences, chapitres) | 19,7 | 19,5 |
+| Incidents différents vus en cinq saisons | 31,4 | 32,5 |
+| Incidents revus | 29,3 | 27,8 |
+| Cartes vues trois fois ou plus | 7,9 | 7,0 |
+| Feuilletons revus | 1,8 | 0,7 |
+
+La fréquence des fenêtres n'a donc pas augmenté. En revanche, le joueur revoit encore presque un incident sur deux. Écrire six cartes de plus ne suffit pas : le tirage oublie tout au bout de huit journées.
+
+## Ce qui attend un avis de Vincent
+
+1. **Mettre ce lot en ligne ?** La branche est prête.
+2. **Faire passer d'abord les cartes jamais vues ?** Une carte déjà sortie dans la carrière deviendrait plus rare. C'est ce qui réduirait le plus les redites. Je ne l'ai pas fait, car cela change le tirage de toutes les cartes.
+3. **De vieilles cartes prêtent des affaires gênantes à de vrais joueurs** : dopage, liaison, paris truqués, casino, boîte de nuit. La règle de ce chantier l'interdit pour les nouvelles. Faut-il revoir les anciennes ?
+4. **Deux phrases fausses repérées, laissées telles quelles.** Refuser le coup de l'ammoniaque fait dire « La Meinau respire un air pur » à tous les clubs. Et le diamant brut annonce que « l'arrêt Bosman vient de tomber » quelle que soit l'année.
+5. **Des images pour les six incidents et le feuilleton ?**
+
+## Idées pour la suite
+
+- La lutte pour le maintien au printemps : le village d'à côté prête sa chapelle, son âne et son avis.
+- Le vieux capitaine de 33 ans ou plus à qui il faut annoncer, ou pas, que c'est sa dernière saison.
+- La recrue la plus chère de l'été qui ne marque pas : le vestiaire, le président et le vendeur de maillots s'en mêlent.
+- Un feuilleton de derby : quelqu'un a volé la mascotte.
+- Un petit club monté en première division qui découvre le caviar des autres.
+
+## Vérifier
+
+`node harness-histoires.cjs` parcourt tous les chemins (une vingtaine de secondes). Il contrôle aussi la sauvegarde et cinquante saisons entières.
+Passés au vert ce soir : `harness`, les cinq `harness-textes`, `harness-effectif`, `harness-sauvegardes`, `harness-marche`, `harness-noms`, `harness-codes`, `harness-blessure`, `harness-memoire`, `harness-modales`, et `fantome.cjs` sur vingt carrières. Le feuilleton et « Maison à vendre » ont été ouverts et cliqués au format téléphone.

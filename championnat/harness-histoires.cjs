@@ -1,0 +1,230 @@
+/* Harnais headless : LES HISTOIRES DE LA SAISON (chantier/histoires, 29/12/2026)
+   A) le feuilleton « Le rebouteux du chapiteau » : TOUS les chemins, dans trois pays, joueur présent, guéri, reblessé ou parti
+   B) les six incidents : tous les choix, les deux côtés de chaque pile ou face, effets bornés, conditions tenues
+   C) chaque phrase vraie dans son contexte (score, série, adversaire, année)
+   D) la sauvegarde : une carte en attente et un feuilleton en cours survivent à un rechargement, une vieille partie se relit
+   E) un feuilleton vécu ne revient pas avant trois saisons
+   F) des saisons entières jouées pour de vrai, chaque feuilleton mené à son dénouement
+   Usage : node harness-histoires.cjs                                                                     */
+const fs = require("fs"), path = require("path");
+const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
+const script = html.slice(html.indexOf("<script>") + 8, html.lastIndexOf("</script>"));
+function makeStub() {
+  let stub; const fn = function () { return stub; };
+  stub = new Proxy(fn, { get(_t, p) { if (p === Symbol.toPrimitive) return () => ""; if (p === "length") return 0; return stub; },
+    set() { return true; }, apply() { return stub; }, has() { return true; }, construct() { return stub; } });
+  return stub;
+}
+const ls = { _m: {}, get length() { return Object.keys(this._m).length; }, key(i) { return Object.keys(this._m)[i] ?? null; },
+  getItem(k) { return this._m[k] ?? null; }, setItem(k, v) { this._m[k] = String(v); }, removeItem(k) { delete this._m[k]; } };
+global.document = makeStub();
+global.window = { __TEST__: true, addEventListener() {}, removeEventListener() {}, localStorage: ls, location: { href: "" }, matchMedia: () => ({ matches: false, addEventListener() {} }) };
+global.localStorage = ls; global.navigator = { userAgent: "harness" };
+global.alert = () => {}; global.confirm = () => true; global.prompt = () => null;
+global.getComputedStyle = () => makeStub(); global.requestAnimationFrame = () => 0; global.cancelAnimationFrame = () => {};
+global.setTimeout = () => 0; global.setInterval = () => 0;
+const api = new Function(script + "\n;return {nouvellePartie,jouerJournee,intersaison,migre,armeArc,appliqueArc,ARCS,INCIDENTS,SAISONS,clubById,classement," +
+  "accorde,libChoix,relieIncident,tireIncident,dernierMatchClub,prochainMatchDe,refusDepart,sauvegardeLocale,chargeLocale,anneeJeu,MM,_etoileBlessee,_joueurArc," +
+  "getG:function(){return G;},setG:function(x){G=x;}};")();
+const { ARCS, INCIDENTS, SAISONS } = api;
+
+let FAILS = 0;
+const ok = (c, m) => { if (c) console.log("  ✓ " + m); else { console.error("  ✗ " + m); FAILS++; } };
+const vraiHasard = Math.random;
+const avec = (h, fn) => { Math.random = typeof h === "function" ? h : () => h; try { return fn(); } finally { Math.random = vraiHasard; } };
+const reel = fn => { window.__TEST__ = false; try { return fn(); } finally { window.__TEST__ = true; } };
+const moi = () => api.clubById(api.getG().monClub);
+const photo = () => JSON.stringify(api.getG()), remet = s => { api.setG(JSON.parse(s)); api.migre(); };
+
+/* la photo légère, pour les milliers de chemins : votre club et les comptes, rien d'autre (la partie entière pèse un demi-mégaoctet) */
+const COMPTES = ["tresorerie", "budget", "confiance", "reput", "buzz", "journee"];
+const mini = () => { const G = api.getG(), c = moi(); return JSON.stringify({ k: COMPTES.map(x => G[x]), l: [G.presse.length, G.news.length], j: c.joueurs, f: c.forme }); };
+const remini = s => { const G = api.getG(), o = JSON.parse(s), c = moi(); COMPTES.forEach((x, i) => { if (o.k[i] == null) delete G[x]; else G[x] = o.k[i]; });
+  G.presse.splice(0, G.presse.length - o.l[0]); G.news.splice(0, G.news.length - o.l[1]); G.notifs = []; c.joueurs = o.j; c.forme = o.f; };
+
+/* le relevé des textes : rien de cassé, pas de tiret long, pas de roman */
+const FAUTES = new Set(), TEXTES = new Set();
+function lis(t, ou, max) {
+  const s = api.accorde(t); TEXTES.add(s);
+  if (typeof t !== "string" || !t.trim()) FAUTES.add(ou + " : texte vide");
+  if (/undefined|NaN|\[object|null|—|function|=>|\$\{/.test(s)) FAUTES.add(ou + " : " + s.slice(0, 120));
+  if (/ {2}|\.\.\.\.| ,|(?<!\p{L})(?:de|à) les? (?!\p{Lu})(?=(?:club|président|stade|maire|vestiaire|joueurs)\b)/u.test(s)) FAUTES.add(ou + " (typographie) : " + s.slice(0, 120));
+  if (s.length > max) FAUTES.add(ou + " : trop long (" + s.length + " signes)");
+}
+/* les ordres de grandeur du jeu, relevés sur les cartes d'avant */
+const BORNES = { arg: 1.5e6, moral: 10, reput: 6, conf: 10, buzz: 2, moralJ: 12, egoJ: 2, noteJ: 2, blessJ: 11 };
+function bornes(e, ou) { for (const k in e || {}) { if (k === "presse") { lis(e[k], ou + " presse", 160); continue; }
+  if (!(k in BORNES)) FAUTES.add(ou + " : effet inconnu « " + k + " »"); else if (!Number.isFinite(e[k]) || Math.abs(e[k]) > BORNES[k]) FAUTES.add(ou + " : effet hors bornes " + k + " " + e[k]); } }
+function saine(ou) { const G = api.getG(), c = moi();
+  if (![G.tresorerie, G.budget, G.confiance, G.reput].every(Number.isFinite)) FAUTES.add(ou + " : un compte du club n'est plus un nombre");
+  if (G.confiance < 0 || G.confiance > 100 || G.reput < 0 || G.reput > 100 || (G.buzz || 0) > 4) FAUTES.add(ou + " : jauge du club hors de 0-100");
+  for (const j of c.joueurs) if (!(j.moral >= 5 && j.moral <= 100) || !(j.bless >= 0) || !Number.isFinite(j.note)) FAUTES.add(ou + " : joueur cassé " + j.nom); }
+
+const cleDe = (pays, an) => Object.keys(SAISONS).find(k => (SAISONS[k].pays || "FR") === pays && SAISONS[k].an === an);
+const DECORS = [["FR", 1995], ["FR", 2015], ["ANG", 1998], ["ITA", 1996]].map(([p, a]) => [p, a, cleDe(p, a)]);
+function ouvre(cle, n, rang) { api.nouvellePartie(SAISONS[cle].d1[rang || 0], cle); for (let i = 0; i < n; i++) api.jouerJournee(); const G = api.getG(); G.vire = null; G.incident = null; G.confPresse = null; G.arc = null; return G; }
+
+/* ===== A) le feuilleton, tous les chemins ===== */
+console.log("A) Le rebouteux du chapiteau, tous les chemins");
+const A = ARCS.chapiteau, FINS = new Set(); let chemins = 0, vusEtats = new Set();
+{
+  // entre deux chapitres : ce que la partie a pu faire (gagner ou pas, guérir, se reblesser, vendre l'homme)
+  const suites = [
+    ["gagné, le temps passe", (a, g) => { moi().forme.push(1, 0); const j = api._joueurArc(a); if (j) j.bless = Math.max(0, j.bless - g); }],
+    ["pas gagné, le temps passe", (a, g) => { moi().forme.push(0, -1); const j = api._joueurArc(a); if (j) j.bless = Math.max(0, j.bless - g); }],
+    ["guéri d'un coup", a => { moi().forme.push(-1); const j = api._joueurArc(a); if (j) j.bless = 0; }],
+    ["reblessé", a => { moi().forme.push(1); const j = api._joueurArc(a); if (j) j.bless = 3; }],
+    ["une seule journée d'infirmerie", a => { moi().forme.push(-1); const j = api._joueurArc(a); if (j) j.bless = 1; }],
+    ["vendu", a => { moi().joueurs = moi().joueurs.filter(j => j.uid !== a.uid); }],
+  ];
+  const joue = (beat, a, prof, trace) => {
+    const b = A.beats[beat](a); if (!b) { FAUTES.add("chapitre " + beat + " vide"); return; }
+    lis(b.txt, "chapitre " + beat, 480);
+    if (!(b.choix.length >= 2 && b.choix.length <= 3)) FAUTES.add(beat + " : " + b.choix.length + " choix");
+    const j = api._joueurArc(a);
+    if (j && beat !== "b1" && /déjà debout|est de retour|a tenu\./.test(b.txt) && j.bless > 0) FAUTES.add(beat + " : dit guéri un homme encore blessé");
+    if (j && /encore \d+ journées|encore une journée/.test(b.txt)) { const n = /une journée/.test(b.txt) ? 1 : +/encore (\d+)/.exec(b.txt)[1]; if (n !== j.bless) FAUTES.add(beat + " : annonce " + n + " journées, il en reste " + j.bless); }
+    if (/a gagné|une victoire, et/.test(b.txt) && !moi().forme.slice(a.mark || 0).includes(1)) FAUTES.add(beat + " : parle d'une victoire qui n'a pas eu lieu");
+    if (/plus gagné|pas de victoire|pas une victoire/.test(b.txt) && moi().forme.slice(a.mark || 0).includes(1)) FAUTES.add(beat + " : oublie une victoire");
+    const depart = mini();
+    b.choix.forEach((c, i) => { const deja = new Set(); [0.01, 0.55, 0.99].forEach(h => {
+      remini(depart); const x = JSON.parse(JSON.stringify(a)), ou = beat + "/" + c.lib.slice(0, 30);
+      lis(c.lib, ou, 75);
+      const out = avec(h, () => A.beats[beat](x).choix[i].go(x)); // le chapitre relu sur l'état du moment, comme à l'écran
+      if (mini() !== depart) FAUTES.add(ou + " : go() a touché la partie");
+      lis(out.res, ou + " (suite)", 330); bornes(out.eff, ou);
+      const avant = api._joueurArc(x), b0 = avant && avant.bless;
+      api.appliqueArc(x, out); saine(ou);
+      const apres = api._joueurArc(x);
+      if (/déclaré apte/.test(out.res) && !(apres && apres.bless === 0)) FAUTES.add(ou + " : dit apte un homme encore blessé");
+      if (/Deux journées de gagnées/.test(out.res) && !(b0 - apres.bless === 2)) FAUTES.add(ou + " : deux journées promises, " + (b0 - apres.bless) + " rendues");
+      if (/repart à l'infirmerie|Rechute\./.test(b.txt) && apres && !(apres.bless > 0) && !/temps de gagné/.test(out.res)) FAUTES.add(ou + " : une rechute sans blessure");
+      const sig = JSON.stringify([out.res, out.eff, out.data, out.next]); if (deja.has(sig)) return; deja.add(sig); // les deux faces donnent la même suite
+      if (!out.next) { FINS.add(out.res); chemins++; return; }
+      if (prof >= 3 || !A.beats[out.next]) { FAUTES.add(ou + " : le feuilleton ne finit pas"); return; }
+      const g = out.gap || 1; if (g < 1 || g > 5) FAUTES.add(ou + " : écart de " + g + " journées");
+      x.mark = moi().forme.length; const apresChoix = mini();
+      for (const [nom, fait] of suites) { remini(apresChoix); const y = JSON.parse(JSON.stringify(x)); fait(y, g); vusEtats.add(out.next + nom); joue(out.next, y, prof + 1, trace.concat(i)); }
+    }); });
+  };
+  for (const [pays, an, cle] of DECORS) {
+    const G = ouvre(cle, 9), star = moi().joueurs.slice().sort((x, y) => y.note - x.note)[1];
+    moi().joueurs.forEach(j => { j.bless = 0; });
+    if (A.cond()) FAUTES.add("s'arme sans blessé");
+    star.bless = 3; if (A.cond()) FAUTES.add("s'arme pour trois journées");
+    star.bless = 4; if (!A.cond()) FAUTES.add("ne s'arme pas pour quatre journées");
+    const jr = G.journee; G.journee = 29; if (A.cond()) FAUTES.add("s'arme trop tard pour finir"); G.journee = jr;
+    for (const n of pays === "FR" && an === 1995 ? [4, 6, 11] : [5]) { star.bless = n; const a = A.start(); a.mark = moi().forme.length; const p = mini(); joue("b1", a, 1, []); remini(p); }
+    ok(true, `${pays} ${an} : parcouru depuis ${G.monClub}`);
+  }
+  // guéri à la boutique entre l'armement et l'ouverture
+  const a = { uid: moi().joueurs[0].uid, nom: moi().joueurs[0].nom }; moi().joueurs[0].bless = 0; joue("b1", a, 3, []);
+  ok(chemins > 1000, `${chemins} chemins menés jusqu'à un dénouement, jamais plus de trois chapitres`);
+  ok(FINS.size >= 3, `${FINS.size} dénouements différents`);
+}
+
+/* ===== B et C) les six incidents ===== */
+console.log("B) Les six incidents, tous les choix");
+const NEUFS = ["caricature", "cabestan", "prime_radio", "panneau", "gala", "stagiaire"];
+{
+  const carte = id => INCIDENTS.find(i => i.id === id);
+  ok(NEUFS.every(id => carte(id) && carte(id).choix.length === 3), "les six cartes sont au catalogue, trois choix chacune");
+  ok(new Set(INCIDENTS.map(i => i.id)).size === INCIDENTS.length, `aucun doublon parmi les ${INCIDENTS.length} cartes`);
+  ok(NEUFS.every(id => new RegExp("[{,\\s]" + id + ":\"").test(script)), "chacune a son titre de fenêtre");
+  const pose = { // on met la partie dans la situation que la carte raconte
+    caricature: () => { const G = api.getG(), h = G.histo[G.histo.length - 1], m = h.find(x => x.h === G.monClub || x.a === G.monClub);
+      if (m.h === G.monClub) { m.sh = 1; m.sa = 3; } else { m.sh = 3; m.sa = 1; } moi().forme.splice(-3, 3, 0, -1, -1); },
+    cabestan: () => { api.getG().confiance = 42; }, prime_radio: () => moi().forme.splice(-3, 3, 1, 1, 1),
+    panneau: () => { const c = moi(), m = c.joueurs.find(j => j.pos === "M"); c.joueurs.push(Object.assign({}, m, { uid: "essai", nom: "Essai", note: 60, capitaine: false })); // un effectif à 16 n'a personne à vendre, et c'est voulu
+      moi().joueurs.forEach(j => { j.note = Math.max(j.note, 80); }); }, gala: () => { moi().joueurs[0].note = 80; moi().joueurs[0].bless = 0; moi().joueurs[0].susp = 0; }, stagiaire: () => {} };
+  let n = 0;
+  for (const [pays, an, cle] of DECORS) for (const id of NEUFS) {
+    ouvre(cle, 10, 3); pose[id](); const inc = carte(id), cible = moi().joueurs.find(inc.test);
+    if (!cible) { FAUTES.add(id + " " + pays + " : personne ne remplit la condition dans sa propre situation (" + cle + ", " + moi().joueurs.length + " joueurs)"); continue; }
+    const txt = inc.txt(cible); lis(txt, id, 330);
+    if (id === "caricature" && !(txt.includes("3 - 1") && txt.includes(api.dernierMatchClub().adv))) FAUTES.add("caricature : mauvais score");
+    if (id === "stagiaire" && !txt.includes(api.prochainMatchDe(api.getG()).nom)) FAUTES.add("stagiaire : mauvais adversaire");
+    if ((id === "panneau" || id === "gala") && !txt.includes(cible.nom)) FAUTES.add(id + " : le joueur n'est pas nommé");
+    const depart = mini(), uid = cible.uid;
+    inc.choix.forEach((c, i) => [0.01, 0.5, 0.6, 0.99].forEach(h => {
+      remini(depart); const j = moi().joueurs.find(x => x.uid === uid), G = api.getG(), ou = id + " choix " + (i + 1);
+      G.reput = G.reput == null ? 60 : G.reput; const av = { t: G.tresorerie, c: G.confiance, r: G.reput, m: moi().joueurs.map(x => x.moral), n: moi().joueurs.length, b: j.bless };
+      lis(api.libChoix(c, j), ou, 75); const res = avec(h, () => c.issue(j)); lis(res, ou + " (suite)", 330); saine(ou); n++;
+      if (Math.abs(G.tresorerie - av.t) > 1.5e6 || Math.abs(G.confiance - av.c) > 10 || Math.abs(G.reput - av.r) > 6) FAUTES.add(ou + " : effet hors des ordres de grandeur");
+      const rien = G.tresorerie === av.t && G.confiance === av.c && G.reput === av.r && moi().joueurs.length === av.n && moi().joueurs.every((x, k) => x.moral === av.m[k]);
+      if (rien) FAUTES.add(ou + " : un choix sans effet");
+      if (/s'en va/.test(res) !== (moi().joueurs.length === av.n - 1)) FAUTES.add(ou + " : le départ raconté n'est pas celui de l'effectif");
+      if (/boite/.test(res) && !(j.bless > av.b)) FAUTES.add(ou + " : il boite sans être blessé");
+    }));
+  }
+  ok(n === DECORS.length * NEUFS.length * 12, `${n} dénouements rendus dans ${DECORS.length} décors (France, Angleterre, Italie)`);
+
+  console.log("C) Chaque phrase vraie dans son contexte");
+  ouvre(DECORS[0][2], 10, 3); const f = moi().forme, tous = id => moi().joueurs.some(carte(id).test);
+  f.splice(-3, 3, 1, -1, -1); ok(!tous("caricature"), "pas de caricature quand une victoire est encore toute fraîche");
+  f.splice(-3, 3, 1, 1, 0); ok(!tous("prime_radio"), "pas de prime promise sans trois victoires de rang");
+  api.getG().confiance = 70; ok(!tous("cabestan"), "Cabestan ne vient pas quand le président est content");
+  moi().joueurs.forEach(j => { j.note = 85; j.legende = true; }); ok(!tous("panneau"), "aucun panneau devant la maison d'une légende");
+  moi().joueurs.forEach(j => { j.legende = false; }); moi().joueurs = moi().joueurs.slice(0, 16); ok(!tous("panneau"), "ni quand l'effectif est au plancher réglementaire");
+  const j0 = moi().joueurs[0], nb = moi().joueurs.length; j0.note = 85; const r = carte("panneau").choix[2].issue(j0);
+  ok(moi().joueurs.length === nb && /raccroché/.test(r), "et si le plancher est atteint entre-temps, on raccroche sans vendre");
+  moi().joueurs.forEach(j => { j.bless = 2; }); ok(!tous("gala"), "le maire ne demande pas un blessé");
+  ok(carte("stagiaire").de === 2010, "le compte officiel du club attend 2010");
+  const tire = (cle, n) => { ouvre(cle, 10, 3); const s = new Set(); for (let i = 0; i < n; i++) { api.getG().incidentsRecents = []; const x = api.tireIncident(); if (x) s.add(x.inc.id); } return s; };
+  ok(!tire(DECORS[0][2], 1500).has("stagiaire"), "1500 tirages en 1995 : jamais le stagiaire"); ok(tire(DECORS[1][2], 1500).has("stagiaire"), "1500 tirages en 2015 : il finit par se tromper de compte");
+}
+{
+  const l = [...FAUTES]; ok(!l.length, l.length ? l.length + " faute(s) :\n      " + l.slice(0, 12).join("\n      ") : `${TEXTES.size} textes relus : rien de cassé, pas de tiret long, effets dans les bornes`);
+  const vrais = new Set(); for (const s of Object.values(SAISONS)) for (const d of [s.starsD1, s.starsD2]) for (const k in d || {}) for (const e of d[k]) vrais.add(String(e[0]).split(" ").pop());
+  const inv = ["Octave", "Pinson", "Cabestan", "Fourchon"].filter(x => vrais.has(x)); ok(!inv.length, "Octave, Pinson, Cabestan et Fourchon ne portent le nom d'aucun joueur du jeu" + (inv.length ? " : " + inv : ""));
+}
+
+/* ===== D) la sauvegarde ===== */
+console.log("D) La sauvegarde");
+{
+  const G = ouvre(DECORS[0][2], 10, 3), j = moi().joueurs[2], k = moi().joueurs[3];
+  for (const id of ["boite", "bagarre", "panneau"]) {
+    G.incident = null; const inc = INCIDENTS.find(i => i.id === id); api.getG().incident = inc.duo ? { inc, j: moi().joueurs[2], k: moi().joueurs[3] } : { inc, j: moi().joueurs[2] };
+    remet(photo()); const x = api.getG().incident;
+    ok(x && typeof x.inc.txt === "function" && x.j === moi().joueurs[2] && (!inc.duo || x.k === moi().joueurs[3]), `une carte en attente (${id}) se relit, et vise le vrai joueur, pas sa copie`);
+  }
+  api.getG().incident = { inc: { id: "disparue" }, j }; remet(photo()); ok(api.getG().incident === null, "une carte qui n'existe plus au catalogue s'efface sans bruit");
+  api.getG().incident = { inc: INCIDENTS[0], j: moi().joueurs[2] }; const s = JSON.parse(photo()); s.clubs.find(c => c.id === s.monClub).joueurs.splice(2, 1); api.setG(s); api.migre(); ok(api.getG().incident === null, "ni celle d'un joueur parti");
+  const star = moi().joueurs.slice().sort((a, b) => b.note - a.note)[0]; star.bless = 6;
+  api.getG().arc = { id: "chapiteau", beat: "b1", prochaine: api.getG().journee, data: A.start() }; remet(photo());
+  ok(A.beats.b1(api.getG().arc.data).txt.includes(star.nom), "le feuilleton en cours reprend au même chapitre");
+  const v = JSON.parse(photo()); delete v.arcsVus; delete v.arc; delete v.incident; api.setG(v); api.migre();
+  ok(api.getG().arcsVus && api.getG().arc === null && api.getG().incident === null, "une partie d'avant, sans ces champs, se relit");
+  for (let i = 0; i < 5; i++) api.jouerJournee(); ok(true, "et elle se joue");
+}
+
+/* ===== E et F) des carrières entières ===== */
+console.log("E) Des carrières entières, chaque feuilleton mené au bout");
+{
+  let arcs = 0, finis = 0, revus = 0, coupes = 0, neufs = {}; const errs = new Set();
+  for (let c = 0; c < 10; c++) {
+    const [, , cle] = DECORS[c % DECORS.length]; ouvre(cle, 0, c); const vus = {};
+    for (let s = 1; s <= 5; s++) {
+      for (let d = 0; d < 38; d++) {
+        const g = api.getG(); g.vire = null; if (g.confiance < 25) g.confiance = 45;
+        try {
+          api.jouerJournee(); const G = api.getG();
+          if (G.incident) { const { inc, j, k } = G.incident; if (NEUFS.includes(inc.id)) neufs[inc.id] = (neufs[inc.id] || 0) + 1;
+            lis(inc.txt(j, k), inc.id + " en carrière", 400); const ch = inc.choix[Math.floor(vraiHasard() * inc.choix.length)]; api.libChoix(ch, j, k); ch.issue(j, k); G.incident = null; saine(inc.id + " en carrière"); }
+          else if (!G.confPresse && G.journee < 38) { const x = G.arc; reel(() => api.armeArc()); if (!x && G.arc) { arcs++; const id = G.arc.id; if (vus[id] && s - vus[id] < 3) revus++; vus[id] = s; } }
+          if (G.arc && G.journee >= G.arc.prochaine && G.journee < 38) {
+            const b = ARCS[G.arc.id].beats[G.arc.beat](G.arc.data), o = b.choix[Math.floor(vraiHasard() * b.choix.length)].go(G.arc.data); lis(b.txt, G.arc.id + " en carrière", 520); api.appliqueArc(G.arc.data, o); saine(G.arc.id);
+            if (o.next) { G.arc.beat = o.next; G.arc.prochaine = G.journee + (o.gap || 1); G.arc.data.mark = moi().forme.length; } else { G.arc = null; finis++; } }
+        } catch (e) { errs.add(e.stack.split("\n").slice(0, 2).join(" ")); }
+      }
+      if (api.getG().arc) coupes++; api.getG().vire = null; api.intersaison();
+    }
+  }
+  ok(!errs.size, errs.size ? [...errs].slice(0, 3).join("\n      ") : "cinquante saisons sans exception");
+  ok(arcs > 0 && finis === arcs && !coupes, `${arcs} feuilletons ouverts, ${finis} dénoués, ${coupes} coupé par la fin de saison`);
+  ok(!revus, "aucun feuilleton revu avant trois saisons");
+  console.log("    (cartes neuves croisées : " + (Object.entries(neufs).map(([a, b]) => a + " " + b).join(", ") || "aucune") + ")");
+  const l = [...FAUTES]; ok(!l.length, l.length ? l.slice(0, 8).join("\n      ") : "et pas un texte cassé en route");
+}
+console.log(FAILS ? `\n❌ HISTOIRES : ${FAILS} échec(s)` : "\n✅ HISTOIRES : TOUT EST VERT");
+process.exit(FAILS ? 1 : 0);
