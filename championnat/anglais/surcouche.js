@@ -11,8 +11,8 @@ function EN_c(en,fr){ if(!EN_FIXE.has(en)) EN_FIXE.set(en,fr); return en; }
 function EN_lie(en,fr){ if(en!==fr){ if(EN_VIF.size>4000) EN_VIF.clear(); EN_VIF.set(en,fr); } return en; }
 function EN_fr(t){ if(typeof t!=="string") return t; const v=EN_VIF.get(t); return v!==undefined?v:(EN_FIXE.has(t)?EN_FIXE.get(t):t); }
 function EN_ch(h,en,fr){ return EN_lie(en(h),fr(h.map(EN_fr))); }
-/* {p:0|match|matches} : le pluriel anglais ; {o:0} : 1st, 2nd ; {t:0} : le nom sans son article français ; {i:0} : minuscule en tête */
-function EN_p(n,un,des){ const v=typeof n==="number"?n:parseFloat(String(n).replace(/[^\d.-]/g,"")); return v===1?un:des; }
+/* {p:0|1 game|% games} : le pluriel anglais (% = le nombre) ; {o:0} : 1st, 2nd ; {t:0} : le nom sans son article français ; {i:0} : minuscule en tête */
+function EN_p(n,un,des){ const v=typeof n==="number"?n:parseFloat(String(n).replace(/[^\d.-]/g,"")); return (v===1?un:des).split("%").join(String(n)); }
 function EN_o(n){ const v=Math.abs(+n)||0, d=v%100; return n+(d>10&&d<14?"th":["th","st","nd","rd"][v%10]||"th"); }
 function EN_t(s){ return String(s).replace(/^(?:le|la|les) |^l'/i,""); }
 function EN_i(s){ s=String(s); return s.charAt(0).toLowerCase()+s.slice(1); }
