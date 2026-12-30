@@ -9,6 +9,7 @@ Demande de Vincent du 23 décembre 2026 : « avoir plus de stades, plein de stad
 - **Aujourd'hui : 21 fiches pour 23 noms de stades.** Il en reste 226 sans fiche.
 - La planche du 30 décembre : `docs/planches-stades/2026-12-30.jpg` (nos propres rendus, deux vues par stade).
 - Les passages du 24 au 29 décembre n'avaient rien laissé sur GitHub. Celui du 30 a pu pousser normalement.
+- **À rapprocher** : le passage du 27 décembre a laissé son travail dans un fichier, `chantier-vrais-stades-2026-12-27.bundle`, joint à sa conversation. Ce fichier n'était pas accessible le 30. Ses fiches ne sont donc pas ici, et certaines peuvent faire double emploi avec celles du 30.
 
 ## Comment ajouter un stade
 
