@@ -610,11 +610,13 @@ console.log("\nM) Le fil se souvient");
     dixTient: (c) => c.rg[c.O] === 1 && !c.rg[c.L] && c.m - c.rm[c.O] >= 8 && c.s[c.O] >= c.s[c.L], dixAttaque: (c) => c.rg[c.L] === 1 && !c.rg[c.O] && c.m > c.rm[c.L],
     premierTir: (c, x) => c.at[c.L] === 1 && c.s[c.L] === 0 && c.m >= 35 && (!/minute/.test(x) || x.includes("la " + c.m + "e minute")),
     siege: (c) => c.vg.filter((v) => v[0] === c.L && c.m - v[1] <= 12).length >= 4 && !c.vg.some((v) => v[0] === c.O && c.m - v[1] <= 12),
+    // 30/12/2026 : le raté réparé, le but refusé puis accordé, le bois puis le filet, le buteur averti
+    rachat: (c) => c.m - c.rtG >= 1 && c.m - c.rtG <= 20, compte: (c) => c.m - c.rfG <= 45, bois: (c) => c.m - c.boG <= 45, buteurJaune: (c, x) => c.bu[c.qj] === 1 && x.includes(c.nj),
     rougeEncore: (c) => c.rg[c.L] === 2, rougePartout: (c) => c.rg[c.L] === 1 && c.rg[c.O] === 1, rougeTot: (c) => c.rg[c.L] === 1 && c.m <= 30, rougeTard: (c) => c.rg[c.L] === 1 && c.m >= 80,
     rougeMene: (c) => c.rg[c.L] === 1 && c.s[c.L] > c.s[c.O], rougePerd: (c) => c.rg[c.L] === 1 && c.s[c.L] < c.s[c.O], rougeNul: (c) => c.rg[c.L] === 1 && c.s[c.L] === c.s[c.O] && c.m > 30,
   };
   const relit = (ev, h) => {
-    const c = { s: { h: 0, a: 0 }, oc: { h: 0, a: 0 }, rg: { h: 0, a: 0 }, rm: {}, db: {}, mene: {}, pire: { h: 0, a: 0 }, jn: { h: 0, a: 0 }, jm: {}, nc: 0, es: {}, bu: {}, ar: { h: 0, a: 0 }, co: { h: 0, a: 0 }, hj: { h: 0, a: 0 }, at: { h: 0, a: 0 }, vg: [] };
+    const c = { s: { h: 0, a: 0 }, oc: { h: 0, a: 0 }, rg: { h: 0, a: 0 }, rm: {}, db: {}, mene: {}, pire: { h: 0, a: 0 }, jn: { h: 0, a: 0 }, jm: {}, nc: 0, es: {}, bu: {}, ar: { h: 0, a: 0 }, co: { h: 0, a: 0 }, hj: { h: 0, a: 0 }, rt: {}, rf: {}, bo: {}, at: { h: 0, a: 0 }, vg: [] };
     ev.forEach((e, i) => {
       if (c.attente && !e.fil) { c.oc[c.attente]++; c.attente = null; }
       const cote = (x) => (x.cote === h.id ? "h" : "a"), autre = (x) => (x === "h" ? "a" : "h");
@@ -626,15 +628,16 @@ console.log("\nM) Le fil se souvient");
       }
       // toute action montrée, d'où qu'elle vienne : c'est ce que le lecteur a vu de l'attaque de chaque camp
       const code = e.t === "occ" && e.sc && (e.x.match(/\((\w+)\)$/) || [])[1], att = e.g ? cote(e.g) : e.q ? cote(e.q) : code ? (code === h.id ? "h" : "a") : null;
-      if (att) { c.vg.push([att, e.m]); if (!/^(hj|meurt|corner)$/.test(e.sc || "")) c.at[att]++; }
+      if (att) { c.vg.push([att, e.m]); if (!/^(hj|meurt|corner)$/.test(e.sc || "")) c.at[att]++; if (e.sc === "refuse") c.rf[att] = e.m; if (e.sc === "poteau") c.bo[att] = e.m; }
       if (e.g) { const L = c.L = cote(e.g), O = c.O = autre(L); c.s[L]++; c.m = e.m; c.l = c.s[L]; c.o = c.s[O];
         if (c.l > c.o) c.mene[O] = true;
         c.pire[O] = Math.max(c.pire[O], c.l - c.o);
-        c.db[L] = e.m; c.attente = L; c.bu[L + e.g.but] = 1; } // le but ne compte comme occasion qu'une fois sa phrase lue
+        c.db[L] = e.m; c.attente = L; c.bu[L + e.g.but] = 1;
+        c.rtG = c.rt[L + e.g.but]; c.rfG = c.rf[L]; c.boG = c.bo[L]; delete c.rt[L + e.g.but]; delete c.rf[L]; delete c.bo[L]; } // le but ne compte comme occasion qu'une fois sa phrase lue
       else if (e.q) { const L = c.L = cote(e.q); c.O = autre(L); c.m = e.m; c.qui = L + e.q.but; c.oc[L]++;
-        c.es[c.qui] = (c.es[c.qui] || 0) + 1; if (e.ic === "arret") c.ar[c.O]++; }
+        c.es[c.qui] = (c.es[c.qui] || 0) + 1; if (e.ic === "arret") c.ar[c.O]++; if (e.ic === "rate") c.rt[c.qui] = e.m; else delete c.rt[c.qui]; }
       else if (e.sc === "corner" || e.sc === "hj") { const L = c.L = e.x.endsWith("(" + h.id + ")") ? "h" : "a"; c.O = autre(L); c.m = e.m; c[e.sc === "hj" ? "hj" : "co"][L]++; }
-      else if (e.c) { const L = c.L = cote(e.c); c.O = autre(L); c.m = e.m; c.nc++;
+      else if (e.c) { const L = c.L = cote(e.c); c.O = autre(L); c.m = e.m; c.nc++; c.nj = e.c.nom; c.qj = L + e.c.nom;
         if (e.c.rouge) { c.rg[L]++; c.rm[L] = e.m; } else { c.jn[L]++; c.jm[L] = e.m; } }
     });
   };
