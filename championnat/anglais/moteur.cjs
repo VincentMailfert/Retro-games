@@ -42,6 +42,8 @@ function segments(S){
   const lt=S.indexOf("<"), gt=S.indexOf(">"); // une chaîne peut commencer au milieu d'une balise : `" class="x">Texte`
   if(gt>=0 && (lt<0||gt<lt) && /["'=]/.test(S.slice(0,gt))){ attributs(S,0,gt+1,segs); deb=gt+1; }
   else if(gt===0) deb=1;
+  // une chaîne peut n'être que des attributs : ` disabled title="Trésorerie insuffisante"`
+  else if(lt<0 && gt<0 && /^\s*(?:[\w-]+(?:="[^"]*"|='[^']*')?\s+)*(?:title|aria-label|placeholder|alt|class|style|data-[\w-]+)=["']/.test(S)){ attributs(" "+S,0,S.length+1,segs); for(const x of segs){ x.a--; x.b--; } return segs; }
   BALISE.lastIndex=deb; let m, cur=deb, morceau=[];
   const ferme=()=>{ if(morceau.length) segment(S,morceau,segs); morceau=[]; };
   while((m=BALISE.exec(S))){
