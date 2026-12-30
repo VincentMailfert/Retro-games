@@ -107,7 +107,7 @@ function construit(sortie){
   const gabarit=mor=>"`"+mor.map(q=>q.c!==undefined?"${"+q.c+"}":q.s.replace(/\\/g,"\\\\").replace(/`/g,"\\`").replace(/\$\{/g,"\\${").replace(/<\/script/gi,"<\\/script")).join("")+"`";
   // les plus larges d'abord à position égale : un attribut pris dans une phrase est rendu avec elle
   function assemble(u,ren,src){ return plage(u,0,u.S.length,ren.slice().sort((x,y)=>x[0].a-y[0].a||y[0].b-x[0].b),src).map(q=>q.s===undefined?q:{s:guillemets(q.s)}); }
-  /* LE FIL DU DIRECT garde sa phrase française sous la phrase anglaise (EN_c, cf. surcouche.js) : la maquette 3D et
+  /* LE FIL DU DIRECT garde sa phrase française sous la phrase anglaise (EN_c, cf. surcouche.cjs) : la maquette 3D et
      l'anti-répétition lisent les mots français de la ligne pour savoir quoi montrer. Les trous ne sont calculés qu'une fois. */
   function ecritDirect(u,ren){
     faits+=ren.length; const hk=n=>"h["+u.trous.indexOf(n)+"]";
@@ -116,7 +116,7 @@ function construit(sortie){
     return "EN_ch(["+u.trous.map(src).join(",")+"],h=>"+en+",h=>"+fr+")";
   }
   let sjs=zoneSrc(0,js.length);
-  const prelude=fs.readFileSync(path.join(ICI,"surcouche.js"),"utf8");
+  const prelude=fs.readFileSync(path.join(ICI,"surcouche.cjs"),"utf8");
   sjs=sjs.replace(/\s*$/,"\n")+"\n";
   // la surcouche passe en tête (stockage à part) ; ses fonctions de langue passent en fin de script : la dernière déclaration gagne
   const [tete,pied]=prelude.split("/*=== FIN DE SCRIPT ===*/");

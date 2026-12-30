@@ -50,6 +50,10 @@ module.exports={
     // le parrainage vit avec le compte : éteint lui aussi
     ['<div class="panel">\n     <h2>🤝 Parrainage</h2>\n     ${parrainageHTML()}\n   </div>',''],
     // la langue
+    ['voisins.join(" et ")','voisins.join(" and ")',2],
+    ['const liste=t=>t.length<2?t.join(""):t.slice(0,-1).join(", ")+" et "+t[t.length-1];','const liste=t=>t.length<2?t.join(""):t.slice(0,-1).join(", ")+" and "+t[t.length-1];'],
+    ['G.news.unshift(libCoupeNat().toUpperCase()+" : "+tour.court+" : "+','G.news.unshift(libCoupeNat().toUpperCase()+": "+tour.court+": "+',-1],
+    [' entamé")} : ${noms}.',' entamé")}: ${noms}.',-1],
     ['const deMT=nom=>{','const deMT=nom=>{ return nom;'],
     ['function voieTir(l){ const','function voieTir(l){ l=EN_fr(l); const'],
     ['const motifDe=l=>{ if(typeof l!=="string") return null;','const motifDe=l=>{ if(typeof l!=="string") return null; l=EN_fr(l);'],
