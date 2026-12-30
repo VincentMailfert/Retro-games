@@ -51,6 +51,10 @@ module.exports={
     ['const deMT=nom=>{','const deMT=nom=>{ return nom;'],
     ['function voieTir(l){ const','function voieTir(l){ l=EN_fr(l); const'],
     ['const motifDe=l=>{ if(typeof l!=="string") return null;','const motifDe=l=>{ if(typeof l!=="string") return null; l=EN_fr(l);'],
+    ['" · "+r+(r===1?"er":"e")','" · "+EN_o(r)'],
+    // un visiteur anglais arrive sur l'Angleterre de 1995-96
+    ['let SAISON_ACCUEIL=SAISON_DEFAUT;','let SAISON_ACCUEIL="ANG-1995-96";'],
+    ['code==="FR"&&ouv.includes(SAISON_DEFAUT)?SAISON_DEFAUT:ouv[0]','ouv.includes("ANG-1995-96")?"ANG-1995-96":(code==="FR"&&ouv.includes(SAISON_DEFAUT)?SAISON_DEFAUT:ouv[0])'],
     // le fil : les repères que le moteur relit, dans les deux langues
     ["/^COUP DE SIFFLET FINAL/","/^(?:COUP DE SIFFLET FINAL|FULL TIME)/",-1],
     ["/^MI-TEMPS/","/^(?:MI-TEMPS|HALF TIME)/",-1],

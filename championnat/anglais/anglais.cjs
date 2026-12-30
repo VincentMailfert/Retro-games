@@ -31,14 +31,15 @@ function estLu(seg,ctx,u){
       if(/^(getElementById|querySelector|querySelectorAll|closest|matches|addEventListener|removeEventListener|getContext|getAttribute|createElement|createElementNS|getItem|setItem|removeItem|RegExp|setProperty|getPropertyValue)$/.test(nom)) return false; }
     if((p.type==="BinaryExpression"&&p.operator!=="+")||p.type==="SwitchCase") return false;
   }
+  if(/^\/(auth|rest)\/|^(stroke|width|opacity)=|^leg|^use strict$|^(DELETE|WEBGL_|adopt_|Bearer)|\/rest\/v1|\/auth\/v1|^multiplex-|^parcours/.test(t.trim())) return false;
   if(/^(#|--|\.)[\w-]+$|^https?:|^data:|^[\w-]+\/[\w-]+(\/|$)|^[\w-]+:[^ ]/.test(t)) return false;
   if(/^[a-z-]+ ?: ?[^;]*;|;\s*[a-z-]+:|rgba?\(|\b\d+px\b/.test(t)) return false;
   if(R.IGNORE_TEXTES.has(seg.cle)) return false;
   if(/[à-ÿœ]/i.test(t)) return true;
-  if(/[A-Za-z]{2,}['’ ,]+.*[a-z]{2,}/.test(t)) return true;
+  if(/[A-Za-z]+['’ ,]+.*[A-Za-z]{2,}/.test(t)) return true;
   if(/^[A-Z][a-z]{2,}/.test(t)) return true;
   if(/[A-Z]{4,}/.test(t)) return true;
-  return seg.trous.length>0 && /[a-z]{3,}/.test(t) && /[ {}]/.test(seg.cle); // « {0} places »
+  return seg.trous.length>0 && /[a-z]{3,}|[A-Z]{3,}/.test(t) && /[ {}]/.test(seg.cle); // « {0} places »
 }
 function charge(){ const html=fs.readFileSync(SOURCE,"utf8"), d=M.decoupe(html); return {html,...d,ast:M.analyse(d.js)}; }
 function traduction(D,nom,cle){ const v=D.get(nom+"::"+cle); return v!==undefined?v:D.get(cle); }
@@ -53,7 +54,7 @@ function recense(S,D){ // [{cle,nom,trad,sources}] sans doublon de clé
 }
 function zone(nom){ for(const [z,re] of R.ZONES) if(re.test(nom)) return z; return "divers"; }
 
-function rends(seg,trad,u,src){ // la traduction, trous et balises remis à leur place, en morceaux {s} ou {c: code}
+function rends(seg,trad,u,src,ren){ // la traduction, trous et balises remis à leur place, en morceaux {s} ou {c: code}
   const out=[]; const re=/\{(\d+)\}|\{([a-z]+):(\d+)((?:\|[^{}|]*)*)\}|<(\/?\d+|br)>/g; let i=0,m;
   while((m=re.exec(trad))){
     if(m.index>i) out.push({s:trad.slice(i,m.index)}); i=m.index+m[0].length;
@@ -61,12 +62,17 @@ function rends(seg,trad,u,src){ // la traduction, trous et balises remis à leur
     if(m[1]!==undefined) out.push({c:trou(+m[1])});
     else if(m[2]) out.push({c:"EN_"+m[2]+"("+trou(+m[3])+(m[4]?","+m[4].slice(1).split("|").map(x=>JSON.stringify(x)).join(","):"")+")"});
     else { const b=seg.balises[m[5]]; if(b===undefined&&m[5]!=="br") throw new Error("balise <"+m[5]+"> inconnue dans « "+trad+" »");
-      for(const p of trousDe(b||"<br>")) out.push(p.k===undefined?p:{c:src(u.trous[p.k])}); }
+      if(!b) out.push({s:"<br>"}); else for(const q of plage(u,b[0],b[1],ren,src)) out.push(q); }
   }
   if(i<trad.length) out.push({s:trad.slice(i)});
   if(seg.guillemet) for(const p of out) if(p.s) p.s=p.s.split(seg.guillemet).join(seg.guillemet==='"'?"&quot;":"&#39;");
   return out;
 }
+/* Le morceau [a,b[ d'une unité, avec les attributs traduits qui s'y trouvent (title, aria-label…). */
+function plage(u,a,b,ren,src){ const out=[]; let p=a; const brut=t=>{ for(const q of trousDe(t)) out.push(q.k===undefined?q:{c:src(u.trous[q.k])}); };
+  for(const [s,t] of ren){ if(s.a<p||s.b>b) continue; brut(u.S.slice(p,s.a)); for(const q of rends(s,t,u,src,ren)) out.push(q); p=s.b; }
+  brut(u.S.slice(p,b)); return out; }
+const guillemets=t=>t.replace(/«(?:&nbsp;|[\s\u00a0\u202f])*/g,"“").replace(/(?:&nbsp;|[\s\u00a0\u202f])*»/g,"”");
 function trousDe(t){ const out=[]; let s=""; for(const c of t){ const k=c.charCodeAt(0)-M.TROU; if(k>=0&&k<0x1900){ if(s) out.push({s}); s=""; out.push({k}); } else s+=c; } if(s) out.push({s}); return out; }
 
 function construit(sortie){
@@ -89,7 +95,7 @@ function construit(sortie){
     if(!(ctx.parent&&ctx.parent.type==="Property"&&ctx.champ==="key"&&!ctx.parent.computed) || /[À-ÿ ]/.test(u.S))
       for(const s of segs){ const t=traduction(D,ctx.nom,s.cle); if(t!==undefined&&t!==s.cle) ren.push([s,t]); }
     if(direct && u.trous.length || direct && ren.length) return ecritDirect(u,ren);
-    if(!ren.length){ // rien à traduire ici, mais peut-être dans les trous
+    if(!ren.length && !(/[«»]/.test(u.S)&&!(ctx.parent&&ctx.parent.type==="Property"&&ctx.champ==="key"))){ // rien à traduire ici, mais peut-être dans les trous
       if(!u.trous.length) return js.slice(n.start,n.end);
       let r="",p=n.start; for(const t of u.trous){ r+=js.slice(p,t.start)+src(t); p=t.end; } return r+js.slice(p,n.end);
     }
@@ -99,10 +105,8 @@ function construit(sortie){
     return gabarit(mor);
   }
   const gabarit=mor=>"`"+mor.map(q=>q.c!==undefined?"${"+q.c+"}":q.s.replace(/\\/g,"\\\\").replace(/`/g,"\\`").replace(/\$\{/g,"\\${").replace(/<\/script/gi,"<\\/script")).join("")+"`";
-  function assemble(u,ren,src){ const mor=[]; let p=0; const brut=t=>{ for(const q of trousDe(t)) mor.push(q.k===undefined?q:{c:src(u.trous[q.k])}); };
-    for(const [s,t] of ren){ brut(u.S.slice(p,s.a)); for(const q of rends(s,t,u,src)) mor.push(q); p=s.b; }
-    brut(u.S.slice(p));
-    return mor; }
+  // les plus larges d'abord à position égale : un attribut pris dans une phrase est rendu avec elle
+  function assemble(u,ren,src){ return plage(u,0,u.S.length,ren.slice().sort((x,y)=>x[0].a-y[0].a||y[0].b-x[0].b),src).map(q=>q.s===undefined?q:{s:guillemets(q.s)}); }
   /* LE FIL DU DIRECT garde sa phrase française sous la phrase anglaise (EN_c, cf. surcouche.js) : la maquette 3D et
      l'anti-répétition lisent les mots français de la ligne pour savoir quoi montrer. Les trous ne sont calculés qu'une fois. */
   function ecritDirect(u,ren){

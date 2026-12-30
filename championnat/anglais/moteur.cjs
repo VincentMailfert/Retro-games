@@ -36,7 +36,7 @@ function unite(n){ // { S : le texte, trous en caractères privés ; trous : les
   return {S,trous};
 }
 
-/* Les segments d'une unité : [{a,b (bornes dans S), cle, jetons:{trous:[k…], balises:{num:texte}}}] */
+/* Les segments d'une unité : [{a,b (bornes dans S), cle, jetons:{trous:[k…], balises:{num:[début,fin]}}}] */
 function segments(S){
   const segs=[], bornes=[]; let deb=0;
   const lt=S.indexOf("<"), gt=S.indexOf(">"); // une chaîne peut commencer au milieu d'une balise : `" class="x">Texte`
@@ -75,9 +75,9 @@ function segment(S,mc,segs,guillemet){
   for(const x of mc){
     const txt=S.slice(Math.max(a,x.a),Math.min(b,x.b));
     if(x.t) cle+=txt.replace(/[\uE000-\uF8FF]/g,c=>{ trous.push(c.charCodeAt(0)-TROU); return "{"+(nTrou++)+"}"; });
-    else if(/^<br/i.test(txt)){ cle+="<br>"; balises.br=txt; }
-    else if(txt[1]==="/"){ const k=pile.length?pile.pop():0; cle+="</"+k+">"; balises["/"+k]=txt; }
-    else { nBal++; if(!/\/>$/.test(txt)) pile.push(nBal); cle+="<"+nBal+">"; balises[nBal]=txt; }
+    else if(/^<br/i.test(txt)){ cle+="<br>"; balises.br=[x.a,x.b]; }
+    else if(txt[1]==="/"){ const k=pile.length?pile.pop():0; cle+="</"+k+">"; balises["/"+k]=[x.a,x.b]; }
+    else { nBal++; if(!/\/>$/.test(txt)) pile.push(nBal); cle+="<"+nBal+">"; balises[nBal]=[x.a,x.b]; }
   }
   cle=cle.replace(/[ \t]*\n\s*/g," ");
   if(!LETTRE.test(cle.replace(/<[^>]*>|\{\d+\}|&[a-z]+;/g,""))) return;
