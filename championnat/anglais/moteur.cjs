@@ -10,7 +10,7 @@ const TROU=0xE000;
 const BLOC=/^<\/?(?:div|p|h[1-6]|td|th|tr|table|thead|tbody|tfoot|ul|ol|li|button|label|option|optgroup|select|input|textarea|section|article|header|footer|nav|main|svg|img|hr|details|summary|g|text|tspan|path|rect|circle|figure|figcaption|canvas|fieldset|legend|form|dl|dt|dd|colgroup|col|caption|pre|blockquote|defs|line|polygon|polyline|ellipse|use|title|style)\b/i;
 const BALISE=/<\/?[a-zA-Z!\uE000-\uF8FF](?:[^<>"']|"[^"]*"|'[^']*')*>/g;
 const ATTR=/(\s(?:title|aria-label|placeholder|alt|data-tip|data-label|label)=)("([^"]*)"|'([^']*)')/g;
-const LETTRE=/[A-Za-zÀ-ÿŒœ]/;
+const LETTRE=/[A-Za-zÀ-ÿŒœᵃ-ᶿ]/;
 
 function analyse(js){ return acorn.parse(js,{ecmaVersion:2023, sourceType:"script"}); }
 
