@@ -23944,7 +23944,58 @@ const INCIDENTS=[
    {lib:"Assumer, et poster une photo de boules", issue:()=>{ effClub({moral:+4,buzz:+1,reput:-5},"la photo de boules"); return `Le vestiaire est hilare, la billetterie aussi. Les instances du football, qui ont peu d'humour et beaucoup de papier à en-tête, ont écrit.`; }},
    {lib:()=>`Confier tous les réseaux au stagiaire (${MM(0.1e6)})`, issue:()=>{ if(Math.random()<0.5){ effClub({arg:-0.1e6,buzz:+2,reput:+2},"le ton du stagiaire"); return `Il a du talent, le bougre : on vient lire le club de très loin. Il a demandé un bureau, puis une fenêtre.`; } effClub({arg:-0.1e6,buzz:+1,reput:-4,conf:-3},"le stagiaire a recommencé"); return `Dès le mardi, il traite le président de « monsieur du buffet ». Sur le bon compte, cette fois.`; }},
   ]},
+ /* ---------- Deuxième passage (31/12/2026) : le doyen, la cantine, le gâteau du leader, l'âne du maintien, la lettre de travers, la pelouse louée. ---------- */
+ {id:"fauteuil", poids:1, bon:true, test:j=>j.age>=34 && j.note>=70 && !j.pretIn,
+  txt:j=>`${j.nom} a ${j.age} ans. Ce matin, les gamins du centre ont installé un fauteuil à bascule devant son casier, avec un plaid et une tisane.`,
+  choix:[
+   {lib:"Ne rien dire, et regarder", issue:j=>{ if(Math.random()<0.6){ eff(j,{moral:+6,groupe:+2}); return `${j.nom} s'est assis, il a bu la tisane, puis il a gagné tous les duels de la matinée. Les gamins ont remis le plaid sur leurs propres genoux.`; } eff(j,{moral:-7,groupe:+1}); return `${j.nom} a souri, un peu trop longtemps. Le soir, il vous a demandé combien de matchs vous comptiez encore lui donner.`; }},
+   {lib:"Faire cirer ses crampons par les gamins", issue:j=>{ eff(j,{moral:+5,groupe:-3,conf:+2}); return `Les crampons de ${j.nom} brillent comme un piano. Les gamins trouvent que l'humour, dans ce club, a pris un coup de vieux.`; }},
+   {lib:"Réquisitionner le fauteuil pour votre bureau", issue:j=>{ eff(j,{moral:+2,groupe:+2,conf:-4}); return `Il est excellent. Le président vous y a trouvé à quinze heures, le plaid jusqu'au menton. Il est ressorti sur la pointe des pieds, mais il a fait un rapport.`; }},
+  ]},
+ {id:"cantine", poids:1, club:true, test:()=>{ const d=dernierMatchClub(); return !!d && d.mes<d.ses; },
+  txt:()=>{ const d=dernierMatchClub(); return `Depuis le ${d.ses} - ${d.mes} contre ${d.adv}, le préparateur Vidalenc a supprimé les desserts. Mme Rosalie, vingt ans de cantine, a posé sa louche et son tablier sur votre bureau. À midi, il y a des carottes.`; },
+  choix:[
+   {lib:"Soutenir Vidalenc et ses carottes", issue:()=>{ effClub({conf:+4,moral:-5}); return `Le groupe mâche en silence. Le président, qui déjeune ailleurs, parle d'une révolution.`; }},
+   {lib:"Rendre sa louche à Mme Rosalie", issue:()=>{ effClub({moral:+5,conf:-4}); return `La tarte est revenue, avec double part pour les défenseurs, « les pauvres ». Vidalenc pèse tout le monde en soupirant, et il a envoyé la courbe au président.`; }},
+   {lib:()=>`Leur monter une cuisine chacun (${MM(0.3e6)})`, issue:()=>{ if(Math.random()<0.5){ effClub({arg:-0.3e6,moral:+4,conf:+1}); return `Deux files, deux menus, une paix armée. La file des carottes est très courte, mais Vidalenc y mange la tête haute.`; } effClub({arg:-0.3e6,moral:-3}); return `Ils ne se parlent plus que par ardoises. Le vestiaire s'est coupé en deux, les salés d'un côté, les sucrés de l'autre, et personne ne passe le ballon à la table d'en face.`; }},
+  ]},
+ {id:"gateau", poids:1.8, club:true, test:()=>G.journee>=12 && G.journee<=34 && classement()[0].id===G.monClub,
+  txt:()=>`Vous êtes premiers, et la pâtisserie Grandgousier a déjà livré le gâteau du titre : un stade en nougatine, tribunes comprises. Il reste ${G.calendrier.length-G.journee} matchs à jouer. Le président a goûté un poteau de corner.`,
+  choix:[
+   {lib:"Le manger tout de suite", issue:()=>{ effClub({moral:+6,buzz:+1,reput:-4},"un gâteau mangé trop tôt"); return `Il n'en reste qu'un banc de touche. Les photos, elles, sont arrivées chez tous vos concurrents, qui les ont punaisées à hauteur des yeux.`; }},
+   {lib:"Le congeler jusqu'à la dernière journée", issue:()=>{ effClub({conf:+4,moral:-4}); return `Le groupe passe devant le congélateur avant chaque séance. Le président appelle ça un objectif. Les joueurs appellent ça une menace.`; }},
+   {lib:()=>`L'offrir au deuxième, ${classement()[1].nom}`, issue:()=>{ const d=classement()[1].nom; if(Math.random()<0.5){ effClub({moral:+4,buzz:+1,reput:+3},"le gâteau partagé"); return `${d} a renvoyé le plat lavé, avec un mot : « Un peu sucré, mais bien joué. » Tout le pays a souri, et vos joueurs aussi.`; } effClub({moral:+2,buzz:+1,reput:-5,conf:-2},"le gâteau de trop"); return `À ${d}, on a pris la nougatine pour une provocation. Le gâteau est dans leur vestiaire, intact, avec un mot ajouté à la crème : « On n'oubliera pas. »`; }},
+  ]},
+ // le maintien se joue au printemps : jamais avant la 27e journée
+ {id:"ane", poids:2.2, club:true, test:()=>G.journee>=27 && G.journee<=35 && classement().findIndex(c=>c.id===G.monClub)>=G.clubs.length-3,
+  txt:()=>`Vous êtes dans la zone rouge, et il reste ${G.calendrier.length-G.journee} matchs. M. Barthélemy, éleveur, vous prête son âne Aristote pour tondre le terrain d'entraînement : « Chez nous, depuis qu'il est là, on n'est jamais descendu. » Son équipe joue en dernière division.`,
+  choix:[
+   {lib:()=>`Engager Aristote jusqu'en mai (${MM(0.1e6)})`, issue:()=>{ if(Math.random()<0.6){ effClub({arg:-0.1e6,moral:+7,buzz:+1,conf:-3}); return `Il broute pendant la causerie et brait aux bons moments. C'est le seul, au club, qui ne regarde jamais le classement, et ça fait du bien à tout le monde.`; } effClub({arg:-0.1e6,moral:-2,conf:-5}); return `Il a mangé un filet, deux chasubles et la moitié du tableau noir. La moitié avec le plan de jeu.`; }},
+   {lib:"Refuser : on s'en sortira avec des footballeurs", issue:()=>{ effClub({conf:+4,moral:-4}); return `Le président respire. Le vestiaire, lui, a regardé repartir la bétaillère comme on regarde partir le dernier train.`; }},
+   {lib:"Emmener tout le groupe à la ferme", issue:()=>{ effClub({moral:+5,conf:-6}); return `On a porté du foin, curé l'écurie et parlé d'autre chose que du classement. Le président a cherché son équipe toute la journée, en costume, avec le classement à la main.`; }},
+  ]},
+ // des noms au dos des maillots vendus en boutique : pas avant la fin des années 90
+ {id:"flocage", poids:0.9, de:1998, bon:true, test:j=>!!lettreDeTravers(j.nom) && !j.pretIn && j.note>=70,
+  txt:j=>`Le nouvel employé de la boutique a floqué quatre cents maillots de ${j.nom} au nom de « ${lettreDeTravers(j.nom)} ». Ils sont déjà en vitrine, et il y a la queue.`,
+  choix:[
+   {lib:"Tout vendre, en série limitée", issue:j=>{ eff(j,{arg:+0.5e6,moral:-6}); effClub({buzz:+1}); return `Plus un maillot à midi. Dans la rue, les gamins demandent un autographe à « ${lettreDeTravers(j.nom)} », et ${j.nom} signe de moins en moins volontiers.`; }},
+   {lib:()=>`Tout refaire dans la nuit (${MM(0.3e6)})`, issue:j=>{ eff(j,{arg:-0.3e6,moral:+6}); return `Le nom est juste, l'employé a reçu un dictionnaire, et ${j.nom} a fait porter des croissants à l'atelier. Les collectionneurs, eux, ne vous le pardonneront pas.`; }},
+   {lib:j=>`Proposer à ${j.nom} de le porter, pour rire`, issue:j=>{ if(Math.random()<0.55){ eff(j,{moral:+4,groupe:+3}); effClub({reput:+1},"le maillot mal floqué"); return `${j.nom} l'a mis pour l'entraînement, et tout le monde a échangé deux lettres de son nom. L'arbitre du petit match a rendu son sifflet.`; } eff(j,{moral:-8,groupe:+3}); return `Le vestiaire ne l'appelle plus que « ${lettreDeTravers(j.nom)} ». ${j.nom}, lui, ne répond plus qu'aux lettres recommandées.`; }},
+  ]},
+ {id:"mariage", poids:1.2, club:true, test:()=>{ const m=prochainMatchDe(G); return G.tresorerie<0 && !!m && !m.dom; },
+  txt:()=>`La caisse est vide et votre prochain match se joue chez ${prochainMatchDe(G).nom}. Le président en a profité pour louer votre pelouse à un mariage : cent quatre-vingts invités, un orchestre, et la pièce montée dans le rond central.`,
+  choix:[
+   {lib:"Laisser danser, et compter les billets", issue:()=>{ effClub({arg:+0.9e6,conf:+3,moral:-5}); return `On a retrouvé des dragées dans la surface et un talon aiguille au point de penalty. Le jardinier ne parle plus. Vos défenseurs, qui glissent sur le riz, parlent beaucoup.`; }},
+   {lib:"Refuser : cette pelouse n'est pas une piste de danse", issue:()=>{ effClub({conf:-6,moral:+3,reput:+2},"une pelouse défendue"); return `Le mariage a fini dans une salle des fêtes, et le jardinier vous a offert un trèfle. Le président vous a offert les factures.`; }},
+   {lib:"Y aller avec toute l'équipe, en costume", issue:()=>{ if(Math.random()<0.55){ effClub({arg:+0.6e6,moral:+6,conf:-3,buzz:+1}); return `Votre onze a ouvert le bal, le président a dansé avec la grand-mère, et la mariée a rejoué le penalty en robe. But. Il manque un peu de sous, mais personne n'a envie de recompter.`; } effClub({arg:+0.6e6,moral:+2,conf:-8}); return `À trois heures du matin, la chenille passait encore par le banc de touche. Le lendemain, toute l'équipe s'est entraînée en lunettes de soleil, et le président a compté les absents.`; }},
+  ]},
 ];
+/* Le nom d'un joueur avec deux lettres échangées, comme au flocage : null si le nom est trop court pour qu'on s'y trompe. */
+function lettreDeTravers(nom){
+  const n=String(nom).split(" ").pop().toUpperCase(); if(!/^\p{Lu}{7,}$/u.test(n)) return null;
+  for(let i=Math.floor(n.length/2)-1;i<n.length-2;i++) if(n[i]!==n[i+1]) return n.slice(0,i)+n[i+1]+n[i]+n.slice(i+2);
+  return null;
+}
 /* Le dernier match du club, relu dans l'historique : null si le club ne jouait pas ce week-end-là. */
 function dernierMatchClub(){
   const h=G.histo||[], jour=h[h.length-1], m=jour&&jour.find&&jour.find(x=>x&&(x.h===G.monClub||x.a===G.monClub));
@@ -36453,7 +36504,9 @@ function ouvreIncident(suite){
     telecommande:"📺 BLESSURE DE CANAPÉ",manette:"🎮 TENDINITE SUSPECTE",celebration:"🤸 CÉLÉBRATION ACROBATIQUE",bebe_celebration:"👶 LE BUT DÉDIÉ",
     maillot_jete:"👕 MAILLOT JETÉ AU SOL",porte:"🚪 COUP DE SANG AUX VESTIAIRES",sanspermis:"🚗 LA VOITURETTE DE LA HONTE",barbecue:"🍖 BARBECUE DE LA COHÉSION",
     caricature:"✏️ LE JOURNAL VOUS CHAMBRE",cabestan:"🧢 UN COLLÈGUE EN TRIBUNE",prime_radio:"📻 LA PRIME DU PRÉSIDENT",panneau:"🏠 MAISON À VENDRE",
-    gala:"🎈 UN TOIT POUR LA CRÈCHE",stagiaire:"📱 LE MAUVAIS COMPTE"};
+    gala:"🎈 UN TOIT POUR LA CRÈCHE",stagiaire:"📱 LE MAUVAIS COMPTE",
+    fauteuil:"🪑 LE DOYEN DU VESTIAIRE",cantine:"🥕 GUERRE À LA CANTINE",gateau:"🎂 LE GÂTEAU DU TITRE",ane:"🌾 L'ÂNE DU MAINTIEN",
+    flocage:"👕 UNE LETTRE DE TRAVERS",mariage:"💒 LA PELOUSE EST LOUÉE"};
   const corps=inc.duo?inc.txt(j,k):inc.txt(j);
   fiche.innerHTML=`<div class="fbox" style="max-width:470px;background:#0b1626;border:2px solid ${inc.bon?"#62c462":"#ffd24a"};box-shadow:0 0 40px rgba(0,0,0,.85);padding:14px">
     <h2 style="color:${inc.bon?"#62c462":"#ffd24a"}">${titres[inc.id]||"VIE DU CLUB"}</h2>
@@ -36831,7 +36884,105 @@ const ARCS={
    },
   },
  },
+ /* La cloche a disparu (chantier/histoires, deuxième passage) : trois actes calés sur un VRAI derby du calendrier. Le vol une à quatre
+    journées avant, la rançon la semaine du derby, le dénouement au lendemain, avec le score réel. Le coupable est tiré au sort au départ :
+    Lucien le sonneur, trois étudiants d'en face, ou le ferronnier jamais payé. Tous inventés. */
+ cloche:{
+  titre:"🔔 LA CLOCHE A DISPARU",
+  couleur:"#e8b84a",
+  cond:()=>!!_derbyProche(),
+  start:()=>{ const d=_derbyProche(); return d?{jour:d.jour, rival:d.id, nomRival:d.nom, coupable:PICK(["lucien","jeunes","loubet"]), indice:false, neuve:false, accuse:false, pris:false, route:null}:null; },
+  beats:{
+   b1:(a)=>{
+     const reste=a.jour-G.journee, D=motDerby(G.monClub,a.rival);
+     if(reste<0) return ARCS.cloche.beats.b3(a); // le derby est déjà passé : on va droit au dénouement
+     return {
+     txt:"La cloche du stade, celle que Lucien Bricard sonne avant chaque coup d'envoi depuis vingt-deux ans, a disparu cette nuit. À sa place, un mot découpé dans le journal : « On l'a. Soyez sages. » "
+       +(reste>1?"Il reste "+["deux","trois","quatre"][reste-2]+" matchs avant le "+D+" contre "+a.nomRival+".":reste===1?"Le "+D+" contre "+a.nomRival+" vient juste après le prochain match.":"Le prochain match, c'est le "+D+" contre "+a.nomRival+".")
+       +" Lucien tient sa corde à deux mains, et la corde ne tient plus rien.",
+     choix:[
+       {lib:"Mener l'enquête vous-même, lampe de poche en main", go:a=>Math.random()<0.6
+           ? {res:"Des traces de pas, un bouton de manteau et une odeur de sandwich : vous tenez une piste. Le président aurait préféré que vous teniez une tactique.", eff:{conf:-2, moral:1}, data:{indice:true}, next:"b2", gap:Math.max(1,a.jour-G.journee)}
+           : {res:"Trois nuits dehors, un rhume, et le veilleur vous a pris pour le voleur. Il a couru plus vite que vous, ce qui a beaucoup plu au vestiaire.", eff:{conf:-4, moral:2}, next:"b2", gap:Math.max(1,a.jour-G.journee)}},
+       {lib:"Commander une cloche neuve ("+MM(0.2e6)+")", go:a=>({res:"Le catalogue promet qu'elle arrivera à temps. Sur la photo, elle a tout d'une cloche. Lucien a demandé si elle avait déjà vu un "+D+".", eff:{arg:-0.2e6, conf:2, moral:-1}, data:{neuve:true}, next:"b2", gap:Math.max(1,a.jour-G.journee)})},
+       {lib:"Accuser "+a.nomRival+" à la radio", go:a=>({res:"« Qu'ils rendent la nôtre, ils ont déjà assez de cloches sur le terrain. » Votre vestiaire est plié en deux. À "+a.nomRival+", on réclame des preuves. Vous n'en avez pas.", eff:{moral:4, buzz:1, reput:-4}, data:{accuse:true}, next:"b2", gap:Math.max(1,a.jour-G.journee)})},
+     ]}; },
+   b2:(a)=>{
+     if(G.journee>a.jour) return ARCS.cloche.beats.b3(a);
+     const D=motDerby(G.monClub,a.rival), gagne=_arcGagneDepuis(a);
+     return {
+       txt:"C'est la semaine du "+D+", et une deuxième lettre est arrivée : « La cloche contre "+MM(0.3e6)+". Ou alors, l'entraîneur fait ding dong au micro, devant tout le monde. » "
+         +(gagne?"Le vestiaire, qui a gagné depuis le vol et ne respecte plus rien, répète déjà la mélodie.":"Toujours pas de victoire depuis le vol, et le vestiaire commence à croire que c'est à cause du silence."),
+       choix:[
+         {lib:"Faire ding dong au micro", go:a=>({res:"Un silence. Puis ding. Puis dong. La salle de presse n'a pas respiré pendant une minute, le président non plus. Le lendemain matin, la cloche était devant la grille, astiquée.", eff:{moral:5, buzz:1, conf:-6}, data:{route:"cede"}, next:"b3", gap:1})},
+         a.indice
+           ? {lib:"Suivre votre piste et tendre un piège", go:a=>Math.random()<0.7
+               ? {res:{lucien:"À deux heures du matin, une ombre est venue astiquer la cloche, cachée sous une bâche. C'était Lucien. Il a dit bonsoir.",
+                       jeunes:"Trois étudiants, écharpe de "+a.nomRival+" au cou, essayaient de faire entrer la cloche dans une très petite voiture. Ils ont dit « pardon monsieur ».",
+                       loubet:"La piste mène à l'atelier de Casimir Loubet, le ferronnier. La cloche est sur l'établi, et la facture est posée dessus."}[a.coupable]+" La cloche sonnera pour le "+D+".", eff:{conf:3, moral:2}, data:{route:"piege", pris:true}, next:"b3", gap:1}
+               : {res:"Vous avez attrapé le veilleur de nuit, qui tendait un piège lui aussi. Il a démissionné, puis il s'est ravisé. La cloche court toujours.", eff:{conf:-3, moral:-2}, data:{route:"piege"}, next:"b3", gap:1}}
+           : {lib:"Payer ("+MM(0.3e6)+"), et qu'on n'en parle plus", go:a=>({res:"L'enveloppe a disparu sous le paillasson, la cloche est revenue dans une brouette. Le président a vu passer l'enveloppe, puis la brouette, puis vos oreilles, qui étaient rouges.", eff:{arg:-0.3e6, moral:2, conf:-3}, data:{route:"paye"}, next:"b3", gap:1})},
+         a.neuve
+           ? {lib:"Accrocher la cloche neuve, et jeter la lettre", go:a=>({res:"Elle fait « ploc ». Lucien a retiré sa casquette, par respect pour l'autre.", eff:{conf:3, moral:-2}, data:{route:"neuve"}, next:"b3", gap:1})}
+           : {lib:"Ne rien céder : le "+D+" se jouera sans cloche", go:a=>({res:"Pas un mot, pas un sou. Le président vous a serré la main plus longtemps que d'habitude. Lucien, lui, fera la cloche à la voix.", eff:{conf:4, moral:-4}, data:{route:"refus"}, next:"b3", gap:1})},
+       ]};
+   },
+   b3:(a)=>{
+     const m=_scoreDerby(a), X=a.nomRival, nous=clubById(G.monClub).nom, D=motDerby(G.monClub,a.rival), DD=D[0].toUpperCase()+D.slice(1);
+     const g=!!m&&m.mes>m.ses, p=!!m&&m.mes<m.ses, dit=a.accuse&&a.coupable!=="jeunes"; // accusé à tort, à la radio
+     const rend=a.route==="paye"&&a.coupable!=="loubet"?0.3e6:0; // l'enveloppe rendue intacte
+     const du=a.route==="paye"?0.3e6:0.6e6, revenue=a.pris||a.route==="cede"||a.route==="paye"; // la cloche était-elle déjà là pour le derby ?
+     const score=!m?"":g?DD+" gagné, "+m.mes+" - "+m.ses+" : on a chanté jusqu'à trois heures du matin. ":p?DD+" perdu, "+m.ses+" - "+m.mes+" : en ville, on marche en regardant ses chaussures. ":"Un nul dans le "+D+", "+m.mes+" - "+m.ses+", et chaque camp jure avoir gagné aux points. ";
+     const ding=a.route!=="cede"||!m?"":g?"Le virage réclame votre ding dong avant chaque match. ":p?"À "+X+", votre ding dong passe en boucle. ":"Votre ding dong a fait plus de bruit que le match. ";
+     const aveu={
+       lucien:(a.pris?"Reste le cas de Lucien.":"Et Lucien a craqué devant tout le monde : la cloche, les lettres, c'était lui.")+" En vingt-deux ans, à force de sonner, il n'avait jamais entendu un seul coup d'envoi.",
+       jeunes:a.pris?"Reste le cas des trois étudiants. Ils attendent dans le couloir, du plus grand au plus petit, avec un gâteau."
+         :"Et trois étudiants, écharpe de "+X+" au cou, sont venus tout avouer, du plus grand au plus petit, avec un gâteau.",
+       loubet:a.pris?"Reste la facture de Casimir Loubet, le ferronnier : onze mois de retard pour la réparation du battant."
+         :"Et l'on tient le voleur : Casimir Loubet, le ferronnier. Il avait réparé le battant, personne ne le paie depuis onze mois, il est venu se servir."}[a.coupable]
+       +(rend?" L'enveloppe est rendue, intacte.":a.route==="paye"?" Votre enveloppe n'a réglé que la moitié.":revenue?"":" La cloche est de retour.");
+     const radio=!a.accuse?"":dit?" À "+X+", on attend vos excuses pour la radio.":" À la radio, vous aviez donc visé juste, à trois étudiants près.";
+     const fin=(res,e)=>({res:res+(dit?" À "+X+", on attend toujours un mot de vous.":""), eff:Object.assign({}, e, {arg:(e.arg||0)+rend, reput:(e.reput||0)-(dit?3:0), presse:"La cloche de "+nous+" est revenue, et tout le monde a une opinion sur le voleur."})});
+     const choix={
+       lucien:[
+         {lib:"L'asseoir en tribune, et chercher un autre sonneur", go:a=>fin("Lucien va enfin voir un match entier, une saucisse à la main. Son remplaçant, à l'essai, a sonné la mi-temps au bout de neuf minutes.", {reput:4, moral:-1, conf:-3})},
+         {lib:"Le remercier : on ne vole pas sa propre cloche", go:a=>fin("Il a rendu la corde, pliée au carré. Le président salue la rigueur. Le virage, lui, sonne désormais à la casserole, et il ne sonne pas pour vous.", {conf:5, moral:-6})},
+         {lib:"Sonner vous-même au prochain match", go:a=>fin("Lucien vous a montré : les genoux, le dos, et surtout la tête ailleurs. "+(g?"Après un "+D+" gagné, on vous laisserait même conduire le car.":"Le président aurait préféré que vous sonniez la révolte."), {moral:g?4:2, buzz:1, conf:g?-1:-6})},
+       ],
+       jeunes:[
+         {lib:"Leur confier la corde, à trois, pour le prochain match", go:a=>fin("Ils ont répété toute la soirée, comme des pompiers. À "+X+", on crie à la trahison. Vos joueurs trouvent qu'on récompense un peu vite l'ennemi.", {reput:4, moral:-2, conf:-1})},
+         {lib:"Porter plainte, gâteau compris", go:a=>fin("Le commissaire a goûté la pièce à conviction, puis il a classé l'affaire. Le président a aimé la fermeté. Le reste de la ville a surtout parlé du gâteau.", {conf:4, reput:-4})},
+         {lib:"Garder les trois écharpes, et les clouer au vestiaire", go:a=>fin(g?"Trois trophées de plus, juste au-dessus du score. Le vestiaire les salue en entrant.":"Le vestiaire les regarde en entrant. Sans la victoire, c'est surtout de la laine.", {moral:g?6:2, buzz:g?1:0, reput:-3, conf:g?0:-1})},
+       ],
+       loubet:[
+         {lib:"Payer ce qu'on lui doit ("+MM(du)+")", go:a=>fin("Loubet a signé, tamponné, puis raccroché la cloche lui-même. Elle sonne plus juste qu'avant, et il l'a fait remarquer.", {arg:-du, reput:3, moral:2, conf:-1})},
+         {lib:"Contester la facture, ligne par ligne", go:a=>Math.random()<0.5
+             ? fin("Ligne quatre, il avait compté deux fois le déplacement. Il efface tout, vexé comme un ferronnier. Le président vous propose de relire les autres factures.", {conf:5, reput:-2})
+             : fin("Ligne quatre, vous avez trouvé une erreur. Elle était en votre faveur. Loubet l'a corrigée, puis il a tout raconté au journal.", {arg:-du, conf:-4, reput:-3})},
+         {lib:"Le payer en places, à vie, lui et sa famille", go:a=>fin("Il a une famille de quarante et une personnes. Elles viendront toutes. Le vestiaire aime déjà leurs chansons, le président compte encore les sièges.", {moral:3, buzz:1, conf:-5, reput:1})},
+       ]}[a.coupable];
+     if(dit) choix[1]={lib:"Présenter vos excuses à "+X+", sur la même radio", go:a=>({
+       res:"« J'ai dit une bêtise, et je l'ai dite trop fort. » À "+X+", on accepte, et on demande une copie de l'enregistrement. "+(g?"Après un "+D+" gagné, ça se dit presque avec plaisir.":p?"Au vestiaire, la pilule a un goût de deuxième défaite.":"Au vestiaire, on aurait préféré une panne d'antenne."),
+       eff:{reput:5, conf:-1, moral:g?-1:-5, arg:rend, presse:nous+" retrouve sa cloche, et son entraîneur retrouve ses manières."}})};
+     return {txt:score+ding+aveu+radio, choix};
+   },
+  },
+ },
 };
+// le derby du calendrier, s'il tombe dans une à quatre journées et laisse le temps d'un dénouement (null sinon)
+function _derbyProche(){
+  const r=RIVAL[G.monClub]; if(!r) return null;
+  for(let k=G.journee+1;k<=G.journee+4 && k<36;k++){
+    const jour=(G.calendrier||[])[k];
+    if(jour && jour.find && jour.find(([x,y])=>(x===G.monClub&&y===r)||(x===r&&y===G.monClub))){ const c=clubById(r); return c?{jour:k, id:r, nom:c.nom}:null; }
+  }
+  return null;
+}
+// le score du derby raconté, relu dans l'historique (null s'il ne s'y trouve pas)
+function _scoreDerby(a){
+  const jour=(G.histo||[])[a.jour], m=jour&&jour.find&&jour.find(x=>x&&((x.h===G.monClub&&x.a===a.rival)||(x.a===G.monClub&&x.h===a.rival)));
+  return m?(m.h===G.monClub?{mes:m.sh,ses:m.sa}:{mes:m.sa,ses:m.sh}):null;
+}
 // l'un des trois meilleurs hommes de l'effectif, arrêté pour quatre journées au moins (null sinon)
 function _etoileBlessee(){ return clubById(G.monClub).joueurs.filter(j=>!j.pretOut).sort((x,y)=>y.note-x.note).slice(0,3).find(j=>(j.bless||0)>=4)||null; }
 // le joueur du feuilleton, s'il est encore dans VOTRE effectif
