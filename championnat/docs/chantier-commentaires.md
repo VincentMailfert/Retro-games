@@ -3,6 +3,82 @@
 Demandé par Vincent le 23 décembre 2026, pour ses congés. Branche : `chantier/commentaires`. Rien ne part sur `main` sans son accord.
 Ce document tient l'avancement. Les textes des directs lus ne sont jamais recopiés ici ni dans le jeu : on note des procédés et des chiffres.
 
+## Septième passage (30 décembre 2026, le soir)
+
+**101 phrases neuves**, qui s'ajoutent aux 580 des passages précédents, et 5 anciennes retirées. Les cinq premiers passages sont en ligne depuis la v4.02.
+Le sixième et celui-ci attendent sur la branche. Trois axes : le résumé de mi-temps, le fil après un rouge ou un corner, et quatre situations neuves.
+
+| Le fil | Avant | Après | Matchs avant redite, avant | après |
+|---|---|---|---|---|
+| série d'avertis | 6 | 9 | 28 | 44 |
+| les corners qui s'additionnent | 3 | 7 | 30 | 70 |
+| première occasion tardive | 3 | 7 | 33 | 76 |
+| rouge dans la première demi-heure | 2 | 5 | 36 | 91 |
+| but juste après le rouge d'en face | 2 | 5 | 47 | 157 |
+| l'équipe à dix attaque | 2 | 5 | 51 | 140 |
+| même joueur, deuxième occasion | 4 | 6 | 53 | 94 |
+| but juste avant la pause | 3 | 6 | 59 | 158 |
+| rouge : l'équipe mène | 2 | 4 | 72 | 141 |
+| rouge : le score est nul | 2 | 4 | 85 | 165 |
+| rouge : l'équipe perd | 2 | 4 | 100 | 206 |
+| rouge en fin de match | 2 | 4 | 105 | 210 |
+| **neuf** : le bois, puis le filet | 0 | 4 | | 50 |
+| **neuf** : but refusé, puis but accordé | 0 | 4 | | 60 |
+| **neuf** : buteur, puis averti | 0 | 5 | | 72 |
+| **neuf** : il rate, puis il marque | 0 | 5 | | 108 |
+
+| Famille | Avant | Après | Matchs avant redite, avant | après |
+|---|---|---|---|---|
+| mi-temps, un but d'écart | 6 | 11 | 14 | 27 |
+| mi-temps, deux buts et plus | 5 | 8 | 30 | 48 |
+| mi-temps fermée | 6 | 9 | 30 | 42 |
+| mi-temps à égalité avec des buts | 4 | 7 | 39 | 68 |
+| carton jaune | 57 | 59 | 24 | 25 |
+| ambiance | 58 | 65 | 24 | 27 |
+| coup franc | 31 | 36 | 25 | 29 |
+| sauvetage d'un défenseur | 41 | 44 | 25 | 27 |
+| suite d'un corner | 33 | 36 | 26 | 29 |
+| action qui meurt | 29 | 34 | 27 | 31 |
+| choc et soins | 20 | 24 | 27 | 34 |
+| temps clair | 11 | 14 | 33 | 40 |
+| hors-jeu | 28 | 27 | 32 | 31 |
+
+Mesure : 2 888 matchs avant, 2 888 après, même graine, une seule série. Les situations rares bougent beaucoup d'une mesure à l'autre.
+
+### Ce que le fil remarque de nouveau
+- **Le raté réparé** (`rachat`) : le joueur manque une occasion, et marque dans les vingt minutes. S'il a obligé le gardien à un arrêt entre-temps, rien ne se dit.
+- **Le but enfin accordé** (`compte`) : la même équipe s'était vu refuser un but dans les quarante-cinq minutes précédentes.
+- **Le bois, puis le filet** (`bois`) : même principe, après un poteau ou une barre.
+- **Le buteur averti** (`buteurJaune`) : il a déjà marqué dans le match, et il prend un jaune.
+Un raté, un but refusé ou un poteau ne sert qu'une fois : au but suivant, le fil n'y revient pas.
+
+### Dix exemples
+1. « On allait parler longtemps du raté de {B}. Il vient de changer de sujet. »
+2. « Après le but refusé, le but accordé. Metz a gagné en appel. »
+3. « Le bois avait sauvé Lille une fois. Il n'avait pas promis de le faire tout le match. »
+4. « Au résumé, on verra {B} marquer, puis se faire avertir. Sa mère éteindra entre les deux. »
+5. « Bastia a un but d'avance et le sourire. Nice a quarante-cinq minutes pour reprendre les deux. »
+6. « L'entraîneur de Nantes avait travaillé toute la semaine sur un plan à onze. Il lui reste le dos de la feuille. »
+7. « Chez Lens, tout le monde devait couvrir la place de l'absent. Tout le monde, donc personne. »
+8. « {A} tape d'abord dans le poteau de corner, puis dans le ballon. Des deux, c'est le drapeau qui a le plus bougé. »
+9. « {A} s'appuie sur un partenaire, qui s'appuie sur un partenaire, qui s'appuie sur un joueur de {D}. C'était la passe de trop. »
+10. « Une ola part du virage, prend de l'élan, et meurt devant la tribune officielle. Personne n'est surpris. »
+
+### Choix faits
+- **Les grandes familles ont été relues, et cinq phrases retirées** : un carton jaune, un hors-jeu, une suite de corner, un soin et un sauvetage. Elles étaient
+  plates, ou trop proches d'une autre. Quatre des cinq sont dans la version en ligne : elles n'y disparaîtront qu'à la prochaine mise en ligne.
+- **Une phrase est datée** : le défenseur couché derrière le mur ne sort qu'à partir de 2018-19.
+- **Le résumé de mi-temps nomme toujours l'équipe qui mène.** Le harnais l'exige, trois phrases ont été tournées autrement pour cela.
+- `const VERSION` et `CLAUDE.md` n'ont pas bougé. À la mise en ligne, `CLAUDE.md` devra aussi mentionner `rachat`, `compte`, `bois` et `buteurJaune`.
+
+### Vérifications
+- Les 130 harnais du dossier sont passés, tous verts. Deux phrases ont été retouchées pendant ce temps. Ont donc été relancés ensuite, tous verts :
+  répétitions, principal, banc, blessure, coupes, multiplex, accord 3D, match 3D, fraîcheur, arrêts, moment, effectif.
+- La section M du harnais répétitions recompte les quatre situations neuves dans le fil affiché, sans passer par le code du jeu.
+- Buts par match, trois séries de 8 076 matchs, avant puis après : 2,437 et 2,408 ; 2,261 et 2,263 ; 2,285 et 2,311. Pas d'écart réel.
+- Fantôme : 20 carrières vertes (graine 20261233).
+- Six matchs relus en entier, de 1995 à 2019, en France, en Angleterre et en Italie, plus une quarantaine d'extraits des situations neuves et des rouges.
+
 ## Sixième passage (29 décembre 2026, le soir)
 
 **99 phrases neuves**, qui s'ajoutent aux 481 des passages précédents. D'abord ce que le fil dit sous un but et sous un carton : ces phrases
@@ -349,9 +425,13 @@ Mesure : 3 000 matchs avant, 3 000 après. « Matchs avant redite » : variantes
 - https://www.sofoot.com/articles/en-direct-nice-psg-2026-11
 - https://www.sofoot.com/articles/en-direct-rennes-lille-2026-11
 - https://www.sofoot.com/articles/en-direct-italie-france-2026
+- https://www.sofoot.com/articles/en-direct-lille-lyon-2026-11
+- https://www.sofoot.com/articles/en-direct-atletico-fc-barcelone
+- https://www.sofoot.com/articles/en-direct-lens-marseille-2026
+- https://www.sofoot.com/articles/en-direct-france-turquie-2026
 
-La première page est toute lue (vérifié le 29 décembre, rien de neuf). La deuxième se lit à l'adresse sofoot.com/lives/page/2 (« ?page=2 » rend la
-première). Il y reste PSG-Lorient. En page 3 : Lille-Lyon, France-Turquie, Atlético-Barcelone, Lens-Marseille et PSG-Troyes.
+La première page est toute lue (vérifié le 30 décembre, rien de neuf). La deuxième se lit à l'adresse sofoot.com/lives/page/2 (« ?page=2 » rend la
+première). Il y reste PSG-Lorient. En page 3, il ne reste que PSG-Troyes.
 Ces matchs peuvent avoir servi au lot 2, qui a dépouillé 55 directs sans noter leurs adresses.
 Les directs des lots 1 et 2 sont comptés dans `commentaires-lot1.md` et `commentaires-lot2.md`, sans leurs adresses.
 
@@ -391,18 +471,26 @@ Les directs des lots 1 et 2 sont comptés dans `commentaires-lot1.md` et `commen
 - L'histoire refaite au conditionnel : si ce geste-là rentrait, on ne parlait plus que de ça.
 - Le tireur qui glisse au moment de frapper, commenté avec beaucoup de compréhension.
 - Le corner qui ne donne rien, remarqué parce que, d'habitude, l'équipe en tire une occasion.
+- Le joueur qui rate tout seul face au but, puis se rattrape quelques minutes après.
+- Le but annulé que personne ne comprend, et la question posée à la cantonade.
+- L'entraîneur qui contrôle le ballon au bord de la touche, plus applaudi que ses joueurs.
+- Le vœu d'un beau spectacle formulé à la reprise, puis regretté dix minutes plus tard.
+- Le bon point et le mauvais point de la même action, donnés à la suite.
+- Le tir si mou qu'il est compté comme une passe au gardien.
+- L'attaquant qui s'écroule dans un duel, et l'arbitre qui ne s'y laisse pas prendre.
+- Les tirs trop hauts d'une même équipe, attribués à un compte à régler avec la tribune derrière le but.
 
 ## Situations que le jeu ne raconte pas encore
 - Le penalty du match, raconté avant et après (il n'existe qu'à la 90e).
 - Le ballon perdu bêtement sur une touche, juste après un carton.
 - Le petit club en coupe, seulement quand c'est vrai.
-- L'homme averti ou maladroit qui se rachète : un joueur manque une grosse occasion, puis marque dans la foulée.
+- La même équipe qui touche le bois deux fois dans le match.
+- Le vœu exprimé à la reprise, puis démenti ou exaucé.
 
 ## Familles encore pauvres
-- Le carton jaune (57 phrases, 23 matchs), l'ambiance (58, 24 matchs), le coup franc (31, 24 matchs) et le sauvetage (41, 26 matchs) sont les plus vite redits.
-- L'action qui meurt (29, 27 matchs), la suite d'un corner (33, 27 matchs) et le choc avec soins (20, 28 matchs) suivent.
-- Dans le fil : la série d'avertis (6, 25 matchs), les corners qui s'additionnent (3, 29 matchs), la première occasion tardive (3, 37 matchs) et le rouge
-  de la première demi-heure (2, 39 matchs).
+- Le carton jaune (59 phrases, 25 matchs), la mi-temps à un but d'écart (11, 27 matchs), l'ambiance (65, 27 matchs) et le sauvetage (44, 27 matchs) sont les plus vite redits.
+- Le but en jeu ouvert (60), le coup franc (36) et la suite d'un corner (36) suivent, autour de 29 matchs.
+- Dans le fil : le deuxième rouge de la même équipe et le rouge de chaque côté n'ont que 2 phrases, mais ils sont rares.
 
 ## Repéré, pas touché
 - Un but contre son camp peut recevoir une passe décisive.
@@ -411,8 +499,7 @@ Les directs des lots 1 et 2 sont comptés dans `commentaires-lot1.md` et `commen
   les carrières n'y sont pas les mêmes.
 
 ## Prochaine étape
-1. Relire à la suite tous les commentaires écrits depuis le 25 décembre, et jeter les moins bons. C'est le plus utile avant une mise en ligne.
-2. Les corners qui s'additionnent, la première occasion tardive et ce que le fil dit après un rouge.
-3. Le coup franc, l'ambiance et le choc avec soins.
-4. Le joueur qui manque une grosse occasion, puis marque.
-5. Lire PSG-Lorient et ce qui reste en page 3.
+1. Continuer à jeter : les familles rares n'ont pas encore été relues avec cette sévérité.
+2. Le bois touché deux fois par la même équipe, et le deuxième rouge.
+3. Le but en jeu ouvert et le carton jaune, seulement avec des phrases vraiment bonnes : ces familles sont déjà grandes.
+4. Lire PSG-Lorient (page 2) et PSG-Troyes (page 3), puis la page 4.
