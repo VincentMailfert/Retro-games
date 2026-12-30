@@ -37,6 +37,38 @@ Les personnages ridicules ou louches sont tous inventés : Octave, Pinson, Cabes
 - **Une partie fermée au mauvais moment se bloquait.** Si on quittait le jeu alors qu'un incident attendait, l'écran du match ne s'ouvrait plus au retour. C'est un défaut d'avant ce chantier, vérifié sur la version en ligne. Il est corrigé ici.
 - Les six incidents n'ont pas d'image. Les autres cartes en ont souvent une.
 
+## Deuxième passage (31 décembre 2026, dans la nuit)
+
+Un feuilleton et six incidents de plus. La branche a aussi reçu les derniers changements de `main`.
+
+### Le feuilleton : la cloche a disparu
+
+**La situation.** Un derby approche vraiment au calendrier, dans une à quatre journées. La cloche du stade disparaît. Lucien Bricard, qui la sonne depuis vingt-deux ans, n'a plus que sa corde. Une lettre découpée dans le journal la remplace. La semaine du derby, une rançon arrive : 0,3 M, ou alors l'entraîneur fait ding dong au micro.
+**Les choix et les effets.** Enquêter, commander une cloche neuve ou accuser le rival à la radio. Puis faire ding dong, payer, tendre un piège ou ne rien céder. Le dernier chapitre s'ouvre au lendemain du derby et raconte le vrai score. Le coupable change d'une partie à l'autre : Lucien lui-même, trois étudiants d'en face, ou un ferronnier que le club n'a jamais payé. Celui qui a accusé le rival à tort doit s'excuser, ou le payer en réputation. L'histoire compte trois chapitres et 48 textes de fin.
+
+### Les six incidents
+
+1. **Le doyen du vestiaire.** Un joueur de 34 ans ou plus trouve un fauteuil à bascule devant son casier.
+   Regarder (il en rit ou il se vexe), faire cirer ses crampons par les gamins (il est vengé, le groupe boude), ou prendre le fauteuil pour vous (le président vous y surprend).
+2. **Guerre à la cantine.** Après une défaite, le préparateur Vidalenc supprime les desserts et Mme Rosalie rend son tablier.
+   Soutenir les carottes (confiance en hausse, moral en baisse), rendre la louche (l'inverse), ou payer deux cuisines (0,3 M, une chance sur deux).
+3. **Le gâteau du titre.** Vous êtes premiers, et le gâteau de champion est livré beaucoup trop tôt.
+   Le manger (moral en hausse, réputation en baisse), le congeler (le président aime, le groupe non), ou l'offrir au vrai deuxième du classement (bien ou mal pris).
+4. **L'âne du maintien.** Vous êtes dans la zone rouge, au printemps seulement. Un éleveur vous prête son âne Aristote.
+   L'engager (0,1 M, il porte chance ou il mange le tableau noir), le refuser (confiance en hausse, moral en baisse), ou emmener le groupe à la ferme (l'inverse).
+5. **Une lettre de travers.** À partir de 1998. La boutique floque quatre cents maillots avec le nom d'un joueur mal écrit.
+   Tout vendre (0,5 M gagné, le joueur boude), tout refaire (0,3 M, il est touché), ou lui proposer de le porter (il en rit ou il se vexe).
+6. **La pelouse est louée.** La caisse est vide et vous jouez à l'extérieur : le président loue le terrain pour un mariage.
+   Laisser faire (0,9 M gagné, moral en baisse), refuser (le président se fâche), ou y aller avec toute l'équipe (0,6 M gagné, une fête ou une gueule de bois).
+
+Tous les personnages ridicules sont inventés. Les joueurs, eux, ne font rien de gênant.
+
+### Ce que j'ai décidé seul
+
+- J'ai choisi une cloche plutôt que la mascotte prévue dans les idées. Le jeu ne parle de mascotte qu'à partir de 1998, alors qu'une cloche convient à toutes les époques et à tous les pays.
+- Un club sans rival dans sa division ne verra jamais ce feuilleton.
+- « Une lettre de travers » sortait trop souvent pendant la mesure. J'ai baissé sa fréquence.
+
 ## Ce qui existait déjà (à ne pas refaire)
 
 **Incidents, 53 cartes** (une partie ne sort que dans un pays ou à une époque) : naissance, boîte de nuit, Ibiza, geste pour le quartier, offre salariale, bagarre, pépin à l'entraînement, amour du club, critique dans la presse, voiture de sport, brassard, ras-le-bol du banc, rumeur de départ, jeune du centre, liaison, casino, maillot porte-bonheur, imitation du coach, chat adopté, after-shave, greffe de barbe, paris truqués, dopage, séance photo, vestiaire à l'ammoniaque, chauffage à fond, marabout, compteurs des voitures, piscines, télécommande, console, salto, but dédié, maillot jeté, porte frappée, voiturette, barbecue, cassette espionne, taupe du vestiaire (une version par pays), Loto, chasse, sosie, examen du gamin (une version par pays).
@@ -57,23 +89,37 @@ Quatre-vingts carrières de cinq saisons, jouées par l'ordinateur, avant et apr
 
 La fréquence des fenêtres n'a donc pas augmenté. En revanche, le joueur revoit encore presque un incident sur deux. Écrire six cartes de plus ne suffit pas : le tirage oublie tout au bout de huit journées.
 
+**Après le deuxième passage**, avec le même calcul sur quatre-vingts autres carrières. Le hasard fait bouger ces chiffres de quelques dixièmes.
+
+| | Avant ce passage | Après |
+|---|---|---|
+| Fenêtres par saison | 19,6 | 19,1 |
+| Incidents différents vus en cinq saisons | 33,5 | 34,4 |
+| Incidents revus | 28,2 | 25,8 |
+| Cartes vues trois fois ou plus | 7,2 | 6,5 |
+
 ## Ce qui attend un avis de Vincent
 
 1. **Mettre ce lot en ligne ?** La branche est prête. Mieux vaut d'abord joindre les deux fichiers du 25 et du 28 décembre, pour choisir les meilleures histoires.
 2. **Faire passer d'abord les cartes jamais vues ?** Une carte déjà sortie dans la carrière deviendrait plus rare. C'est ce qui réduirait le plus les redites. Je ne l'ai pas fait, car cela change le tirage de toutes les cartes.
 3. **De vieilles cartes prêtent des affaires gênantes à de vrais joueurs** : dopage, liaison, paris truqués, casino, boîte de nuit. La règle de ce chantier l'interdit pour les nouvelles. Faut-il revoir les anciennes ?
 4. **Deux phrases fausses repérées, laissées telles quelles.** Refuser le coup de l'ammoniaque fait dire « La Meinau respire un air pur » à tous les clubs. Et le diamant brut annonce que « l'arrêt Bosman vient de tomber » quelle que soit l'année.
-5. **Des images pour les six incidents et le feuilleton ?**
+5. **Des images pour les douze incidents et les deux feuilletons ?**
+6. **Un défaut ancien dans les effectifs.** Un club descend parfois sous le minimum de joueurs. Le détail est en bas de cette page. Faut-il en faire un chantier à part ?
 
 ## Idées pour la suite
 
-- La lutte pour le maintien au printemps : le village d'à côté prête sa chapelle, son âne et son avis.
+- Un vrai feuilleton du maintien au printemps, en plusieurs chapitres. L'âne Aristote pourrait y revenir.
 - Le vieux capitaine de 33 ans ou plus à qui il faut annoncer, ou pas, que c'est sa dernière saison.
 - La recrue la plus chère de l'été qui ne marque pas : le vestiaire, le président et le vendeur de maillots s'en mêlent.
-- Un feuilleton de derby : quelqu'un a volé la mascotte.
 - Un petit club monté en première division qui découvre le caviar des autres.
 
 ## Vérifier
 
 `node harness-histoires.cjs` parcourt tous les chemins (une vingtaine de secondes). Il contrôle aussi la sauvegarde et cinquante saisons entières.
 Passés au vert ce soir : `harness`, les cinq `harness-textes`, `harness-effectif`, `harness-sauvegardes`, `harness-marche`, `harness-noms`, `harness-codes`, `harness-blessure`, `harness-memoire`, `harness-modales`, et `fantome.cjs` sur vingt carrières. Le feuilleton et « Maison à vendre » ont été ouverts et cliqués au format téléphone.
+Le deuxième passage a relancé les mêmes contrôles, plus `harness-accueil` et `harness-repetitions`, et vingt autres carrières de `fantome.cjs`. Tout est vert, sauf `harness-effectif`, qui rougit de temps en temps. Une partie commencée sur la version de `main` a aussi été relue et jouée ici.
+
+**Le cas de `harness-effectif`.** Il échoue environ une fois sur dix, selon le hasard : 12 fois sur 120 ici, et 2 fois sur 25 avec la version de `main`. Un club passe alors sous le nombre minimum de joueurs, au total ou à un poste. Ce test n'ouvre ni les incidents ni les feuilletons, donc ces histoires n'y sont pour rien. Je n'ai pas cherché à corriger ce défaut, qui est à regarder à part.
+
+La cloche a été jouée du vol au dénouement au format téléphone, avec un vrai derby (Bordeaux contre Nantes). « Une lettre de travers » et « Le gâteau du titre » ont été ouverts et cliqués.

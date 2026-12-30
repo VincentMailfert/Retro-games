@@ -203,7 +203,7 @@ const NEUFS = ["caricature", "cabestan", "prime_radio", "panneau", "gala", "stag
     if (id === "gateau" && !(txt.includes("reste 18 matchs") && api.libChoix(inc.choix[2], cible).includes(api.classement()[1].nom))) FAUTES.add("gateau : mauvais compte ou mauvais deuxième");
     if (id === "ane" && !txt.includes("reste 8 matchs")) FAUTES.add("ane : mauvais compte de matchs");
     if (id === "fauteuil" && !txt.includes(cible.nom + " a " + cible.age + " ans")) FAUTES.add("fauteuil : mauvais âge");
-    if (id === "flocage" && !(txt.includes("« " + api.lettreDeTravers(cible.nom) + " »") && api.lettreDeTravers(cible.nom) !== cible.nom.toUpperCase())) FAUTES.add("flocage : le nom n'est pas de travers");
+    if (id === "flocage" && !(txt.includes("«\u00a0" + api.lettreDeTravers(cible.nom) + "\u00a0»") && api.lettreDeTravers(cible.nom) !== cible.nom.toUpperCase())) FAUTES.add("flocage : le nom n'est pas de travers");
     if (id === "mariage" && !txt.includes(api.prochainMatchDe(api.getG()).nom)) FAUTES.add("mariage : mauvais adversaire");
     const depart = mini(), uid = cible.uid;
     inc.choix.forEach((c, i) => [0.01, 0.5, 0.6, 0.99].forEach(h => {

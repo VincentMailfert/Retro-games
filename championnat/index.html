@@ -23975,12 +23975,12 @@ const INCIDENTS=[
    {lib:"Emmener tout le groupe à la ferme", issue:()=>{ effClub({moral:+5,conf:-6}); return `On a porté du foin, curé l'écurie et parlé d'autre chose que du classement. Le président a cherché son équipe toute la journée, en costume, avec le classement à la main.`; }},
   ]},
  // des noms au dos des maillots vendus en boutique : pas avant la fin des années 90
- {id:"flocage", poids:0.9, de:1998, bon:true, test:j=>!!lettreDeTravers(j.nom) && !j.pretIn && j.note>=70,
-  txt:j=>`Le nouvel employé de la boutique a floqué quatre cents maillots de ${j.nom} au nom de « ${lettreDeTravers(j.nom)} ». Ils sont déjà en vitrine, et il y a la queue.`,
+ {id:"flocage", poids:0.6, de:1998, bon:true, test:j=>!!lettreDeTravers(j.nom) && !j.pretIn && j.note>=70,
+  txt:j=>`Le nouvel employé de la boutique a floqué quatre cents maillots de ${j.nom} au nom de «\u00a0${lettreDeTravers(j.nom)}\u00a0». Ils sont déjà en vitrine, et il y a la queue.`,
   choix:[
-   {lib:"Tout vendre, en série limitée", issue:j=>{ eff(j,{arg:+0.5e6,moral:-6}); effClub({buzz:+1}); return `Plus un maillot à midi. Dans la rue, les gamins demandent un autographe à « ${lettreDeTravers(j.nom)} », et ${j.nom} signe de moins en moins volontiers.`; }},
+   {lib:"Tout vendre, en série limitée", issue:j=>{ eff(j,{arg:+0.5e6,moral:-6}); effClub({buzz:+1}); return `Plus un maillot à midi. Dans la rue, les gamins demandent un autographe à «\u00a0${lettreDeTravers(j.nom)}\u00a0», et ${j.nom} signe de moins en moins volontiers.`; }},
    {lib:()=>`Tout refaire dans la nuit (${MM(0.3e6)})`, issue:j=>{ eff(j,{arg:-0.3e6,moral:+6}); return `Le nom est juste, l'employé a reçu un dictionnaire, et ${j.nom} a fait porter des croissants à l'atelier. Les collectionneurs, eux, ne vous le pardonneront pas.`; }},
-   {lib:j=>`Proposer à ${j.nom} de le porter, pour rire`, issue:j=>{ if(Math.random()<0.55){ eff(j,{moral:+4,groupe:+3}); effClub({reput:+1},"le maillot mal floqué"); return `${j.nom} l'a mis pour l'entraînement, et tout le monde a échangé deux lettres de son nom. L'arbitre du petit match a rendu son sifflet.`; } eff(j,{moral:-8,groupe:+3}); return `Le vestiaire ne l'appelle plus que « ${lettreDeTravers(j.nom)} ». ${j.nom}, lui, ne répond plus qu'aux lettres recommandées.`; }},
+   {lib:j=>`Proposer à ${j.nom} de le porter, pour rire`, issue:j=>{ if(Math.random()<0.55){ eff(j,{moral:+4,groupe:+3}); effClub({reput:+1},"le maillot mal floqué"); return `${j.nom} l'a mis pour l'entraînement, et tout le monde a échangé deux lettres de son nom. L'arbitre du petit match a rendu son sifflet.`; } eff(j,{moral:-8,groupe:+3}); return `Le vestiaire ne l'appelle plus que «\u00a0${lettreDeTravers(j.nom)}\u00a0». ${j.nom}, lui, ne répond plus qu'aux lettres recommandées.`; }},
   ]},
  {id:"mariage", poids:1.2, club:true, test:()=>{ const m=prochainMatchDe(G); return G.tresorerie<0 && !!m && !m.dom; },
   txt:()=>`La caisse est vide et votre prochain match se joue chez ${prochainMatchDe(G).nom}. Le président en a profité pour louer votre pelouse à un mariage : cent quatre-vingts invités, un orchestre, et la pièce montée dans le rond central.`,
