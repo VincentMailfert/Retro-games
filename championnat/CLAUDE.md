@@ -9419,6 +9419,13 @@ test est **« contient-elle des lignes de joueurs »**.
   affichée en rebatissant une expression par ligne de pool — **piège à la relecture : un nom de joueur
   contient un point (« L. Laslandes »), donc le joker doit accepter le point, sinon le harnais ne
   reconnaît presque rien et dort les yeux ouverts**).
+- **LE DIRECT PLUS VARIÉ, ET LE FIL QUI SE SOUVIENT (v4.02, 29/12/2026, « publie » de l'auteur)** : 481 phrases neuves
+  écrites du 24 au 28 décembre sur `chantier/commentaires`. `annoteFil` relit le match une fois joué et glisse des phrases de
+  mémoire dans le fil, tirées de `APRES_BUT` (ce que le but change), `APRES_JAUNE`, `APRES_ROUGE` (l'expulsion et l'équipe
+  réduite) et `APRES_OCC` (les occasions, corners et hors-jeu qui se répètent, l'équipe enfermée dans son camp). Tout se déduit
+  de ce qui est déjà écrit : aucun effet sur le score. `COUPE_AMB` a disparu, `genEvCoupe` prend l'ambiance du championnat.
+  Détail, mesures et choix : `docs/chantier-commentaires.md`. Vérifié par `harness-repetitions.cjs` (section M). Le passage du
+  29 décembre au soir n'en fait pas partie : il attend sur la branche.
 - **UNE SEULE VOIX POUR LE TEMPS QU'IL FAIT (v0.86)** : depuis la météo (v0.84), `METEO_MATCH` est le
   **seul** propriétaire du ciel et de l'état du terrain. Les lignes génériques — `COMM.amb` et les groupes
   de `ETAT` — ne doivent **JAMAIS affirmer** qu'il pleut, qu'il gèle, que le terrain est gras ou sec, etc.
