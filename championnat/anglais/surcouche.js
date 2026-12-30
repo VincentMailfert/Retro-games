@@ -26,6 +26,7 @@ function ordinal(r){ return EN_o(r); }
 function ordinalF(r){ return EN_o(r); }
 function multTxt(m){ return String(m); }
 function LeP(){ return leP(); }
+function invitationASignaler(){ return false; }                // le parrainage suit le compte en ligne : éteint en anglais
 function fmtC(t,j,opp){
   const an=/^[AEIOU]/i.test(opp.nom);
   const f=(x,G,g)=>(an?x.replace(/\b([Aa]) (?=\{D\})/g,"$1n "):x).replace("{A}",j.nom).replace(/(^|[^.][.!?] )\{G\}/,"$1"+G).replace("{G}",g).replace("{D}",opp.nom);

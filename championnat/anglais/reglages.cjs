@@ -3,8 +3,8 @@
    Si index.html change à cet endroit, la fabrication s'arrête et le dit : c'est ici qu'on corrige. */
 module.exports={
   /* tables de noms propres, de chiffres et de réglages : rien à traduire */
-  IGNORE_ZONES:/^(PRENOMS.*|NOMS|NOMS_(ANG|ITA|ESP|DEU|POR)|NATIONS_JOUEURS|NATIONS_DRAP|STARS.*|VIVIER.*|JOKERS.*|HISTO_JEUNE|BLASONS.*|CLASSEMENT_REEL.*|COACH_PRENOMS|COACH_NOMS|ART_.*|CLUBS_(ANG|ITA|ESP|DEU|POR|AMATEURS.*)|CLUBS|CLUBS_D2|CLUBS_EXTRA|STADE_EPOQUE.*|RIVAL.*|NUAGE|CONTACT_.*|MATCH3D_URL|MOTIFS_COMM|VOIES_TIR|MOTS_.*|accorde|deClub|aStade|fmtC)$/,
-  IGNORE_TEXTES:new Set(["SM Caen","Le Mans","Le Havre AC"]),
+  IGNORE_ZONES:/^(PRENOMS.*|NOMS|NOMS_(ANG|ITA|ESP|DEU|POR)|NATIONS_JOUEURS|NATIONS_DRAP|STARS.*|VIVIER.*|JOKERS.*|HISTO_JEUNE|BLASONS.*|CLASSEMENT_REEL.*|COACH_PRENOMS|COACH_NOMS|ART_.*|CLUBS_(ANG|ITA|ESP|DEU|POR|AMATEURS.*)|CLUBS|CLUBS_D2|CLUBS_EXTRA|PIGEON_ART|PROJOS_ART|STADE_EPOQUE.*|RIVAL.*|NUAGE|CONTACT_.*|MATCH3D_URL|MOTIFS_COMM|VOIES_TIR|MOTS_.*|accorde|deClub|aStade|fmtC)$/,
+  IGNORE_TEXTES:new Set(["SM Caen","Le Mans","Le Havre AC","frappe de loin","débordement","percée"]) /* les trois derniers : des repères de la maquette 3D */,
   /* le fil du direct : la ligne anglaise garde sa phrase française dessous (cf. ecritDirect dans anglais.cjs) */
   ZONES_DIRECT:/^(COMM|BUT_.*|RATE_.*|ARRET_[A-Z]+|TEMPS_ADD|CORNER_ANNONCE|LIGNES_DATEES|APRES_.*|CAGADES|annonceTA|cornerDecor|ligneApresRouge|marque|annoteButs|comButs|tirsAuBut|simuleMatch|simuleReste|rejoueDepuis|genEvCoupe|corpsCoupe|finCoupe|jouerJournee|lanceMatch|directSemaine|tireMoment|moment[A-Z].*|resoutMoment.*|autoMoment.*)$/,
   ZONES:[
@@ -47,6 +47,8 @@ module.exports={
     ['const MF_C=v=>String(Math.round(v*10)/10).replace(".",",");','const MF_C=v=>String(Math.round(v*10)/10);'],
     ["Math.round(n).toLocaleString('fr-FR')","Math.round(n).toLocaleString('en-GB')"],
     ["const fr=v=>String(Math.round(v*10)/10).replace('.',',')","const fr=v=>String(Math.round(v*10)/10)"],
+    // le parrainage vit avec le compte : éteint lui aussi
+    ['<div class="panel">\n     <h2>🤝 Parrainage</h2>\n     ${parrainageHTML()}\n   </div>',''],
     // la langue
     ['const deMT=nom=>{','const deMT=nom=>{ return nom;'],
     ['function voieTir(l){ const','function voieTir(l){ l=EN_fr(l); const'],

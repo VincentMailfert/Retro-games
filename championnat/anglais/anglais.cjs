@@ -122,6 +122,8 @@ function construit(sortie){
   const [tete,pied]=prelude.split("/*=== FIN DE SCRIPT ===*/");
   sjs="\n"+tete+sjs+pied;
   M.analyse(sjs);
+  // les clubs étrangers des listes du recruteur : ["B. Laudrup","A",26,84,86,"Glasgow Rangers"
+  const CE=JSON.parse(fs.readFileSync(path.join(ICI,"clubs-etrangers.json"),"utf8")); sjs=sjs.replace(/(\["[^"\n]+","[GDMA]",\d+,\d+,\d+,")([^"\n]+)"/g,(m,a,c)=>CE[c]?a+CE[c]+'"':m);
   const page=avant+sjs+apres;
   fs.mkdirSync(path.dirname(sortie),{recursive:true}); fs.writeFileSync(sortie,page);
   console.log("version anglaise écrite : "+sortie+" ("+faits+" textes remplacés)");
