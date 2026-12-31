@@ -6,8 +6,8 @@ Demande de Vincent du 23 décembre 2026 : « avoir plus de stades, plein de stad
 ## Où on en est
 
 - **Au départ : 16 fiches.** Les saisons ouvertes (France, Angleterre, Italie) comptent 249 stades différents. 233 n'avaient pas de fiche.
-- **Aujourd'hui : 21 fiches pour 23 noms de stades.** Il en reste 226 sans fiche.
-- La planche du 30 décembre : `docs/planches-stades/2026-12-30.jpg` (nos propres rendus, deux vues par stade).
+- **Au 31 décembre : 27 fiches pour 29 noms de stades.** Il en reste 220 sans fiche.
+- Les planches : `docs/planches-stades/2026-12-30.jpg` et `docs/planches-stades/2026-12-31.jpg` (nos propres rendus, deux vues par stade).
 - Les passages du 24 au 29 décembre n'avaient rien laissé sur GitHub. Celui du 30 a pu pousser normalement.
 - **À rapprocher** : le passage du 27 décembre a laissé son travail dans un fichier, `chantier-vrais-stades-2026-12-27.bundle`, joint à sa conversation. Ce fichier n'était pas accessible le 30. Ses fiches ne sont donc pas ici, et certaines peuvent faire double emploi avec celles du 30.
 
@@ -52,6 +52,47 @@ pente des toits et les petits détails sont donc à regarder par un œil de supp
 ### Chaban-Delmas, Bordeaux (`Chaban-Delmas`)
 - C'est le Parc Lescure sous son nouveau nom : il partage désormais sa fiche. Avant, Bordeaux perdait son vrai stade à partir de la saison 2001-02.
 
+## Faits le 31 décembre 2026
+
+Encore une fois, aucune photo n'a pu être ouverte. **Les couleurs des murs et des toits sont donc choisies de mémoire ou d'après les
+matériaux cités**, sauf mention contraire. Partout, le toit couvre un peu moins qu'en vrai pour laisser voir la touche.
+
+### Parc OL, Lyon (`Parc OL`)
+- **Vérifié** : cuvette de 59 000 places ; grande toile qui déborde tout autour du stade ; murs en béton brut, sans peinture.
+- **Doutes** : le débord du toit et ses poteaux inclinés comme des troncs, la vraie signature du stade, ne sont pas dessinés : le moteur n'a pas cette pièce. Une source parle de quatre niveaux pour le bâtiment ; le jeu n'en dessine que deux en tribune. La hauteur des tribunes et la légère vague du toit sont estimées. Les virages bleu et rouge ne sont pas montrés.
+- **Sources** : [RIBA Journal](https://ribaj.com/products/stade-de-lyon), [Dezeen](https://www.dezeen.com/?p=909622), [StadiumDB](https://stadiumdb.com/stadiums/fra/parc_ol), [copie de l'article Wikipédia français](https://areq.net/lang/fr/Parc_Olympique_lyonnais.html).
+
+### Allianz Riviera, Nice (`Allianz Riviera`)
+- **Vérifié** : cuvette moderne et fermée ; trois niveaux de tribunes ; charpente en bois et métal, visible sous une membrane transparente ; lignes ondulées ; toit à 42 mètres.
+- **Doutes** : deux niveaux dessinés au lieu de trois. La transparence de la membrane n'est pas rendue : le toit est blanc, avec ses poutres couleur bois. L'onde est légère, et les tribunes latérales plus hautes que les autres sont une supposition. L'extérieur des virages est rouge, alors que la membrane fait tout le tour (voir « À trancher »).
+- **Sources** : [Wilmotte](https://www.wilmotte.com/en/?p=5568), [dossier de presse Vinci](https://www.vinci.com/vinci/actualites-v3.nsf/DD3B5E6F5732845DC1257BEC004FB4D6/$File/DPAllianz-Riviera.pdf), [Football Ground Guide](https://footballgroundguide.com/clubs/ogc-nice), [StadiumDB](https://stadiumdb.com/stadiums/fra/allianz_riviera).
+
+### Michel-d'Ornano, Caen (`Michel-d'Ornano`)
+- **Vérifié** : état de 1993 ; deux niveaux de tribunes tout autour ; 18,50 mètres de haut, la pelouse étant creusée six mètres sous le sol ; couleur beige ; projecteurs sous le toit, donc aucun pylône ; toit sans poteaux.
+- **Doutes** : les virages fermés sont déduits des places d'angle et de l'idée d'« arènes romaines » du projet. Les sièges étaient verts jusqu'en 2016 ; le jeu les peint aux couleurs du club. L'extérieur des virages est bleu nuit au lieu de beige.
+- **Sources** : [copie de l'article Wikipédia français](https://areq.net/lang/fr/Stade_Michel-d'Ornano.html), [StadiumDB](https://stadiumdb.com/stadiums/fra/stade_michel_dornano), [Football Tripper](https://footballtripper.com/?p=2252).
+
+### Roudourou, Guingamp (`Roudourou`)
+- **Vérifié** : état d'après 2007 ; la tribune présidentielle, à deux niveaux ; en face, une tribune plus basse qui a reçu un balcon en 2007 ; deux tribunes plus petites derrière les buts ; toutes couvertes.
+- **Doutes** : deux des quatre coins sont fermés en vrai ; le jeu ne sait faire que tout ouvert ou tout fermé, ils sont donc tous ouverts. **Les quatre pylônes ne sont confirmés par aucune source lue.** De 1990 à 1997, les buts n'avaient que des gradins découverts ou une butte en herbe ; le jeu montre pourtant la version de 2007.
+- **Sources** : [copie de l'article Wikipédia français](https://areq.net/lang/fr/Stade_de_Roudourou.html), [StadiumDB](https://stadiumdb.com/stadiums/fra/stade_de_roudourou), [Football Tripper](https://footballtripper.com/?p=264).
+
+### Villa Park, Aston Villa (`Villa Park`)
+- **Vérifié** : état de 1994 à 2000 ; le Holte End, reconstruit en 1994, est de loin la plus grande tribune (13 501 places, deux niveaux) ; North Stand et Doug Ellis Stand à deux niveaux ; plus de pylônes, les projecteurs sont sur les tribunes latérales.
+- **Doutes** : l'ancienne Trinity Road de 1922, avec ses pignons et ses vitraux, est une tribune simple à deux niveaux, sans son fronton. La grande tribune à trois niveaux de 2001 n'est pas montrée. Depuis 1996, un coin est relié en bas ; il est ouvert ici. La brique est de mémoire.
+- **Sources** : [Wikipédia](https://en.wikipedia.org/wiki/Villa_Park), [Football Tripper](https://footballtripper.com/?p=208), [Football Ground Guide](https://footballgroundguide.com/clubs/villa-park-aston-villa).
+
+### Goodison Park, Everton (`Goodison Park`)
+- **Vérifié** : la tribune principale de 1971, à trois niveaux, domine le stade ; Bullens Road et Gwladys Street à deux niveaux ; Park End, refaite en 1994, à un seul niveau et la plus petite.
+- **Doutes** : deux niveaux dessinés au lieu de trois pour la tribune principale. Le coin entre Bullens Road et Gwladys Street est relié en vrai ; il est ouvert ici. L'église du coin et les croisillons des balcons ne sont pas dessinés. **L'éclairage** : une source décrit quatre pylônes posés en 1957 sans dire quand ils sont partis ; la fiche met les projecteurs sur les toits, de mémoire. Le bleu des murs est de mémoire. Avant 1994, Park End était différente.
+- **Sources** : [Wikipédia](https://en.wikipedia.org/wiki/Goodison_Park), [Football Ground Guide](https://footballgroundguide.com/clubs/goodison-park-everton), [Football Tripper](https://footballtripper.com/?p=187), [The Stadium Guide](https://www.stadiumguide.com/goodison/).
+
+## Contrôles du 31 décembre
+
+- Rendu regardé dans le jeu pour les six clubs : écran Club, vue en grand des deux côtés et match, au téléphone (390 px) et sur ordinateur (1366 px). Rien ne flotte et la pelouse reste visible. Personne n'a comparé ces rendus à une photo.
+- Première version corrigée : les toits mangeaient la touche, les coins de Nice étaient en dents de scie, et les deux buts de Goodison étaient inversés.
+- `harness-stade.cjs`, `harness-match3d.cjs`, `harness-accueil.cjs` et `harness.cjs` : tous verts.
+
 ## Contrôles du 30 décembre
 
 - Rendu regardé dans le jeu pour les six clubs : écran Club et match, au téléphone (390 px) et sur ordinateur (1366 px). Rien ne flotte et la pelouse reste visible.
@@ -61,14 +102,17 @@ pente des toits et les petits détails sont donc à regarder par un œil de supp
 
 ## À trancher par Vincent
 
-- **Un stade reconstruit sans changer de nom** (Rennes, Toulouse, La Mosson, le Vélodrome) n'a qu'une fiche, donc qu'un seul visage de 1990 à 2018. Une fiche par époque demanderait une petite retouche du jeu. Elle n'a pas été faite.
+- **Un stade reconstruit sans changer de nom** (Rennes, Toulouse, La Mosson, le Vélodrome) n'a qu'une fiche, donc qu'un seul visage de 1990 à 2018. Une fiche par époque demanderait une petite retouche du jeu. Elle n'a pas été faite. Villa Park et le Roudourou sont dans le même cas.
+- **L'extérieur des virages** prend la couleur des sièges, pas celle de la façade. Cela se voit à Nice (rouge) et à Caen (bleu nuit), comme déjà à Strasbourg. La correction est petite, mais elle touche le moteur 3D et changerait aussi des stades déjà validés : elle attend un accord.
 
 ## Prochaine étape
 
 1. **Marcel-Picot, Nancy** : mis de côté, car la hauteur des tribunes et les toits manquent. Déjà trouvé : [site du club](https://www.asnl.net/73/stade_presentation) (depuis 2002, stade entièrement fermé, 20 087 places assises et couvertes ; avant, tribune Hazotte de 1973 et deux tribunes de 1978 derrière les buts) et [The Stadium Guide](https://www.stadiumguide.com/?p=1487).
 2. **Pierre-Mauroy, Lille** : bien documenté ([Detail](https://www.detail.de/de_en/multi-purpose-venue-grand-stade-de-lille-metropole-16641), [Greisch](https://www.greisch.com/en/projet/pierre-mauroy-stadium-in-lille/)). Ses deux poutres géantes au-dessus du toit demandent une nouvelle pièce dans le moteur. `Grand Stade Lille Métropole` partagera sa fiche.
 3. **Matmut Atlantique, Bordeaux** : sa forêt de fines colonnes blanches demande aussi une nouvelle pièce.
-4. Ensuite : Furiani, le stade du Ray, l'Allianz Riviera, le Parc OL, Auguste-Bonal, puis l'Angleterre (Villa Park, Goodison Park, White Hart Lane, Stamford Bridge, St James' Park).
+4. **Auguste-Bonal, Sochaux** : presque prêt. Déjà trouvé : tribunes à deux niveaux, couvertes, en partie sur des poutres de bois, refaites de 1997 à 2000 en s'inspirant de d'Ornano ([StadiumDB](https://stadiumdb.com/stadiums/fra/stade_auguste_bonal), [Techno-Science](https://www.techno-science.net/fr/definitions/stade-auguste-bonal), [The Stadium Guide](https://www.stadiumguide.com/?p=3290)). Il manque les coins et l'éclairage.
+5. **Stade du Ray, Nice** : tribune d'honneur de 1952 à l'est, démolie en 1992 et remplacée par une tribune tubulaire provisoire ; grande tribune de 1979 en face ; environ 20 mètres de haut ([PSS](https://www.pss-archi.eu/immeubles/FR-06088-8659.html)). Il manque les toits, les pylônes et les tribunes derrière les buts.
+6. Ensuite : Furiani, Le Moustoir, puis l'Angleterre (White Hart Lane, Stamford Bridge, St James' Park, Ewood Park, Boleyn Ground).
 
 ## Liste restante
 
@@ -79,8 +123,6 @@ Les noms sont ceux du jeu. Les années vont de la première à la dernière sais
 - Marcel-Picot : AS Nancy-Lorraine 1990-2018 (16 saisons d'élite, 20000 places)
 - Furiani : SC Bastia 1990-2016 (16 saisons d'élite, 10500/16500 places)
 - Stade du Ray : OGC Nice 1990-2012 (15 saisons d'élite, 17000 places)
-- Roudourou : EA Guingamp 1990-2018 (14 saisons d'élite, 11000/18000 places)
-- Michel-d'Ornano : SM Caen 1993-2018 (14 saisons d'élite, 21000 places)
 - Le Moustoir : FC Lorient 1995-2018 (14 saisons d'élite, 15000/18500 places)
 - Jules-Deschaseaux : Le Havre AC 1990-2011 (12 saisons d'élite, 12500 places)
 - Grimonprez-Jooris : LOSC Lille 1990-2003 (11 saisons d'élite, 17000 places)
@@ -91,7 +133,6 @@ Les noms sont ceux du jeu. Les années vont de la première à la dernière sais
 - Léon-Bollée : Le Mans UC72 1991-2009 (6 saisons d'élite, 17000 places)
 - Stadium Lille Métropole : LOSC Lille 2006-2011 (6 saisons d'élite, 18000 places)
 - Pierre-Mauroy : LOSC Lille 2013-2018 (6 saisons d'élite, 50000 places)
-- Allianz Riviera : OGC Nice 2013-2018 (6 saisons d'élite, 36000 places)
 - Jean-Bouin : Angers SCO 1990-2018 (5 saisons d'élite, 18000 places)
 - Auguste-Delaune : Stade de Reims 1990-2018 (5 saisons d'élite, 15000/20500 places)
 - Francis-Le Blé : Brest Armorique FC 1990-2018 (4 saisons d'élite, 15000 places)
@@ -104,7 +145,6 @@ Les noms sont ceux du jeu. Les années vont de la première à la dernière sais
 - Costières : Nîmes Olympique 1990-2018 (3 saisons d'élite, 18000 places)
 - Francis-Turcan : FC Martigues 1992-2001 (3 saisons d'élite, 8500 places)
 - Stade du Hainaut : US Valenciennes-Anzin 2011-2018 (3 saisons d'élite, 25000 places)
-- Parc OL : Olympique Lyonnais 2016-2018 (3 saisons d'élite, 59000 places)
 - Gaston-Petit : LB Châteauroux 1991-2018 (2 saisons d'élite, 17000 places)
 - Stadium Nord : ES Wasquehal 1997-2002, LOSC Lille 2004-2005 (2 saisons d'élite, 18000 places)
 - La Licorne : Amiens SC 1999-2018 (2 saisons d'élite, 12500 places)
@@ -118,8 +158,6 @@ Les noms sont ceux du jeu. Les années vont de la première à la dernière sais
 - Grand Stade Lille Métropole : LOSC Lille 2012-2012 (1 saisons d'élite, 50000 places)
 
 ### Angleterre, stades vus en première division
-- Villa Park : Aston Villa 1990-2009 (20 saisons d'élite, 39300 places)
-- Goodison Park : Everton 1990-2009 (20 saisons d'élite, 40200 places)
 - White Hart Lane : Tottenham Hotspur 1990-2009 (20 saisons d'élite, 36200 places)
 - Stamford Bridge : Chelsea 1990-2009 (20 saisons d'élite, 31800/42400 places)
 - St James' Park : Newcastle United 1990-2009 (16 saisons d'élite, 36600/52200 places)
