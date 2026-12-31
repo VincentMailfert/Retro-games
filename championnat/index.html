@@ -22940,7 +22940,7 @@ const MONTEE_VOIE={
     (p,gk)=>"Tout le monde regarde le ballon, personne ne regarde "+p+"…",
     (p,gk)=>p+" prend le meilleur sur son garde du corps, "+gk+" reste sur sa ligne…",
     (p,gk)=>p+" a lu la trajectoire avant tout le monde, "+gk+" crie quelque chose que personne n'entend…",
-    (p,gk)=>p+" lève le bras, "+gk+" montre à ses défenseurs qui a levé le bras…",
+    (p,gk)=>p+" lève le bras, "+gk+" le montre du doigt à ses défenseurs…",
     (p,gk)=>p+" a pris une seconde d'avance, "+gk+" ne l'a pas encore remarqué…",
     (p,gk)=>"Un défenseur tient "+p+" par le maillot, puis ne le tient plus…",
     (p,gk)=>"Le ballon arrive, "+p+" aussi, et "+gk+" fait un pas en avant, puis un pas en arrière…",
@@ -23151,7 +23151,7 @@ const MONTEE_LOB_FRAPPE=[
   (p,gk)=>"Derrière "+gk+", le but paraît immense, et "+p+" a le ballon dans les pieds…",
   (p,gk)=>p+" contrôle, "+gk+" est pris à mi-chemin, ni dans sa cage ni sur le ballon…",
   (p,gk)=>"Tout le stade a vu "+gk+" hors de ses bois, "+p+" aussi…",
-  (p,gk)=>p+" mesure du regard la distance entre "+gk+" et sa ligne : il y en a beaucoup…",
+  (p,gk)=>p+" mesure du regard la distance entre "+gk+" et sa ligne, et elle lui plaît beaucoup…",
   (p,gk)=>"Il y a un but vide au loin, et "+p+" vient de le remarquer avant "+gk+"…",
 ];
 function gardienDe(club, m){ const g=club&&enJeu(club, m).find(j=>j.pos==="G"); return g?g.nom:"le gardien"; }

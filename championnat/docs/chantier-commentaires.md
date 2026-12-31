@@ -3,6 +3,75 @@
 Demandé par Vincent le 23 décembre 2026, pour ses congés. Branche : `chantier/commentaires`. Rien ne part sur `main` sans son accord.
 Ce document tient l'avancement. Les textes des directs lus ne sont jamais recopiés ici ni dans le jeu : on note des procédés et des chiffres.
 
+## Huitième passage (31 décembre 2026, le soir)
+
+**98 phrases neuves**, qui s'ajoutent aux 681 des passages précédents. Les cinq premiers passages sont en ligne depuis la v4.02.
+Les sixième, septième et huitième attendent sur la branche.
+
+Ce passage répare un oubli. Avant un but ou une grosse occasion, le direct affiche deux phrases qui font monter la tension. Aucun passage ne les
+avait mesurées. Elles se redisaient tous les 7 à 13 matchs, contre 26 et plus pour tout le reste. C'étaient donc les phrases les plus usées du jeu.
+
+| Les deux phrases avant l'action (première, puis seconde) | Avant | Après | Matchs avant redite, avant | après |
+|---|---|---|---|---|
+| une-deux et combinaison | 4 et 3 | 9 et 8 | 9 et 7 | 20 et 18 |
+| ballon qui traîne | 5 et 3 | 9 et 8 | 14 et 8 | 25 et 22 |
+| centre à reprendre | 5 et 5 | 9 et 9 | 9 et 9 | 17 et 16 |
+| face à face | 5 et 4 | 9 et 8 | 13 et 9 | 25 et 18 |
+| frappe simple | 7 et 8 | 11 et 13 | 17 et 10 | 27 et 17 |
+| débordement | 3 et 3 | 7 et 7 | 11 et 11 | 25 et 25 |
+| dribble | 4 et 4 | 8 et 8 | 13 et 11 | 25 et 22 |
+| départ d'un contre | 10 | 14 | 19 | 27 |
+| lob | 5 et 5 | 7 et 7 | 29 et 29 | 40 et 40 |
+| erreur d'un défenseur (seconde) | 3 | 5 | 34 | 61 |
+| erreur du gardien | 3 et 3 | 5 et 5 | 43 et 43 | 85 et 85 |
+
+| Le reste | Avant | Après | Matchs avant redite, avant | après |
+|---|---|---|---|---|
+| carton jaune | 59 | 62 | 26 | 27 |
+| sauvetage d'un défenseur | 44 | 47 | 27 | 29 |
+| mi-temps, un but d'écart | 11 | 13 | 27 | 31 |
+| ambiance | 65 | 68 | 28 | 29 |
+| coup franc | 36 | 37 | 28 | 29 |
+| le fil : quatre buts d'écart et plus | 3 | 5 | | 150 |
+| le fil : le but de l'honneur | 2 | 4 | | plus de 300 |
+| le fil : deuxième rouge de la même équipe | 2 | 4 | | plus de 300 |
+| le fil : un rouge de chaque côté | 2 | 4 | | plus de 300 |
+| **neuf**, le fil : le bois touché une deuxième fois | 0 | 4 | | 176 |
+
+Mesure : 3 040 matchs avant, 3 040 après, même graine.
+
+### Ce que le fil remarque de nouveau
+- **Encore le bois** (`boisEncore`) : la même équipe touche le poteau ou la barre pour la deuxième fois. Cela arrive un match sur 43 environ.
+
+### Dix exemples
+1. « Entre deux défenseurs, il y avait un trou. Maintenant, il y a {B}… »
+2. « Tout le monde attend la passe, {B} n'a pas l'air au courant… »
+3. « Il y a un dribbleur lancé, et des défenseurs très polis qui s'écartent… »
+4. « La passe est lente, {B} ne l'est pas… »
+5. « {B} a laissé tout le monde derrière, le gardien aurait aimé que quelqu'un reste… »
+6. « Il y a un ballon perdu dans la surface, et {B} aime beaucoup les objets trouvés… »
+7. « Le gardien a le ballon au pied et trois idées, ce qui fait deux de trop… »
+8. « Metz touche du bois, et ce n'est pas la première fois. D'habitude, ça porte bonheur. »
+9. « Un supporter de Lille demande à son voisin combien ça fait. Le voisin aussi a arrêté de compter. »
+10. « Un but sépare les deux équipes. Lens trouve que ce n'est pas assez, Nice trouve que c'est déjà trop. »
+
+### Choix faits
+- **Ces deux phrases ne disent jamais comment l'action finit.** Elles précèdent les buts comme les ratés. Elles ne nomment ni le geste, ni la distance.
+  Chacune reste dans sa famille : une phrase de dribble ne précède jamais une tête.
+- **Le gardien n'ouvre jamais une phrase après un point.** Quand le jeu ne connaît pas son nom, il écrit « le gardien », sans majuscule.
+- **Les montées qui commencent par « Mais »** n'ont pas bougé : c'est un choix de Vincent.
+- **Le deuxième poteau se dit « encore »**, sans compte. Un tir raté peut déjà avoir touché le montant dans une autre famille de phrases.
+- `const VERSION` et `CLAUDE.md` n'ont pas bougé. À la mise en ligne, `CLAUDE.md` devra aussi mentionner `boisEncore`.
+
+### Vérifications
+- Les 130 harnais du dossier ont tourné. Un seul a rougi, celui des formations. Il rougit aussi par hasard sur `main` (voir « Repéré, pas touché »).
+- Le harnais répétitions contrôle maintenant les 197 phrases de montée : pas de tiret long, pas de doublon, pas de gardien sans majuscule.
+  Sa section M recompte aussi le deuxième poteau dans le fil affiché, sans passer par le code du jeu.
+- Buts par match, trois séries de 7 980 matchs, avant puis après : 2,328 et 2,361 ; 2,270 et 2,265 ; 2,373 et 2,363. Pas d'écart réel.
+- Fantôme : 20 carrières vertes (graine 20261234).
+- Quatre matchs relus en entier, avec les phrases de montée, de 1992 à 2016, en France, en Angleterre et en Italie. Plus une centaine d'actions
+  isolées, lues avec leurs deux phrases et leur issue. Deux phrases ont été réécrites après cette relecture.
+
 ## Septième passage (30 décembre 2026, le soir)
 
 **101 phrases neuves**, qui s'ajoutent aux 580 des passages précédents, et 5 anciennes retirées. Les cinq premiers passages sont en ligne depuis la v4.02.
@@ -429,9 +498,15 @@ Mesure : 3 000 matchs avant, 3 000 après. « Matchs avant redite » : variantes
 - https://www.sofoot.com/articles/en-direct-atletico-fc-barcelone
 - https://www.sofoot.com/articles/en-direct-lens-marseille-2026
 - https://www.sofoot.com/articles/en-direct-france-turquie-2026
+- https://www.sofoot.com/articles/en-direct-lens-come
+- https://www.sofoot.com/articles/en-direct-psg-lorient-2026-11
+- https://www.sofoot.com/articles/en-direct-psg-troyes
+- https://www.sofoot.com/articles/en-direct-bodo-glimt-lille
+- https://www.sofoot.com/articles/en-direct-lille-lens-2026-10
 
-La première page est toute lue (vérifié le 30 décembre, rien de neuf). La deuxième se lit à l'adresse sofoot.com/lives/page/2 (« ?page=2 » rend la
-première). Il y reste PSG-Lorient. En page 3, il ne reste que PSG-Troyes.
+Les pages 1, 2 et 3 sont toutes lues (vérifié le 31 décembre). La suite se lit à l'adresse sofoot.com/lives/page/4 (« ?page=4 » rend la première).
+En page 4, il reste : bayer-leverkusen-marseille, real-sociedad-lyon, villarreal-psg, om-toulouse-2026, le-havre-psg-2026, psg-lyon-2026 et
+barcelone-real-madrid-2026, tous précédés de « en-direct- ».
 Ces matchs peuvent avoir servi au lot 2, qui a dépouillé 55 directs sans noter leurs adresses.
 Les directs des lots 1 et 2 sont comptés dans `commentaires-lot1.md` et `commentaires-lot2.md`, sans leurs adresses.
 
@@ -479,27 +554,38 @@ Les directs des lots 1 et 2 sont comptés dans `commentaires-lot1.md` et `commen
 - Le tir si mou qu'il est compté comme une passe au gardien.
 - L'attaquant qui s'écroule dans un duel, et l'arbitre qui ne s'y laisse pas prendre.
 - Les tirs trop hauts d'une même équipe, attribués à un compte à régler avec la tribune derrière le but.
+- La déroute vécue de l'intérieur : le commentateur manque d'idées en même temps que la défense, et finit par parler d'autre chose.
+- L'exploit à l'envers : un quart d'heure sans encaisser, salué comme une performance.
+- Le gardien seul debout au milieu du naufrage, loué à chaque arrêt pendant que les autres sont oubliés.
+- Le décompte des tentatives d'un même attaquant, tenu jusqu'au but qui l'arrête enfin.
+- Le match si terne qu'on donne rendez-vous dans un mois pour vérifier que tout le monde l'a oublié.
+- Le ballon qu'on ne tire pas : l'équipe si à l'aise dans la surface qu'elle en oublie de frapper.
+- Le remplaçant célèbre filmé sur le banc, attendu toute la soirée, puis buteur.
 
 ## Situations que le jeu ne raconte pas encore
 - Le penalty du match, raconté avant et après (il n'existe qu'à la 90e).
 - Le ballon perdu bêtement sur une touche, juste après un carton.
 - Le petit club en coupe, seulement quand c'est vrai.
-- La même équipe qui touche le bois deux fois dans le match.
+- L'équipe balayée qui tient un quart d'heure sans encaisser.
 - Le vœu exprimé à la reprise, puis démenti ou exaucé.
 
 ## Familles encore pauvres
-- Le carton jaune (59 phrases, 25 matchs), la mi-temps à un but d'écart (11, 27 matchs), l'ambiance (65, 27 matchs) et le sauvetage (44, 27 matchs) sont les plus vite redits.
-- Le but en jeu ouvert (60), le coup franc (36) et la suite d'un corner (36) suivent, autour de 29 matchs.
-- Dans le fil : le deuxième rouge de la même équipe et le rouge de chaque côté n'ont que 2 phrases, mais ils sont rares.
+- Les deux phrases avant l'action restent les plus vite redites, malgré ce passage : le centre à reprendre (16 matchs), la seconde phrase de la
+  frappe simple (17), de la combinaison et du face à face (18).
+- Ensuite viennent le carton jaune (62 phrases, 27 matchs), l'ambiance (68), le sauvetage (47), le but en jeu ouvert (60) et le coup franc (37),
+  autour de 29 matchs.
 
 ## Repéré, pas touché
 - Un but contre son camp peut recevoir une passe décisive.
 - Le fantôme a signalé, graine 20261229, carrière 11 (Toulouse 2013-14, journée 9), que Nantes « parle de sa Coupe d'Europe sans la jouer ». Cela vient des
   déclarations de presse, que cette branche ne modifie pas. La cause n'a pas été cherchée. Le même tirage sur la version d'avant n'a rien signalé, mais
   les carrières n'y sont pas les mêmes.
+- Le harnais des formations rougit de temps en temps, sans rapport avec les commentaires. Il compte les équipes qui ferment le jeu chez le plus fort,
+  et en exige six. Sur 25 lancements, il rougit 3 fois sur `main` et 5 fois ici. L'écart est dans le hasard. Le seuil serait à revoir.
 
 ## Prochaine étape
-1. Continuer à jeter : les familles rares n'ont pas encore été relues avec cette sévérité.
-2. Le bois touché deux fois par la même équipe, et le deuxième rouge.
-3. Le but en jeu ouvert et le carton jaune, seulement avec des phrases vraiment bonnes : ces familles sont déjà grandes.
-4. Lire PSG-Lorient (page 2) et PSG-Troyes (page 3), puis la page 4.
+1. Encore des phrases avant l'action : d'abord le centre à reprendre, puis la seconde phrase de la frappe simple, de la combinaison et du face à face.
+   L'objectif est d'atteindre 25 matchs partout.
+2. L'équipe balayée qui tient un quart d'heure sans encaisser, si la phrase peut toujours dire vrai.
+3. Continuer à jeter : les familles rares n'ont pas encore été relues avec sévérité.
+4. Lire la fin de la page 4, puis la page 5.
