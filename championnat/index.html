@@ -23990,7 +23990,7 @@ const INCIDENTS=[
    {lib:"Y aller avec toute l'équipe, en costume", issue:()=>{ if(Math.random()<0.55){ effClub({arg:+0.6e6,moral:+6,conf:-3,buzz:+1}); return `Votre onze a ouvert le bal, le président a dansé avec la grand-mère, et la mariée a rejoué le penalty en robe. But. Il manque un peu de sous, mais personne n'a envie de recompter.`; } effClub({arg:+0.6e6,moral:+2,conf:-8}); return `À trois heures du matin, la chenille passait encore par le banc de touche. Le lendemain, toute l'équipe s'est entraînée en lunettes de soleil, et le président a compté les absents.`; }},
   ]},
  /* ---------- Troisième passage (01/01/2027) : les meules, le Père Noël, la statue, le car, la chanson, le mode d'emploi du prêté. ---------- */
- {id:"meules", poids:1.8, club:true, test:()=>cagesInviolees(3) && !!prochainMatchDe(G),
+ {id:"meules", poids:3, club:true, test:()=>cagesInviolees(3) && !!prochainMatchDe(G),
   txt:()=>`Gaspard Tournebride, fromager, avait promis une meule de trente kilos par match sans but encaissé. Vous venez d'en aligner trois. Les meules sont dans le vestiaire, la porte ferme mal, et vos défenseurs ont apporté du pain.`,
   choix:[
    {lib:"Laisser la défense se servir", issue:()=>{ effClub({moral:+5,conf:-3}); return `Une meule a disparu avant midi. On n'a jamais vu une ligne de quatre aussi soudée, ni aussi lente à se relever. Le président a croisé le préparateur, qui pleurait.`; }},

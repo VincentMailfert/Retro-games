@@ -69,6 +69,37 @@ Tous les personnages ridicules sont inventés. Les joueurs, eux, ne font rien de
 - Un club sans rival dans sa division ne verra jamais ce feuilleton.
 - « Une lettre de travers » sortait trop souvent pendant la mesure. J'ai baissé sa fréquence.
 
+## Troisième passage (1er janvier 2027, dans la nuit)
+
+Encore un feuilleton et six incidents. Les derniers changements de `main` sont réunis dans la branche.
+
+### Le feuilleton : le but a rétréci
+
+**La situation.** L'équipe n'a marqué qu'un but, ou aucun, sur ses trois derniers matchs à domicile. Honoré Taupin, le jardinier, sort son mètre : le but côté buvette est trop petit de onze centimètres. Un inspecteur, M. Sautereau, finit par s'annoncer.
+**Les choix et les effets.** Prévenir les instances, élargir le but de nuit, ou ne le dire qu'à votre meilleur attaquant (son moral monte, celui du groupe baisse). Puis tout raconter au journal, planter un but neuf (0,4 M), vendre la vieille barre en rondelles, ou laisser Taupin et sa prune s'occuper de l'inspecteur. Le deuxième chapitre raconte le vrai score du match suivant à domicile, et sait si l'attaquant a marqué. L'inspection peut finir de trois façons : le but est juste, l'inspecteur n'y voit plus clair, ou l'amende tombe (de 0,4 à 1,2 M). L'histoire compte trois chapitres et douze textes de fin.
+
+### Les six incidents
+
+1. **La défense en meules.** Trois matchs de rang sans encaisser : le fromager livre les trois meules promises.
+   Les laisser à la défense (moral en hausse, confiance en baisse), les vendre (0,3 M gagné, moral en baisse), ou en offrir une au prochain adversaire (bien ou mal pris).
+2. **La promesse du Père Noël.** En décembre seulement. Le président, en Père Noël, promet un avant-centre au fils du maire.
+   Promettre aussi (confiance en hausse, moral en baisse), dire la vérité au petit (une chance sur deux), ou lui offrir une place sur le banc (l'inverse du premier choix).
+3. **Quatre mètres de bronze.** La caisse dépasse 20 M et le président va bien : il veut sa statue.
+   La payer (1,4 M, forte hausse de confiance), proposer un buste (0,4 M, une chance sur deux), ou refuser (moral en hausse, confiance en baisse).
+4. **Panne en pleine côte.** Vous jouez à l'extérieur et le car s'arrête.
+   Pousser (le groupe se soude, mais un joueur se blesse quatre fois sur dix), monter dans une bétaillère (moral en hausse, réputation en baisse), ou appeler des taxis (0,2 M).
+5. **La chanson du virage.** Un joueur a marqué huit buts ou plus, et sa chanson reprend l'air d'une réclame.
+   Payer les droits (0,3 M, il est ravi), changer d'air (une chance sur deux), ou proposer le joueur pour la prochaine réclame (0,5 M gagné, il boude).
+6. **Le mode d'emploi du prêté.** Un club vous prête un joueur, avec un classeur de 214 pages et un surveillant.
+   Obéir (réputation en hausse, le joueur boude), caler une table avec (l'inverse), ou engager le surveillant (0,2 M, une chance sur deux).
+
+Les cinq personnages nouveaux sont inventés : Taupin, Sautereau, Tournebride, Bonnefoy et Castagnier. Les vrais joueurs ne font et ne disent rien de gênant.
+
+### Ce que j'ai décidé seul
+
+- J'ai écrit l'histoire du but plutôt que celle de la recrue qui ne marque pas, notée dans les idées. Un vrai joueur y aurait porté le mauvais rôle.
+- Les meules sortaient très rarement pendant la mesure. J'ai relevé leur fréquence juste après.
+
 ## Ce qui existait déjà (à ne pas refaire)
 
 **Incidents, 53 cartes** (une partie ne sort que dans un pays ou à une époque) : naissance, boîte de nuit, Ibiza, geste pour le quartier, offre salariale, bagarre, pépin à l'entraînement, amour du club, critique dans la presse, voiture de sport, brassard, ras-le-bol du banc, rumeur de départ, jeune du centre, liaison, casino, maillot porte-bonheur, imitation du coach, chat adopté, after-shave, greffe de barbe, paris truqués, dopage, séance photo, vestiaire à l'ammoniaque, chauffage à fond, marabout, compteurs des voitures, piscines, télécommande, console, salto, but dédié, maillot jeté, porte frappée, voiturette, barbecue, cassette espionne, taupe du vestiaire (une version par pays), Loto, chasse, sosie, examen du gamin (une version par pays).
@@ -98,13 +129,25 @@ La fréquence des fenêtres n'a donc pas augmenté. En revanche, le joueur revoi
 | Incidents revus | 28,2 | 25,8 |
 | Cartes vues trois fois ou plus | 7,2 | 6,5 |
 
+**Après le troisième passage**, même calcul sur quatre-vingts autres carrières, avant le petit réglage des meules.
+
+| | Avant ce passage | Après |
+|---|---|---|
+| Fenêtres par saison | 19,5 | 19,6 |
+| Incidents différents vus en cinq saisons | 34,5 | 36,0 |
+| Incidents revus | 25,2 | 23,7 |
+| Cartes vues trois fois ou plus | 6,1 | 5,6 |
+| Feuilletons revus | 0,8 | 0,7 |
+
+Le dixième d'écart sur les fenêtres tient dans les variations du hasard.
+
 ## Ce qui attend un avis de Vincent
 
 1. **Mettre ce lot en ligne ?** La branche est prête. Mieux vaut d'abord joindre les deux fichiers du 25 et du 28 décembre, pour choisir les meilleures histoires.
 2. **Faire passer d'abord les cartes jamais vues ?** Une carte déjà sortie dans la carrière deviendrait plus rare. C'est ce qui réduirait le plus les redites. Je ne l'ai pas fait, car cela change le tirage de toutes les cartes.
 3. **De vieilles cartes prêtent des affaires gênantes à de vrais joueurs** : dopage, liaison, paris truqués, casino, boîte de nuit. La règle de ce chantier l'interdit pour les nouvelles. Faut-il revoir les anciennes ?
 4. **Deux phrases fausses repérées, laissées telles quelles.** Refuser le coup de l'ammoniaque fait dire « La Meinau respire un air pur » à tous les clubs. Et le diamant brut annonce que « l'arrêt Bosman vient de tomber » quelle que soit l'année.
-5. **Des images pour les douze incidents et les deux feuilletons ?**
+5. **Des images pour les dix-huit incidents et les trois feuilletons ?**
 6. **Un défaut ancien dans les effectifs.** Un club descend parfois sous le minimum de joueurs. Le détail est en bas de cette page. Faut-il en faire un chantier à part ?
 
 ## Idées pour la suite
@@ -123,3 +166,5 @@ Le deuxième passage a relancé les mêmes contrôles, plus `harness-accueil` et
 **Le cas de `harness-effectif`.** Il échoue environ une fois sur dix, selon le hasard : 12 fois sur 120 ici, et 2 fois sur 25 avec la version de `main`. Un club passe alors sous le nombre minimum de joueurs, au total ou à un poste. Ce test n'ouvre ni les incidents ni les feuilletons, donc ces histoires n'y sont pour rien. Je n'ai pas cherché à corriger ce défaut, qui est à regarder à part.
 
 La cloche a été jouée du vol au dénouement au format téléphone, avec un vrai derby (Bordeaux contre Nantes). « Une lettre de travers » et « Le gâteau du titre » ont été ouverts et cliqués.
+
+Le troisième passage a relancé `harness`, les cinq `harness-textes`, `harness-effectif`, `harness-sauvegardes`, `harness-marche`, `harness-noms`, `harness-codes`, `harness-blessure`, `harness-memoire`, `harness-modales`, `harness-accueil`, `harness-repetitions` et vingt carrières de `fantome.cjs`. Tout est vert, `harness-effectif` compris cette fois. Le feuilleton du but, « La promesse du Père Noël » et « Le mode d'emploi du prêté » ont été joués au format téléphone, dans une partie commencée sur la version de `main`. Pour les voir, la situation de départ a été provoquée à la main.
