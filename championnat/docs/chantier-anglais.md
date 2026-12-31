@@ -51,7 +51,7 @@ Pour ajouter des traductions : `manquants "motif" lot.json` numérote les textes
 
 Pour relire les phrases remplies, avec de vrais noms et de vrais nombres : `TEXTES=releve.txt node anglais/fantome-anglais.cjs --toutes`. Le fichier contient une phrase par tournure, dépêches, presse, écrans et direct compris. C'est là que se cachent les fautes, pas dans le dictionnaire.
 
-Passage du 31 décembre : le jeu français n'avait pas de texte nouveau. J'ai donc relu tous les textes, sauf les légendes de clubs, puis environ 6 600 phrases produites par des carrières entières. J'ai corrigé une quarantaine de défauts :
+Passage du 31 décembre : le jeu français n'avait pas de texte nouveau. J'ai donc relu tous les textes, puis environ 6 600 phrases produites par des carrières entières. J'ai corrigé une quarantaine de défauts :
 
 - Le premier écran proposait « Sign in » et ouvrait la fenêtre du compte, en français et sans serveur derrière. Le lien a disparu et la fenêtre ne peut plus s'ouvrir.
 - « Relegated to the Division One », « 1 matchdays », « J5 », « a first goal for W. Rooney for England » et d'autres phrases bancales sont réparées.
@@ -136,10 +136,9 @@ La version anglaise se refabriquera alors toute seule à chaque publication. Un 
 
 - Les textes français ajoutés à `index.html` après ce chantier sortiront en français jusqu'à leur traduction. `manquants` les donne.
 - Si le joueur recharge la page au milieu d'une partie, le stade en 3D peut jouer une action passe-partout pour les phrases déjà écrites.
-- Les légendes de clubs ont été traduites le 30 décembre et n'ont pas eu de seconde lecture.
 - Sur téléphone, un nom très long du mercato se coupe par « … », comme en français.
 - Les pays pas encore ouverts (Allemagne, Espagne, Portugal) ont leurs étés traduits, mais n'ont pas été relus à l'écran.
 
 ## Prochaine étape
 
-Refabriquer la page avec le jeu du jour et traduire les nouveautés. Relire les légendes de clubs, seule partie sans seconde lecture. Le reste attend les réponses de Vincent.
+Refabriquer la page avec le jeu du jour et traduire les nouveautés. Le reste attend les réponses de Vincent.
