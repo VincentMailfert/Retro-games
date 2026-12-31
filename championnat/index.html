@@ -20145,6 +20145,9 @@ const COMM={
   "Un défenseur montre à chacun où se placer. Tout le monde est bien placé, sauf lui.",
   "Passe à dix mètres, contrôle manqué, touche. Les deux partenaires se regardent comme deux conducteurs après un accrochage.",
   "Une ola part du virage, prend de l'élan, et meurt devant la tribune officielle. Personne n'est surpris.",
+  "Touche à jouer. Trois joueurs se proposent, le lanceur hésite, et l'arbitre lui montre sa montre.",
+  "Un spectateur répète depuis le début que ça va mal finir. Il refuse de dire pour qui.",
+  "Un défenseur dégage de toutes ses forces. On l'applaudit, et on va chercher un autre ballon.",
  ],
  arret:[ // arrêt du gardien
   "{A} s'infiltre dans la surface, frappe... le gardien s'interpose !",
@@ -20283,6 +20286,9 @@ const COMM={
   "{A} s'arrête, recule et lève les mains : tous les signes de l'innocence. Il reste la trace de ses crampons sur la chaussette d'en face. Jaune.",
   "{A} retarde la touche, puis le coup franc, puis la touche suivante. L'arbitre, lui, ne retarde rien : jaune.",
   "{A} fauche son homme, puis s'inquiète très sincèrement de sa santé. L'arbitre est ému, et sort quand même le jaune.",
+  "{A} était venu chercher le ballon. Il repart avec un carton jaune.",
+  "{A} serre la main de sa victime, puis celle de l'arbitre. La deuxième n'a servi à rien : jaune.",
+  "{A} fait signe que c'est sa première faute. L'arbitre fait signe qu'elle compte pour plusieurs : jaune.",
  ],
  cr:[ // ROUGE DIRECT (faute grave) — jamais de « deuxième jaune » ici (cf. cr2j)
   "CARTON ROUGE ! {A} laisse les siens avec un homme de moins après un geste d'humeur !",
@@ -20361,6 +20367,7 @@ const COMM={
   "Coup franc de {A}, droit sur {G}, qui n'a eu qu'à tendre les bras. On aurait dit une passe.",
   "Avant son coup franc, {A} regarde la lucarne gauche, puis la lucarne droite, et envoie le ballon entre la buvette et le parking.",
   "{A} demande à l'arbitre de reculer le mur. L'arbitre recule le mur. Le coup franc tape dedans quand même.",
+  "Coup franc de {A}. Tout le mur a sauté, sauf un, et c'est lui qui prend le ballon dans les tibias : contré.",
   "Un défenseur de {D} se couche derrière le mur, de tout son long. {A} tire son coup franc trois mètres au-dessus. L'autre se relève plein d'herbe, avec le sentiment d'avoir servi.",
  ],
  but:[
@@ -20464,6 +20471,9 @@ const COMM={
   "La frappe de {A} allait au fond. Un latéral de {D}, qui rentrait d'attaque en marchant, la prend dans la hanche. On appelle ça le sens du placement.",
   "{A} se retourne et frappe. Le défenseur de {D} était si près qu'ils ont presque tiré à deux : contré.",
   "{A} n'a plus qu'une ligne à franchir. Un défenseur de {D} s'y couche comme devant un bulldozer : dégagé !",
+  "La frappe de {A} tape un premier défenseur, qui la renvoie sur un deuxième. À eux deux, ils font un très bon gardien.",
+  "{A} attend que le ballon retombe pour conclure. Un défenseur de {D} n'attend pas : dégagé !",
+  "{A} tire entre les jambes d'un défenseur de {D}. Il y en avait un autre derrière, les jambes serrées.",
  ],
  meurt:[ // l'action qui MEURT avant la frappe (v2.42) — {A} = le porteur. Corpus SoFoot : une action sur trois finit
          // perdue, contrée ou sifflée sans tir (perdue 121, faute 33 sur 1 098), et le jeu n'en racontait presque pas.
@@ -20752,6 +20762,8 @@ const MITEMPS=[
     (L,O)=>L+" a un but d'avance et le sourire. "+O+" a quarante-cinq minutes pour reprendre les deux.",
     (L,O)=>"L'entraîneur "+deMT(O)+" avait préparé un discours pour la pause. Avec "+L+" devant, il le plie et improvise.",
     (L,O)=>L+" mène d'un but et voudrait déjà reprendre. "+O+" prendrait bien une demi-heure de pause.",
+    (L,O)=>"Un but sépare les deux équipes. "+L+" trouve que ce n'est pas assez, "+O+" trouve que c'est déjà trop.",
+    (L,O)=>"À la pause, "+L+" a un but de plus, et "+O+" a quelques mots à se dire.",
   ]},
   {cle:"domine", cond:(cL,cO,ecart)=>ecart===0 && cL>=cO+3, lignes:[
     (L,O)=>L+" a eu les occasions, il leur manque le but. "+O+" s'en sort bien.",
@@ -21300,10 +21312,14 @@ const APRES_BUT=[
     ()=>"Le préposé au tableau d'affichage demande une pause.",
     (L,O)=>O+" regarde l'horloge. L'horloge ne se presse pas.",
     ()=>"À ce score, même les buteurs fêtent ça discrètement.",
+    (L,O)=>"À chaque but, les défenseurs "+deMT(O)+" se regardent. Ils commencent à bien se connaître.",
+    L=>"Un supporter "+deMT(L)+" demande à son voisin combien ça fait. Le voisin aussi a arrêté de compter.",
   ]},
   {cle:"honneur", p:.8, cond:f=>f.m>=60 && f.sL===1 && f.sO>=3, lignes:[
     (L,O,B)=>"On appelle ça sauver l'honneur. "+B+" court quand même chercher le ballon au fond des filets.",
     ()=>"Ça ne change pas grand-chose au score, mais ça raccourcit un peu le trajet du retour.",
+    L=>"Les supporters "+deMT(L)+" fêtent ce but comme un titre. Il fallait bien rentrer avec quelque chose.",
+    (L,O)=>"Le gardien "+deMT(O)+" est vexé. Il tenait à finir sans rien encaisser, et il le dit à toute sa défense.",
   ]},
   {cle:"premiere", p:.7, cond:f=>f.vuL===1 && f.m>=25, lignes:[
     L=>L+" sort de sa coquille, marque, et retourne dans sa coquille.",
@@ -21424,6 +21440,12 @@ const APRES_OCC=[
     L=>"Chez "+L+", on commence à prendre ce gardien en grippe.",
     (L,O)=>"Encore un arrêt. Le gardien "+deMT(O)+" réclame un peu de repos à ses défenseurs, avec de grands gestes.",
   ]},
+  {cle:"boisEncore", p:.95, cond:f=>f.quoi==="bois" && f.n===2, lignes:[ // 31/12/2026 : la même équipe trouve le bois une deuxième fois
+    L=>"Encore le bois pour "+L+". À l'entraînement, en le visant, ils n'y arriveraient pas.",
+    L=>L+" touche du bois, et ce n'est pas la première fois. D'habitude, ça porte bonheur.",
+    (L,O)=>"Le gardien "+deMT(O)+" est battu une fois de plus, et sauvé une fois de plus. Il embrasserait bien le montant.",
+    L=>"Quelques centimètres tout à l'heure, quelques centimètres maintenant. Mis bout à bout, ça ferait un but pour "+L+".",
+  ]},
   {cle:"sterile", p:.8, cond:f=>f.quoi==="occ" && f.occL===4 && f.sL===0 && f.m>=40, lignes:[
     L=>"Les occasions s'empilent pour "+L+", et le tableau d'affichage s'entête.",
     L=>"Les attaquants "+deMT(L)+" inspectent leurs crampons un par un. Les crampons n'y sont pour rien.",
@@ -21492,10 +21514,14 @@ const APRES_ROUGE=[
   {cle:"rougeEncore", p:1, cond:f=>f.nL===2, lignes:[
     L=>"Deuxième expulsé pour "+L+". Dans le vestiaire, ils pourront au moins jouer aux cartes.",
     L=>L+" perd encore un homme. L'entraîneur compte sur ses doigts, et ça va de plus en plus vite.",
+    L=>L+" perd encore un joueur. Ceux qui restent évitent soigneusement de croiser le regard de l'arbitre.",
+    L=>"Encore un rouge pour "+L+". Leur entraîneur a toujours sa craie, mais il ne sait plus quoi dessiner.",
   ]},
   {cle:"rougePartout", p:1, cond:f=>f.nL===1 && f.nO===1, lignes:[
     ()=>"Un expulsé de chaque côté. Il y a de la place pour tout le monde, maintenant.",
     ()=>"Une expulsion partout. L'arbitre a remis de l'équilibre, à sa façon.",
+    L=>L+" avait un homme de plus. C'était trop simple.",
+    ()=>"Un rouge chacun. Dans le couloir des vestiaires, la conversation promet.",
   ]},
   {cle:"rougeTot", p:1, cond:f=>f.nL===1 && f.m<=30, lignes:[
     L=>"Il reste au moins une heure à jouer. Sur le banc "+deMT(L)+", on efface la moitié du tableau noir.",
@@ -21558,6 +21584,10 @@ function annoteFil(ev, h, a, vus, depuis, neutre){
       const id=(/\((\w+)\)$/.exec(e.x||"")||[])[1], L=id===h.id?h:(id===a.id?a:null); if(!L) continue;
       const O=L===h?a:h, n=series[e.sc+id]=(series[e.sc+id]||0)+1;
       dit(APRES_OCC, {quoi:e.sc, m:e.m, n, vague:vague(L.id,e.m), vagueO:vague(O.id,e.m)}, k, [L.nom,O.nom,""], e); continue;
+    }
+    if(e.sc==="poteau" && vu[quiAtt]!=null){ // le bois, encore (31/12/2026)
+      const L=quiAtt===h.id?h:a, O=L===h?a:h, n=series["bois"+quiAtt]=(series["bois"+quiAtt]||0)+1;
+      dit(APRES_OCC, {quoi:"bois", m:e.m, n}, k, [L.nom,O.nom,""], e); continue;
     }
     if(e.g && s[e.g.cote]!=null){
       const L=e.g.cote===h.id?h:a, O=L===h?a:h, p=CHANGEMENTS[L.id], i=p?p.banc.findIndex(j=>j.uid===e.g.uid):-1;
@@ -22859,6 +22889,10 @@ const MONTEE_BUT=[
   "Deux appels croisés dans la surface, ça sent la poudre…",
   "Le stade se lève d'un seul homme, l'action est chaude, très chaude…",
   "Ça presse haut, le ballon est récupéré à l'entrée de la surface…",
+  "Le bruit monte dans les tribunes avant même qu'on sache pourquoi…",
+  "Le ballon arrive devant la surface, et trois joueurs le réclament en même temps…",
+  "La défense est bien en place. Du moins, c'est ce qu'elle croit…",
+  "Une passe vers l'avant, un défenseur en retard, et tout s'accélère…",
 ];
 // étape 2 — le porteur (le futur buteur) se présente, le gardien adverse est nommé (p = joueur, gk = gardien).
 // AGNOSTIQUE au geste : on installe le danger sans dire « frappe » ni « tête » (sinon contradiction avec la
@@ -22875,6 +22909,11 @@ const MONTEE_FRAPPE=[
   (p,gk)=>"Tout converge vers "+p+", le danger est à son comble…",
   (p,gk)=>p+" arme son geste, "+gk+" écarte les bras et se fait tout grand…",
   (p,gk)=>p+" est trouvé dans la surface, "+gk+" hurle sur sa défense mais personne ne l'écoute…",
+  (p,gk)=>p+" a le ballon et une demi-seconde devant lui, "+gk+" le sait…",
+  (p,gk)=>"Le ballon est pour "+p+", et "+gk+" arrête de donner des consignes…",
+  (p,gk)=>p+" lève les yeux vers le but, "+gk+" baisse les siens vers le ballon…",
+  (p,gk)=>"Un défenseur arrive sur "+p+", mais il arrive tard…",
+  (p,gk)=>"Dans les tribunes, on se lève sans se consulter : "+p+" a le ballon…",
 ];
 /* LES MONTÉES PAR VOIE (v2.41, cf. VOIES_TIR) — [premier temps, second temps] pour chaque voie du jeu
    ouvert. Le premier temps installe la construction que la résolution va raconter, le second met le
@@ -22891,32 +22930,56 @@ const MONTEE_VOIE={
     "Ça déborde à droite, les grands attaquent la surface…",
     "Le ballon file dans le couloir, la surface se remplit…",
     "Coup d'accélérateur sur le côté, la défense recule vers sa ligne…",
+    "Le ballon part sur l'aile, et dans la surface tout le monde se met à jouer des coudes…",
+    "L'ailier est parti, le latéral le regarde partir…",
+    "Ça déborde, et les défenseurs comptent les attaquants à voix haute…",
+    "Le ballon attire la défense d'un côté, et les appels arrivent de l'autre…",
   ],[
     (p,gk)=>p+" se démarque dans la surface, "+gk+" hésite à sortir…",
     (p,gk)=>p+" attend le ballon, les yeux rivés sur le centreur, "+gk+" se replace…",
     (p,gk)=>"Tout le monde regarde le ballon, personne ne regarde "+p+"…",
     (p,gk)=>p+" prend le meilleur sur son garde du corps, "+gk+" reste sur sa ligne…",
     (p,gk)=>p+" a lu la trajectoire avant tout le monde, "+gk+" crie quelque chose que personne n'entend…",
+    (p,gk)=>p+" lève le bras, "+gk+" montre à ses défenseurs qui a levé le bras…",
+    (p,gk)=>p+" a pris une seconde d'avance, "+gk+" ne l'a pas encore remarqué…",
+    (p,gk)=>"Un défenseur tient "+p+" par le maillot, puis ne le tient plus…",
+    (p,gk)=>"Le ballon arrive, "+p+" aussi, et "+gk+" fait un pas en avant, puis un pas en arrière…",
   ]],
   aile:[[
     "Le ballon est écarté sur l'aile, le couloir est grand ouvert…",
     "Changement d'aile, la défense a coulissé trop tard…",
     "La défense se resserre dans l'axe et laisse tout le couloir libre…",
+    "Un grand ballon traverse le terrain et trouve un couloir désert…",
+    "Le latéral est monté, et personne n'a pris la peine de le suivre…",
+    "Tout le monde s'est tassé au milieu, et il reste un boulevard sur le côté…",
+    "On écarte le jeu, la défense court après, sans grand espoir…",
   ],[
     (p,gk)=>p+" file le long de la ligne de touche, "+gk+" se décale vers son premier poteau…",
     (p,gk)=>p+" a de l'espace sur son côté, et il compte bien s'en servir…",
     (p,gk)=>p+" arrive au bout de son couloir, la surface est pleine de monde…",
+    (p,gk)=>p+" a passé son vis-à-vis, "+gk+" demande à tout le monde de se replacer…",
+    (p,gk)=>p+" lève les yeux, et trois partenaires lèvent le bras…",
+    (p,gk)=>"Le long de la touche, "+p+" court plus vite que les conseils de son banc…",
+    (p,gk)=>p+" arrive à hauteur de la surface, "+gk+" montre du doigt ceux qui ne sont pas marqués…",
   ]],
   drib:[[
     "Une percée plein axe, la défense recule, recule… c'est le moment ou jamais…",
     "Un joueur s'échappe balle au pied, la défense recule en désordre…",
     "Ça part en dribble au milieu, personne n'ose aller au tacle…",
     "Le ballon arrive dans les pieds d'un dribbleur, et les défenseurs reculent d'un pas…",
+    "Un joueur a décidé de garder le ballon, et personne ne trouve le moyen de le contredire…",
+    "Un premier défenseur est dans le vent, un deuxième se présente, sans enthousiasme…",
+    "Ballon au pied, épaule basse, et toute la défense qui marche en arrière…",
+    "Il y a un dribbleur lancé, et des défenseurs très polis qui s'écartent…",
   ],[
     (p,gk)=>p+" a le ballon collé au pied, "+gk+" attend, fléchi sur ses appuis…",
     (p,gk)=>p+" fonce droit sur la défense, "+gk+" se ramasse sur sa ligne…",
     (p,gk)=>p+" provoque, provoque encore, et la défense recule toujours…",
     (p,gk)=>"Personne n'arrive à prendre le ballon à "+p+", "+gk+" se prépare au pire…",
+    (p,gk)=>p+" avance, "+gk+" compte les défenseurs qui restent, et le compte est vite fait…",
+    (p,gk)=>"Un défenseur tend la jambe, mais "+p+" et le ballon n'y sont déjà plus…",
+    (p,gk)=>"Tout le monde attend la passe, "+p+" n'a pas l'air au courant…",
+    (p,gk)=>p+" accélère, et le défenseur le plus proche ne l'est déjà plus…",
   ]],
   face:[[
     "Ouverture limpide dans le dos des défenseurs…",
@@ -22924,21 +22987,39 @@ const MONTEE_VOIE={
     "La ligne de hors-jeu est mal alignée, et le ballon passe…",
     "Ballon en profondeur, la défense est prise de vitesse…",
     "Mais une passe en profondeur prend toute la défense à revers…",
+    "La défense joue haut, très haut, et quelqu'un vient de partir dans son dos…",
+    "Un long ballon passe par-dessus tout le monde, sauf un…",
+    "La défense lève le bras, l'arbitre ne siffle pas, et le jeu continue…",
+    "Les deux défenseurs centraux se retournent en même temps : mauvais signe…",
   ],[
     (p,gk)=>p+" se présente seul devant "+gk+", tout le stade debout…",
     (p,gk)=>p+" fixe "+gk+" droit dans les yeux, le duel du soir, c'est maintenant…",
     (p,gk)=>p+" jaillit dans la surface face à "+gk+"…",
     (p,gk)=>p+" file seul vers le but, "+gk+" sort à sa rencontre…",
+    (p,gk)=>"Entre "+p+" et le but, il reste "+gk+", et c'est tout…",
+    (p,gk)=>p+" a laissé tout le monde derrière, "+gk+" aurait aimé que quelqu'un reste…",
+    (p,gk)=>p+" court vers "+gk+", et on entend les crampons depuis la tribune…",
+    (p,gk)=>p+" regarde "+gk+", "+gk+" regarde le ballon, et la défense regarde de loin…",
   ]],
   combi:[[
     "Une-deux dans l'axe, la dernière passe arrive…",
     "Ça circule à une touche de balle, la défense ne suit plus…",
     "Trois passes courtes à l'entrée de la surface, la défense ne sait plus qui suivre…",
     "Jeu en triangle aux abords de la surface, ça va trop vite pour la défense…",
+    "Le ballon passe de pied en pied, les défenseurs le suivent des yeux, puis plus du tout…",
+    "Ça joue court, ça joue vite, et la défense commence à se marcher dessus…",
+    "On se cherche, on se trouve, et personne en face ne touche plus le ballon…",
+    "Une passe, une remise, un appel : la défense regarde partout à la fois…",
+    "Ils se mettent à trois pour contourner un défenseur qui n'avait rien demandé…",
   ],[
     (p,gk)=>p+" reçoit dans l'intervalle, "+gk+" avance d'un pas…",
     (p,gk)=>p+" demande le ballon dans la surface, et il l'obtient…",
     (p,gk)=>"Le dernier relais est pour "+p+", "+gk+" se met sur ses appuis…",
+    (p,gk)=>p+" donne et se propose aussitôt, "+gk+" ne sait plus qui regarder…",
+    (p,gk)=>"Un appel, un regard, "+p+" a le ballon, et "+gk+" cherche encore d'où il vient…",
+    (p,gk)=>p+" est au bout de l'action, là où personne ne l'a suivi…",
+    (p,gk)=>"Entre deux défenseurs, il y avait un trou. Maintenant, il y a "+p+"…",
+    (p,gk)=>p+" a le ballon, et deux défenseurs se demandent lequel devait le suivre…",
   ]],
   erreur:[[ // v2.43 bis : la défense se prend les pieds dans sa propre relance (cf. BUT_ERREUR)
     "La défense veut ressortir proprement, le ballon circule sans conviction derrière…",
@@ -22950,16 +23031,22 @@ const MONTEE_VOIE={
     (p,gk)=>p+" a flairé le coup, il est déjà en route…",
     (p,gk)=>p+" se rue sur le porteur, "+gk+" crie à sa défense de dégager…",
     (p,gk)=>p+" guette la moindre erreur, "+gk+" n'est pas tranquille…",
+    (p,gk)=>"La passe est lente, "+p+" ne l'est pas…",
+    (p,gk)=>p+" n'a jamais cru à cette passe, et il avance…",
   ]],
   gardien:[[ // v2.44, retour de l'auteur : le gardien qui a raté sa relance ne peut pas, ensuite, engueuler sa défense.
              // Au premier temps il a le ballon et le garde trop longtemps ; au second, jamais « sa défense ».
     "Le gardien hésite, le ballon dans les pieds, et ça presse fort devant lui…",
     "Passe en retrait vers le gardien, qui prend son temps, beaucoup trop de temps…",
     "Mais le gardien garde le ballon une seconde de trop…",
+    "Le gardien a le ballon au pied et trois idées, ce qui fait deux de trop…",
+    "Le gardien veut jouer proprement, et il y a beaucoup de monde devant lui…",
   ],[
     (p,gk)=>p+" a flairé le coup, il est déjà en route…",
     (p,gk)=>p+" fond sur "+gk+", qui a encore le ballon dans les pieds…",
     (p,gk)=>p+" presse "+gk+" sans lui laisser une seconde…",
+    (p,gk)=>p+" s'approche sans faire de bruit, "+gk+" cherche à qui donner le ballon…",
+    (p,gk)=>"Un attaquant a continué de courir, c'est "+p+", et "+gk+" le découvre un peu tard…",
   ]],
   rebond:[[
     "Coup de billard devant le but, ça chauffe…",
@@ -22967,10 +23054,19 @@ const MONTEE_VOIE={
     "Oh là là, le ballon traîne dans la surface, personne ne dégage…",
     "Mêlée devant le but, le ballon passe de jambe en jambe…",
     "Mais le ballon n'est pas dégagé, il traîne encore devant le but…",
+    "Un premier dégagement raté, un deuxième aussi, et le ballon est toujours là…",
+    "Le ballon tombe au milieu des jambes, et chacun croit que c'est l'autre qui l'a…",
+    "Ça cafouille devant le but, on tape dans tout ce qui ressemble à un ballon…",
+    "La défense dégage dans un dos, et le ballon revient aussitôt devant le but…",
   ],[
     (p,gk)=>"Le ballon revient sur "+p+", "+gk+" est à contre-pied, mes amis…",
     (p,gk)=>p+" rôde dans la surface, à l'affût du moindre ballon…",
     (p,gk)=>p+" a suivi l'action, "+gk+" hurle à sa défense de dégager…",
+    (p,gk)=>"Dans la cohue, "+p+" garde les yeux sur le ballon, "+gk+" cherche encore où il est passé…",
+    (p,gk)=>p+" a senti que ce n'était pas fini, et il avance d'un pas…",
+    (p,gk)=>"Tout le monde s'est arrêté, sauf "+p+"…",
+    (p,gk)=>p+" attend que le ballon retombe, "+gk+" attend que quelqu'un le dégage…",
+    (p,gk)=>"Il y a un ballon perdu dans la surface, et "+p+" aime beaucoup les objets trouvés…",
   ]],
 };
 /* MONTÉE DE TENSION, VERSION FRAPPE LOINTAINE (v1.04) — les deux temps qui précèdent une résolution
@@ -23046,6 +23142,8 @@ const MONTEE_LOB=[
   "Relance manquée : le gardien était sorti la chercher loin de ses buts…",
   "Le gardien s'avance hors de sa surface pour anticiper une ouverture qui ne vient pas…",
   "Le gardien a suivi l'action jusqu'au bord de sa surface, et sa défense rend le ballon…",
+  "Le gardien est venu jouer les défenseurs, et son but l'attend tout seul, là-bas…",
+  "Le gardien monte très haut pour donner un coup de main, et le ballon change de camp…",
 ];
 const MONTEE_LOB_FRAPPE=[
   (p,gk)=>p+" récupère le ballon et lève la tête : "+gk+" est loin, très loin de sa ligne…",
@@ -23053,6 +23151,8 @@ const MONTEE_LOB_FRAPPE=[
   (p,gk)=>"Derrière "+gk+", le but paraît immense, et "+p+" a le ballon dans les pieds…",
   (p,gk)=>p+" contrôle, "+gk+" est pris à mi-chemin, ni dans sa cage ni sur le ballon…",
   (p,gk)=>"Tout le stade a vu "+gk+" hors de ses bois, "+p+" aussi…",
+  (p,gk)=>p+" mesure du regard la distance entre "+gk+" et sa ligne : il y en a beaucoup…",
+  (p,gk)=>"Il y a un but vide au loin, et "+p+" vient de le remarquer avant "+gk+"…",
 ];
 function gardienDe(club, m){ const g=club&&enJeu(club, m).find(j=>j.pos==="G"); return g?g.nom:"le gardien"; }
 /* Premier temps d'un CONTRE (v0.87). Comme MONTEE_FRAPPE, ce sont des fonctions : elles nomment
@@ -23102,6 +23202,10 @@ const MONTEE_CONTRE=[
   (r,v)=> v+" temporise une seconde de trop, "+r+" lui saute dessus… et le terrain s'ouvre en grand !",
   (r,v)=> "Relance ratée de "+v+", "+r+" récupère aux abords de la surface… l'occasion est énorme !",
   (r,v)=> r+" dépossède "+v+" au duel, personne n'est revenu défendre… ça va très vite !",
+  (r,v)=> v+" appelle un partenaire, c'est "+r+" qui vient… LE CONTRE EST PARTI !",
+  (r,v)=> v+" tente un petit pont, "+r+" serre les jambes et garde le ballon… ça repart de l'autre côté !",
+  (r,v)=> v+" avait le ballon, "+r+" l'a maintenant, et tout le monde court dans l'autre sens…",
+  (r,v)=> v+" réclame une faute, "+r+" n'attend pas la réponse et file avec le ballon…",
 ];
 // l'envahisseur à quatre pattes, façon panneau d'affichage de stade
 const DOG_ART=["    / \\__","   (    @\\___","   /         O","  /   (_____/"," /_____/   U"].join("\n");

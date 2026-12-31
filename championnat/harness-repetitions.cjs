@@ -421,6 +421,16 @@ console.log("\nI) Les voies du jeu ouvert (VOIES_TIR / MONTEE_VOIE)");
   if (!lentes.length) ok("aucun second temps de voie ne raconte une action lente (il sert aussi après un contre)");
   else fail(lentes.length + " second(s) temps trop lents pour un contre : « " + lentes[0].slice(0, 45) + "… »");
 
+  // 31/12/2026 : les montées ont grossi. Aucun tiret long, aucune en double, toutes finissent en suspens. Et le
+  // gardien n'y ouvre pas une phrase après un point (sans nom connu, c'est « le gardien », sans majuscule) ni ne suit « de », « que » ou « à »
+  const unes = [...api.MONTEE_BUT, ...api.MONTEE_LOIN, ...api.MONTEE_LOB, ...api.MONTEE_ARRET, ...Object.values(api.MONTEE_VOIE).flatMap((v) => v[0])];
+  const deuxs = [...api.MONTEE_FRAPPE, ...api.MONTEE_LOIN_FRAPPE, ...api.MONTEE_LOB_FRAPPE, ...api.MONTEE_ARRET_FRAPPE, ...Object.values(api.MONTEE_VOIE).flatMap((v) => v[1])].map((f) => f("Joueur", "le gardien"));
+  const tout = [...unes, ...deuxs, ...api.MONTEE_CONTRE.map((f) => f("Joueur", "Rival"))];
+  const bancales = tout.filter((t) => /\u2014|undefined/.test(t) || !/[…!]$/.test(t)), malNommees = deuxs.filter((t) => /\. le gardien|\b(de|que|à) le gardien/.test(t));
+  const doublons = tout.filter((t, i) => tout.indexOf(t) !== i && !/a flairé le coup/.test(t)); // celle-ci sert exprès aux deux voies de la relance ratée
+  if (!bancales.length && !malNommees.length && !doublons.length) ok(tout.length + " montées : ni tiret long, ni doublon, ni gardien sans majuscule");
+  else fail("montée bancale : « " + (bancales[0] || malNommees[0] || doublons[0]).slice(0, 70) + " »");
+
   // le suspense : chaque voie existe en but ET en échec, sinon sa montée annonce le dénouement
   const issues = (v) => ["but", "rate", "arret"].filter((k) => [...api.COMM[k], ...(api.COMM[k + "Contre"] || [])].some((l) => api.voieTir(l) === v && !api.TIRS_LOIN.has(l) && !api.TIRS_LOB.has(l) && !api.TIRS_ARRET.has(l)));
   const trahies = Object.keys(api.MONTEE_VOIE).filter((v) => { const i = issues(v); return !i.includes("but") || i.length < 2; });
@@ -612,23 +622,25 @@ console.log("\nM) Le fil se souvient");
     siege: (c) => c.vg.filter((v) => v[0] === c.L && c.m - v[1] <= 12).length >= 4 && !c.vg.some((v) => v[0] === c.O && c.m - v[1] <= 12),
     // 30/12/2026 : le raté réparé, le but refusé puis accordé, le bois puis le filet, le buteur averti
     rachat: (c) => c.m - c.rtG >= 1 && c.m - c.rtG <= 20, compte: (c) => c.m - c.rfG <= 45, bois: (c) => c.m - c.boG <= 45, buteurJaune: (c, x) => c.bu[c.qj] === 1 && x.includes(c.nj),
+    boisEncore: (c) => c.bn[c.L] === 2, // 31/12/2026 : le bois une deuxième fois pour la même équipe
     rougeEncore: (c) => c.rg[c.L] === 2, rougePartout: (c) => c.rg[c.L] === 1 && c.rg[c.O] === 1, rougeTot: (c) => c.rg[c.L] === 1 && c.m <= 30, rougeTard: (c) => c.rg[c.L] === 1 && c.m >= 80,
     rougeMene: (c) => c.rg[c.L] === 1 && c.s[c.L] > c.s[c.O], rougePerd: (c) => c.rg[c.L] === 1 && c.s[c.L] < c.s[c.O], rougeNul: (c) => c.rg[c.L] === 1 && c.s[c.L] === c.s[c.O] && c.m > 30,
   };
   const relit = (ev, h) => {
-    const c = { s: { h: 0, a: 0 }, oc: { h: 0, a: 0 }, rg: { h: 0, a: 0 }, rm: {}, db: {}, mene: {}, pire: { h: 0, a: 0 }, jn: { h: 0, a: 0 }, jm: {}, nc: 0, es: {}, bu: {}, ar: { h: 0, a: 0 }, co: { h: 0, a: 0 }, hj: { h: 0, a: 0 }, rt: {}, rf: {}, bo: {}, at: { h: 0, a: 0 }, vg: [] };
+    const c = { s: { h: 0, a: 0 }, oc: { h: 0, a: 0 }, rg: { h: 0, a: 0 }, rm: {}, db: {}, mene: {}, pire: { h: 0, a: 0 }, jn: { h: 0, a: 0 }, jm: {}, nc: 0, es: {}, bu: {}, ar: { h: 0, a: 0 }, co: { h: 0, a: 0 }, hj: { h: 0, a: 0 }, rt: {}, rf: {}, bo: {}, bn: { h: 0, a: 0 }, at: { h: 0, a: 0 }, vg: [] };
     ev.forEach((e, i) => {
       if (c.attente && !e.fil) { c.oc[c.attente]++; c.attente = null; }
       const cote = (x) => (x.cote === h.id ? "h" : "a"), autre = (x) => (x === "h" ? "a" : "h");
       if (e.fil) {
         const p = ev[i - 1]; dites++; parCle[e.fil] = (parCle[e.fil] || 0) + 1;
-        const bon = p && p.m === e.m && (p.g || p.q || p.sc === "corner" || p.sc === "hj" || (p.c && p.c.rouge === /^rouge/.test(e.fil))) && VRAI[e.fil] && VRAI[e.fil](c, e.x) && !/\u2014|undefined|NaN/.test(e.x);
+        const bon = p && p.m === e.m && (p.g || p.q || p.sc === "corner" || p.sc === "hj" || p.sc === "poteau" || (p.c && p.c.rouge === /^rouge/.test(e.fil))) && VRAI[e.fil] && VRAI[e.fil](c, e.x) && !/\u2014|undefined|NaN/.test(e.x);
         if (!bon) { faux++; exemple = exemple || e.fil + " : " + (p && p.x) + " / " + e.x; }
         return;
       }
       // toute action montrée, d'où qu'elle vienne : c'est ce que le lecteur a vu de l'attaque de chaque camp
       const code = e.t === "occ" && e.sc && (e.x.match(/\((\w+)\)$/) || [])[1], att = e.g ? cote(e.g) : e.q ? cote(e.q) : code ? (code === h.id ? "h" : "a") : null;
       if (att) { c.vg.push([att, e.m]); if (!/^(hj|meurt|corner)$/.test(e.sc || "")) c.at[att]++; if (e.sc === "refuse") c.rf[att] = e.m; if (e.sc === "poteau") c.bo[att] = e.m; }
+      if (e.sc === "poteau") { c.L = att; c.O = autre(att); c.m = e.m; c.bn[att]++; }
       if (e.g) { const L = c.L = cote(e.g), O = c.O = autre(L); c.s[L]++; c.m = e.m; c.l = c.s[L]; c.o = c.s[O];
         if (c.l > c.o) c.mene[O] = true;
         c.pire[O] = Math.max(c.pire[O], c.l - c.o);
