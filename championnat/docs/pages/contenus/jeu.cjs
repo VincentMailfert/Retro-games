@@ -4,7 +4,7 @@ module.exports = {
   h1: "Multiplex, un jeu de manager de foot rétro, gratuit et sans installation",
   description: "Multiplex est un jeu de manager de foot rétro gratuit, en français, dans le navigateur : France, Angleterre et Italie, de 1990 à {{fin}}, vrais clubs et effectifs.",
   court: "Ce que c'est, comment on y joue, ce qui est gratuit, et les réponses aux questions qu'on se pose avant de commencer.",
-  image: "direct", alt: "Un match en direct dans Multiplex : le stade en 3D à gauche, le téléscripteur qui raconte le match à droite",
+  image: "direct", vignette: "jeu-club", alt: "Un match en direct dans Multiplex : le stade en 3D à gauche, le téléscripteur qui raconte le match à droite",
   legende: "Un match en direct : le stade à gauche, le téléscripteur à droite.",
   chapo: "Vous choisissez une saison, un club, et vous en devenez l'entraîneur et le président. Le match se suit en direct, comme à la radio le samedi soir, avec les buts des autres stades qui tombent. Tout se passe dans le navigateur, sur ordinateur comme au téléphone.",
   corps: `

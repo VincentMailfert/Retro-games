@@ -100,8 +100,13 @@ function tableau(p) {
 ${T.lignes.map((l, i) => { const df = l[4] - l[5]; return `<tr><td>${i + 1}</td><th scope="row">${esc(l[0])}${l[7] ? `<span class="note">${esc(l[7])}</span>` : ""}</th><td class="pts">${l[6]}</td><td>${l[1]}</td><td>${l[2]}</td><td>${l[3]}</td><td class="pt">${l[4]}</td><td class="pt">${l[5]}</td><td>${df > 0 ? "+" : ""}${df}</td>${d ? `<td>${l[1] * 3 + l[2]}</td>` : ""}</tr>`; }).join("\n")}
 </tbody></table></div>${d ? '\n<p class="note">Une victoire valait deux points. La dernière colonne donne le total avec trois points par victoire.</p>' : ""}`;
 }
-const carte = (p, q, h) => `<li><a href="${base(p)}${q.adresse}/"><img src="${base(p)}pages-img/${q.image}.webp" width="1200" height="${hauteur(q.image)}" loading="lazy" alt="${esc(q.alt)}"></a><${h}><a href="${base(p)}${q.adresse}/">${esc(q.h1)}</a></${h}><p>${esc(q.court)}</p></li>`;
-const hauteur = i => /^(direct)$/.test(i) ? 785 : 675;
+const carte = (p, q, h) => `<li><a href="${base(p)}${q.adresse}/"><img src="${base(p)}pages-img/${q.vignette || q.image}.webp" width="1200" height="${hauteur(q.vignette || q.image)}" loading="lazy" alt="${esc(q.alt)}"></a><${h}><a href="${base(p)}${q.adresse}/">${esc(q.h1)}</a></${h}><p>${esc(q.court)}</p></li>`;
+/* Les espaces insécables de la typographie française, dans le texte seulement (ni balises, ni script, ni style). */
+const insecables = h => h.split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>)/).map((t, i) => i % 2 ? t :
+  t.replace(/ ([:;?!»])/g, "\u00a0$1").replace(/« /g, "«\u00a0").replace(/(\d) (\d{3})\b/g, "$1\u00a0$2")
+   .replace(/(\d+(?:e|er)?) (places|points|buts|matchs|minute|janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre|spectateurs|personnes)\b/g, "$1\u00a0$2")
+   .replace(/\b(\d)-(\d)\b/g, "$1\u2011$2")).join("");
+const hauteur = i => i === "direct" ? 785 : /^jeu-/.test(i) ? 768 : 675;
 
 function page(p) {
   const B = base(p), hub = PAGES.find(x => x.type === "liste"), titre = p.titre, desc = remplit(p.description, p), [cree, modif] = DATES[p.adresse] || [];
@@ -181,7 +186,7 @@ ${p.sources.length ? `<section class="sources"><h2>Sources</h2><ul>${p.sources.m
 </html>
 `;
   if (/—/.test(html)) erreurs.push(p.adresse + " : tiret long");
-  return html;
+  return insecables(html);
 }
 
 const sorties = {};
