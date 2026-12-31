@@ -29,10 +29,12 @@ function ordinal(r){ return EN_o(r); }
 function ordinalF(r){ return EN_o(r); }
 function multTxt(m){ return String(m); }
 function LeP(){ return leP(); }
+function fenetreCompte(){}                                      // le compte est éteint : aucun chemin ne doit ouvrir sa fenêtre, restée en français
+function fenetreParrainage(){}
 function invitationASignaler(){ return false; }                // le parrainage suit le compte en ligne : éteint en anglais
 function fmtC(t,j,opp){
   const an=/^[AEIOU]/i.test(opp.nom);
   const f=(x,G,g)=>(an?x.replace(/\b([Aa]) (?=\{D\})/g,"$1n "):x).replace("{A}",j.nom).replace(/(^|[^.][.!?] )\{G\}/,"$1"+G).replace("{G}",g).replace("{D}",opp.nom);
   return EN_lie(f(t,"The keeper","the keeper"), f(EN_fr(t),"Le gardien","le gardien")); }
 if(typeof document!=="undefined"&&document.createElement&&document.head&&document.head.appendChild){ const s=document.createElement("style"); // le compte en ligne reste français pour l'instant (cf. docs/chantier-anglais.md)
-  s.textContent="#bCompteAcc,#bCompte,#bParrainAcc,#bParrain,#bAppCompte{display:none!important}"; document.head.appendChild(s); }
+  s.textContent="#bCompteAcc,#bCompte,#bParrainAcc,#bParrain,#bAppCompte,.vitCompte,.a3Second:has(#bCompteVit){display:none!important}"; document.head.appendChild(s); }

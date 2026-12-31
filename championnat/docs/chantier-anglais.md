@@ -2,14 +2,14 @@
 
 Demandé par Vincent le 23 décembre 2026. Tout vit sur la branche `chantier/anglais`. Rien n'est en ligne, et le jeu français n'a pas bougé d'une lettre.
 
-## Où on en est (30 décembre 2026)
+## Où on en est (31 décembre 2026)
 
-Le jeu entier se joue en anglais, du choix du club à la fin de la carrière. Il reste 59 textes sans traduction, et c'est voulu pour presque tous : ils concernent le compte en ligne et le parrainage, éteints dans la version anglaise (voir les décisions plus bas).
+Le jeu entier se joue en anglais, du choix du club à la fin de la carrière. Il reste 58 textes sans traduction, et c'est voulu pour presque tous : ils concernent le compte en ligne et le parrainage, éteints dans la version anglaise (voir les décisions plus bas).
 
 | Zone | Textes traduits | Part des textes | Part des caractères |
 |---|---|---|---|
 | Accueil et choix du club | 325 / 325 | 100 % | 100 % |
-| Match et téléscripteur | 1473 / 1474 | 100 % | 100 % |
+| Match et téléscripteur | 1474 / 1474 | 100 % | 100 % |
 | Classement et effectif | 470 / 470 | 100 % | 100 % |
 | Mercato | 245 / 245 | 100 % | 100 % |
 | Club et finances | 803 / 803 | 100 % | 100 % |
@@ -20,7 +20,7 @@ Le jeu entier se joue en anglais, du choix du club à la fin de la carrière. Il
 | Boutique, défis et trophées | 91 / 91 | 100 % | 100 % |
 | Compte et parrainage (masqués en anglais) | 1 / 57 | 2 % | 1 % |
 | divers | 209 / 209 | 100 % | 100 % |
-| **Total** | 5261 / 5320 | 99 % | 99 % |
+| **Total** | 5262 / 5320 | 99 % | 99 % |
 
 Écrans finis : accueil, choix du club et des 69 saisons, mot d'ouverture, match en direct et téléscripteur, stade en 3D, classement, effectif, fiche d'un joueur, mercato, club, travaux, finances, coupes, Europe, incidents, arcs, presse, bilan de saison, carrière d'entraîneur, salle des trophées, boutique, partage.
 
@@ -36,10 +36,11 @@ Quatre commandes suffisent, à lancer depuis `championnat/` :
 - `node anglais/anglais.cjs manquants` liste les textes français sans traduction. Un texte oublié reste en français à l'écran, il ne casse rien.
 - `node anglais/anglais.cjs orphelines` liste les traductions qui ne servent plus, parce que la phrase française a changé.
 - `node anglais/anglais.cjs bilan` compte la part traduite.
+- `node anglais/anglais.cjs angle-mort` montre les tout petits bouts de texte que le bilan ne compte pas (« , J5 », « (finale) »). Le « 100 % » ne les voit pas : il faut les lire de temps en temps.
 
 Pour ajouter des traductions : `manquants "motif" lot.json` numérote les textes, on écrit un fichier de lignes `numéro|traduction`, puis `ajoute lot.json nom-du-dico fichier.txt` les range. Cette commande refuse un trou oublié et le tiret long.
 
-**Les phrases à trous.** `{0}` est un trou, `<1>…</1>` une mise en gras. `{p:0|1 game|% games}` choisit entre singulier et pluriel. `{o:0}` écrit 1st, 2nd, 3rd. `{t:0}` retire un article français. Quand un même mot français a deux sens, la clé porte le nom de l'endroit : `genSponsors::Signer` se dit « Sign », alors que « Signer » pour un joueur se dit « Sign him ».
+**Les phrases à trous.** `{0}` est un trou, `<1>…</1>` une mise en gras. `{p:0|1 game|% games}` choisit entre singulier et pluriel. `{o:0}` écrit 1st, 2nd, 3rd. `{t:0}` retire un article français. `{d:0}` met l'article d'un championnat s'il en prend un (« the Premier League », mais « Division One »). `{i:0}` met une minuscule. `{y:0}` change des mètres en yards. Quand un même mot français a deux sens, la clé porte le nom de l'endroit : `genSponsors::Signer` se dit « Sign », alors que « Signer » pour un joueur se dit « Sign him ».
 
 **Les réglages.** `anglais/reglages.cjs` porte les retouches de code (12,500 au lieu de 12 500, 3.5M au lieu de 3,5 M). Si `index.html` change à l'un de ces endroits, la fabrication s'arrête et dit lequel.
 
@@ -47,6 +48,18 @@ Pour ajouter des traductions : `manquants "motif" lot.json` numérote les textes
 
 - `node anglais/joue-anglais.cjs [dossier] [saison] [club]` joue un vrai match sur téléphone et sur ordinateur, prend des captures et liste ce qui cloche.
 - `node anglais/fantome-anglais.cjs --toutes` lâche le joueur fantôme sur la version anglaise et liste les phrases françaises qui restent. Ses contrôles qui lisent des mots français sonnent à tort (« tableau des buteurs », « article ») : c'est noté en tête du fichier.
+
+Pour relire les phrases remplies, avec de vrais noms et de vrais nombres : `TEXTES=releve.txt node anglais/fantome-anglais.cjs --toutes`. Le fichier contient une phrase par tournure, dépêches, presse, écrans et direct compris. C'est là que se cachent les fautes, pas dans le dictionnaire.
+
+Passage du 31 décembre : le jeu français n'avait pas de texte nouveau. J'ai donc relu tous les textes, sauf les légendes de clubs, puis environ 6 600 phrases produites par des carrières entières. J'ai corrigé une quarantaine de défauts :
+
+- Le premier écran proposait « Sign in » et ouvrait la fenêtre du compte, en français et sans serveur derrière. Le lien a disparu et la fenêtre ne peut plus s'ouvrir.
+- « Relegated to the Division One », « 1 matchdays », « J5 », « a first goal for W. Rooney for England » et d'autres phrases bancales sont réparées.
+- Les distances sont en yards, comme dans la bouche d'un commentateur anglais.
+- Dix-huit villes de petits clubs étrangers étaient en français (Douvres, Lisbonne, Bénévent).
+- La page de confidentialité existe en anglais, avec un lien « Privacy » au pied de l'accueil.
+
+Contrôles du 31 décembre : deux fois 69 carrières dans toutes les époques, sans plantage ni phrase française. Leeds 1995-96 et Naples 1990-91 joués au navigateur dans les deux tailles, sans faute. Côté français, `index.html` est identique à celui de main, et sept harnais sont verts (principal, sauvegardes, mesure, compte, moments, banc, Angleterre).
 
 Passage du 30 décembre : 181 saisons jouées en anglais dans toutes les époques et les trois pays, aucun plantage, aucun « undefined », plus aucune phrase française dans les écrans, les dépêches et la presse. Leeds 1995-96 et Lens 1998-99 joués au navigateur dans les deux tailles, sans faute. Le stade en 3D a été vérifié sur un match, il choisit bien ses actions. Côté français, `index.html` est identique à celui de main ; le harnais principal et huit autres harnais (sauvegardes, répétitions, stade 3D, mesure, compte, moments, banc, textes d'Angleterre) sont verts.
 
@@ -59,6 +72,9 @@ Passage du 30 décembre : 181 saisons jouées en anglais dans toutes les époque
 5. **La phrase française reste cachée sous chaque commentaire du direct.** Le stade en 3D choisit ses animations en lisant les mots français. Sans cela, il aurait fallu réécrire le stade.
 6. **On adapte, on ne traduit pas.** Les blagues intraduisibles sont remplacées par d'autres du même genre. Josiane devient Mrs Josephs et Gégé devient Reg Bremner. Les marques, les noms de clubs français et les villages inventés de la Coupe de France restent en français : c'est leur charme.
 7. **Les noms de clubs étrangers sont ceux qu'emploie un Anglais** : AC Milan, Napoli, Red Star Belgrade. Ceux des listes du recruteur sont dans `anglais/clubs-etrangers.json`.
+
+8. **Les distances sont en yards**, converties par le programme. Les montants restent en « M », sans devise, comme en français.
+9. **La page de confidentialité anglaise dit seulement ce qui est vrai pour la version anglaise** : pas de compte, un compteur de visites, un formulaire de contact. Elle est dans `anglais/confidentialite-en.html`.
 
 ## Le glossaire
 
@@ -99,10 +115,12 @@ Le ton : léger, un peu moqueur, jamais méchant, comme un commentateur du samed
 ## Ce qui attend une décision de Vincent
 
 1. **L'adresse.** Tout est prêt pour `multiplex.club/en/`. C'est le plus simple, et je le recommande. Un défaut : les deux versions se partagent la mémoire du navigateur, que quatre carrières remplissent presque. Quelqu'un qui joue beaucoup dans les deux langues verra donc plus tôt le message « mémoire pleine ». Rien n'est effacé, mais la partie en cours ne s'enregistre plus tant qu'il n'a pas fait de place. Une adresse comme `en.multiplex.club` aurait sa propre mémoire, mais demande un réglage chez OVH et un autre hébergement.
-2. **Le compte en ligne en anglais.** Soit on le laisse éteint au lancement (recommandé), soit on ajoute la langue de chaque carrière dans la base, puis on traduit les 56 textes, les emails et la page de confidentialité.
+2. **Le compte en ligne en anglais.** Soit on le laisse éteint au lancement (recommandé), soit on ajoute la langue de chaque carrière dans la base, puis on traduit les 56 textes et les emails, et on complète la page de confidentialité.
 3. **Le passage d'une langue à l'autre.** Il n'y a encore aucun lien entre les deux versions. Un petit « English » au pied de l'accueil français suffirait, mais il touche `index.html`, donc il attend ton accord.
 4. **Le slogan**, « Retro football, full volume », et l'onglet « Comps ». Les deux te plaisent-ils ?
 5. **Une relecture par un Anglais.** Les textes ont été écrits et relus par Claude seul. Une heure avec un amateur de foot britannique vaudrait de l'or sur les commentaires du direct.
+
+6. **La page « Privacy ».** C'est un texte qui t'engage : relis `anglais/confidentialite-en.html` avant la mise en ligne.
 
 ## Mettre en ligne, le jour venu
 
@@ -110,16 +128,18 @@ Fusionner la branche, puis ajouter une ligne à `.github/workflows/publication.y
 
     node championnat/anglais/anglais.cjs construit _site/en/index.html
 
+Dans le même fichier, ajouter `--exclude='anglais/'` à la commande `rsync`, sinon la page de confidentialité anglaise partirait aussi à une adresse inutile.
+
 La version anglaise se refabriquera alors toute seule à chaque publication. Un risque à connaître : si `index.html` change à l'endroit d'une retouche, cette ligne s'arrête en erreur et bloquerait la mise en ligne du jeu français. Il faudra donc la rendre non bloquante (ajouter `|| true`), ce qui laisserait la page anglaise absente jusqu'à la réparation.
 
 ## Limites connues
 
 - Les textes français ajoutés à `index.html` après ce chantier sortiront en français jusqu'à leur traduction. `manquants` les donne.
 - Si le joueur recharge la page au milieu d'une partie, le stade en 3D peut jouer une action passe-partout pour les phrases déjà écrites.
-- La page de confidentialité n'existe qu'en français. Le lien anglais y mène quand même.
+- Les légendes de clubs ont été traduites le 30 décembre et n'ont pas eu de seconde lecture.
 - Sur téléphone, un nom très long du mercato se coupe par « … », comme en français.
 - Les pays pas encore ouverts (Allemagne, Espagne, Portugal) ont leurs étés traduits, mais n'ont pas été relus à l'écran.
 
 ## Prochaine étape
 
-Refabriquer la page avec le jeu du jour, traduire les nouveautés, puis relire le direct à voix haute : c'est là qu'une phrase bancale se verra le plus. Ensuite, attendre les réponses de Vincent.
+Refabriquer la page avec le jeu du jour et traduire les nouveautés. Relire les légendes de clubs, seule partie sans seconde lecture. Le reste attend les réponses de Vincent.

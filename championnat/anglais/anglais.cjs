@@ -125,6 +125,9 @@ function construit(sortie){
   M.analyse(sjs);
   // les clubs étrangers des listes du recruteur : ["B. Laudrup","A",26,84,86,"Glasgow Rangers"
   const CE=JSON.parse(fs.readFileSync(path.join(ICI,"clubs-etrangers.json"),"utf8")); sjs=sjs.replace(/(\["[^"\n]+","[GDMA]",\d+,\d+,\d+,")([^"\n]+)"/g,(m,a,c)=>CE[c]?a+CE[c]+'"':m);
+  // les villes des petits clubs étrangers, tirés au sort en coupe (« Lisbonne » → « Lisbon ») ; les villages français gardent leur nom
+  const VE=JSON.parse(fs.readFileSync(path.join(ICI,"villes-etrangeres.json"),"utf8")), va=sjs.indexOf("const CLUBS_AMATEURS_ANG="), vp=sjs.indexOf("\n];",sjs.indexOf("const CLUBS_AMATEURS_POR="));
+  if(va>=0&&vp>va) sjs=sjs.slice(0,va)+sjs.slice(va,vp).replace(/ville:"([^"]+)"/g,(m,v)=>VE[v]?'ville:"'+VE[v]+'"':m)+sjs.slice(vp);
   const page=avant+sjs+apres;
   fs.mkdirSync(path.dirname(sortie),{recursive:true}); fs.writeFileSync(sortie,page); fs.copyFileSync(path.join(ICI,"confidentialite-en.html"),path.join(path.dirname(sortie),"privacy.html"));
   console.log("version anglaise écrite : "+sortie+" ("+faits+" textes remplacés)");
