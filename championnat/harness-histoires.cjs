@@ -1,7 +1,8 @@
 /* Harnais headless : LES HISTOIRES DE LA SAISON (chantier/histoires, 29/12/2026)
    A) le feuilleton « Le rebouteux du chapiteau » : TOUS les chemins, dans trois pays, joueur présent, guéri, reblessé ou parti
    A2) le feuilleton « La cloche a disparu » : les trois coupables, toutes les routes, derby gagné, nul, perdu ou introuvable
-   B) les douze incidents : tous les choix, les deux côtés de chaque pile ou face, effets bornés, conditions tenues
+   A3) le feuilleton « Le but a rétréci » : les trois inspections, avec et sans victoire, buteur présent ou parti
+  B) les dix-huit incidents : tous les choix, les deux côtés de chaque pile ou face, effets bornés, conditions tenues
    C) chaque phrase vraie dans son contexte (score, série, adversaire, année)
    D) la sauvegarde : une carte en attente et un feuilleton en cours survivent à un rechargement, une vieille partie se relit
    E) un feuilleton vécu ne revient pas avant trois saisons
@@ -25,7 +26,7 @@ global.alert = () => {}; global.confirm = () => true; global.prompt = () => null
 global.getComputedStyle = () => makeStub(); global.requestAnimationFrame = () => 0; global.cancelAnimationFrame = () => {};
 global.setTimeout = () => 0; global.setInterval = () => 0;
 const api = new Function(script + "\n;return {nouvellePartie,jouerJournee,intersaison,migre,armeArc,appliqueArc,ARCS,INCIDENTS,SAISONS,clubById,classement," +
-  "accorde,libChoix,relieIncident,tireIncident,dernierMatchClub,prochainMatchDe,refusDepart,sauvegardeLocale,chargeLocale,anneeJeu,MM,_etoileBlessee,_joueurArc,_derbyProche,_scoreDerby,RIVAL,lettreDeTravers," +
+  "accorde,libChoix,relieIncident,tireIncident,dernierMatchClub,prochainMatchDe,refusDepart,sauvegardeLocale,chargeLocale,anneeJeu,MM,_etoileBlessee,_joueurArc,_derbyProche,_scoreDerby,_receptions,_prochaineReception,_avantCentre,cagesInviolees,preteurDe,moisJeu,RIVAL,lettreDeTravers," +
   "getG:function(){return G;},setG:function(x){G=x;}};")();
 const { ARCS, INCIDENTS, SAISONS } = api;
 
@@ -173,14 +174,59 @@ console.log("A2) La cloche a disparu, tous les chemins");
   ok(decors === DECORS.length && chemins > 1000, `${chemins} chemins menés jusqu'à un dénouement`); ok(FINS.size >= 3, `${FINS.size} dénouements différents`);
 }
 
-/* ===== B et C) les douze incidents ===== */
-console.log("B) Les douze incidents, tous les choix");
-const NEUFS = ["caricature", "cabestan", "prime_radio", "panneau", "gala", "stagiaire", "fauteuil", "cantine", "gateau", "ane", "flocage", "mariage"];
+/* ===== A3) le but trop petit, calé sur une vraie panne de buts à domicile ===== */
+console.log("A3) Le but a rétréci, tous les chemins");
+{
+  const A = ARCS.petitbut, FINS = new Set(), CAS = new Set(); let chemins = 0;
+  const pose = (jour, mes, ses) => { const G = api.getG(), p = G.calendrier[jour].find(x => x[0] === G.monClub); while (G.histo.length <= jour) G.histo.push([]);
+    G.histo[jour] = [{ h: p[0], a: p[1], sh: mes, sa: ses }]; };
+  const joue = (beat, a, prof) => {
+    const G = api.getG(), b = A.beats[beat](a), ou0 = "petitbut " + beat; lis(b.txt, ou0, 480);
+    if (b.choix.length !== 3) FAUTES.add(ou0 + " : " + b.choix.length + " choix");
+    const j = api._joueurArc(a), r = api._receptions(1)[0];
+    if (beat === "b2") { const dit = /(\d+) - (\d+)/.exec(b.txt), su = r.jour >= a.jour;
+      if (su !== !!dit || (su && !(+dit[1] === r.mes && +dit[2] === r.ses && b.txt.includes(r.adv)))) FAUTES.add(ou0 + " : raconte un autre score");
+      if (/a marqué depuis/.test(b.txt) && !(j && j.buts > a.buts)) FAUTES.add(ou0 + " : invente un but"); if (/n'a pas marqué/.test(b.txt) && j.buts > a.buts) FAUTES.add(ou0 + " : oublie un but"); }
+    if (beat === "b3") { const g = moi().forme.slice(a.mark || 0).includes(1); if (/avez gagné/.test(b.txt) !== g || /Pas de victoire/.test(b.txt) === g) FAUTES.add(ou0 + " : se trompe sur les résultats");
+      const juste = !!a.neuf || (a.route === "nuit" && !a.grand); if (/: au millimètre\. Il avait/.test(b.txt) !== juste) FAUTES.add(ou0 + " : la mesure contredit l'histoire");
+      if (/trop petit|de moins/.test(b.txt) && a.grand) FAUTES.add(ou0 + " : un grand but dit petit"); if (/trop grand|de trop/.test(b.txt) && !a.grand) FAUTES.add(ou0 + " : un petit but dit grand");
+      CAS.add(juste ? "juste" : a.plan ? "distrait" : "faux"); }
+    const depart = mini();
+    b.choix.forEach((c, i) => { const deja = new Set(); [0.01, 0.45, 0.99].forEach(h => {
+      remini(depart); const x = JSON.parse(JSON.stringify(a)), ou = ou0 + "/" + c.lib.slice(0, 30); lis(c.lib, ou, 75);
+      const out = avec(h, () => A.beats[beat](x).choix[i].go(x)); if (mini() !== depart) FAUTES.add(ou + " : go() a touché la partie");
+      const sig = JSON.stringify(out); if (deja.has(sig)) return; deja.add(sig);
+      lis(out.res, ou + " (suite)", 330); bornes(out.eff, ou); api.appliqueArc(x, out); saine(ou);
+      if (!out.next) { FINS.add(out.res); chemins++; return; }
+      if (prof >= 3 || !(out.gap >= 1 && out.gap <= 5)) { FAUTES.add(ou + " : ne finit pas, ou écart de " + out.gap); return; }
+      x.mark = moi().forme.length; const apres = mini(), jr = G.journee, H = G.histo;
+      const buteur = k => { const y = api._joueurArc(x); if (y) y.buts = (y.buts || 0) + k; }, part = () => { moi().joueurs = moi().joueurs.filter(y => y.uid !== x.uid); };
+      const suites = out.next === "b2" ? [[0, 0, 0], [1, 1, 1], [1, 2, 0], [3, 1, 2], [0, 1, "part"], null].map(s => () => { if (!s) return; G.histo = H.slice(); pose(x.jour, s[0], s[1]); s[2] === "part" ? part() : buteur(s[2]); moi().forme.push(Math.sign(s[0] - s[1])); }) : [1, 0].map(f => () => moi().forme.push(f));
+      for (const fait of suites) { remini(apres); G.journee = jr + out.gap; fait(); joue(out.next, JSON.parse(JSON.stringify(x)), prof + 1); G.histo = H; }
+      G.journee = jr;
+    }); });
+  };
+  for (const [pays, an, cle] of DECORS) {
+    const G = ouvre(cle, 12, 2), r = api._receptions(3); let ici = 0;
+    r.forEach(m => pose(m.jour, 2, 0)); if (A.cond()) FAUTES.add("s'arme alors que ça marque à la maison");
+    for (const buts of [0, 1]) { r.forEach((m, i) => pose(m.jour, i ? 0 : buts, 1)); let garde = 0; while (!A.cond() && garde++ < 4) G.journee++;
+      if (!A.cond()) { FAUTES.add("ne s'arme pas sur une vraie panne (" + cle + ")"); continue; }
+      const a = A.start(); a.mark = moi().forme.length; if (a.marques !== buts || G.calendrier[a.jour].every(p => p[0] !== G.monClub) || a.jour < G.journee) FAUTES.add("mauvais départ");
+      const p = mini(); joue("b1", a, 1); remini(p); moi().joueurs = moi().joueurs.filter(j => j.uid !== a.uid); joue("b1", a, 1); remini(p); ici++; G.histo.length = 12; G.journee = 12; }
+    G.journee = 28; if (A.cond()) FAUTES.add("s'arme trop tard pour finir"); ok(ici === 2, `${pays} ${an} : parcouru depuis ${G.monClub}`);
+  }
+  ok(CAS.size === 3, "les trois inspections ont eu lieu : but juste, inspecteur distrait, but faux"); ok(chemins > 1000 && FINS.size >= 3, `${chemins} chemins menés jusqu'à ${FINS.size} dénouements différents`);
+}
+
+/* ===== B et C) les dix-huit incidents ===== */
+console.log("B) Les dix-huit incidents, tous les choix");
+const NEUFS = ["caricature", "cabestan", "prime_radio", "panneau", "gala", "stagiaire", "fauteuil", "cantine", "gateau", "ane", "flocage", "mariage", "meules", "pere_noel", "statue", "car", "chanson", "classeur"];
 {
   const carte = id => INCIDENTS.find(i => i.id === id);
-  ok(NEUFS.every(id => carte(id) && carte(id).choix.length === 3), "les douze cartes sont au catalogue, trois choix chacune");
+  ok(NEUFS.every(id => carte(id) && carte(id).choix.length === 3), "les dix-huit cartes sont au catalogue, trois choix chacune");
   ok(new Set(INCIDENTS.map(i => i.id)).size === INCIDENTS.length, `aucun doublon parmi les ${INCIDENTS.length} cartes`);
   ok(NEUFS.every(id => new RegExp("[{,\\s]" + id + ":\"").test(script)), "chacune a son titre de fenêtre");
+  const miens = G => G.histo.map(h => h.find(x => x.h === G.monClub || x.a === G.monClub)).filter(Boolean).slice(-3);
   const pose = { // on met la partie dans la situation que la carte raconte
     caricature: () => { const G = api.getG(), h = G.histo[G.histo.length - 1], m = h.find(x => x.h === G.monClub || x.a === G.monClub);
       if (m.h === G.monClub) { m.sh = 1; m.sa = 3; } else { m.sh = 3; m.sa = 1; } moi().forme.splice(-3, 3, 0, -1, -1); },
@@ -190,7 +236,11 @@ const NEUFS = ["caricature", "cabestan", "prime_radio", "panneau", "gala", "stag
     fauteuil: () => { moi().joueurs[0].age = 35; moi().joueurs[0].note = 78; }, cantine: () => pose.caricature(),
     gateau: () => { moi().pts = 99; api.getG().journee = 20; }, ane: () => { moi().pts = -1; api.getG().journee = 30; },
     flocage: () => { moi().joueurs[0].nom = "Bernardin"; moi().joueurs[0].note = 75; },
-    mariage: () => { const G = api.getG(); G.tresorerie = -2e6; while (api.prochainMatchDe(G).dom) G.journee++; } };
+    mariage: () => { const G = api.getG(); G.tresorerie = -2e6; while (api.prochainMatchDe(G).dom) G.journee++; },
+    meules: () => { const G = api.getG(); miens(G).forEach(m => { if (m.h === G.monClub) m.sa = 0; else m.sh = 0; }); while (!api.prochainMatchDe(G)) G.journee++; },
+    pere_noel: () => { api.getG().journee = 17; }, statue: () => { api.getG().tresorerie = 25e6; api.getG().confiance = 70; },
+    car: () => { const G = api.getG(); while (!api.prochainMatchDe(G) || api.prochainMatchDe(G).dom) G.journee++; }, chanson: () => { moi().joueurs.find(j => j.pos === "A").buts = 12; },
+    classeur: () => { const G = api.getG(), j = moi().joueurs.find(x => x.pos === "M"); j.pretIn = true; G.prets.push({ uid: j.uid, sens: "in", proprio: G.clubs.find(c => c.id !== G.monClub).id, debut: 9, fin: 20, tarif: 1 }); } };
   let n = 0;
   for (const [pays, an, cle] of DECORS) for (const id of NEUFS) {
     ouvre(cle, 10, 3); pose[id](); const inc = carte(id), cible = moi().joueurs.find(inc.test);
@@ -205,6 +255,10 @@ const NEUFS = ["caricature", "cabestan", "prime_radio", "panneau", "gala", "stag
     if (id === "fauteuil" && !txt.includes(cible.nom + " a " + cible.age + " ans")) FAUTES.add("fauteuil : mauvais âge");
     if (id === "flocage" && !(txt.includes("«\u00a0" + api.lettreDeTravers(cible.nom) + "\u00a0»") && api.lettreDeTravers(cible.nom) !== cible.nom.toUpperCase())) FAUTES.add("flocage : le nom n'est pas de travers");
     if (id === "mariage" && !txt.includes(api.prochainMatchDe(api.getG()).nom)) FAUTES.add("mariage : mauvais adversaire");
+    if (id === "car" && !txt.includes(api.prochainMatchDe(api.getG()).nom)) FAUTES.add("car : mauvais adversaire");
+    if (id === "chanson" && !txt.includes(cible.nom + " et ses 12 buts")) FAUTES.add("chanson : mauvais buteur ou mauvais compte");
+    if (id === "classeur" && !txt.includes(cible.nom + " vous est prêté par " + api.preteurDe(cible).nom)) FAUTES.add("classeur : mauvais prêteur");
+    if (id === "pere_noel" && api.moisJeu() !== 11) FAUTES.add("pere_noel : Noël hors de décembre");
     const depart = mini(), uid = cible.uid;
     inc.choix.forEach((c, i) => [0.01, 0.5, 0.6, 0.99].forEach(h => {
       remini(depart); const j = moi().joueurs.find(x => x.uid === uid), G = api.getG(), ou = id + " choix " + (i + 1);
@@ -214,6 +268,7 @@ const NEUFS = ["caricature", "cabestan", "prime_radio", "panneau", "gala", "stag
       const rien = G.tresorerie === av.t && G.confiance === av.c && G.reput === av.r && moi().joueurs.length === av.n && moi().joueurs.every((x, k) => x.moral === av.m[k]);
       if (rien) FAUTES.add(ou + " : un choix sans effet");
       if (/s'en va/.test(res) !== (moi().joueurs.length === av.n - 1)) FAUTES.add(ou + " : le départ raconté n'est pas celui de l'effectif");
+      if (/tour de reins/.test(res) && !(j.bless > av.b && res.includes(j.nom))) FAUTES.add(ou + " : un tour de reins sans blessure");
       if (/boite/.test(res) && !(j.bless > av.b)) FAUTES.add(ou + " : il boite sans être blessé");
     }));
   }
@@ -235,6 +290,15 @@ const NEUFS = ["caricature", "cabestan", "prime_radio", "panneau", "gala", "stag
   api.getG().journee = 12; while (!api.prochainMatchDe(api.getG()).dom) api.getG().journee++; api.getG().tresorerie = -3e6; ok(!tous("mariage"), "pas de mariage sur la pelouse la semaine où l'on reçoit");
   while (api.prochainMatchDe(api.getG()).dom) api.getG().journee++; ok(tous("mariage"), "mais il a lieu quand on se déplace"); api.getG().tresorerie = 5e6; ok(!tous("mariage"), "et jamais quand la caisse est pleine");
   moi().joueurs.forEach(j => { j.age = 33; }); ok(!tous("fauteuil"), "pas de fauteuil à bascule avant trente-quatre ans"); ok(api.lettreDeTravers("Petit") === null && api.lettreDeTravers("Bernardin") === "BERANRDIN", "un nom court ne se rate pas, un nom long en échange deux");
+  {
+    ouvre(DECORS[0][2], 10, 3); const G = api.getG(), G3 = () => miens(G);
+    pose.meules(); ok(api.cagesInviolees(3) && tous("meules"), "trois matchs sans but encaissé : les meules arrivent"); const m = G3()[1]; if (m.h === G.monClub) m.sa = 1; else m.sh = 1; ok(!tous("meules"), "un seul but encaissé, et le fromager garde tout");
+    const noel = []; for (let d = 0; d < 38; d++) { G.journee = d; if (tous("pere_noel")) noel.push(api.moisJeu()); } ok(noel.length === 3 && noel.every(x => x === 11), "le Père Noël ne passe qu'en décembre");
+    G.journee = 10; G.tresorerie = 5e6; G.confiance = 80; ok(!tous("statue"), "pas de statue quand la caisse est modeste"); G.tresorerie = 30e6; G.confiance = 40; ok(!tous("statue"), "ni quand le président vous boude");
+    while (!api.prochainMatchDe(G) || !api.prochainMatchDe(G).dom) G.journee++; ok(!tous("car"), "le car ne tombe pas en panne quand on joue chez soi");
+    moi().joueurs.forEach(j => { j.buts = 7; j.pretIn = false; }); ok(!tous("chanson") && !tous("classeur"), "pas de chanson avant huit buts, pas de classeur sans prêté");
+    moi().joueurs[0].pretIn = true; G.prets = []; ok(!tous("classeur"), "et un prêté dont le club a disparu ne casse rien");
+  }
   let mal = 0; for (const s of Object.values(SAISONS)) for (const d of [s.starsD1, s.starsD2]) for (const k in d || {}) for (const e of d[k]) { const n = String(e[0]).split(" ").pop().toUpperCase(), t = api.lettreDeTravers(e[0]); if (t && (t === n || [...t].sort().join("") !== [...n].sort().join(""))) mal++; } ok(!mal, "tous les noms du jeu passent au flocage : jamais juste, jamais une lettre de perdue");
   const tire = (cle, n) => { ouvre(cle, 10, 3); const s = new Set(); for (let i = 0; i < n; i++) { api.getG().incidentsRecents = []; const x = api.tireIncident(); if (x) s.add(x.inc.id); } return s; };
   ok(!tire(DECORS[0][2], 1500).has("stagiaire"), "1500 tirages en 1995 : jamais le stagiaire"); ok(tire(DECORS[1][2], 1500).has("stagiaire"), "1500 tirages en 2015 : il finit par se tromper de compte");
@@ -242,7 +306,7 @@ const NEUFS = ["caricature", "cabestan", "prime_radio", "panneau", "gala", "stag
 {
   const l = [...FAUTES]; ok(!l.length, l.length ? l.length + " faute(s) :\n      " + l.slice(0, 12).join("\n      ") : `${TEXTES.size} textes relus : rien de cassé, pas de tiret long, effets dans les bornes`);
   const vrais = new Set(); for (const s of Object.values(SAISONS)) for (const d of [s.starsD1, s.starsD2]) for (const k in d || {}) for (const e of d[k]) vrais.add(String(e[0]).split(" ").pop());
-  const inv = ["Octave", "Pinson", "Cabestan", "Fourchon", "Bricard", "Loubet", "Vidalenc", "Rosalie", "Grandgousier", "Barthélemy", "Aristote"].filter(x => vrais.has(x)); ok(!inv.length, "les onze personnages inventés ne portent le nom d'aucun joueur du jeu" + (inv.length ? " : " + inv : ""));
+  const inv = ["Octave", "Pinson", "Cabestan", "Fourchon", "Bricard", "Loubet", "Vidalenc", "Rosalie", "Grandgousier", "Barthélemy", "Aristote", "Taupin", "Sautereau", "Tournebride", "Bonnefoy", "Castagnier"].filter(x => vrais.has(x)); ok(!inv.length, "les seize personnages inventés ne portent le nom d'aucun joueur du jeu" + (inv.length ? " : " + inv : ""));
 }
 
 /* ===== D) la sauvegarde ===== */

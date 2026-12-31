@@ -23989,7 +23989,59 @@ const INCIDENTS=[
    {lib:"Refuser : cette pelouse n'est pas une piste de danse", issue:()=>{ effClub({conf:-6,moral:+3,reput:+2},"une pelouse défendue"); return `Le mariage a fini dans une salle des fêtes, et le jardinier vous a offert un trèfle. Le président vous a offert les factures.`; }},
    {lib:"Y aller avec toute l'équipe, en costume", issue:()=>{ if(Math.random()<0.55){ effClub({arg:+0.6e6,moral:+6,conf:-3,buzz:+1}); return `Votre onze a ouvert le bal, le président a dansé avec la grand-mère, et la mariée a rejoué le penalty en robe. But. Il manque un peu de sous, mais personne n'a envie de recompter.`; } effClub({arg:+0.6e6,moral:+2,conf:-8}); return `À trois heures du matin, la chenille passait encore par le banc de touche. Le lendemain, toute l'équipe s'est entraînée en lunettes de soleil, et le président a compté les absents.`; }},
   ]},
+ /* ---------- Troisième passage (01/01/2027) : les meules, le Père Noël, la statue, le car, la chanson, le mode d'emploi du prêté. ---------- */
+ {id:"meules", poids:1.8, club:true, test:()=>cagesInviolees(3) && !!prochainMatchDe(G),
+  txt:()=>`Gaspard Tournebride, fromager, avait promis une meule de trente kilos par match sans but encaissé. Vous venez d'en aligner trois. Les meules sont dans le vestiaire, la porte ferme mal, et vos défenseurs ont apporté du pain.`,
+  choix:[
+   {lib:"Laisser la défense se servir", issue:()=>{ effClub({moral:+5,conf:-3}); return `Une meule a disparu avant midi. On n'a jamais vu une ligne de quatre aussi soudée, ni aussi lente à se relever. Le président a croisé le préparateur, qui pleurait.`; }},
+   {lib:"Les vendre à la buvette, à la part", issue:()=>{ effClub({arg:+0.3e6,conf:+2,moral:-4}); return `Tout est parti en une mi-temps. Le trésorier parle d'ouvrir une cave. Vos défenseurs, eux, parlent d'encaisser un but, pour voir.`; }},
+   {lib:()=>`En offrir une aux attaquants de ${prochainMatchDe(G).nom}`, issue:()=>{ const n=prochainMatchDe(G).nom; if(Math.random()<0.5){ effClub({moral:+5,buzz:+1,reput:+1},"une meule au courrier"); return `À ${n}, on a répondu par une caisse de cornichons. Le vestiaire est ravi de la plaisanterie, et des cornichons.`; } effClub({moral:+2,buzz:+1,reput:-5},"une meule mal prise"); return `À ${n}, on a cru à un message, et personne n'a trouvé lequel. La meule est revenue en port dû, avec une lettre d'avocat posée dessus.`; }},
+  ]},
+ // l'arbre de Noël du club : seulement en décembre, et le mercato d'hiver est juste derrière
+ {id:"pere_noel", poids:3, club:true, test:()=>G.journee>=16 && G.journee<=18,
+  txt:()=>`Arbre de Noël du club. Le président, en Père Noël, a pris le fils du maire sur ses genoux et lui a promis un avant-centre pour janvier. Devant deux cents personnes. Le petit a demandé le nom, et tout le monde s'est tourné vers vous.`,
+  choix:[
+   {lib:"Promettre à votre tour, la main sur le cœur", issue:()=>{ effClub({conf:+5,buzz:+1,moral:-5}); return `Tonnerre d'applaudissements, et le président en a perdu sa barbe. Au fond de la salle, vos attaquants ont reposé leur bûche.`; }},
+   {lib:"Expliquer au petit que le Père Noël a un budget", issue:()=>{ if(Math.random()<0.5){ effClub({reput:+4,conf:-5},"un budget de Père Noël"); return `Le petit a réfléchi, puis il a proposé son vélo pour compléter. Toute la ville raconte l'histoire. Dans la bouche du président, elle est nettement plus courte.`; } effClub({reput:-3,conf:-3,moral:+4},"un enfant en larmes"); return `Il a pleuré, le maire a toussé, et l'orchestre a joué plus fort. Vos attaquants, eux, sont venus vous serrer la main un par un.`; }},
+   {lib:"Lui offrir plutôt une place sur votre banc", issue:()=>{ effClub({moral:+3,reput:+2,conf:-5},"un adjoint de huit ans"); return `Il est venu à la séance avec un cahier et il a demandé deux changements. Le pire, c'est qu'il avait raison. Le président se demande tout haut combien il prend.`; }},
+  ]},
+ {id:"statue", poids:1, club:true, test:()=>G.tresorerie>=20e6 && G.confiance>=55 && G.journee>=6,
+  txt:()=>`La caisse est pleine, et le président a eu une idée : une statue devant l'entrée du stade. Quatre mètres de bronze, le doigt pointé vers l'avenir. C'est la sienne. Il a apporté la maquette, et il attend que vous la trouviez ressemblante.`,
+  choix:[
+   {lib:()=>`La trouver ressemblante (${MM(1.4e6)})`, issue:()=>{ effClub({arg:-1.4e6,conf:+9,moral:-4}); return `Elle est là. Vue de l'avenue, elle montre l'avenir. Vue du vestiaire, elle montre la sortie, et les joueurs passent dessous tous les matins.`; }},
+   {lib:()=>`Suggérer un buste, à l'intérieur (${MM(0.4e6)})`, issue:()=>{ if(Math.random()<0.5){ effClub({arg:-0.4e6,conf:+4}); return `Il l'a fait poser à côté de la machine à café. Tout le monde le salue, et lui croit que c'est du respect. C'est surtout que la machine est lente.`; } effClub({arg:-0.4e6,conf:-5,moral:+4}); return `Le sculpteur avait travaillé d'après une photo de groupe. C'est votre buste. Le vestiaire lui a déjà mis une écharpe.`; }},
+   {lib:"Refuser : le bronze, c'est pour les troisièmes", issue:()=>{ effClub({conf:-7,moral:+4,reput:+2},"une statue refusée"); return `Le vestiaire a trouvé la formule excellente. Le président l'a trouvée dans le journal. La maquette est restée sur votre bureau, le doigt tourné vers vous.`; }},
+  ]},
+ {id:"car", poids:0.6, test:j=>{ const m=prochainMatchDe(G); return !!m && !m.dom && dispo(j) && j.pos!=="G"; },
+  txt:()=>`Demain, vous jouez chez ${prochainMatchDe(G).nom}. À trois kilomètres de l'hôtel, en pleine côte, le car a fait un bruit de casserole, puis plus aucun bruit. Le chauffeur a ouvert le capot, il a regardé longtemps, et il a refermé.`,
+  choix:[
+   {lib:"Tout le monde descend, et on pousse", issue:j=>{ if(Math.random()<0.6){ effClub({moral:+6,conf:-2}); return `Trois kilomètres, quatorze chansons, et le chauffeur au volant qui donnait le tempo au klaxon. Ils sont arrivés trempés, et ils se parlaient tous. Le président a payé le pressing.`; } eff(j,{bless:RNDI(1,2)}); effClub({moral:+3,conf:-3}); return `Le car est arrivé en haut, et ${j.nom} avec un tour de reins. Il regardera le match assis, mais c'est lui qui a poussé le plus fort, et tout le monde le sait.`; }},
+   {lib:"Monter dans la bétaillère du voisin", issue:()=>{ effClub({moral:+4,buzz:+1,reput:-4},"l'arrivée en bétaillère"); return `Le voisin est très gentil, ses moutons aussi. La photo de l'arrivée à l'hôtel est dans le journal, avec une légende que vous avez cessé de lire au deuxième bêlement.`; }},
+   {lib:()=>`Appeler une dizaine de taxis (${MM(0.2e6)})`, issue:()=>{ effClub({arg:-0.2e6,conf:+2,moral:-2}); return `Arrivée à l'heure, en costume, dans dix voitures différentes. C'est du travail de professionnel. À table, chacun a raconté son chauffeur, et personne n'a écouté celui des autres.`; }},
+  ]},
+ {id:"chanson", poids:0.6, bon:true, test:j=>(j.buts||0)>=8 && !j.pretOut && j.pos!=="G",
+  txt:j=>`Le virage a trouvé une chanson pour ${j.nom} et ses ${j.buts} buts, sur l'air de la réclame du savon Bonnefoy. Tout le stade la connaît. M. Bonnefoy aussi : il réclame des droits, à chaque refrain.`,
+  choix:[
+   {lib:()=>`Payer M. Bonnefoy (${MM(0.3e6)})`, issue:j=>{ eff(j,{arg:-0.3e6,moral:+7}); effClub({buzz:+1}); return `Le virage chante deux fois plus fort, puisque c'est payé. M. Bonnefoy a pris un abonnement, au premier rang, avec un compteur.`; }},
+   {lib:"Demander au virage de changer d'air", issue:j=>{ if(Math.random()<0.5){ eff(j,{moral:+5}); effClub({reput:+2},"une chanson sans facture"); return `Ils ont écrit la musique eux-mêmes, avec un accordéon et beaucoup de temps libre. Elle est meilleure. ${j.nom} la siffle sous la douche.`; } eff(j,{moral:-7,groupe:+2}); return `Le nouvel air est très lent. À la première écoute, un supporter adverse a retiré son chapeau. ${j.nom} a demandé si quelqu'un était mort.`; }},
+   {lib:j=>`Proposer ${j.nom} pour la prochaine réclame`, issue:j=>{ eff(j,{arg:+0.5e6,moral:-6,groupe:-1}); effClub({conf:+3}); return `M. Bonnefoy a déchiré sa facture et signé un chèque. ${j.nom} a passé une journée entière dans la mousse, et il aurait aimé qu'on lui demande son avis avant la photo.`; }},
+  ]},
+ // un joueur prêté PAR un autre club : le prêteur s'inquiète
+ {id:"classeur", poids:2, test:j=>!!preteurDe(j),
+  txt:j=>`${j.nom} vous est prêté par ${preteurDe(j).nom}, et le prêteur est du genre inquiet. Il a envoyé un classeur de deux cent quatorze pages : coucher à 21 h 40, pas de moutarde, oreiller ferme. Et M. Castagnier, qui vérifie, a déjà posé sa valise dans l'entrée.`,
+  choix:[
+   {lib:"Suivre le classeur, page par page", issue:j=>{ eff(j,{moral:-6,groupe:-1}); effClub({reput:+4},"un prêté bien gardé"); return `À 21 h 40, M. Castagnier éteint lui-même. ${j.nom} dort très bien, il n'a pas le choix. ${preteurDe(j)?preteurDe(j).nom:"Son club"} vous cite en exemple à tous ses voisins.`; }},
+   {lib:"S'en servir pour caler la table de massage", issue:j=>{ eff(j,{moral:+8,groupe:+2}); effClub({reput:-4,conf:-2},"un classeur mal classé"); return `La table ne bouge plus. ${j.nom} a repris de la moutarde. M. Castagnier a tout écrit, et il écrit petit.`; }},
+   {lib:()=>`Engager M. Castagnier pour tout le monde (${MM(0.2e6)})`, issue:j=>{ if(Math.random()<0.5){ effClub({arg:-0.2e6,conf:+6,moral:-3}); return `Tout l'effectif au lit à 21 h 40, oreiller ferme. Le président rêve de lui confier la buvette. Les joueurs rêvent aussi, mais plus tôt qu'avant.`; } effClub({arg:-0.2e6,conf:-4,moral:+4}); return `Le deuxième soir, le vestiaire lui a appris la belote. On l'a retrouvé à quatre heures, avec de la moutarde sur sa cravate. Il est très aimé.`; }},
+  ]},
 ];
+/* Vos `n` derniers matchs de championnat, tous sans but encaissé ? (relu dans l'historique de la saison) */
+function cagesInviolees(n){
+  const f=(G.histo||[]).map(jour=>jour&&jour.find&&jour.find(x=>x&&(x.h===G.monClub||x.a===G.monClub))).filter(Boolean).slice(-n); // les week-ends de trêve ne comptent pas
+  return f.length===n && f.every(m=>(m.h===G.monClub?m.sa:m.sh)===0);
+}
+/* Le club qui vous prête ce joueur, null s'il est à vous. */
+function preteurDe(j){ const p=j&&j.pretIn&&(G.prets||[]).find(x=>x.uid===j.uid&&x.sens==="in"); return p?clubById(p.proprio)||null:null; }
 /* Le nom d'un joueur avec deux lettres échangées, comme au flocage : null si le nom est trop court pour qu'on s'y trompe. */
 function lettreDeTravers(nom){
   const n=String(nom).split(" ").pop().toUpperCase(); if(!/^\p{Lu}{7,}$/u.test(n)) return null;
@@ -36506,7 +36558,9 @@ function ouvreIncident(suite){
     caricature:"✏️ LE JOURNAL VOUS CHAMBRE",cabestan:"🧢 UN COLLÈGUE EN TRIBUNE",prime_radio:"📻 LA PRIME DU PRÉSIDENT",panneau:"🏠 MAISON À VENDRE",
     gala:"🎈 UN TOIT POUR LA CRÈCHE",stagiaire:"📱 LE MAUVAIS COMPTE",
     fauteuil:"🪑 LE DOYEN DU VESTIAIRE",cantine:"🥕 GUERRE À LA CANTINE",gateau:"🎂 LE GÂTEAU DU TITRE",ane:"🌾 L'ÂNE DU MAINTIEN",
-    flocage:"👕 UNE LETTRE DE TRAVERS",mariage:"💒 LA PELOUSE EST LOUÉE"};
+    flocage:"👕 UNE LETTRE DE TRAVERS",mariage:"💒 LA PELOUSE EST LOUÉE",
+    meules:"🧀 LA DÉFENSE EN MEULES",pere_noel:"🎅 LA PROMESSE DU PÈRE NOËL",statue:"🗿 QUATRE MÈTRES DE BRONZE",car:"🚌 PANNE EN PLEINE CÔTE",
+    chanson:"🎶 LA CHANSON DU VIRAGE",classeur:"📒 LE MODE D'EMPLOI DU PRÊTÉ"};
   const corps=inc.duo?inc.txt(j,k):inc.txt(j);
   fiche.innerHTML=`<div class="fbox" style="max-width:470px;background:#0b1626;border:2px solid ${inc.bon?"#62c462":"#ffd24a"};box-shadow:0 0 40px rgba(0,0,0,.85);padding:14px">
     <h2 style="color:${inc.bon?"#62c462":"#ffd24a"}">${titres[inc.id]||"VIE DU CLUB"}</h2>
@@ -36968,7 +37022,89 @@ const ARCS={
    },
   },
  },
+ /* Le but a rétréci (chantier/histoires, troisième passage) : la panne de buts à domicile est RÉELLE (un but au plus sur les trois
+    dernières réceptions). Le deuxième chapitre s'ouvre au lendemain de la réception suivante et cite son score. Le jardinier et
+    l'inspecteur sont inventés. Trois inspections possibles : le but est juste, l'inspecteur est distrait, ou le but est faux. */
+ petitbut:{
+  titre:"📏 LE BUT A RÉTRÉCI",
+  couleur:"#8fd18f",
+  cond:()=>{ const r=_receptions(3); return G.journee>=6 && G.journee<=27 && r.length===3 && r.reduce((t,m)=>t+m.mes,0)<=1 && _prochaineReception()!=null && !!_avantCentre(); },
+  start:()=>{ const j=_avantCentre(); return j?{uid:j.uid, nom:j.nom, buts:j.buts||0, marques:_receptions(3).reduce((t,m)=>t+m.mes,0), jour:_prochaineReception(), route:null, grand:false}:null; },
+  beats:{
+   b1:(a)=>{
+     const gap=Math.max(1,a.jour-G.journee+1), j=_joueurArc(a);
+     return {
+     txt:(a.marques?"Un seul but":"Pas un but")+" sur vos trois derniers matchs à domicile. Honoré Taupin, le jardinier, a voulu en avoir le cœur net et il a sorti son mètre : le but côté buvette fait onze centimètres de moins que le règlement. En largeur. « Il a toujours été comme ça, dit-il. C'est mon père qui l'a planté. » Pour l'instant, vous n'êtes que deux à le savoir.",
+     choix:[
+       {lib:"Prévenir les instances, avec la photo du mètre", go:a=>({res:"Lettre recommandée, photo, excuses. Un club honnête, écrira-t-on. Le président aurait aimé apprendre par vous, et pas par le facteur, que son stade était trop petit.", eff:{reput:3, conf:-4}, data:{route:"lettre"}, next:"b2", gap})},
+       {lib:"L'élargir cette nuit, sans un bruit ("+MM(0.1e6)+")", go:a=>Math.random()<0.65
+           ? {res:"Deux lampes, une pelle, un niveau à bulle. À l'aube, le but fait la bonne largeur, et Taupin a de la terre jusque dans les oreilles. Le vestiaire trouve la cage accueillante, sans savoir pourquoi.", eff:{arg:-0.1e6, moral:3, conf:-1}, data:{route:"nuit"}, next:"b2", gap}
+           : {res:"Il manquait onze centimètres. Dans le noir, Taupin en a ajouté onze de chaque côté. Le but est donc maintenant trop grand, et le jour se lève.", eff:{arg:-0.1e6, moral:2, conf:-2}, data:{route:"nuit", grand:true}, next:"b2", gap}},
+       j ? {lib:"Le dire à "+a.nom+", et à lui seul", go:a=>({res:a.nom+" a compté les onze centimètres avec ses pieds, puis il a hoché la tête. Il sait où viser. Les autres se demandent ce que vous complotez, tous les deux, derrière la buvette.", eff:{moralJ:9, moral:-3}, data:{route:"secret"}, next:"b2", gap})}
+         : {lib:"N'en parler à personne", go:a=>({res:"Taupin a enterré son mètre au pied du poteau. Le président vous trouve l'air préoccupé, et il n'aime pas ça.", eff:{conf:-2, moral:1}, data:{route:"secret"}, next:"b2", gap})},
+     ]}; },
+   b2:(a)=>{
+     const m=_receptions(1)[0], j=_joueurArc(a), vu=m&&m.jour>=a.jour;
+     const score=!vu?"":m.mes>1?"À la maison, ça marque de nouveau : "+m.mes+" - "+m.ses+" contre "+m.adv+". ":m.mes?"À la maison, un but, un seul, contre "+m.adv+" ("+m.mes+" - "+m.ses+"). ":"À la maison, toujours rien : "+m.mes+" - "+m.ses+" contre "+m.adv+". ";
+     const suite=a.route==="lettre"?"Les instances ont répondu, et elles veulent savoir depuis quand vous le saviez."
+       :a.route==="nuit"?(a.grand?"Un gamin de l'école a remarqué que le filet ne touchait plus les poteaux.":"Un gamin de l'école a trouvé les trous des anciens poteaux, et il fait payer la visite.")
+       :!j?"Taupin a fini par tout dire à son petit-fils. Un seul petit-fils, mais vingt-six camarades de classe."
+       :(j.buts||0)>a.buts?a.nom+" a marqué depuis, et le vestiaire a fini par lui demander ce qu'il mesurait avec ses pieds.":a.nom+" n'a pas marqué depuis, et le vestiaire a fini par lui demander ce qu'il mesurait avec ses pieds.";
+     return {
+       txt:score+suite+" Un inspecteur des terrains, M. Sautereau, viendra mesurer. Il a la réputation d'avoir fait refaire un rond central parce qu'il était ovale.",
+       choix:[
+         {lib:"Tout raconter au journal avant qu'il n'arrive", go:a=>({res:"« Notre but était trop petit. » Le pays entier sourit, et on vous trouve plutôt courageux. Le président a reçu onze mètres rubans par la poste, dont deux de sa famille.", eff:{reput:3, buzz:1, conf:-5}, data:{aveu:true}, next:"b3", gap:2})},
+         a.route==="nuit"&&!a.grand
+           ? {lib:"Vendre la vieille barre, en rondelles numérotées", go:a=>({res:"Trois cents rondelles, un certificat signé Taupin, plus rien à midi. C'est une excellente affaire, et trois cents preuves dans la nature.", eff:{arg:0.4e6, moral:1, reput:-3}, data:{vente:true}, next:"b3", gap:2})}
+           : {lib:"Planter un but neuf, aux bonnes mesures ("+MM(0.4e6)+")", go:a=>({res:"Il est droit, il est blanc, il est réglementaire. Taupin a gardé un morceau de l'ancien. Il ne vous parle plus que par billets, et le vestiaire a pris son parti.", eff:{arg:-0.4e6, conf:2, moral:-3}, data:{neuf:true}, next:"b3", gap:2})},
+         {lib:"Laisser Honoré Taupin s'occuper de l'inspecteur", go:a=>({res:"Il a sorti la prune de son grand-père et deux petits verres. Il dit qu'il a un plan. Le vestiaire prend les paris, le président prend un cachet.", eff:{moral:3, conf:-3}, data:{plan:Math.random()<0.55}, next:"b3", gap:2})},
+       ]};
+   },
+   b3:(a)=>{
+     const gagne=_arcGagneDepuis(a), nous=clubById(G.monClub).nom, juste=a.neuf||(a.route==="nuit"&&!a.grand);
+     const humeur=gagne?"Vous avez gagné entre-temps, et le virage salue le poteau en arrivant. ":"Pas de victoire entre-temps, et le virage a hué le poteau droit. ";
+     if(juste) return {
+       txt:humeur+(a.plan==null?"":"La prune n'a même pas servi. ")+"M. Sautereau a mesuré le but côté buvette : au millimètre. Il avait l'air déçu. Puis il a regardé l'autre but, tout là-bas, et Honoré Taupin s'est mis à tousser. Celui-là, personne ne l'a jamais mesuré.",
+       choix:[
+         {lib:"L'accompagner là-bas, le mètre à la main", go:a=>Math.random()<0.5
+             ? {res:"Au millimètre aussi. Taupin a cessé de tousser d'un coup. M. Sautereau vous a serré la main, puis il a mesuré la buvette, pour ne pas être venu pour rien.", eff:{conf:4, reput:2, presse:"À "+nous+", les deux buts sont à la bonne taille. Il fallait l'écrire."}}
+             : {res:"Neuf centimètres de trop, et l'on marquait mieux de ce côté-là, forcément. Amende, but neuf, et une poignée de main pour la franchise.", eff:{arg:-0.5e6, conf:-3, reput:3, presse:"À "+nous+", un but trop petit, un but trop grand : la moyenne était bonne."}}},
+         {lib:"L'inviter à la buvette avant qu'il ne traverse", go:a=>({res:"Il a pris une saucisse, puis une deuxième, puis son train. L'autre but gardera son secret, et tout le vestiaire vous regarde comme un grand stratège.", eff:{moral:5, conf:-2, reput:-3}})},
+         {lib:"Offrir un mètre neuf à Taupin, et tout arrêter là", go:a=>({res:"M. Sautereau a replié le sien. Taupin a accroché le nouveau au mur, sous verre, pour être sûr de ne jamais s'en servir. "+(gagne?"Le président trouve la cérémonie jolie, puisque ça gagne.":"Le président demande si on pourrait aussi mesurer les points."), eff:{moral:3, conf:gagne?1:-4}})},
+       ]};
+     if(a.plan) return {
+       txt:humeur+"Le plan de Taupin a marché. Après quatre petits verres, M. Sautereau a mesuré la buvette, un remplaçant et l'ombre du poteau. Le but, lui, est toujours "+(a.grand?"trop grand":"trop petit")+". L'inspecteur a pourtant sorti son tampon « conforme », et il cherche où le poser.",
+       choix:[
+         {lib:"Le laisser tamponner, et corriger le but cette nuit ("+MM(0.3e6)+")", go:a=>({res:"Au matin, tout est juste : le but, le papier, et presque votre conscience. Un promeneur a vu des lampes, mais il avait croisé la prune, lui aussi.", eff:{arg:-0.3e6, moral:2, conf:3, reput:-1}})},
+         {lib:"Tout lui dire avant qu'il ne tamponne", go:a=>({res:"Il a rangé son tampon, bu un dernier verre et divisé l'amende par deux. « Des gens comme vous, on n'en mesure pas tous les jours. » Le président, lui, vous a mesuré du regard.", eff:{arg:-0.5e6, reput:5, conf:-5, presse:"À "+nous+", l'entraîneur avoue onze centimètres à un inspecteur qui n'avait rien vu."}})},
+         {lib:"Laisser le but comme il est : il est de la famille", go:a=>({res:"Le tampon est vrai, le but ne l'est pas. Toute la ville le sait, sauf M. Sautereau. Le vestiaire en a fait un cri de ralliement, « onze ! », que personne n'explique aux visiteurs.", eff:{moral:6, conf:-3, reput:-5}})},
+       ]};
+     const am=a.aveu||a.route==="lettre"?0.4e6:0.9e6;
+     return {
+       txt:humeur+(a.plan===false?"Le plan de Taupin a tenu quatre minutes : M. Sautereau ne boit que de l'eau. ":"")+"Il a mesuré trois fois, puis il s'est relevé très lentement : onze centimètres de "+(a.grand?"trop":"moins")+". "+(am<0.5e6?"Comme vous aviez parlé le premier, l'amende est adoucie : ":"L'amende est salée : ")+MM(am)+", but neuf compris. Honoré Taupin a posé ses clés sur votre bureau, sans un mot.",
+       choix:[
+         {lib:"Payer, et rendre ses clés à Taupin", go:a=>({res:"Il les a reprises, puis il est allé parler au gazon. Le vestiaire a applaudi. Le président a demandé s'il y avait, dans ce club, une faute qui coûtait sa place à quelqu'un. Il vous regardait.", eff:{arg:-am, moral:5, conf:-5}})},
+         {lib:"Payer, et garder les clés", go:a=>({res:"Trente ans de pelouse dans une brouette. Le président parle d'un club enfin sérieux. Sur le terrain d'entraînement, les taupes sont revenues dès le lendemain, et le vestiaire ne les chasse pas.", eff:{arg:-am, conf:5, moral:-6}})},
+         {lib:"Contester : c'est son mètre qui est trop "+(a.grand?"court":"long"), go:a=>Math.random()<0.4
+             ? {res:"On a comparé les mètres, devant huissier. Le sien datait d'avant la dernière lessive, et il avait bougé. Pas de onze centimètres, mais assez pour tout annuler. Il est reparti en mesurant ses mots.", eff:{conf:4, buzz:1, reput:-2, presse:"À "+nous+", l'inspecteur est reparti avec un mètre de travers."}}
+             : {res:"On a comparé les mètres, devant huissier. Le sien était parfait. Le vôtre, c'était celui de Taupin, et il commençait à trois. L'huissier aussi a envoyé sa facture.", eff:{arg:-am-0.3e6, moral:2, conf:-3, reput:-3}}},
+       ]};
+   },
+  },
+ },
 };
+// vos `n` dernières réceptions de la saison, dans l'ordre : {jour, mes, ses, adv}
+function _receptions(n){
+  const l=[]; (G.histo||[]).forEach((jour,i)=>{ const m=jour&&jour.find&&jour.find(x=>x&&x.h===G.monClub); if(m){ const c=clubById(m.a); l.push({jour:i, mes:m.sh, ses:m.sa, adv:c?c.nom:"l'adversaire"}); } });
+  return l.slice(-n);
+}
+// la journée de votre prochaine réception, si elle tombe dans les quatre matchs qui viennent (null sinon)
+function _prochaineReception(){
+  for(let k=G.journee;k<G.journee+4 && k<34;k++){ const jour=(G.calendrier||[])[k]; if(jour && jour.find && jour.find(x=>x[0]===G.monClub)) return k; }
+  return null;
+}
+// votre meilleur attaquant, présent et debout (null sinon)
+function _avantCentre(){ return clubById(G.monClub).joueurs.filter(j=>j.pos==="A" && !j.pretOut && !(j.bless>0)).sort((x,y)=>y.note-x.note)[0]||null; }
 // le derby du calendrier, s'il tombe dans une à quatre journées et laisse le temps d'un dénouement (null sinon)
 function _derbyProche(){
   const r=RIVAL[G.monClub]; if(!r) return null;
