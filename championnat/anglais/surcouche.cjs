@@ -11,9 +11,12 @@ function EN_c(en,fr){ if(!EN_FIXE.has(en)) EN_FIXE.set(en,fr); return en; }
 function EN_lie(en,fr){ if(en!==fr){ if(EN_VIF.size>4000) EN_VIF.clear(); EN_VIF.set(en,fr); } return en; }
 function EN_fr(t){ if(typeof t!=="string") return t; const v=EN_VIF.get(t); return v!==undefined?v:(EN_FIXE.has(t)?EN_FIXE.get(t):t); }
 function EN_ch(h,en,fr){ return EN_lie(en(h),fr(h.map(EN_fr))); }
-/* {p:0|1 game|% games} : le pluriel anglais (% = le nombre) ; {o:0} : 1st, 2nd ; {t:0} : le nom sans son article français ; {i:0} : minuscule en tête */
+/* {p:0|1 game|% games} : le pluriel anglais (% = le nombre) ; {o:0} : 1st, 2nd ; {t:0} : le nom sans son article français ; {i:0} : minuscule en tête ; {d:0} : l'article du championnat, s'il en prend un ; {y:0} : des mètres en yards */
 function EN_p(n,un,des){ const v=typeof n==="number"?n:parseFloat(String(n).replace(/[^\d.-]/g,"")); return (v===1?un:des).split("%").join(String(n)); }
 function EN_o(n){ const v=Math.abs(+n)||0, d=v%100; return n+(d>10&&d<14?"th":["th","st","nd","rd"][v%10]||"th"); }
+function EN_d(s){ s=String(s); if(/^[A-Z\d]{1,4}$/.test(s)) return /^(?:PL|CH|2?BL|PD|SD)$/.test(s)?"the "+s:s; return /^(?:division (?:\d|one|two)|ligue \d|serie [ab]\b|liga portugal|ligapro)/i.test(s)?s:(s===s.toUpperCase()?"THE ":"the ")+s; } // {d:0} : « the Premier League » mais « Division One »
+function EN_dm(s){ return EN_m(EN_d(s)); }
+function EN_y(m){ return Math.round(parseFloat(String(m).replace(",","."))*1.094); } // {y:0} : les mètres en yards
 function EN_t(s){ return String(s).replace(/^(?:le|la|les) |^l'/i,""); }
 function EN_i(s){ s=String(s); return s.charAt(0).toLowerCase()+s.slice(1); }
 function EN_m(s){ s=String(s); return s.charAt(0).toUpperCase()+s.slice(1); }

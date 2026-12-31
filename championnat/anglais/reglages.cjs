@@ -32,7 +32,10 @@ module.exports={
     // le stockage à part, les images un étage plus haut (la page anglaise vit dans /en/)
     ["localStorage","EN_STOCK",-1],
     ['"img/moments/','"../img/moments/',-1],
-    ['href="confidentialite.html"','href="../confidentialite.html"',-1],
+    ['href="confidentialite.html"','href="privacy.html"',-1], // la page anglaise, anglais/confidentialite-en.html, copiée à côté du jeu
+    // le pied de l'accueil : le compte et le parrainage masqués avec leur point, et le lien vers la page de confidentialité
+    ['<button class="act" id="bCompteAcc">☁️ ${compteLit()?"Mon compte":"Se connecter"}</button> · ','<span hidden><button class="act" id="bCompteAcc">☁️</button></span>'],
+    ['<button class="act" id="bParrainAcc">🤝 Parrainage</button> · ','<span hidden><button class="act" id="bParrainAcc">🤝</button></span><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">Privacy</a> · '],
     // le compte en ligne est éteint : une carrière anglaise ne doit pas se mêler aux carrières françaises d'un même compte
     ['const NUAGE={url:"https://hemedkhebhllymdgvuka.supabase.co"','const NUAGE={url:""'],
     ['gc.count({path:"parcours/"+evt','gc.count({path:"en/parcours/"+evt'],

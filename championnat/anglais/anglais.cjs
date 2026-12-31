@@ -4,6 +4,7 @@
      node anglais/anglais.cjs bilan                        part traduite, par zone du jeu
      node anglais/anglais.cjs manquants [motif] [lot]      textes sans traduction (motif = noms de fonctions ou de tables)
      node anglais/anglais.cjs ajoute lot fichier traductions.txt   range un lot traduit (« numéro|anglais ») dans dico/
+     node anglais/anglais.cjs angle-mort                   petits bouts de texte hors du compte, à relire à l'œil
      node anglais/anglais.cjs orphelines                   entrées du dictionnaire qui ne servent plus
    Mode d'emploi complet : docs/chantier-anglais.md */
 const fs=require("fs"), path=require("path");
@@ -125,7 +126,7 @@ function construit(sortie){
   // les clubs étrangers des listes du recruteur : ["B. Laudrup","A",26,84,86,"Glasgow Rangers"
   const CE=JSON.parse(fs.readFileSync(path.join(ICI,"clubs-etrangers.json"),"utf8")); sjs=sjs.replace(/(\["[^"\n]+","[GDMA]",\d+,\d+,\d+,")([^"\n]+)"/g,(m,a,c)=>CE[c]?a+CE[c]+'"':m);
   const page=avant+sjs+apres;
-  fs.mkdirSync(path.dirname(sortie),{recursive:true}); fs.writeFileSync(sortie,page);
+  fs.mkdirSync(path.dirname(sortie),{recursive:true}); fs.writeFileSync(sortie,page); fs.copyFileSync(path.join(ICI,"confidentialite-en.html"),path.join(path.dirname(sortie),"privacy.html"));
   console.log("version anglaise écrite : "+sortie+" ("+faits+" textes remplacés)");
 }
 const [cmd,...a]=process.argv.slice(2);
@@ -162,4 +163,12 @@ else if(cmd==="ajoute"){
   console.log(n+" traductions rangées dans "+fic+".json"+(reste.length?" ; numéros sans traduction : "+reste.join(","):""));
 }
 else if(cmd==="orphelines"){ const S=charge(), vus=new Set(); M.parcours(S.ast,(n,c,u)=>{ for(const s of M.segments(u.S)){ vus.add(s.cle); vus.add(c.nom+"::"+s.cle); } }); let n=0; for(const k of lisDico().keys()) if(!vus.has(k)){ n++; console.log(k); } console.log(n+" orpheline(s)"); }
+else if(cmd==="angle-mort"){ // les bouts de texte que estLu() n'ose pas compter (« , J5 », « (estim.) ») : à lire de temps en temps, le français s'y cache
+  const S=charge(), D=lisDico(), vus=new Map();
+  M.parcours(S.ast,(n,ctx,u)=>{ if(R.IGNORE_ZONES.test(ctx.nom)) return; const p=ctx.parent; if(p&&(p.type==="MemberExpression"||p.type==="SwitchCase"||(p.type==="Property"&&ctx.champ==="key")||(p.type==="BinaryExpression"&&p.operator!=="+"))) return;
+    for(const s of M.segments(u.S)){ const t=nu(s.cle).trim(); if(estLu(s,ctx,u)||traduction(D,ctx.nom,s.cle)!==undefined||!/[A-Za-z]/.test(t)) continue;
+      if(!s.trous.length&&!/ |\(/.test(s.cle)) continue; // un mot seul sans espace : presque toujours une clé du code
+      if(/^[#.\[]|[=;{}]\s*[a-z]|px|#[0-9a-f]{3}|rgb|scale|matrix|\bvec\d|gl_|https?:|\.(png|js|webp)|^[MQ]\d|sans-serif|^[a-z]+[:/_-]\{|\]$/.test(s.cle.replace(/\{\d+\}/g,"§"))) continue;
+      if(!vus.has(s.cle)) vus.set(s.cle,ctx.nom); } });
+  for(const [k,n] of vus) console.log(n+"::"+k.slice(0,160)); console.log(vus.size+" bout(s) hors du compte"); }
 else console.log(fs.readFileSync(__filename,"utf8").split("*/")[0]);

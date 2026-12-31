@@ -4,8 +4,8 @@
  "Votre effectif est au plancher réglementaire ({0} joueurs : 11 titulaires et 5 remplaçants). Recrutez avant de céder.": "Your squad is at the legal minimum ({0} players: 11 starters and 5 substitutes). Sign someone before you let anyone go.",
  "un enfant du club vendu": "one of the club's own, sold",
  "🗣️ LES SIFFLETS : {0} part après {1} match{2} sous ce maillot{3}. Le virage a sifflé le nom du président avant même le coup d'envoi.": "🗣️ THE BOOS: {0} leaves after {p:1|1 match|% matches} in this shirt{3}. The fans were booing the chairman's name before kick-off.",
- "« On ne vend pas {0} comme on vend un meuble. {1} virage a compris, et il l'a fait savoir. »": "“You don't sell {0} the way you sell a sofa. {1} stands understood that, and they said so.”",
- "À {0}, le": "{0} fans are furious, and the",
+ "« On ne vend pas {0} comme on vend un meuble. {1} virage a compris, et il l'a fait savoir. »": "“You don't sell {0} the way you sell a sofa. {1} home end got the message, and sent one back.”",
+ "À {0}, le": "At {0}, the",
  "L'intermédiaire ne fait pas crédit : il veut ses billets tout de suite, et la caisse est vide.": "The middleman doesn't do credit: he wants his notes right now, and the till is empty.",
  "💰 TRÉSORERIE INSUFFISANTE": "💰 NOT ENOUGH IN THE BANK",
  "Une mallette a changé de main dans un parking. Le prochain match vous sourira.": "An envelope has changed hands in a car park. The next match will smile on you.",
@@ -84,7 +84,7 @@
  "{0} réclame {1} d'indemnité de rupture, et votre caisse n'en contient que {2}.": "{0} want a termination fee of {1}, and there's only {2} in your bank.",
  "📞 Rappeler {0} ?": "📞 Recall {0}?",
  "{0}</0> · {1} ans · note <1>{2}</1> · <2>prêté {3}": "{0}</0> · aged {1} · rated <1>{2}</1> · <2>on loan {3}",
- "Il devait y rester jusqu'à la <1>J{0}</1>, encore <2>{1} journées</2> de pige.": "He was due to stay until <1>MD {0}</1>, another <2>{1} matchdays</2>.",
+ "Il devait y rester jusqu'à la <1>J{0}</1>, encore <2>{1} journées</2> de pige.": "He was due to stay until <1>MD {0}</1>, another <2>{p:1|1 matchday|% matchdays}</2>.",
  "{0} réclame <1>{1}</1> d'indemnité de rupture, payable en liquide.": "{0} want a termination fee of <1>{1}</1>, in cash.",
  "Trésorerie : {0}, il resterait {1} en caisse.": "In the bank: {0}. That would leave {1}.",
  "Une pige écourtée ne vaut pas une pige menée à terme : il ne ramènera qu'environ {0} % du bénéfice espéré{1}.": "A loan cut short isn't worth a loan seen through: he'll only bring back about {0}% of the benefit you hoped for{1}.",
@@ -242,5 +242,6 @@
  "Rechercher un nom...": "Search for a name...",
  "Dans mes moyens": "Within my means",
  "Le recruteur n'a rien à proposer cette semaine.": "The scout has nothing to offer this week.",
- "Pépite de Division 2": "Division 2 gem"
+ "Pépite de Division 2": "Division 2 gem",
+ "regarnitVivier::D2 {0}": "{0} D2"
 }

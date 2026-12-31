@@ -286,12 +286,12 @@
  "honore sa première sélection nationale": "wins his first cap for his country",
  "🌍 {0} appelé en ÉQUIPE NATIONALE{1}, première sélection !": "🌍 {0} called up by his COUNTRY{1}, first cap!",
  "« {0} en sélection, la récompense d'un travail de club remarquable. »": "“{0} gets the call, a reward for some remarkable work at the club.”",
- "TRÊVE INTERNATIONALE : premier but en équipe nationale pour {0}{1} !": "INTERNATIONAL BREAK: a first goal for his country for {0}{1}!",
- "🌍 Premier but en sélection pour {0}{1} !": "🌍 A first international goal for {0}{1}!",
+ "TRÊVE INTERNATIONALE : premier but en équipe nationale pour {0}{1} !": "INTERNATIONAL BREAK: {0} scores his first international goal{1}!",
+ "🌍 Premier but en sélection pour {0}{1} !": "🌍 {0} scores his first international goal{1}!",
  "{0} revient grandi de la sélection, un cap est franchi (note {1}).": "{0} comes back from international duty a better player (now rated {1}).",
  "📈 {0} revient grandi de la sélection : un cap est franchi, note {1}.": "📈 {0} comes back from international duty a better player: now rated {1}.",
- "ESPOIRS : {0} ({1} ans) appelé en équipe nationale Espoirs{2}.": "UNDER-21s: {0} ({1}) called up by the Under-21s{2}.",
- "🌍 {0} ({1} ans) convoqué chez les Espoirs{2}.": "🌍 {0} ({1}) called up by the Under-21s{2}.",
+ "ESPOIRS : {0} ({1} ans) appelé en équipe nationale Espoirs{2}.": "UNDER-21s: {0} ({1}) gets an Under-21 call-up{2}.",
+ "🌍 {0} ({1} ans) convoqué chez les Espoirs{2}.": "🌍 {0} ({1}) gets an Under-21 call-up{2}.",
  "en première division": "in the top flight",
  "en championnat": "in the league",
  "Il efface {0}, qui avait {1} ans en {2}.": "He takes the record from {0}, who was {1} in {2}.",
@@ -458,5 +458,7 @@
  "Emprunter ({0}/j)": "Borrow ({0}/md)",
  "📞 Rappeler du prêt ({0})": "📞 Recall from loan ({0})",
  "Trésorerie insuffisante": "Not enough in the bank",
- "Trésorerie insuffisante : il faudrait {0} en caisse": "Not enough in the bank: you'd need {0}"
+ "Trésorerie insuffisante : il faudrait {0} en caisse": "Not enough in the bank: you'd need {0}",
+ "› {0} <1>({1}, J{2})": "› {0} <1>({1}, MD {2})",
+ "ecranEffectif::{0} et {1}": "{0} and {1}"
 }
