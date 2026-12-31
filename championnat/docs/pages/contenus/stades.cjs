@@ -1,0 +1,46 @@
+const st = (id, nom, ville, club, texte) => ({ id, nom, ville, club, texte });
+module.exports = {
+  adresse: "stades", type: "stades", ordre: 6,
+  titre: "12 stades mythiques des années 90, reconstruits en 3D",
+  h1: "Douze stades des années 90, et ce qu'ils racontent",
+  description: "Parc des Princes, Vélodrome, Bollaert, Highbury, San Siro, Delle Alpi : l'histoire de douze stades des années 90, chacun reconstitué en 3D dans Multiplex.",
+  court: "Des chômeurs à Lens, un parking sous la pelouse à Monaco, 237 spectateurs à Turin : douze stades et leurs histoires.",
+  image: "san-siro", alt: "San Siro, ses tours rondes et ses poutres rouges, reconstitué en 3D dans le jeu Multiplex",
+  legende: "San Siro, ses tours et ses poutres rouges, dans Multiplex.",
+  chapo: "Certains ont disparu, d'autres sont méconnaissables. Multiplex les a reconstruits en maquette, dans leur allure des années 90. Voici ce que chacun a de particulier, vérifié à la source.",
+  stades: [
+    st("parc-des-princes", "Parc des Princes", "Paris", "Paris Saint-Germain", "Avant le football, il y avait le vélo : le premier Parc, en 1897, est un vélodrome. Celui que l'on connaît, avec sa couronne de béton, est dessiné par Roger Taillibert et construit entre 1967 et 1972. Le PSG s'y installe pour de bon en 1974. Jusqu'à l'ouverture du Stade de France, en 1998, c'est le plus grand stade du pays."),
+    st("velodrome", "Stade Vélodrome", "Marseille", "Olympique de Marseille", "Il ouvre le 13 juin 1937 par une victoire de l'OM sur le Torino, 2-1. Son nom vient de la piste cycliste qui entourait la pelouse. Elle disparaît tout à fait dans les années 80, sous la présidence de Bernard Tapie. Le stade du jeu est celui d'avant la Coupe du monde 1998 : environ 42 000 places, des virages à ciel ouvert. Les travaux de 1998 l'ont porté à 60 031, et le toit n'est venu qu'en 2014."),
+    st("felix-bollaert", "Stade Félix-Bollaert", "Lens", "RC Lens", "Plusieurs centaines de chômeurs ont creusé et déplacé la terre de ce stade, au début des années 30. Il porte le nom d'un dirigeant de la Compagnie des mines de Lens, mort peu avant l'inauguration de 1933. Aujourd'hui encore, il compte environ 7 000 places de plus que la ville n'a d'habitants. Le record en championnat date du 15 février 1992 : 48 912 personnes pour la venue de Marseille."),
+    st("geoffroy-guichard", "Stade Geoffroy-Guichard", "Saint-Étienne", "AS Saint-Étienne", "Geoffroy Guichard, fondateur du groupe Casino, avait acheté le terrain. Le stade ouvre en septembre 1931 avec 1 800 places. On l'appelle le Chaudron. Avec ses quatre tribunes séparées et ses coins ouverts, il est bâti « à l'anglaise ». C'est ce qui le rend reconnaissable au premier coup d'œil, dans le jeu comme en vrai."),
+    st("la-beaujoire", "Stade de la Beaujoire", "Nantes", "FC Nantes", "Dessiné par Berdje Agopyan, il est inauguré le 8 mai 1984 par une défaite de Nantes contre la Roumanie, 1-0. Un mois plus tard, l'Euro s'y arrête : la France bat la Belgique 5-0, avec trois buts de Michel Platini, devant 51 000 personnes. Ce record d'affluence n'a jamais été battu, et ne le sera sans doute pas : depuis 1998, le stade compte 35 322 places, toutes assises."),
+    st("parc-lescure", "Parc Lescure", "Bordeaux", "Girondins de Bordeaux", "On l'appelle aujourd'hui stade Chaban-Delmas. Rouvert en juin 1938 pour la Coupe du monde, il est présenté par la ville de Bordeaux comme le premier stade au monde aux tribunes couvertes sans un seul pilier devant les spectateurs. Le Brésil y a joué trois matchs pendant ce Mondial. Les Girondins y sont restés jusqu'en 2015. Le rugby a pris la suite."),
+    st("louis-ii", "Stade Louis-II", "Monaco", "AS Monaco", "À Monaco, la place manque. Le stade ouvert en janvier 1985 est donc construit sur un terrain gagné sur la mer, avec un parking sous la pelouse. Le terrain se trouve à près de dix mètres au-dessus de la rue. Les neuf arches du virage sont devenues sa signature. De 1998 à 2012, il a accueilli chaque été la Supercoupe d'Europe."),
+    st("highbury", "Highbury", "Londres", "Arsenal", "Arsenal y joue son premier match le 6 septembre 1913. La tribune Est, joyau Art déco, date de 1936. Le dernier match de championnat a lieu le 7 mai 2006 : 4-2 contre Wigan, avec trois buts de Thierry Henry. Le stade est devenu une résidence. Les façades des deux tribunes Art déco ont été gardées, et des appartements se cachent derrière."),
+    st("anfield", "Anfield", "Liverpool", "Liverpool", "La grande tribune du Kop est bâtie en 1906 par Archibald Leitch. Un journaliste du Liverpool Echo, Ernest Edwards, lui donne son nom en mémoire des soldats tombés à la bataille de Spion Kop, pendant la guerre des Boers. Après la catastrophe de Hillsborough, en 1989, les tribunes debout sont interdites. Le Kop debout vit son dernier match le 30 avril 1994. La tribune assise qui l'a remplacé compte 12 850 places."),
+    st("san-siro", "San Siro", "Milan", "AC Milan et Inter", "Il est inauguré le 19 septembre 1926 par un derby que l'Inter gagne 6-3 chez Milan. L'Inter ne s'y installe que plus tard. Les tours cylindriques et le troisième étage, qui font sa silhouette, sont arrivés pour la Coupe du monde 1990. Il y en a onze. Deux clubs, un seul stade : dans Multiplex aussi, ils se le partagent."),
+    st("delle-alpi", "Stadio delle Alpi", "Turin", "Juventus et Torino", "Voilà un stade que personne n'a aimé. Ouvert en mai 1990 pour la Coupe du monde, il éloigne le public de la pelouse avec une piste d'athlétisme. On y voit mal, et il sonne creux : pour un match de Coupe d'Italie contre la Sampdoria, en 2001-02, la Juventus y attire 237 spectateurs. Fermé en 2006, il est démoli en 2009. Le nouveau stade de la Juventus est construit au même endroit."),
+    st("luigi-ferraris", "Stadio Luigi Ferraris", "Gênes", "Genoa et Sampdoria", "Inauguré le 22 janvier 1911, il porte le nom d'un footballeur du Genoa mort pendant la Première Guerre mondiale. L'architecte Vittorio Gregotti le reconstruit entre 1987 et 1989 pour la Coupe du monde. Ses quatre tours d'angle et ses murs rouges datent de là. Deux ans plus tard, la Sampdoria y fête le seul titre de son histoire."),
+  ],
+  corps: `
+<h2>Dans le jeu</h2>
+<p>Seize vrais stades ont leur maquette dans Multiplex. Aux douze de cette page s'ajoutent Gerland, Saint-Symphorien, Old Trafford et l'Olimpico de Rome. Si vous prenez leur club, vous jouez chez vous, dans ce décor. Et si vous avez de l'argent, vous pouvez agrandir : une tribune de plus, un toit, des loges. Les autres clubs ont un stade à leur taille, à faire grandir de la même façon.</p>
+<p>Ces maquettes sont des interprétations. Les proportions et les couleurs sont simplifiées, et chaque stade garde la même allure quelle que soit la saison choisie.</p>`,
+  sources: [
+    ["Ville de Paris, histoire du Parc des Princes", "https://www.paris.fr/pages/le-parc-des-princes-des-courses-cyclistes-au-temple-du-football-33335"],
+    ["Wikipédia (en), Stade Vélodrome", "https://en.wikipedia.org/wiki/Stade_V%C3%A9lodrome"],
+    ["Wikipédia (en), Stade Bollaert-Delelis", "https://en.wikipedia.org/wiki/Stade_Bollaert-Delelis"],
+    ["Areq, stade Bollaert-Delelis (chantier, records)", "https://areq.net/lang/fr/Stade_Bollaert-Delelis.html"],
+    ["Wikipédia (en), Stade Geoffroy-Guichard", "https://en.wikipedia.org/wiki/Stade_Geoffroy-Guichard"],
+    ["Nantes Métropole, la Beaujoire a 40 ans", "https://metropole.nantes.fr/actualites/2024/sports/stade-la-beaujoire-40-ans"],
+    ["Ville de Bordeaux, stade Chaban-Delmas", "https://www.bordeaux.fr/stade-chaban-delmas"],
+    ["Wikipédia (en), Stade Chaban-Delmas", "https://en.wikipedia.org/wiki/Stade_Chaban-Delmas"],
+    ["Monaco Tribune, le stade Louis-II", "https://www.monaco-tribune.com/2020/05/5-choses-a-savoir-sur-le-stade-louis-ii/"],
+    ["Wikipédia (en), Stade Louis II", "https://en.wikipedia.org/wiki/Stade_Louis_II"],
+    ["The Stadium Guide, Highbury", "https://www.stadiumguide.com/highbury/"],
+    ["Liverpool FC, l'histoire du Spion Kop", "https://www.liverpoolfc.com/news/125-years-story-spion-kop?amp=1"],
+    ["We Build Value, San Siro", "https://www.webuildvalue.com/en/facts/san-siro-stadium.html"],
+    ["Wikipédia (en), Stadio delle Alpi", "https://en.wikipedia.org/wiki/Stadio_Delle_Alpi"],
+    ["Wikipédia (en), Stadio Luigi Ferraris", "https://en.wikipedia.org/wiki/Stadio_Luigi_Ferraris"],
+  ],
+};
