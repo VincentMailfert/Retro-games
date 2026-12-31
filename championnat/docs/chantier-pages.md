@@ -7,6 +7,8 @@ Ce document tient l'avancement.
 
 L'accès d'abord : la branche a été créée et poussée sans difficulté. Les passages du 25 au 29 décembre n'avaient rien laissé sur GitHub, tout part donc d'ici.
 
+**À savoir : deux autres versions existent.** Les passages des 27 et 29 décembre avaient chacun fabriqué huit pages, sans pouvoir les pousser. Ils les ont envoyées à Vincent en fichiers (`chantier-pages.bundle` et `chantier-pages-2026-12-29.bundle`), dans leurs conversations. Ce passage l'a appris à la toute fin, par la base Notion « Boucles ouvertes », et n'a pas pu les ouvrir d'ici. La version de cette branche a donc été faite sans elles.
+
 ### Ce que Google voyait du site
 
 - **Une seule adresse, et une page vide.** La page d'accueil ne contient aucun texte : c'est le jeu qui l'écrit, une fois lancé. Or elle pèse 4,6 Mo et Google ne lit que les 2 premiers Mo d'une page. Il reçoit donc un programme coupé au milieu, qui ne peut pas démarrer. C'est sans doute la première cause du silence de Google. Source : [Search Engine Land, le fonctionnement de Googlebot en 2026](https://searchengineland.com/google-explains-how-crawling-works-in-2026-473110).
@@ -69,7 +71,7 @@ Quatre retouches, sans toucher aux règles, à la version ni aux sauvegardes :
 
 ## Ce qui attend un choix de Vincent
 
-1. **Mettre en ligne ou non.** Il suffit de réunir la branche dans `main`.
+1. **Quelle version garder.** Conseil : celle de cette branche, déjà rangée et vérifiée, puis y reprendre les pages des deux autres versions qui lui manquent, s'il y en a. Ensuite seulement, mettre en ligne en réunissant la branche dans `main`.
 2. **Le titre de l'accueil.** Conseil : « Multiplex, jeu de manager de foot rétro gratuit ». Il n'a pas été changé, c'est le nom de la marque.
 3. **Un lien direct vers une saison.** Le jeu ne sait pas encore s'ouvrir sur une saison précise. Les pages expliquent où la choisir sur l'accueil. Une adresse du genre `/?saison=1995-96` éviterait cette étape.
 4. **Le compteur de visites.** Les nouvelles pages utilisent le même que le jeu, sans cookie, pour savoir lesquelles sont lues.
