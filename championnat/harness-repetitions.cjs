@@ -626,7 +626,7 @@ console.log("\nM) Le fil se souvient");
     // 30/12/2026 : le raté réparé, le but refusé puis accordé, le bois puis le filet, le buteur averti
     rachat: (c) => c.m - c.rtG >= 1 && c.m - c.rtG <= 20, compte: (c) => c.m - c.rfG <= 45, bois: (c) => c.m - c.boG <= 45, buteurJaune: (c, x) => c.bu[c.qj] === 1 && x.includes(c.nj),
     // 01/01/2027 : deux buts coup sur coup, l'occasion des dernières minutes, celle qui suit un but encaissé, l'équipe balayée qui n'encaisse plus
-    coupDouble: (c) => c.m - c.dbA <= 6 && (c.dbA <= 45) === (c.m <= 45) && !(c.db[c.O] >= c.dbA), finPresque: (c) => c.m >= 85 && c.m <= 90 && c.s[c.L] === c.s[c.O] - 1, finNul: (c) => c.m >= 85 && c.m <= 90 && c.s[c.L] === c.s[c.O],
+    coupDouble: (c) => c.m - c.dbA <= 5 && (c.dbA <= 45) === (c.m <= 45) && !(c.db[c.O] >= c.dbA), finPresque: (c) => c.m >= 85 && c.m <= 90 && c.s[c.L] === c.s[c.O] - 1, finNul: (c) => c.m >= 85 && c.m <= 90 && c.s[c.L] === c.s[c.O],
     reagit: (c) => c.m - c.db[c.O] <= 4 && (c.db[c.O] <= 45) === (c.m <= 45), tient15: (c) => c.s[c.L] >= c.s[c.O] + 3 && c.m - c.db[c.L] >= 15,
     boisEncore: (c) => c.bn[c.L] === 2, // 31/12/2026 : le bois une deuxième fois pour la même équipe
     rougeEncore: (c) => c.rg[c.L] === 2, rougePartout: (c) => c.rg[c.L] === 1 && c.rg[c.O] === 1, rougeTot: (c) => c.rg[c.L] === 1 && c.m <= 30, rougeTard: (c) => c.rg[c.L] === 1 && c.m >= 80,

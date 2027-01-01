@@ -21293,7 +21293,7 @@ const APRES_BUT=[
     (L,O,B,f)=>"Une avance de "+NB_MOTS[f.mene].toLowerCase()+" buts, ça se garde au chaud. Chez "+O+", on a laissé la fenêtre ouverte.",
   ]},
   // 30/12/2026 : le buteur qui avait manqué son occasion juste avant, l'équipe à qui on avait refusé un but, celle qui avait trouvé le bois
-  {cle:"coupDouble", p:.85, cond:f=>f.dernierL!=null && f.m-f.dernierL<=6 && !(f.dernierO>=f.dernierL) && memeMT(f.dernierL,f.m), lignes:[ // 01/01/2027 : la même équipe marque deux fois coup sur coup
+  {cle:"coupDouble", p:.85, cond:f=>f.dernierL!=null && f.m-f.dernierL<=5 && !(f.dernierO>=f.dernierL) && memeMT(f.dernierL,f.m), lignes:[ // 01/01/2027 : la même équipe marque deux fois coup sur coup
     (L,O)=>"Deux buts coup sur coup. Chez "+O+", on n'avait pas fini de se disputer pour le précédent.",
     (L,O)=>O+" venait à peine de réengager. Il faut déjà réengager.",
     ()=>"Le préposé au tableau d'affichage avait repris son sandwich. Il le repose.",

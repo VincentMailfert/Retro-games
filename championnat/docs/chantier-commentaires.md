@@ -3,6 +3,70 @@
 Demandé par Vincent le 23 décembre 2026, pour ses congés. Branche : `chantier/commentaires`. Rien ne part sur `main` sans son accord.
 Ce document tient l'avancement. Les textes des directs lus ne sont jamais recopiés ici ni dans le jeu : on note des procédés et des chiffres.
 
+## Neuvième passage (1er janvier 2027, le soir)
+
+**112 phrases neuves**, qui s'ajoutent aux 779 des passages précédents. Les cinq premiers passages sont en ligne depuis la v4.02.
+Les sixième, septième, huitième et neuvième attendent sur la branche.
+
+La mesure a fait apparaître un nouvel oubli : l'annonce du corner. Elle revenait tous les 12 matchs, et aucun passage ne l'avait recomptée depuis le
+deuxième. C'était la phrase la plus usée du jeu. Viennent ensuite les deux phrases qui précèdent un but ou une grosse occasion, comme prévu.
+
+| Famille | Avant | Après | Matchs avant redite, avant | après |
+|---|---|---|---|---|
+| annonce d'un corner | 14 | 32 | 12 | 27 |
+| centre à reprendre (première et seconde phrase) | 9 et 9 | 15 et 15 | 18 et 17 | 29 et 28 |
+| combinaison | 9 et 8 | 13 et 13 | 21 et 19 | 32 et 32 |
+| face à face | 9 et 8 | 13 et 13 | 25 et 19 | 39 et 34 |
+| frappe simple | 11 et 13 | 14 et 19 | 30 et 20 | 39 et 29 |
+| dribble | 8 et 8 | 10 et 11 | 28 et 25 | 34 et 33 |
+| ballon qui traîne | 9 et 8 | 11 et 11 | 29 et 25 | 35 et 35 |
+| débordement | 7 et 7 | 9 et 9 | 27 et 27 | 37 et 37 |
+| carton jaune | 62 | 66 | 26 | 27 |
+| ambiance | 68 | 73 | 28 | 30 |
+| coup franc | 37 | 41 | 29 | 32 |
+| sauvetage d'un défenseur | 47 | 50 | 29 | 31 |
+| hors-jeu | 27 | 30 | 30 | 34 |
+| **neuf**, le fil : deux buts coup sur coup | 0 | 5 | | 47 |
+| **neuf**, le fil : l'occasion juste après un but encaissé | 0 | 5 | | 85 |
+| **neuf**, le fil : l'occasion de la fin, à égalité | 0 | 4 | | 152 |
+| **neuf**, le fil : l'occasion de la fin, avec un but de retard | 0 | 4 | | 185 |
+| **neuf**, le fil : l'équipe balayée qui n'encaisse plus | 0 | 4 | | 231 |
+
+Mesure : 3 000 matchs avant, 3 000 après, même graine. Plus aucune famille ne se redit en moins de 27 matchs. L'objectif de 25 est atteint partout.
+
+### Ce que le fil remarque de nouveau
+- **Deux buts coup sur coup** (`coupDouble`) : la même équipe marque deux fois en cinq minutes, sans but adverse entre les deux et sans la pause au milieu.
+- **La réponse manquée** (`reagit`) : une équipe encaisse, puis se crée une occasion dans les quatre minutes.
+- **L'occasion de la fin** (`finNul`, `finPresque`) : entre la 85e et la 90e, à égalité ou avec un but de retard. Une fois par match au plus.
+- **L'équipe balayée qui tient** (`tient15`) : elle a au moins trois buts de retard, et n'a rien encaissé depuis un quart d'heure. Une fois par match au plus.
+
+### Dix exemples
+1. « Le ballon ne reste jamais deux secondes au même endroit, et les défenseurs arrivent toujours à l'adresse d'avant… »
+2. « {B} a déjà décidé, et le gardien aimerait beaucoup savoir quoi… »
+3. « Ça monte sur le côté, et devant le but, c'est déjà l'heure de pointe… »
+4. « Corner pour Lens. Leur plus grand joueur arrive dans la surface, et trois défenseurs découvrent son existence… »
+5. « {A} se retient de protester pendant trois secondes. C'était son record : jaune. »
+6. « {A} revenait d'une position de hors-jeu. Il n'était pas encore arrivé. »
+7. « {A} arme, et un défenseur de {D} glisse sous la frappe comme une lettre sous une porte. Contré ! »
+8. « Le banc de Nice réclame la fin du match. L'arbitre ne prend pas de commandes. »
+9. « Cannes a enfin trouvé la bonne organisation. Il aurait fallu la trouver trois buts plus tôt. »
+10. « Un but maintenant, et {B} avait sa statue. Il aura une tape dans le dos. »
+
+### Choix faits
+- **Les deux situations qui parlent d'un but tout récent s'arrêtent à la pause.** « On se félicitait encore » serait faux après un quart d'heure de vestiaire.
+- **Trois situations ne sortent qu'une fois par match** : l'occasion de la fin, dans ses deux versions, et l'équipe balayée. Une phrase de ce genre perd son sel à la deuxième.
+- **Le vœu exprimé à la reprise est abandonné** : il obligerait le jeu à se contredire ou à se donner raison plus tard, et la phrase sonnait artificielle.
+- `const VERSION` et `CLAUDE.md` n'ont pas bougé. À la mise en ligne, `CLAUDE.md` devra aussi mentionner `coupDouble`, `reagit`, `finNul`, `finPresque`, `tient15`
+  et le réglage `une`.
+
+### Vérifications
+- Les 130 harnais du dossier ont tourné. Un seul a rougi, celui des effectifs (voir « Repéré, pas touché »). Les six demandés ont été relancés à la fin, tous verts.
+- Le harnais répétitions recompte les cinq situations neuves dans le fil affiché, sans passer par le code du jeu. Il contrôle aussi les 32 annonces de corner.
+- Buts par match, trois séries de 8 000 matchs, avant puis après : 2,340 et 2,322 ; 2,246 et 2,229 ; 2,365 et 2,390. Pas d'écart réel.
+- Fantôme : 20 carrières vertes (graine 20270101).
+- Cinq matchs relus en entier, avec les phrases qui précèdent les actions, de 1992 à 2017, en France, en Angleterre et en Italie. Plus une centaine d'actions isolées et
+  trente extraits des situations neuves. Cette relecture a donné les deux premiers choix ci-dessus.
+
 ## Huitième passage (31 décembre 2026, le soir)
 
 **98 phrases neuves**, qui s'ajoutent aux 681 des passages précédents. Les cinq premiers passages sont en ligne depuis la v4.02.
@@ -503,10 +567,13 @@ Mesure : 3 000 matchs avant, 3 000 après. « Matchs avant redite » : variantes
 - https://www.sofoot.com/articles/en-direct-psg-troyes
 - https://www.sofoot.com/articles/en-direct-bodo-glimt-lille
 - https://www.sofoot.com/articles/en-direct-lille-lens-2026-10
+- https://www.sofoot.com/articles/en-direct-villarreal-psg
+- https://www.sofoot.com/articles/en-direct-le-havre-psg-2026
+- https://www.sofoot.com/articles/en-direct-real-sociedad-lyon
+- https://www.sofoot.com/articles/en-direct-om-toulouse-2026
 
 Les pages 1, 2 et 3 sont toutes lues (vérifié le 31 décembre). La suite se lit à l'adresse sofoot.com/lives/page/4 (« ?page=4 » rend la première).
-En page 4, il reste : bayer-leverkusen-marseille, real-sociedad-lyon, villarreal-psg, om-toulouse-2026, le-havre-psg-2026, psg-lyon-2026 et
-barcelone-real-madrid-2026, tous précédés de « en-direct- ».
+En page 4, il reste : bayer-leverkusen-marseille, psg-lyon-2026 et barcelone-real-madrid-2026, tous précédés de « en-direct- ».
 Ces matchs peuvent avoir servi au lot 2, qui a dépouillé 55 directs sans noter leurs adresses.
 Les directs des lots 1 et 2 sont comptés dans `commentaires-lot1.md` et `commentaires-lot2.md`, sans leurs adresses.
 
@@ -561,19 +628,26 @@ Les directs des lots 1 et 2 sont comptés dans `commentaires-lot1.md` et `commen
 - Le match si terne qu'on donne rendez-vous dans un mois pour vérifier que tout le monde l'a oublié.
 - Le ballon qu'on ne tire pas : l'équipe si à l'aise dans la surface qu'elle en oublie de frapper.
 - Le remplaçant célèbre filmé sur le banc, attendu toute la soirée, puis buteur.
+- Le match joué dès le premier quart d'heure : le commentateur cherche de quoi parler pendant l'heure qui reste.
+- Les buts qui tombent trop vite pour être racontés, résumés ensuite d'un bloc.
+- L'œil sur un autre terrain : le commentateur avoue suivre surtout le match d'à côté, et en donne les buts.
+- Le score très lourd où la petite embellie des battus réveille le stade pendant une minute.
+- Le gardien sans réputation qui arrête tout, et dont le prénom devient un cri.
+- Le changement apprécié pour une raison étrangère au football : le nom du sortant était difficile à écrire.
+- Le coup de sifflet final ou la décision de l'arbitre expliqués par son envie de rentrer chez lui tranquille.
+- La promesse prudente à la pause : la suite sera meilleure, ou du moins on l'espère.
 
 ## Situations que le jeu ne raconte pas encore
 - Le penalty du match, raconté avant et après (il n'existe qu'à la 90e).
 - Le ballon perdu bêtement sur une touche, juste après un carton.
 - Le petit club en coupe, seulement quand c'est vrai.
-- L'équipe balayée qui tient un quart d'heure sans encaisser.
-- Le vœu exprimé à la reprise, puis démenti ou exaucé.
+- Le match plié avant la demi-heure, avec trois buts d'écart. Le jeu ne parle d'un score lourd qu'à partir de la 60e.
+- Les nouvelles d'un autre terrain, si le jeu connaît le score au bon moment.
 
 ## Familles encore pauvres
-- Les deux phrases avant l'action restent les plus vite redites, malgré ce passage : le centre à reprendre (16 matchs), la seconde phrase de la
-  frappe simple (17), de la combinaison et du face à face (18).
-- Ensuite viennent le carton jaune (62 phrases, 27 matchs), l'ambiance (68), le sauvetage (47), le but en jeu ouvert (60) et le coup franc (37),
-  autour de 29 matchs.
+- Le carton jaune (66 phrases) et l'annonce du corner (32) : 27 matchs. Puis la seconde phrase du centre (28), celles de la frappe simple et du centre (29).
+- La suite d'un corner (36), l'ambiance (73), le sauvetage (50), l'action qui meurt (34) et le but en jeu ouvert (60), autour de 30 matchs.
+- Tout est maintenant au même niveau. Ajouter partout rapporte de moins en moins : il vaut mieux remplacer les phrases faibles.
 
 ## Repéré, pas touché
 - Un but contre son camp peut recevoir une passe décisive.
@@ -582,10 +656,12 @@ Les directs des lots 1 et 2 sont comptés dans `commentaires-lot1.md` et `commen
   les carrières n'y sont pas les mêmes.
 - Le harnais des formations rougit de temps en temps, sans rapport avec les commentaires. Il compte les équipes qui ferment le jeu chez le plus fort,
   et en exige six. Sur 25 lancements, il rougit 3 fois sur `main` et 5 fois ici. L'écart est dans le hasard. Le seuil serait à revoir.
+- Le harnais des effectifs rougit de temps en temps : il trouve un club sous le nombre minimal de joueurs. Il rougit aussi sur `main`. En deux séries de
+  80 lancements, il a rougi 6 fois sur `main` et 13 ou 14 fois ici. Dans la plus grande série, c'est 5 contre 8 sur 60. Ce passage ne touche à aucun effectif,
+  donc le hasard est l'explication la plus probable, mais ce n'est pas prouvé. À revérifier avant la mise en ligne.
 
 ## Prochaine étape
-1. Encore des phrases avant l'action : d'abord le centre à reprendre, puis la seconde phrase de la frappe simple, de la combinaison et du face à face.
-   L'objectif est d'atteindre 25 matchs partout.
-2. L'équipe balayée qui tient un quart d'heure sans encaisser, si la phrase peut toujours dire vrai.
-3. Continuer à jeter : les familles rares n'ont pas encore été relues avec sévérité.
+1. Relire les grandes familles avec sévérité, et remplacer les phrases les plus plates plutôt que d'en ajouter.
+2. Le match plié avant la demi-heure : une phrase du fil ou de l'état du match.
+3. Revérifier le harnais des effectifs, puis décider de la mise en ligne des passages six à neuf. Elle attend l'accord de Vincent.
 4. Lire la fin de la page 4, puis la page 5.
