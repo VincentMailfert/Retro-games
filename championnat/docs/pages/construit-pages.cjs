@@ -53,6 +53,7 @@ main{max-width:1000px;margin:0 auto;padding:18px 16px 48px}
 h1{font:400 clamp(28px,5.2vw,46px)/1.12 'Archivo Black',Impact,sans-serif;color:#f2f5fa;margin:0 0 16px;max-width:860px;text-wrap:balance}
 h2{font:700 23px/1.25 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#f2f5fa;margin:38px 0 8px}
 h3{font-size:18px;color:#f2f5fa;margin:26px 0 4px}
+.an{white-space:nowrap}
 p{margin:0 0 14px}
 .chapo{font-size:20px;line-height:1.55;color:#f2f5fa;max-width:720px;margin-bottom:22px}
 figure{margin:24px 0}figure img,.st img{display:block;width:100%;height:auto;background:#e8e0cf}
@@ -177,7 +178,7 @@ ${COMPTEUR}
 <header class="haut"><div><a class="marque" href="${B}">MULTIPLEX</a><nav aria-label="Rubriques"><a href="${B}${hub.adresse}/"${actif(hub)}>Saisons</a><a href="${B}${stades.adresse}/"${actif(stades)}>Stades</a><a href="${B}${jeu.adresse}/"${actif(jeu)}>Le jeu</a></nav></div></header>
 <main>
 <p class="fil">${filArbre.map(([n, u], i) => i === filArbre.length - 1 ? `<span aria-current="page">${esc(n)}</span>` : `<a href="${u === SITE ? B : B + u.slice(SITE.length)}">${esc(n)}</a> › `).join("")}</p>
-<h1>${esc(p.h1)}</h1>
+<h1>${esc(p.h1).replace(/\b\d{4}-\d{2,4}\b/g, '<span class="an">$&</span>')}</h1>
 <p class="chapo">${esc(p.chapo)}</p>
 ${remplit(corps, p)}
 <section><h2>À lire aussi</h2><ul class="cartes">${suite.map(q => carte(p, q, "h3")).join("\n")}</ul></section>

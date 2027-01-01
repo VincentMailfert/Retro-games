@@ -3,6 +3,14 @@
 Demandé par Vincent le 23 décembre 2026. Branche : `chantier/pages`. Rien ne part sur `main` sans son accord, et aucune indexation n'a été demandée.
 Ce document tient l'avancement.
 
+## Deuxième passage (1er janvier 2027)
+
+La poussée vers GitHub fonctionne, `main` a été réuni dans la branche, et **six saisons de plus sont racontées**. Le site compte maintenant quatorze pages à lire.
+
+Les six ont été choisies parmi les saisons ouvertes à tous, pour que le lecteur puisse jouer aussitôt ce qu'il vient de lire. Chacune apprend quelque chose qui n'est pas dans un tableau : avec deux points par victoire, Lyon aurait été champion en 2001 ; Nice gagne la Coupe en finissant dernier ; Milan est champion avec moins de buts que dix autres équipes.
+
+**À l'écart de ce qui existe déjà :** les deux autres versions de fin décembre restent dans les conversations de ces passages. Rien n'en a été repris ici.
+
 ## Premier passage (31 décembre 2026)
 
 L'accès d'abord : la branche a été créée et poussée sans difficulté. Les passages du 25 au 29 décembre n'avaient rien laissé sur GitHub, tout part donc d'ici.
@@ -40,6 +48,12 @@ Pour les saisons, les réponses sont presque toutes des pages Wikipédia en angl
 | `/saisons/division-1-1993-94/` | Paris champion, Marseille rétrogradé |
 | `/saisons/division-1-1999-2000/` | Monaco, Calais et Gueugnon |
 | `/saisons/serie-a-1990-91/` | Le seul titre de la Sampdoria |
+| `/saisons/division-1-1990-91/` | L'OM champion, Bari, et trois clubs relégués pour leurs comptes |
+| `/saisons/serie-a-1993-94/` | Milan champion avec trente-six buts |
+| `/saisons/division-1-1996-97/` | Monaco et Henry, Nice dernier et vainqueur de la Coupe |
+| `/saisons/premier-league-1996-97/` | Beckham, Cantona et les trois points de Middlesbrough |
+| `/saisons/serie-a-1999-2000/` | La Lazio et le déluge de Pérouse |
+| `/saisons/division-1-2000-01/` | Le dernier titre de Nantes, les faux passeports |
 | `/stades/` | Douze stades des années 90 |
 
 **Les sources.** Elles sont écrites au bas de chaque page, et rangées dans `docs/pages/contenus/` (champ `sources`). Les classements viennent de RSSSF ou de Wikipédia. Le générateur refait les comptes de chaque tableau (points, matchs, buts pour et contre) et refuse d'écrire une page fausse.
@@ -49,6 +63,15 @@ Pour les saisons, les réponses sont presque toutes des pages Wikipédia en angl
 - Calais 2000 : l'UEFA parle de quatre clubs de l'élite battus. Le détail des matchs en montre deux (Strasbourg et Bordeaux), plus deux clubs de D2. Retenu le détail.
 - Saison 1993-94 : la liste des relégués de Wikipédia ne colle pas avec son propre tableau. Retenu le tableau.
 - Le premier but de Gueugnon : 65e ou 66e minute. La page dit « peu après l'heure de jeu ».
+
+- Finale de la Coupe de France 1997 : 4-3 aux tirs au but selon RSSSF et l'OGC Nice, 5-4 selon Wikipédia. La page dit seulement « aux tirs au but ».
+- Le titre de Monaco en 1997 : Trivela écrit que Paris a perdu contre Bordeaux le 3 mai. La page de la saison du PSG donne 2-2. Retenu le nul.
+- Naples - Milan, 27 mars 1994 : RSSSF l'affiche gagné par Milan, mais son propre classement compte une défaite de plus. La presse italienne confirme le but de Di Canio pour Naples. Retenu la défaite.
+- Le titre de Milan en 1994 : le 17 avril contre l'Udinese (Milan et Tuttomercatoweb), pas le 1er mai comme l'écrit Wikipédia.
+- Le but de Calori à Pérouse : 49e ou 53e minute selon les sources. La page dit « quelques minutes après » la reprise.
+- Les sept points de Saint-Étienne en 2001 : une source ne parle que du retrait. RSSSF précise qu'ils ont été rendus. Retenu RSSSF, dont le classement tombe juste.
+
+**De mémoire, à relire si un lecteur conteste :** quelques repères connus de tous n'ont pas de lien au bas de la page. Ce sont la date de naissance de Trezeguet, Guivarc'h titulaire en finale du Mondial 1998, les sept titres de Lyon après 2001, le passé de formateur de Denoueix, la blessure de Van Basten qui ne guérit pas, et le doublé d'Arsenal en 1998.
 
 **Ce qui vient du jeu, pas d'une source extérieure :** les âges et les clubs de quelques joueurs (Zidane, Henry, Thuram, Anelka en 1995-96 ; Barthez, Desailly, Deschamps en 1993-94), lus dans les effectifs déjà relevés.
 
@@ -69,6 +92,12 @@ Quatre retouches, sans toucher aux règles, à la version ni aux sauvegardes :
 - `harness.cjs`, `harness-accueil.cjs` et `harness-cadenas.cjs` : tous verts.
 - Pas vérifié : les données structurées dans l'outil de Google lui-même, qui demande une page en ligne.
 
+**Au deuxième passage :**
+- Site assemblé de nouveau avec la commande de `publication.yml`. Les quatorze pages ouvertes au téléphone et sur ordinateur : rien ne déborde, aucune image absente, aucune erreur.
+- 187 liens internes contrôlés, aucun mort. Données structurées lisibles, titres et descriptions tous différents, adresses canoniques justes, plan du site complet.
+- `index.html` n'a pas changé pendant ce passage. Les trois harnais ont été relancés quand même : tous verts.
+- Les liens vers les sources extérieures ont servi à écrire, mais n'ont pas été testés un par un dans un navigateur.
+
 ## Ce qui attend un choix de Vincent
 
 1. **Quelle version garder.** Conseil : celle de cette branche, déjà rangée et vérifiée, puis y reprendre les pages des deux autres versions qui lui manquent, s'il y en a. Ensuite seulement, mettre en ligne en réunissant la branche dans `main`.
@@ -79,8 +108,9 @@ Quatre retouches, sans toucher aux règles, à la version ni aux sauvegardes :
 
 ## Ce qui reste à faire
 
-- Les saisons ouvertes suivantes : D1 1990-91, D1 1996-97, D1 2000-01, Premier League 1996-97 et 1999-2000, Serie A 1993-94 et 1999-2000.
-- Les pages par pays, ensuite.
+- Les saisons ouvertes suivantes, par intérêt pour un lecteur français : Ligue 1 2011-12 (le titre de Montpellier), 2008-09 (Bordeaux fait tomber Lyon), 2002-03, puis Premier League 1999-2000 et 1993-94, Serie A 1996-97 et 2005-06.
+- La page « France » : six saisons sont racontées, elle peut se faire. L'Italie en a trois et l'Angleterre deux, il en faut quatre.
+- Le sommaire parle des « années 90 ». Son titre sera à élargir quand arriveront les saisons d'après 2001.
 - Alléger la page d'accueil (sortir le programme du jeu dans un fichier à part) aiderait aussi Google et les téléphones. C'est un vrai chantier, à décider à part.
 
 ## À soumettre à la Search Console, une fois en ligne, dans cet ordre
@@ -92,10 +122,18 @@ D'abord le plan du site : `https://multiplex.club/sitemap.xml`. Puis, une par un
 3. `https://multiplex.club/saisons/`
 4. `https://multiplex.club/saisons/division-1-1995-96/`
 5. `https://multiplex.club/stades/`
-6. `https://multiplex.club/saisons/premier-league-1995-96/`
-7. `https://multiplex.club/saisons/division-1-1993-94/`
-8. `https://multiplex.club/saisons/division-1-1999-2000/`
-9. `https://multiplex.club/saisons/serie-a-1990-91/`
+6. `https://multiplex.club/saisons/division-1-2000-01/`
+7. `https://multiplex.club/saisons/division-1-1990-91/`
+8. `https://multiplex.club/saisons/division-1-1996-97/`
+9. `https://multiplex.club/saisons/division-1-1993-94/`
+10. `https://multiplex.club/saisons/premier-league-1995-96/`
+11. `https://multiplex.club/saisons/serie-a-1999-2000/`
+12. `https://multiplex.club/saisons/division-1-1999-2000/`
+13. `https://multiplex.club/saisons/premier-league-1996-97/`
+14. `https://multiplex.club/saisons/serie-a-1990-91/`
+15. `https://multiplex.club/saisons/serie-a-1993-94/`
+
+Google limite le nombre de demandes par jour : les dix premières un jour, le reste le lendemain.
 
 ## Ajouter une page
 
@@ -103,4 +141,5 @@ D'abord le plan du site : `https://multiplex.club/sitemap.xml`. Puis, une par un
 2. `node docs/pages/images-partage.cjs <adresse>` pour l'image de partage (demande Playwright).
 3. `node docs/pages/construit-pages.cjs` écrit les pages, le plan du site et `robots.txt`.
 
-Les nombres de saisons et de clubs sont lus dans le jeu. Après l'arrivée d'une saison, relancer l'étape 3. `captures-stades.cjs` refait les images des stades.
+Les nombres de saisons et de clubs sont lus dans le jeu. Après l'arrivée d'une saison, relancer l'étape 3. `captures-stades.cjs` refait les images des stades. `captures-direct.cjs` photographie un match en direct de la saison voulue.
+Un club puni de points se déclare dans le tableau : `retraits: { "Middlesbrough": 3 }`.
