@@ -133,7 +133,7 @@ Le ton : léger, un peu moqueur, jamais méchant, comme un commentateur du samed
 
 6. **La page « Privacy ».** C'est un texte qui t'engage : relis `anglais/confidentialite-en.html` avant la mise en ligne.
 
-7. **Deux défauts repérés dans le jeu français**, que je n'ai pas touchés. Quand un joueur libre vient d'un club suivi d'une remarque, la phrase du mercato donne : « Le nouvel entraîneur de Inter Milan, brouillé avec Lippi lui a fait comprendre… ». Et l'écran Europe annonce encore « C2 » après 1999, alors que le vainqueur de la coupe part en C3. Les deux sont réglés en anglais. Veux-tu la même correction en français ?
+7. **Deux défauts repérés dans le jeu français**, que je n'ai pas touchés. Quand un joueur libre vient d'un club suivi d'une remarque, la phrase du mercato donne : « Le nouvel entraîneur de Inter Milan, en froid avec Lippi lui a fait comprendre… ». Et l'écran Europe annonce encore « C2 » après 1999, alors que le vainqueur de la coupe part en C3. Les deux sont réglés en anglais. Veux-tu la même correction en français ?
 
 ## Mettre en ligne, le jour venu
 
