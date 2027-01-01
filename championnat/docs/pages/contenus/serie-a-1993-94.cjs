@@ -20,7 +20,7 @@ module.exports = {
 
 <h2>Champion au ralenti, géant à Athènes</h2>
 <p>La fin est étonnante. Milan bat l'Inter 2-1 le 20 mars et ne gagne plus un seul match de championnat : deux défaites, quatre nuls. Il avait pris assez d'avance. Un 2-2 contre l'Udinese, le 17 avril, suffit pour le titre.</p>
-<p>Un mois plus tard, à Athènes, il joue la finale de la Ligue des champions contre le Barcelone de Johan Cruyff. Baresi et Costacurta sont suspendus. On attend une leçon des Catalans, c'est Milan qui la donne 4-0 : deux buts de Massaro, un de Dejan Savićević, un de Desailly.</p>`,
+<p>Un mois plus tard, à Athènes, il joue la finale de la Ligue des champions contre le Barcelone de Johan Cruyff. Baresi et Costacurta sont suspendus. On attend une leçon des Catalans, c'est Milan qui la donne, 4-0 : deux buts de Massaro, un de Dejan Savićević, un de Desailly.</p>`,
   tableau: { titre: "Le classement final", vdeux: true, lignes: [
     ["AC Milan",19,12,3,36,15,50,"Champion"],["Juventus",17,13,4,58,25,47],["Sampdoria",18,8,8,64,39,44],["Lazio",17,10,7,55,40,44],["Parme",17,7,10,50,35,41],["Naples",12,12,10,41,35,36],["Roma",10,15,9,35,30,35],["Torino",11,12,11,39,37,34],["Foggia",10,13,11,46,46,33],["Cremonese",9,14,11,41,41,32],["Genoa",8,16,10,32,40,32],["Cagliari",10,12,12,39,48,32],["Inter",11,9,14,46,45,31,"Vainqueur de la Coupe de l'UEFA"],["Reggiana",10,11,13,29,37,31],["Plaisance",8,14,12,32,43,30,"Relégué"],["Udinese",7,14,13,35,48,28,"Relégué"],["Atalanta",5,11,18,35,65,21,"Relégué"],["Lecce",3,5,26,28,72,11,"Relégué"]] },
   apresTableau: `

@@ -85,7 +85,8 @@ const COMPTEUR = `<script>if(location.protocol==="https:"&&/(^|\\.)multiplex\\.c
 function controleTableau(p) {
   const L = p.tableau.lignes, v = p.tableau.vdeux ? 2 : 3, m = L.map(l => l[1] + l[2] + l[3]);
   if (new Set(m).size !== 1 || m[0] !== 2 * (L.length - 1)) erreurs.push(p.adresse + " : nombre de matchs incohérent " + [...new Set(m)]);
-  for (const l of L) if (l[1] * v + l[2] !== l[6]) erreurs.push(`${p.adresse} : ${l[0]} devrait avoir ${l[1] * v + l[2]} points, pas ${l[6]}`);
+  const pts = l => l[1] * v + l[2] - ((p.tableau.retraits || {})[l[0]] || 0); // retraits : { club : points de sanction }
+  for (const l of L) if (pts(l) !== l[6]) erreurs.push(`${p.adresse} : ${l[0]} devrait avoir ${pts(l)} points, pas ${l[6]}`);
   const som = i => L.reduce((a, l) => a + l[i], 0);
   if (som(1) !== som(3)) erreurs.push(p.adresse + ` : ${som(1)} victoires pour ${som(3)} défaites`);
   if (som(4) !== som(5)) erreurs.push(p.adresse + ` : ${som(4)} buts pour, ${som(5)} contre`);
