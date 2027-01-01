@@ -6,8 +6,8 @@ Demande de Vincent du 23 décembre 2026 : « avoir plus de stades, plein de stad
 ## Où on en est
 
 - **Au départ : 16 fiches.** Les saisons ouvertes (France, Angleterre, Italie) comptent 249 stades différents. 233 n'avaient pas de fiche.
-- **Au 31 décembre : 27 fiches pour 29 noms de stades.** Il en reste 220 sans fiche.
-- Les planches : `docs/planches-stades/2026-12-30.jpg` et `docs/planches-stades/2026-12-31.jpg` (nos propres rendus, deux vues par stade).
+- **Au 1er janvier : 33 fiches pour 35 noms de stades.** Il en reste 214 sans fiche.
+- Les planches : `2026-12-30.jpg`, `2026-12-31.jpg` et `2027-01-01.jpg`, dans `docs/planches-stades/` (nos propres rendus, deux vues par stade).
 - Les passages du 24 au 29 décembre n'avaient rien laissé sur GitHub. Celui du 30 a pu pousser normalement.
 - **À rapprocher** : le passage du 27 décembre a laissé son travail dans un fichier, `chantier-vrais-stades-2026-12-27.bundle`, joint à sa conversation. Ce fichier n'était pas accessible le 30. Ses fiches ne sont donc pas ici, et certaines peuvent faire double emploi avec celles du 30.
 
@@ -87,6 +87,47 @@ matériaux cités**, sauf mention contraire. Partout, le toit couvre un peu moin
 - **Doutes** : deux niveaux dessinés au lieu de trois pour la tribune principale. Le coin entre Bullens Road et Gwladys Street est relié en vrai ; il est ouvert ici. L'église du coin et les croisillons des balcons ne sont pas dessinés. **L'éclairage** : une source décrit quatre pylônes posés en 1957 sans dire quand ils sont partis ; la fiche met les projecteurs sur les toits, de mémoire. Le bleu des murs est de mémoire. Avant 1994, Park End était différente.
 - **Sources** : [Wikipédia](https://en.wikipedia.org/wiki/Goodison_Park), [Football Ground Guide](https://footballgroundguide.com/clubs/goodison-park-everton), [Football Tripper](https://footballtripper.com/?p=187), [The Stadium Guide](https://www.stadiumguide.com/goodison/).
 
+## Faits le 1er janvier 2027
+
+Aucune photo n'a pu être ouverte ce jour-là non plus. **Les couleurs des murs et des toits sont de mémoire**, sauf mention
+contraire. Le toit couvre souvent un peu moins qu'en vrai pour laisser voir la pelouse.
+
+### Marcel-Picot, Nancy (`Marcel-Picot`)
+- **Vérifié** : état d'après les travaux de 1999 à 2003 ; enceinte entièrement fermée ; 20 087 places, toutes assises et couvertes ; tribunes d'angle ; environ 21 mètres de haut (estimation de la source).
+- **Doutes** : aucune source ne donne le nombre d'étages en tribune. La tribune principale en a deux ici et les autres un seul : c'est une supposition. L'éclairage sous le toit, le gris des murs et le bord rouge du toit ne sont pas vérifiés. Avant 1999, le stade était ouvert et dépareillé ; le jeu montre pourtant la version moderne dès 1990.
+- **Sources** : [site du club](https://www.asnl.net/72/stade_presentation), [PSS](https://www.pss-archi.eu/immeubles/FR-54526-16264.html), [Alynia, un des architectes](https://www.alynia-architecten.nl/?p=1015), [The Stadium Guide](https://www.stadiumguide.com/?p=1487).
+
+### Auguste-Bonal, Sochaux (`Auguste-Bonal`)
+- **Vérifié** : état de 2000 ; gradins continus, entièrement couverts ; deux étages au nord, au sud et à l'est ; charpente en épicéa du Haut-Jura, d'où les poutres couleur bois.
+- **Doutes** : les angles arrondis viennent de la « parfaite continuité des gradins » décrite par l'architecte, sans plus de détail. La tribune ouest, celle des loges, est dessinée à un seul étage par déduction. L'éclairage sous le toit n'est pas vérifié. **Les sièges sont bleus en vrai** ; le jeu les peint surtout en jaune, la couleur du club. Avant 1997, le stade était tout autre.
+- **Sources** : [L2 Architectes](https://www.l2architectes.com/projets/stade-auguste-bonal-20-005-places/), [Montagnes du Jura](https://en.montagnes-du-jura.fr/sit/le-stade-bonal), [Arianis](https://arianis.fr/stade-bonal), [StadiumDB](https://stadiumdb.com/stadiums/fra/stade_auguste_bonal), [Techno-Science](https://www.techno-science.net/fr/definitions/stade-auguste-bonal).
+
+### White Hart Lane, Tottenham (`White Hart Lane`)
+- **Vérifié** : état de 1998 ; stade entièrement fermé ; quatre tribunes à deux étages ; plus de pylônes depuis 1990, les projecteurs sont sur les tribunes est et ouest.
+- **Doutes** : la tribune est un peu plus haute que les autres ici ; c'est de mémoire. Le coq doré et les deux écrans géants dans le toit ne sont pas dessinés. Les quelques piliers de la tribune est non plus. De 1990 à 1998, la tribune nord n'avait qu'un étage. La brique claire des murs est de mémoire.
+- **Sources** : [Wikipédia](https://en.wikipedia.org/wiki/White_Hart_Lane), [Around the Grounds](https://www.aroundthegrounds.org/grounds-hub/other-grounds/white-hart-lane/), [The Stadium Guide](https://www.stadiumguide.com/whitehartlane/), [StadiumDB](https://stadiumdb.com/stadiums/eng/white_hart_lane).
+
+### Stamford Bridge, Chelsea (`Stamford Bridge`)
+- **Vérifié** : état de 2001 ; quatre côtés droits, près de la pelouse ; la tribune est de 1974, à trois étages, et la tribune ouest de 2001, à trois étages aussi, dominent ; Matthew Harding et Shed End, derrière les buts, en ont deux.
+- **Doutes** : deux étages dessinés au lieu de trois. **Les coins sont ouverts ici, de mémoire ; certains sont peut-être reliés en vrai.** L'éclairage sur les toits et la brique des murs ne sont pas vérifiés. De 1990 à 1994, le stade gardait la forme d'un grand ovale avec des gradins debout loin de la pelouse : le jeu montre pourtant la version de 2001.
+- **Sources** : [Soccerblog, visite de 2007](https://soccerblog-craig.blogspot.com/2007/09/stamford-bridge.html), [TFC Stadiums](https://tfcstadiums.com/stamford-bridge-architecture/), [stamford-bridge.com](https://stamford-bridge.com/bridge.php), [Football Ground Guide](https://footballgroundguide.com/clubs/chelsea).
+
+### St James' Park, Newcastle (`St James' Park`)
+- **Vérifié** : état de 2000 ; Milburn Stand et Leazes End, côte à côte, à deux étages et bien plus hauts que le reste ; East Stand et Gallowgate End, à un seul étage ; les quatre coins fermés ; toit de verre d'un seul tenant sur les deux grandes tribunes.
+- **Doutes** : le verre est rendu par un blanc opaque. Au coin des deux grandes tribunes, le toit descend d'une marche, alors qu'il est d'un seul tenant en vrai. L'éclairage sous le toit n'est pas vérifié. **De 1993 à 2000, les quatre côtés avaient à peu près la même hauteur** ; le jeu montre déjà la version de 2000.
+- **Sources** : [Wikipédia](https://en.wikipedia.org/wiki/St_James%27_Park), [Football Tripper](https://footballtripper.com/?p=198), [The Stadium Guide](https://www.stadiumguide.com/stjamespark/), [Football Ground Guide](https://footballgroundguide.com/clubs/st-james-park-newcastle-united).
+
+### Ewood Park, Blackburn (`Ewood Park`)
+- **Vérifié** : état de 1994 ; Jack Walker Stand (11 000 places), Blackburn End et Darwen End (8 000 chacune), à deux étages et qui se ressemblent ; Riverside Stand, de 1988, à un seul étage et la plus petite.
+- **Doutes** : les pylônes, les toits blancs et la brique rouge ne viennent que de la description d'une affiche vendue en ligne, une source faible. Les coins ouverts sont de mémoire. De 1990 à 1994, le stade était plus ancien et plus petit.
+- **Sources** : [Wikipédia](https://en.wikipedia.org/wiki/Ewood_Park), [Football Tripper](https://footballtripper.com/?p=1821), [Football Ground Guide](https://footballgroundguide.com/clubs/ewood-park-blackburn-rovers), [To The 92](https://tothe92.co.uk/groundguide/blackburn.html), [l'affiche](https://www.fab-art.co/products/ewood-park-blackburn-aerial-painting-art-print-49585-1793721241790).
+
+## Contrôles du 1er janvier
+
+- Rendu regardé dans le jeu pour les six clubs : écran Club et match, au téléphone (390 px) et sur ordinateur (1366 px), et la vue en grand des deux côtés. Rien ne flotte et la pelouse reste visible. Personne n'a comparé ces rendus à une photo.
+- Corrigé en route : une marche dans le toit à Nancy et à Sochaux, et les tribunes de Stamford Bridge, qui mordaient sur la touche. À Newcastle, un toit en pente douce a été essayé puis retiré : il flottait au-dessus du vide.
+- `harness-stade.cjs`, `harness-match3d.cjs`, `harness-accueil.cjs` et `harness.cjs` : tous verts.
+
 ## Contrôles du 31 décembre
 
 - Rendu regardé dans le jeu pour les six clubs : écran Club, vue en grand des deux côtés et match, au téléphone (390 px) et sur ordinateur (1366 px). Rien ne flotte et la pelouse reste visible. Personne n'a comparé ces rendus à une photo.
@@ -102,25 +143,22 @@ matériaux cités**, sauf mention contraire. Partout, le toit couvre un peu moin
 
 ## À trancher par Vincent
 
-- **Un stade reconstruit sans changer de nom** (Rennes, Toulouse, La Mosson, le Vélodrome) n'a qu'une fiche, donc qu'un seul visage de 1990 à 2018. Une fiche par époque demanderait une petite retouche du jeu. Elle n'a pas été faite. Villa Park et le Roudourou sont dans le même cas.
-- **L'extérieur des virages** prend la couleur des sièges, pas celle de la façade. Cela se voit à Nice (rouge) et à Caen (bleu nuit), comme déjà à Strasbourg. La correction est petite, mais elle touche le moteur 3D et changerait aussi des stades déjà validés : elle attend un accord.
+- **Un stade reconstruit sans changer de nom** (Rennes, Toulouse, La Mosson, le Vélodrome) n'a qu'une fiche, donc qu'un seul visage de 1990 à 2018. Une fiche par époque demanderait une petite retouche du jeu. Elle n'a pas été faite. Villa Park, le Roudourou et les six stades du 1er janvier sont dans le même cas. C'est à Stamford Bridge et à St James' Park que l'écart se voit le plus.
+- **L'extérieur des virages** prend la couleur des sièges, pas celle de la façade. Cela se voit à Nice (rouge), à Caen (bleu nuit), à Nancy (rouge), à Sochaux (bleu) et à Newcastle (noir), comme déjà à Strasbourg. La correction est petite, mais elle touche le moteur 3D et changerait aussi des stades déjà validés : elle attend un accord.
 
 ## Prochaine étape
 
-1. **Marcel-Picot, Nancy** : mis de côté, car la hauteur des tribunes et les toits manquent. Déjà trouvé : [site du club](https://www.asnl.net/73/stade_presentation) (depuis 2002, stade entièrement fermé, 20 087 places assises et couvertes ; avant, tribune Hazotte de 1973 et deux tribunes de 1978 derrière les buts) et [The Stadium Guide](https://www.stadiumguide.com/?p=1487).
-2. **Pierre-Mauroy, Lille** : bien documenté ([Detail](https://www.detail.de/de_en/multi-purpose-venue-grand-stade-de-lille-metropole-16641), [Greisch](https://www.greisch.com/en/projet/pierre-mauroy-stadium-in-lille/)). Ses deux poutres géantes au-dessus du toit demandent une nouvelle pièce dans le moteur. `Grand Stade Lille Métropole` partagera sa fiche.
-3. **Matmut Atlantique, Bordeaux** : sa forêt de fines colonnes blanches demande aussi une nouvelle pièce.
-4. **Auguste-Bonal, Sochaux** : presque prêt. Déjà trouvé : tribunes à deux niveaux, couvertes, en partie sur des poutres de bois, refaites de 1997 à 2000 en s'inspirant de d'Ornano ([StadiumDB](https://stadiumdb.com/stadiums/fra/stade_auguste_bonal), [Techno-Science](https://www.techno-science.net/fr/definitions/stade-auguste-bonal), [The Stadium Guide](https://www.stadiumguide.com/?p=3290)). Il manque les coins et l'éclairage.
-5. **Stade du Ray, Nice** : tribune d'honneur de 1952 à l'est, démolie en 1992 et remplacée par une tribune tubulaire provisoire ; grande tribune de 1979 en face ; environ 20 mètres de haut ([PSS](https://www.pss-archi.eu/immeubles/FR-06088-8659.html)). Il manque les toits, les pylônes et les tribunes derrière les buts.
-6. Ensuite : Furiani, Le Moustoir, puis l'Angleterre (White Hart Lane, Stamford Bridge, St James' Park, Ewood Park, Boleyn Ground).
+1. **Pierre-Mauroy, Lille** : bien documenté ([Detail](https://www.detail.de/de_en/multi-purpose-venue-grand-stade-de-lille-metropole-16641), [Greisch](https://www.greisch.com/en/projet/pierre-mauroy-stadium-in-lille/)). Ses deux poutres géantes au-dessus du toit demandent une nouvelle pièce dans le moteur. `Grand Stade Lille Métropole` partagera sa fiche.
+2. **Matmut Atlantique, Bordeaux** : sa forêt de fines colonnes blanches demande aussi une nouvelle pièce.
+3. **Stade du Ray, Nice** : tribune d'honneur de 1952 à l'est, démolie en 1992 et remplacée par une tribune tubulaire provisoire ; grande tribune de 1979 en face ; environ 20 mètres de haut ([PSS](https://www.pss-archi.eu/immeubles/FR-06088-8659.html)). Il manque les toits, les pylônes et les tribunes derrière les buts.
+4. **Boleyn Ground, West Ham** : bien documenté. Tribune ouest de 2001, 15 000 places, deux étages et deux rangées de loges, avec deux tourelles en façade ; Bobby Moore Stand (1993) et Centenary Stand (1995) à deux étages ; East Stand de 1969, la plus petite ([copie de l'article Wikipédia](https://dic.academic.ru/dic.nsf/enwiki/707213), [Around the Grounds](https://www.aroundthegrounds.org/grounds-hub/other-grounds/boleyn-ground/), [StadiumDB](https://stadiumdb.com/stadiums/eng/upton_park)). Les deux tourelles, sa signature, demandent une nouvelle pièce : le moteur ne sait en poser que quatre, une par coin.
+5. Ensuite : Furiani, Le Moustoir, puis l'Angleterre (Elland Road, Hillsborough, Maine Road, Selhurst Park), puis l'Italie (San Paolo, Artemio Franchi).
 
 ## Liste restante
 
 Les noms sont ceux du jeu. Les années vont de la première à la dernière saison de départ où le club y joue, première et deuxième divisions confondues.
 
 ### France, stades vus en première division
-- Auguste-Bonal : FC Sochaux 1990-2018 (20 saisons d'élite, 18000/20000 places)
-- Marcel-Picot : AS Nancy-Lorraine 1990-2018 (16 saisons d'élite, 20000 places)
 - Furiani : SC Bastia 1990-2016 (16 saisons d'élite, 10500/16500 places)
 - Stade du Ray : OGC Nice 1990-2012 (15 saisons d'élite, 17000 places)
 - Le Moustoir : FC Lorient 1995-2018 (14 saisons d'élite, 15000/18500 places)
@@ -158,10 +196,6 @@ Les noms sont ceux du jeu. Les années vont de la première à la dernière sais
 - Grand Stade Lille Métropole : LOSC Lille 2012-2012 (1 saisons d'élite, 50000 places)
 
 ### Angleterre, stades vus en première division
-- White Hart Lane : Tottenham Hotspur 1990-2009 (20 saisons d'élite, 36200 places)
-- Stamford Bridge : Chelsea 1990-2009 (20 saisons d'élite, 31800/42400 places)
-- St James' Park : Newcastle United 1990-2009 (16 saisons d'élite, 36600/52200 places)
-- Ewood Park : Blackburn Rovers 1990-2009 (16 saisons d'élite, 22000/31400 places)
 - Boleyn Ground : West Ham United 1990-2009 (15 saisons d'élite, 26000/35300 places)
 - Selhurst Park : Wimbledon 1991-2002, Crystal Palace 1990-2008, Charlton Athletic 1990-1990 (15 saisons d'élite, 26300 places)
 - Elland Road : Leeds United 1990-2005 (14 saisons d'élite, 40200 places)
