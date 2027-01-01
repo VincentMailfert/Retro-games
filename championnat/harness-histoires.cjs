@@ -258,6 +258,8 @@ console.log("A4) La moustache du président, tous les chemins");
     G.journee = 34; if (A.cond()) FAUTES.add("s'arme trop tard pour finir"); ok(ici === 3, `${pays} ${an} : parcouru depuis ${G.monClub}, division de ${G.clubs.length}`);
   }
   ok(CAS.size === 3, "les trois fins de course ont eu lieu : sortis, toujours dedans, retombés"); ok(chemins > 500 && FINS.size >= 3, `${chemins} chemins menés jusqu'à ${FINS.size} dénouements différents`);
+  { ouvre(DECORS[0][2], 12, 2); const G = api.getG(); G.journee = 28; rang(G.clubs.length); const arme = (fait, h, v) => { G.arc = null; G._arcFait = fait; G.arcsVus = v || {}; avec(h, () => reel(() => api.armeArc())); return G.arc && G.arc.id; };
+    ok(arme(true, 0.01) === "moustache", "au printemps, dans la zone rouge, elle s'ouvre même après un premier feuilleton"); ok(!arme(true, 0.01, { moustache: 1 }), "mais une seule fois"); rang(5); ok(!arme(true, 0.01), "et aucun autre ne vient en second"); }
   const G = ouvre(cleDe("ITA", 1996), 12); G.journee = 16; const vrai = G.calendrier.slice(16).filter(d => d.length).length;
   ok(vrai < G.calendrier.length - 16 && api.matchsRestants() === vrai, `dans une division de dix-huit, les trêves ne comptent pas comme des matchs (${vrai}, et non ${G.calendrier.length - 16})`);
 }
@@ -310,7 +312,7 @@ const NEUFS = ["caricature", "cabestan", "prime_radio", "panneau", "gala", "stag
     if (id === "car" && !txt.includes(api.prochainMatchDe(api.getG()).nom)) FAUTES.add("car : mauvais adversaire");
     if (id === "chanson" && !txt.includes(cible.nom + " et ses 12 buts")) FAUTES.add("chanson : mauvais buteur ou mauvais compte");
     if (id === "classeur" && !txt.includes(cible.nom + " vous est prêté par " + api.preteurDe(cible).nom)) FAUTES.add("classeur : mauvais prêteur");
-    if (id === "tableau3" && !(txt.includes(api.dernierMatchClub().adv + " 5 - 1") && txt.includes("un 3 - 1"))) FAUTES.add("tableau3 : mauvais score");
+    if (id === "tableau3" && !(txt.includes("5 - 1 contre " + api.dernierMatchClub().adv) && txt.includes("un 3 - 1"))) FAUTES.add("tableau3 : mauvais score");
     if (id === "pari_derby" && !(txt.includes("perdu 3 - 1") && txt.includes(api.dernierMatchClub().adv))) FAUTES.add("pari_derby : mauvais score ou mauvais rival");
     if (id === "neige" && !(txt.includes(api.prochainMatchDe(api.getG()).nom) && api.moisJeu() <= 1)) FAUTES.add("neige : mauvais visiteur ou mauvais mois");
     if (id === "memoires" && !txt.includes("4ᵉ saison")) FAUTES.add("memoires : mauvais compte de saisons");

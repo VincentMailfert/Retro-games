@@ -24035,7 +24035,7 @@ const INCIDENTS=[
    {lib:()=>`Engager M. Castagnier pour tout le monde (${MM(0.2e6)})`, issue:j=>{ if(Math.random()<0.5){ effClub({arg:-0.2e6,conf:+6,moral:-3}); return `Tout l'effectif au lit à 21 h 40, oreiller ferme. Le président rêve de lui confier la buvette. Les joueurs rêvent aussi, mais plus tôt qu'avant.`; } effClub({arg:-0.2e6,conf:-4,moral:+4}); return `Le deuxième soir, le vestiaire lui a appris la belote. On l'a retrouvé à quatre heures, avec de la moutarde sur sa cravate. Il est très aimé.`; }},
   ]},
  /* ---------- Quatrième passage (02/01/2027) : la tisane des matchs nuls, le tableau à trois, le pari du derby, la neige, les mémoires, le ventre mou. ---------- */
- {id:"tisane", poids:3, club:true, test:()=>{ const f=clubById(G.monClub).forme.slice(-3); return f.length===3 && f.every(x=>x===0); },
+ {id:"tisane", poids:9, club:true, test:()=>{ const f=clubById(G.monClub).forme.slice(-3); return f.length===3 && f.every(x=>x===0); },
   txt:()=>`Trois matchs nuls de rang. La maison Sommeval, tisanes et sirops, a téléphoné au club : elle voudrait projeter votre dernière mi-temps à ses clients qui dorment mal. Elle propose aussi un panneau au bord du terrain : « Ici, on se repose. »`,
   choix:[
    {lib:()=>`Signer pour le panneau (${MM(0.6e6)} pour le club)`, issue:()=>{ effClub({arg:+0.6e6,conf:+2,moral:-6}); return `Le trésorier est aux anges. Il est posé juste derrière le but adverse. Vos attaquants ne l'ont pas encore vu de près, et c'est bien le problème.`; }},
@@ -24043,15 +24043,15 @@ const INCIDENTS=[
    {lib:"Faire goûter la tisane au vestiaire, pour voir", issue:()=>{ if(Math.random()<0.5){ effClub({moral:+5,conf:+2}); return `Tout le monde au lit à neuf heures, et des jambes de vingt ans le lendemain. La maison Sommeval réclame une attestation. Vous cherchez encore la formule.`; } effClub({moral:-2,conf:-5}); return `Elle marche très bien. À la séance vidéo de quatorze heures, seul le président avait les yeux ouverts, et il regardait les joueurs.`; }},
   ]},
  // le tableau à chiffres de bois : au lendemain d'une large victoire à domicile, et jamais quand le stade a son écran géant
- {id:"tableau3", poids:3, a:2004, club:true, test:()=>{ const d=dernierMatchClub(); return !!d && d.dom && d.mes>=4 && d.ses<=3 && !(G.stade&&G.stade.ecran); },
-  txt:()=>{ const d=dernierMatchClub(); return `Vous avez battu ${d.adv} ${d.mes} - ${d.ses}, mais le tableau d'affichage s'est arrêté à 3. M. Célestin, qui accroche les chiffres depuis toujours, n'en a pas de plus grand : « On ne m'avait pas prévenu. » La moitié de la ville est rentrée en croyant à un 3 - ${d.ses}.`; },
+ {id:"tableau3", poids:5, a:2004, club:true, test:()=>{ const d=dernierMatchClub(); return !!d && d.dom && d.mes>=4 && d.ses<=1 && !(G.stade&&G.stade.ecran); },
+  txt:()=>{ const d=dernierMatchClub(); return `${d.mes} - ${d.ses} contre ${d.adv} : une large victoire, sauf que le tableau d'affichage s'est arrêté à 3. M. Célestin, qui accroche les chiffres depuis toujours, n'en a pas de plus grand : « On ne m'avait pas prévenu. » La moitié de la ville est rentrée en croyant à un 3 - ${d.ses}.`; },
   choix:[
    {lib:()=>`Acheter un tableau lumineux (${MM(0.7e6)})`, issue:()=>{ effClub({arg:-0.7e6,moral:+5,buzz:+1}); return `Il clignote, il joue de la musique et il donne l'heure. M. Célestin est responsable de la prise. Vos attaquants restent après la séance, juste pour lire leur nom.`; }},
    {lib:"Lui faire peindre un 4, un 5 et, soyons fous, un 6", issue:()=>{ effClub({conf:+5,moral:-4}); return `Il a peint toute la nuit. Le président a vu le 6, et il en a fait un objectif. Vos attaquants ont demandé à M. Célestin de le ranger tout en bas de la pile.`; }},
    {lib:"Ne rien changer : au-delà de trois, c'est de l'orgueil", issue:()=>{ effClub({reput:+5,moral:-4},"une leçon de modestie"); return `La formule a fait le tour du pays, et on vous trouve une élégance folle. Vos attaquants, eux, aimeraient savoir si le quatrième but comptait.`; }},
   ]},
  // le pari du derby : seulement au lendemain d'un derby perdu, avec son vrai score
- {id:"pari_derby", poids:5, club:true, test:()=>{ const d=dernierMatchClub(); return !!d && d.mes<d.ses && RIVAL[G.monClub]===d.id; },
+ {id:"pari_derby", poids:14, club:true, test:()=>{ const d=dernierMatchClub(); return !!d && d.mes<d.ses && RIVAL[G.monClub]===d.id; },
   txt:()=>{ const d=dernierMatchClub(); return `Le président avait parié avec celui de ${d.adv} : le perdant du ${motDerby(G.monClub,d.id)} servirait les saucisses chez l'autre, un midi entier, en tablier. Vous avez perdu ${d.ses} - ${d.mes}. Il a soudain très mal au dos, et il vous regarde.`; },
   choix:[
    {lib:"Prendre le tablier à sa place", issue:()=>{ effClub({conf:+7,moral:-5}); return `Deux cents saucisses, trois brûlures et beaucoup de conseils tactiques. Le dos du président va mieux. Vos joueurs ont vu les photos, et ils regardent désormais leurs assiettes.`; }},
@@ -24075,7 +24075,7 @@ const INCIDENTS=[
    {lib:"Laisser le vestiaire écrire sa version", issue:()=>{ if(Math.random()<0.5){ effClub({moral:+6,reput:+3,conf:-2},"un livre à vingt-deux mains"); return `« Il crie, mais c'est lui qui dort mal. » La phrase est en quatrième de couverture. À la boulangerie, on vous a offert un croissant sans rien dire.`; } effClub({moral:+5,reput:-2,conf:-6},"un chapitre sur les causeries"); return `Un chapitre entier est consacré à vos causeries, avec les durées. Dans un autre, le président découvre son surnom. Il a demandé une deuxième édition, sans ce chapitre.`; }},
   ]},
  // le ventre mou : le calcul du trésorier est vrai, trois points par match restant n'y changent plus rien
- {id:"ventre_mou", poids:4, club:true, test:()=>G.journee>=30 && ventreMou(),
+ {id:"ventre_mou", poids:6, club:true, test:()=>G.journee>=30 && ventreMou(),
   txt:()=>{ const n=matchsRestants(); return `Encore ${n>1?n+" matchs":"un match"}, et vous êtes ${ordinal(rangDe(G).rang)}. Le trésorier a fait le calcul : en championnat, plus rien à gagner, plus rien à craindre. Ce matin, une agence de voyages a déposé des brochures au vestiaire. La causerie a surtout porté sur les palmiers.`; },
   choix:[
    {lib:"Confisquer toutes les brochures", issue:()=>{ effClub({conf:+5,moral:-6}); return `Il y en avait un carton plein. Le président vous félicite pour votre fermeté, et il demande si vous pouvez lui mettre de côté celle des Baléares.`; }},
@@ -34184,6 +34184,8 @@ function ecranTrophees(){
    ===================================================================== */
 const app=document.getElementById("app");
 const fiche=document.getElementById("fiche");
+// le récit d'une fenêtre : un score, un guillemet ou un « ! » ne se retrouvent jamais seuls en début de ligne
+function escTexte(s){ return esc(s).replace(/« /g,"«\u00a0").replace(/ (?=[»:;!?])/g,"\u00a0").replace(/(\d) - (?=\d)/g,"$1\u00a0-\u00a0"); }
 function esc(s){return accorde(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 /* =====================================================================
    FENÊTRES MAISON — plus une seule boîte du navigateur (v1.05)
@@ -36628,7 +36630,7 @@ function ouvreIncident(suite){
   fiche.innerHTML=`<div class="fbox" style="max-width:470px;background:#0b1626;border:2px solid ${inc.bon?"#62c462":"#ffd24a"};box-shadow:0 0 40px rgba(0,0,0,.85);padding:14px">
     <h2 style="color:${inc.bon?"#62c462":"#ffd24a"}">${titres[inc.id]||"VIE DU CLUB"}</h2>
     ${IMG_MOMENT["inc_"+inc.id]?`<img class="momImg" src="${PICK(IMG_MOMENT["inc_"+inc.id])}" alt="">`:""}
-    <p style="margin:6px 0">${esc(corps)}</p>
+    <p style="margin:6px 0">${escTexte(corps)}</p>
     <div id="incChoix">${inc.choix.map((c,i)=>`<button class="big incBtn" data-i="${i}" style="display:block;width:100%;margin:6px 0;text-align:left;padding:10px 12px">${esc(libChoix(c,j,k))}</button>`).join("")}</div>
     <div id="incRes"></div></div>`;
   fiche.style.display="flex";
@@ -36642,7 +36644,7 @@ function ouvreIncident(suite){
     document.getElementById("incChoix").innerHTML=
       `<div style="display:block;width:100%;margin:6px 0;padding:10px 12px;border:2px solid ${coul};border-radius:4px;background:rgba(255,255,255,.04)">
          <span style="color:${coul}">✓ Votre décision :</span> <b>${esc(lib)}</b></div>`;
-    document.getElementById("incRes").innerHTML=`<p class="dim" style="font-style:italic;margin-top:8px">${esc(issue)}</p>
+    document.getElementById("incRes").innerHTML=`<p class="dim" style="font-style:italic;margin-top:8px">${escTexte(issue)}</p>
       <p style="margin-top:10px"><button class="big" id="bIncOk">Continuer</button></p>`;
     document.getElementById("bIncOk").onclick=()=>{ window._penEnCours=false; G.incident=null; fermeFiche(); if(suite) suite(); };
   });
@@ -36709,10 +36711,11 @@ function _momeStat(a){ const j=byUid(a.uid); return j?(butsTous(j)+passesTous(j)
 function _momeOffre(a){ const brille=a.vitrine && _momeStat(a)>(a.statMark||0); return a.offre*(brille?1.5:1)*(a.offreBonus||1); }
 // tente d'armer un arc en fin de journée (appelé par finirJournee, jamais si un incident/conf occupe déjà le week-end)
 function armeArc(){
-  if(EN_TEST() || G.arc || G._arcFait) return;
+  if(EN_TEST() || G.arc) return;
+  const seul=!!G._arcFait; // un feuilleton par saison, sauf celui du maintien (`second`) : la zone rouge au printemps peut en ouvrir un deuxième
   if(G.journee<4 || G.journee>30) return; // laisser de la place aux 3 chapitres
   G.arcsVus=G.arcsVus||{}; // un feuilleton déjà vécu ne revient pas avant trois saisons
-  const elig=Object.keys(ARCS).filter(id=>{ if(G.arcsVus[id] && (G.saisonIdx||1)-G.arcsVus[id]<3) return false; try{ return ARCS[id].cond(); }catch(_){ return false; } });
+  const elig=Object.keys(ARCS).filter(id=>{ if(seul && !ARCS[id].second) return false; if(G.arcsVus[id] && (G.saisonIdx||1)-G.arcsVus[id]<3) return false; try{ return ARCS[id].cond(); }catch(_){ return false; } });
   if(!elig.length || Math.random()>=0.5) return;
   const id=PICK(elig), A=ARCS[id];
   let data=A.start?A.start():{};
@@ -36732,7 +36735,7 @@ function ouvreArc(suite){
   const fiche=document.getElementById("fiche");
   fiche.innerHTML=`<div class="fbox" style="max-width:480px;background:#0b1626;border:2px solid ${coul};box-shadow:0 0 40px rgba(0,0,0,.85);padding:14px">
     <h2 style="color:${coul}">${A.titre}</h2>
-    <p style="margin:6px 0">${esc(bdef.txt)}</p>
+    <p style="margin:6px 0">${escTexte(bdef.txt)}</p>
     <div id="arcChoix">${bdef.choix.map((c,i)=>`<button class="big arcBtn" data-i="${i}" style="display:block;width:100%;margin:6px 0;text-align:left;padding:10px 12px">${esc(c.lib)}</button>`).join("")}</div>
     <div id="arcRes"></div></div>`;
   fiche.style.display="flex";
@@ -36745,7 +36748,7 @@ function ouvreArc(suite){
     document.getElementById("arcChoix").innerHTML=
       `<div style="display:block;width:100%;margin:6px 0;padding:10px 12px;border:2px solid ${coul};border-radius:4px;background:rgba(255,255,255,.04)">
          <span style="color:${coul}">✓ Votre décision :</span> <b>${esc(c.lib)}</b></div>`;
-    document.getElementById("arcRes").innerHTML=`<p class="dim" style="font-style:italic;margin-top:8px">${esc(out.res||"")}</p>
+    document.getElementById("arcRes").innerHTML=`<p class="dim" style="font-style:italic;margin-top:8px">${escTexte(out.res||"")}</p>
       <p style="margin-top:10px"><button class="big" id="bArcOk">Continuer</button></p>`;
     document.getElementById("bArcOk").onclick=()=>{ window._penEnCours=false; fermeFiche(); suite(); };
   });
@@ -37161,6 +37164,7 @@ const ARCS={
  moustache:{
   titre:"💈 LA MOUSTACHE DU PRÉSIDENT",
   couleur:"#ff9d76",
+  second:true,
   cond:()=>G.journee>=26 && _enZoneRouge() && _dateApres(5)!=null,
   start:()=>{ const fin=_dateApres(5); return fin==null?null:{mi:_dateApres(2), fin, tete:false, dehors:false, grace:false, vente:false}; },
   beats:{

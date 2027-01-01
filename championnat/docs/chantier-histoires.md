@@ -100,7 +100,43 @@ Les cinq personnages nouveaux sont inventés : Taupin, Sautereau, Tournebride, B
 - J'ai écrit l'histoire du but plutôt que celle de la recrue qui ne marque pas, notée dans les idées. Un vrai joueur y aurait porté le mauvais rôle.
 - Les meules sortaient très rarement pendant la mesure. J'ai relevé leur fréquence juste après.
 
-## Ce qui existait déjà (à ne pas refaire)
+## Quatrième passage (2 janvier 2027, dans la nuit)
+
+Le feuilleton du maintien, six incidents et trois corrections. Les derniers changements de `main` sont réunis dans la branche.
+
+### Le feuilleton : la moustache du président
+
+**La situation.** On est au printemps et vous êtes vraiment dans la zone rouge. À la radio, le président jure de raser sa moustache si l'équipe en est sortie dans cinq matchs. Le coiffeur, Anselme Figasse, affiche le compte à rebours. Dès que l'équipe va mieux, le président va moins bien.
+**Les choix et les effets.** Installer le fauteuil du coiffeur au vestiaire, calmer tout le monde, ou parier vos propres cheveux. Puis faire la sourde oreille, lui promettre une sortie honorable, ou vendre le premier coup de tondeuse aux enchères (0,4 M, à rendre si la moustache reste). Le dénouement tombe exactement cinq matchs plus tard et lit le vrai classement : sortis, toujours dedans, ou retombés. Le moral et la confiance du président vont presque toujours en sens contraire. L'histoire compte trois chapitres et vingt-quatre textes de fin.
+
+### Les six incidents
+
+1. **La tisane des matchs nuls.** Trois nuls de rang : un marchand de tisanes veut projeter votre dernière mi-temps à ses clients qui dorment mal.
+   Signer pour son panneau (0,6 M gagné, moral en baisse), promettre des buts (l'inverse côté moral, confiance en baisse), ou faire goûter la tisane au vestiaire (une chance sur deux).
+2. **Le tableau s'arrête à trois.** Jusqu'en 2004, et sans écran géant au stade. Vous marquez quatre buts ou plus à domicile, et M. Célestin n'a pas de chiffre plus grand.
+   Acheter un tableau lumineux (0,7 M, moral en hausse), faire peindre un 4, un 5 et un 6 (confiance en hausse, moral en baisse), ou ne rien changer (réputation en hausse, moral en baisse).
+3. **Le pari du président.** Au lendemain d'un derby perdu, il doit servir les saucisses chez le rival. Il a soudain mal au dos.
+   Y aller à sa place (confiance en hausse, moral en baisse), l'y envoyer (l'inverse), ou payer un traiteur (0,2 M, une chance sur deux).
+4. **Cent pelles et une valse.** En janvier et février, avant une réception, en France, en Angleterre et en Allemagne, et jamais sur une pelouse chauffée. Les supporters déneigent si on les laisse choisir la musique d'entrée.
+   Accepter (réputation en hausse, moral en baisse), faire pelleter les joueurs (confiance en hausse, moral en baisse), ou louer un chasse-neige (0,2 M, une chance sur deux).
+5. **Vos mémoires.** À partir de la troisième saison : la carte récompense celui qui dure.
+   Tout raconter (0,6 M gagné, le vestiaire vous en veut), ne garder que les bons souvenirs (le président adore), ou laisser les joueurs écrire (une chance sur deux).
+6. **Le ventre mou.** En fin de saison, quand le calcul prouve qu'il n'y a plus rien à gagner ni à craindre. Des brochures de voyage arrivent au vestiaire.
+   Les confisquer (confiance en hausse, moral en baisse), promettre la plage (0,5 M, l'inverse), ou promettre du temps de jeu aux gamins du centre (eux sont ravis, les anciens non).
+
+Les quatre personnages nouveaux sont inventés : Figasse, Sommeval, Célestin et Papelard. Les vrais joueurs ne font et ne disent rien de gênant.
+
+### Ce que j'ai corrigé
+
+- **Un mauvais compte de matchs, dans mes textes d'avant.** En Italie jusqu'en 2004, la division compte dix-huit clubs et le calendrier a quatre trêves. « Le gâteau du titre », « L'âne du maintien » et la cloche les comptaient comme des matchs. C'est réparé, et un test le surveille.
+- **Un score ou un guillemet pouvait passer seul à la ligne** dans la fenêtre des incidents et des feuilletons. Ce n'est plus possible.
+
+### Ce que j'ai décidé seul
+
+- **La moustache peut venir en second dans une saison.** Il n'y a qu'un feuilleton par an, et il est presque toujours fini avant mars. Le maintien ne serait donc quasiment jamais sorti : une fois en quatre cents saisons mesurées. Il sort maintenant vingt-quatre fois. Le nombre total de fenêtres n'a pas augmenté.
+- Les cartes liées à un fait rare (trois nuls, derby perdu) ont été rendues plus fréquentes après la mesure. Elles restent rares.
+
+## Ce qui existait déjà avant le chantier (à ne pas refaire)
 
 **Incidents, 53 cartes** (une partie ne sort que dans un pays ou à une époque) : naissance, boîte de nuit, Ibiza, geste pour le quartier, offre salariale, bagarre, pépin à l'entraînement, amour du club, critique dans la presse, voiture de sport, brassard, ras-le-bol du banc, rumeur de départ, jeune du centre, liaison, casino, maillot porte-bonheur, imitation du coach, chat adopté, after-shave, greffe de barbe, paris truqués, dopage, séance photo, vestiaire à l'ammoniaque, chauffage à fond, marabout, compteurs des voitures, piscines, télécommande, console, salto, but dédié, maillot jeté, porte frappée, voiturette, barbecue, cassette espionne, taupe du vestiaire (une version par pays), Loto, chasse, sosie, examen du gamin (une version par pays).
 **Feuilletons, 3** : le sortilège de la buvette, le diamant brut, le sac Shopi.
@@ -141,21 +177,32 @@ La fréquence des fenêtres n'a donc pas augmenté. En revanche, le joueur revoi
 
 Le dixième d'écart sur les fenêtres tient dans les variations du hasard.
 
+**Après le quatrième passage**, même calcul sur quatre-vingts autres carrières, réglages compris.
+
+| | Avant ce passage | Après |
+|---|---|---|
+| Fenêtres par saison | 19,7 | 19,6 |
+| Incidents différents vus en cinq saisons | 35,6 | 37,1 |
+| Incidents revus | 25,1 | 23,5 |
+| Cartes vues trois fois ou plus | 5,8 | 5,4 |
+| Feuilletons revus | 0,7 | 0,7 |
+
 ## Ce qui attend un avis de Vincent
 
 1. **Mettre ce lot en ligne ?** La branche est prête. Mieux vaut d'abord joindre les deux fichiers du 25 et du 28 décembre, pour choisir les meilleures histoires.
 2. **Faire passer d'abord les cartes jamais vues ?** Une carte déjà sortie dans la carrière deviendrait plus rare. C'est ce qui réduirait le plus les redites. Je ne l'ai pas fait, car cela change le tirage de toutes les cartes.
 3. **De vieilles cartes prêtent des affaires gênantes à de vrais joueurs** : dopage, liaison, paris truqués, casino, boîte de nuit. La règle de ce chantier l'interdit pour les nouvelles. Faut-il revoir les anciennes ?
 4. **Deux phrases fausses repérées, laissées telles quelles.** Refuser le coup de l'ammoniaque fait dire « La Meinau respire un air pur » à tous les clubs. Et le diamant brut annonce que « l'arrêt Bosman vient de tomber » quelle que soit l'année.
-5. **Des images pour les dix-huit incidents et les trois feuilletons ?**
+5. **Des images pour les vingt-quatre incidents et les quatre feuilletons ?**
 6. **Un défaut ancien dans les effectifs.** Un club descend parfois sous le minimum de joueurs. Le détail est en bas de cette page. Faut-il en faire un chantier à part ?
+7. **Un deuxième feuilleton dans la même saison ?** Seule la moustache y a droit, au printemps et dans la zone rouge. Si tu préfères un seul feuilleton par an, c'est facile à retirer, mais elle ne sortira presque plus.
 
 ## Idées pour la suite
 
-- Un vrai feuilleton du maintien au printemps, en plusieurs chapitres. L'âne Aristote pourrait y revenir.
 - Le vieux capitaine de 33 ans ou plus à qui il faut annoncer, ou pas, que c'est sa dernière saison.
 - La recrue la plus chère de l'été qui ne marque pas : le vestiaire, le président et le vendeur de maillots s'en mêlent.
 - Un petit club monté en première division qui découvre le caviar des autres.
+- L'arbitre du prochain match logé par erreur dans l'hôtel de l'équipe.
 
 ## Vérifier
 
@@ -168,3 +215,5 @@ Le deuxième passage a relancé les mêmes contrôles, plus `harness-accueil` et
 La cloche a été jouée du vol au dénouement au format téléphone, avec un vrai derby (Bordeaux contre Nantes). « Une lettre de travers » et « Le gâteau du titre » ont été ouverts et cliqués.
 
 Le troisième passage a relancé `harness`, les cinq `harness-textes`, `harness-effectif`, `harness-sauvegardes`, `harness-marche`, `harness-noms`, `harness-codes`, `harness-blessure`, `harness-memoire`, `harness-modales`, `harness-accueil`, `harness-repetitions` et vingt carrières de `fantome.cjs`. Tout est vert, `harness-effectif` compris cette fois. Le feuilleton du but, « La promesse du Père Noël » et « Le mode d'emploi du prêté » ont été joués au format téléphone, dans une partie commencée sur la version de `main`. Pour les voir, la situation de départ a été provoquée à la main.
+
+Le quatrième passage a relancé `harness`, les cinq `harness-textes`, `harness-effectif`, `harness-sauvegardes`, `harness-marche`, `harness-noms`, `harness-codes`, `harness-blessure`, `harness-memoire`, `harness-modales`, `harness-accueil`, `harness-repetitions`, `harness-treves` et vingt carrières de `fantome.cjs`. Tout est vert. La moustache, « Le tableau s'arrête à trois », « Le ventre mou » et « Vos mémoires » ont été joués au format téléphone, dans une partie commencée sur la version de `main`. La situation de départ a été provoquée à la main.
