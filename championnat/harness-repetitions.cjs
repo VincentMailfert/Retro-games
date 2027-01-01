@@ -38,7 +38,7 @@ global.getComputedStyle = () => makeStub();
 global.requestAnimationFrame = (cb) => setTimeout(cb, 0);
 global.cancelAnimationFrame = (id) => clearTimeout(id);
 
-const epilogue = "\n;return {annoteFil,annoteBanc,APRES_BANC,APRES_BUT,APRES_JAUNE,APRES_OCC,APRES_ROUGE,SUBS_ANNONCE,rejoueDepuis,setChg(c){CHANGEMENTS=c},nouvellePartie,simuleMatch,simuleReste,genEvCoupe,clubById,COMM,MOTIFS_COMM,motifDe,monteeUn,monteeDeux,phaseTir,MONTEE_BUT,MONTEE_CONTRE,MONTEE_FRAPPE,MONTEE_LOIN,MONTEE_LOIN_FRAPPE,MONTEE_LOB,MONTEE_LOB_FRAPPE,MONTEE_ARRET,MONTEE_ARRET_FRAPPE,TIRS_LOIN,TIRS_LOB,TIRS_ARRET,TIRS_CF,MONTEE_VOIE,VOIES_TIR,voieTir,BUT_SANS_PASSE,BUT_CORNER_DIRECT,ETAT,METEO,TEMPS_ADD,annonceTA,LIGNES_DATEES,dEpoque,anneeJeu,onze,CLUBS,getG:function(){return G;}};";
+const epilogue = "\n;return {annoteFil,annoteBanc,APRES_BANC,APRES_BUT,APRES_JAUNE,APRES_OCC,APRES_ROUGE,SUBS_ANNONCE,rejoueDepuis,setChg(c){CHANGEMENTS=c},nouvellePartie,simuleMatch,simuleReste,genEvCoupe,clubById,COMM,MOTIFS_COMM,motifDe,monteeUn,monteeDeux,phaseTir,MONTEE_BUT,MONTEE_CONTRE,MONTEE_FRAPPE,MONTEE_LOIN,MONTEE_LOIN_FRAPPE,MONTEE_LOB,MONTEE_LOB_FRAPPE,MONTEE_ARRET,MONTEE_ARRET_FRAPPE,TIRS_LOIN,TIRS_LOB,TIRS_ARRET,TIRS_CF,MONTEE_VOIE,VOIES_TIR,voieTir,BUT_SANS_PASSE,BUT_CORNER_DIRECT,ETAT,METEO,TEMPS_ADD,annonceTA,CORNER_ANNONCE,LIGNES_DATEES,dEpoque,anneeJeu,onze,CLUBS,getG:function(){return G;}};";
 const api = new Function(script + epilogue)();
 
 let FAILS = 0;
@@ -489,6 +489,9 @@ console.log("\nJ) Le corner en deux temps");
   if (!aLEnvers.length) ok("aucune ligne de corner ne donne le corner à l'équipe qui défend");
   else fail(aLEnvers.length + " ligne(s) de corner nomment {D} comme l'équipe qui tire : « " + aLEnvers[0].slice(0, 45) + "… »");
 
+  const dites = api.CORNER_ANNONCE.map((f) => f("Club", "Tireur"));
+  if (dites.every((t, i) => /corner/i.test(t) && /Tireur/.test(t) || /Club/.test(t)) && dites.every((t, i) => /…$/.test(t) && !/\u2014|undefined/.test(t) && dites.indexOf(t) === i)) ok(dites.length + " annonces de corner, toutes en suspens, sans doublon ni tiret long");
+  else fail("annonce de corner bancale");
   let annonces = 0, orphelines = 0, seuls = 0, exemple = "";
   for (let k = 0; k < 600; k++) {
     const h = G.clubs[k % G.clubs.length], a = G.clubs[(k * 7 + 5) % G.clubs.length];
@@ -622,6 +625,9 @@ console.log("\nM) Le fil se souvient");
     siege: (c) => c.vg.filter((v) => v[0] === c.L && c.m - v[1] <= 12).length >= 4 && !c.vg.some((v) => v[0] === c.O && c.m - v[1] <= 12),
     // 30/12/2026 : le raté réparé, le but refusé puis accordé, le bois puis le filet, le buteur averti
     rachat: (c) => c.m - c.rtG >= 1 && c.m - c.rtG <= 20, compte: (c) => c.m - c.rfG <= 45, bois: (c) => c.m - c.boG <= 45, buteurJaune: (c, x) => c.bu[c.qj] === 1 && x.includes(c.nj),
+    // 01/01/2027 : deux buts coup sur coup, l'occasion des dernières minutes, celle qui suit un but encaissé, l'équipe balayée qui n'encaisse plus
+    coupDouble: (c) => c.m - c.dbA <= 6 && (c.dbA <= 45) === (c.m <= 45) && !(c.db[c.O] >= c.dbA), finPresque: (c) => c.m >= 85 && c.m <= 90 && c.s[c.L] === c.s[c.O] - 1, finNul: (c) => c.m >= 85 && c.m <= 90 && c.s[c.L] === c.s[c.O],
+    reagit: (c) => c.m - c.db[c.O] <= 4 && (c.db[c.O] <= 45) === (c.m <= 45), tient15: (c) => c.s[c.L] >= c.s[c.O] + 3 && c.m - c.db[c.L] >= 15,
     boisEncore: (c) => c.bn[c.L] === 2, // 31/12/2026 : le bois une deuxième fois pour la même équipe
     rougeEncore: (c) => c.rg[c.L] === 2, rougePartout: (c) => c.rg[c.L] === 1 && c.rg[c.O] === 1, rougeTot: (c) => c.rg[c.L] === 1 && c.m <= 30, rougeTard: (c) => c.rg[c.L] === 1 && c.m >= 80,
     rougeMene: (c) => c.rg[c.L] === 1 && c.s[c.L] > c.s[c.O], rougePerd: (c) => c.rg[c.L] === 1 && c.s[c.L] < c.s[c.O], rougeNul: (c) => c.rg[c.L] === 1 && c.s[c.L] === c.s[c.O] && c.m > 30,
@@ -644,7 +650,7 @@ console.log("\nM) Le fil se souvient");
       if (e.g) { const L = c.L = cote(e.g), O = c.O = autre(L); c.s[L]++; c.m = e.m; c.l = c.s[L]; c.o = c.s[O];
         if (c.l > c.o) c.mene[O] = true;
         c.pire[O] = Math.max(c.pire[O], c.l - c.o);
-        c.db[L] = e.m; c.attente = L; c.bu[L + e.g.but] = 1;
+        c.dbA = c.db[L]; c.db[L] = e.m; c.attente = L; c.bu[L + e.g.but] = 1;
         c.rtG = c.rt[L + e.g.but]; c.rfG = c.rf[L]; c.boG = c.bo[L]; delete c.rt[L + e.g.but]; delete c.rf[L]; delete c.bo[L]; } // le but ne compte comme occasion qu'une fois sa phrase lue
       else if (e.q) { const L = c.L = cote(e.q); c.O = autre(L); c.m = e.m; c.qui = L + e.q.but; c.oc[L]++;
         c.es[c.qui] = (c.es[c.qui] || 0) + 1; if (e.ic === "arret") c.ar[c.O]++; if (e.ic === "rate") c.rt[c.qui] = e.m; else delete c.rt[c.qui]; }
@@ -659,6 +665,7 @@ console.log("\nM) Le fil se souvient");
     frais(h, a);
     const r = api.simuleMatch(h, a, true);
     relit(r.ev, h);
+    for (const cle of ["tient15", "finPresque", "finNul"]) if (r.ev.filter((e) => e.fil === cle).length > 1) { faux++; exemple = exemple || cle + " dit deux fois dans le même match"; }
     if (k % 5) continue;
     const from = r.ev.findIndex((e) => e.m > 50); if (from < 0) continue;
     const lu = r.ev.slice(0, from).map((e) => e.x).join("|");
