@@ -6,7 +6,7 @@ const fs = require("fs"), path = require("path"), { chromium } = require("playwr
 const [adresse, three, sortie, seul] = process.argv.slice(2);
 const COUL = { "Parc des Princes": ["#1d2f6f", "#c8231f"], "Vélodrome": ["#ffffff", "#5fb4e5"], "Geoffroy-Guichard": ["#1f8a4c", "#ffffff"], "Félix-Bollaert": ["#e8b21c", "#c8231f"],
   "La Beaujoire": ["#f3d21b", "#1f8a4c"], "Gerland": ["#ffffff", "#1d2f6f"], "Parc Lescure": ["#14284f", "#ffffff"], "Saint-Symphorien": ["#8a1c2b", "#f4edd8"], "San Siro": ["#c8231f", "#1d4f9c"],
-  "Delle Alpi": ["#ffffff", "#1b1b1b"], "Olimpico": ["#8a1c2b", "#e8b21c"], "Luigi Ferraris": ["#1d4f9c", "#ffffff"] };
+  "Delle Alpi": ["#ffffff", "#1b1b1b"], "Olimpico": ["#8fc7ea", "#ffffff"], "Luigi Ferraris": ["#1d4f9c", "#ffffff"] };
 (async () => {
   const nav = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist", "--enable-unsafe-swiftshader"] });
   const p = await nav.newPage({ viewport: { width: 1600, height: 900 } });

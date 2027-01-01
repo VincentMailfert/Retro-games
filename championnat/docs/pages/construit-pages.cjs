@@ -106,7 +106,8 @@ const insecables = h => h.split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/sty
   t.replace(/ ([:;?!»])/g, "\u00a0$1").replace(/« /g, "«\u00a0").replace(/(\d) (\d{3})\b/g, "$1\u00a0$2")
    .replace(/(\d+(?:e|er)?) (places|points|buts|matchs|minute|janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre|spectateurs|personnes)\b/g, "$1\u00a0$2")
    .replace(/\b(\d)-(\d)\b/g, "$1\u2011$2")).join("");
-const hauteur = i => i === "direct" ? 785 : /^jeu-/.test(i) ? 768 : 675;
+const an = p => +p.adresse.match(/(\d{4})-\d+$/)[1]; // l'année du coup d'envoi, lue dans l'adresse
+const hauteur = i => /^direct/.test(i) ? 785 : /^jeu-/.test(i) ? 768 : 675;
 
 function page(p) {
   const B = base(p), hub = PAGES.find(x => x.type === "liste"), titre = p.titre, desc = remplit(p.description, p), [cree, modif] = DATES[p.adresse] || [];
@@ -138,7 +139,7 @@ ${tableau(p)}
 <h2>Questions fréquentes</h2>
 ${faq.map(([q, r]) => `<h3>${esc(q)}</h3><p>${esc(r)}</p>`).join("\n")}</div><p><a class="jouer" href="${B}">▶ Jouer à Multiplex</a></p>`;
   } else {
-    const L = PAGES.filter(q => q.type === "saison").sort((a, b) => a.adresse.slice(-7) < b.adresse.slice(-7) ? -1 : 1);
+    const L = PAGES.filter(q => q.type === "saison").sort((a, b) => an(a) - an(b) || a.ordre - b.ordre);
     graphe.unshift({ "@type": "CollectionPage", name: p.h1, description: desc, url: url(p), inLanguage: "fr", isPartOf: { "@type": "WebSite", name: "Multiplex", url: SITE },
       mainEntity: { "@type": "ItemList", itemListElement: L.map((q, i) => ({ "@type": "ListItem", position: i + 1, url: url(q), name: q.h1 })) } });
     corps = `<ul class="cartes">${L.map(q => carte(p, q, "h2")).join("\n")}</ul>`;
