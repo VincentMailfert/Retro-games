@@ -125,7 +125,7 @@
  "Dotation : {0}.": "Prize money: {0}.",
  "{0} : {1} : élimination {2}{3} face à {4}{5}{6}": "{0}: {1}: knocked out {2}{3} by {4}{5}{6}",
  "(un club amateur !)": "(an amateur club!)",
- ". Dotation de la Fédération : {0}.": ". Prize money from the FA: {0}.",
+ ". Dotation de la Fédération : {0}.": ". Cup prize money: {0}.",
  ". La coupe attendra l'an prochain.": ". The cup will have to wait for next year.",
  "COUPE : EXPLOIT en {0} : {1} (amateur) sort {2} ! {3}Le village ne dormira pas.": "CUP: SHOCK in the {i:0}: {1} (amateurs) knock out {2}! {3}Nobody in the village will sleep tonight.",
  "Aux tirs au but.": "On penalties.",
@@ -169,7 +169,7 @@
  "Hôte": "Home",
  "Visiteur": "Away",
  "Votre parcours": "Your run",
- "Pas qualifié cette saison. Champion → C1 · {0} → C2 · 2ᵉ-4ᵉ → C3.": "Not qualified this season. Champions → European Cup · {0} → Cup Winners' Cup · 2nd-4th → UEFA Cup.",
+ "Pas qualifié cette saison. Champion → C1 · {0} → C2 · 2ᵉ-4ᵉ → C3.": "Not qualified this season. {places:0}.",
  "La {0} {1} a été remportée par <1>{2}</1> {3}.": "The {0} {1} was won by <1>{2}</1> {3}.",
  "La compétition suit son cours sans vous, {0} clubs encore en lice.": "The competition goes on without you, {0} clubs still in it.",
  "VOUS AVEZ REMPORTÉ LA {0} {1} !</0> L'Europe est à vos pieds.": "YOU WON THE {0} {1}!</0> Europe is at your feet.",
@@ -279,5 +279,5 @@
  "Égalité parfaite : TIRS AU BUT. {0} se qualifie !": "Dead level: PENALTIES. {0} go through!",
  "(finale)": "(final)",
  "coupeResoutTour::Le rêve continue.": "and the dream goes on.",
- "coupeResoutTour::, LE Petit Poucet en personne !": ", the giant-killers themselves"
+ "coupeResoutTour::, LE Petit Poucet en personne !": ", the giant-killers themselves,"
 }

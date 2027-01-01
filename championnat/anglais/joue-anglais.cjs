@@ -33,8 +33,8 @@ const CLUBS=/\b(Le Havre|Le Mans|Red Star|AS |La Beaujoire|du Roudourou|Parc des
     await p.evaluate(s=>{ SAISON_ACCUEIL=s; ecranAccueil(); },SAISON); await regarde("accueil");
     await p.evaluate(c=>ficheClubAccueil(c),CLUB); await regarde("fiche-club");
     await p.evaluate(()=>{ fermeFiche(); ecranEntraineur(); }); await regarde("entraineur");
-    await p.evaluate(()=>{ ecranTrophees(); }); await regarde("trophees");
-    await p.evaluate(()=>{ ecranApropos(); }); await regarde("apropos");
+    await p.evaluate(()=>{ fermeFiche(); ecranTrophees(); }); await regarde("trophees");
+    await p.evaluate(()=>{ try{ fermeFiche(); }catch(e){} ecranApropos(); }); await regarde("apropos");
     await p.evaluate(([c])=>{ ecranAccueil(); ficheClubAccueil(c); },[CLUB]);
     await p.evaluate(([s,c])=>{ fermeFiche(); nouvellePartie(c, s); montre("calendrier"); },[SAISON,CLUB]).catch(e=>fautes.push("nouvellePartie : "+e.message));
     await regarde("intro");

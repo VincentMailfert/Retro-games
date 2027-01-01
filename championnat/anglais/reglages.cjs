@@ -61,6 +61,10 @@ module.exports={
     ['function voieTir(l){ const','function voieTir(l){ l=EN_fr(l); const'],
     ['const motifDe=l=>{ if(typeof l!=="string") return null;','const motifDe=l=>{ if(typeof l!=="string") return null; l=EN_fr(l);'],
     ['" · "+r+(r===1?"er":"e")','" · "+EN_o(r)'],
+    // « formerly of Inter Milan », sans la glose du recruteur (« , not speaking to Lippi ») ; le cri du derby sans espace ; l'objectif sans double parenthèse
+    ['.split("{club}").join(j.lieu)','.split("{club}").join(EN_club(j.lieu))'],
+    ['nomRivalite(home.id,away.id).toUpperCase()+" ! "','nomRivalite(home.id,away.id).toUpperCase()+"! "'],
+    ['<span class="dim">(${esc(b.obj)})</span>','<span class="dim">· ${esc(b.obj)}</span>'],
     // un visiteur anglais arrive sur l'Angleterre de 1995-96
     ['let SAISON_ACCUEIL=SAISON_DEFAUT;','let SAISON_ACCUEIL="ANG-1995-96";'],
     ['code==="FR"&&ouv.includes(SAISON_DEFAUT)?SAISON_DEFAUT:ouv[0]','ouv.includes("ANG-1995-96")?"ANG-1995-96":(code==="FR"&&ouv.includes(SAISON_DEFAUT)?SAISON_DEFAUT:ouv[0])'],

@@ -2,7 +2,7 @@
 
 Demandé par Vincent le 23 décembre 2026. Tout vit sur la branche `chantier/anglais`. Rien n'est en ligne, et le jeu français n'a pas bougé d'une lettre.
 
-## Où on en est (31 décembre 2026)
+## Où on en est (1er janvier 2027)
 
 Le jeu entier se joue en anglais, du choix du club à la fin de la carrière. Il reste 58 textes sans traduction, et c'est voulu pour presque tous : ils concernent le compte en ligne et le parrainage, éteints dans la version anglaise (voir les décisions plus bas).
 
@@ -40,7 +40,7 @@ Quatre commandes suffisent, à lancer depuis `championnat/` :
 
 Pour ajouter des traductions : `manquants "motif" lot.json` numérote les textes, on écrit un fichier de lignes `numéro|traduction`, puis `ajoute lot.json nom-du-dico fichier.txt` les range. Cette commande refuse un trou oublié et le tiret long.
 
-**Les phrases à trous.** `{0}` est un trou, `<1>…</1>` une mise en gras. `{p:0|1 game|% games}` choisit entre singulier et pluriel. `{o:0}` écrit 1st, 2nd, 3rd. `{t:0}` retire un article français. `{d:0}` met l'article d'un championnat s'il en prend un (« the Premier League », mais « Division One »). `{i:0}` met une minuscule. `{y:0}` change des mètres en yards. Quand un même mot français a deux sens, la clé porte le nom de l'endroit : `genSponsors::Signer` se dit « Sign », alors que « Signer » pour un joueur se dit « Sign him ».
+**Les phrases à trous.** `{0}` est un trou, `<1>…</1>` une mise en gras. `{p:0|1 game|% games}` choisit entre singulier et pluriel. `{o:0}` écrit 1st, 2nd, 3rd. `{t:0}` retire un article français. `{d:0}` met l'article d'un championnat s'il en prend un (« the Premier League », mais « Division One »). `{i:0}` met une minuscule. `{y:0}` change des mètres en yards. `{club:0}` garde le nom du club et retire la remarque qui le suit. `{places:0}` écrit les places européennes de l'année. Quand un même mot français a deux sens, la clé porte le nom de l'endroit : `genSponsors::Signer` se dit « Sign », alors que « Signer » pour un joueur se dit « Sign him ».
 
 **Les réglages.** `anglais/reglages.cjs` porte les retouches de code (12,500 au lieu de 12 500, 3.5M au lieu de 3,5 M). Si `index.html` change à l'un de ces endroits, la fabrication s'arrête et dit lequel.
 
@@ -50,6 +50,17 @@ Pour ajouter des traductions : `manquants "motif" lot.json` numérote les textes
 - `node anglais/fantome-anglais.cjs --toutes` lâche le joueur fantôme sur la version anglaise et liste les phrases françaises qui restent. Ses contrôles qui lisent des mots français sonnent à tort (« tableau des buteurs », « article ») : c'est noté en tête du fichier.
 
 Pour relire les phrases remplies, avec de vrais noms et de vrais nombres : `TEXTES=releve.txt node anglais/fantome-anglais.cjs --toutes`. Le fichier contient une phrase par tournure, dépêches, presse, écrans et direct compris. C'est là que se cachent les fautes, pas dans le dictionnaire.
+
+Passage du 1er janvier : le jeu français n'avait toujours pas de texte nouveau. J'ai donc relu une bonne partie des phrases produites par 69 carrières et corrigé une douzaine de défauts :
+
+- Les stades prennent leur article : « at the Parc des Princes », « at the Vélodrome ».
+- « A FC Metz defender » devient « an FC Metz defender ». Même chose pour RC, SC, AS, LOSC et les autres sigles.
+- Le président disait « You're holding on to survival by 10 points away ». Il dit maintenant « You have survival in your grasp, with the pack 10 points away ».
+- L'écran Europe annonçait la Coupe des coupes en 2008. Il donne maintenant les vraies compétitions de l'année.
+- « 1-1 on pens » devient « 1-1 then pens ». La prime de coupe ne vient plus de la « FA » en France et en Italie.
+- « THE RIVIERA DERBY ! », « the D1 » et les doubles parenthèses du bilan sont réparés.
+
+Contrôles du 1er janvier : 207 carrières après correction, trois pour chacune des 69 saisons, sans plantage ni phrase française. Stoke 2008-09, Juventus 2004-05, Lens 2015-16, puis Manchester City 2003-04, Cagliari 1995-96, Caen 1990-91 et Leeds 1990-91 joués au navigateur dans les deux tailles, sans faute. Une partie française ouverte avant une partie anglaise dans le même navigateur est restée identique, à la lettre près. `index.html` est celui de main et neuf harnais sont verts (principal, sauvegardes, textes d'Angleterre, Angleterre, moments, banc, mesure, répétitions, match 3D).
 
 Passage du 31 décembre : le jeu français n'avait pas de texte nouveau. J'ai donc relu tous les textes, puis environ 6 600 phrases produites par des carrières entières. J'ai corrigé une quarantaine de défauts :
 
@@ -121,6 +132,8 @@ Le ton : léger, un peu moqueur, jamais méchant, comme un commentateur du samed
 5. **Une relecture par un Anglais.** Les textes ont été écrits et relus par Claude seul. Une heure avec un amateur de foot britannique vaudrait de l'or sur les commentaires du direct.
 
 6. **La page « Privacy ».** C'est un texte qui t'engage : relis `anglais/confidentialite-en.html` avant la mise en ligne.
+
+7. **Deux défauts repérés dans le jeu français**, que je n'ai pas touchés. Quand un joueur libre vient d'un club suivi d'une remarque, la phrase du mercato donne : « Le nouvel entraîneur de Inter Milan, brouillé avec Lippi lui a fait comprendre… ». Et l'écran Europe annonce encore « C2 » après 1999, alors que le vainqueur de la coupe part en C3. Les deux sont réglés en anglais. Veux-tu la même correction en français ?
 
 ## Mettre en ligne, le jour venu
 

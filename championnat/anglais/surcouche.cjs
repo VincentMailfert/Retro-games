@@ -17,6 +17,8 @@ function EN_o(n){ const v=Math.abs(+n)||0, d=v%100; return n+(d>10&&d<14?"th":["
 function EN_d(s){ s=String(s); if(/^[A-Z\d]{1,4}$/.test(s)) return /^(?:PL|CH|2?BL|PD|SD)$/.test(s)?"the "+s:s; return /^(?:division (?:\d|one|two)|ligue \d|serie [ab]\b|liga portugal|ligapro)/i.test(s)?s:(s===s.toUpperCase()?"THE ":"the ")+s; } // {d:0} : « the Premier League » mais « Division One »
 function EN_dm(s){ return EN_m(EN_d(s)); }
 function EN_y(m){ return Math.round(parseFloat(String(m).replace(",","."))*1.094); } // {y:0} : les mètres en yards
+function EN_club(s){ return String(s).split(",")[0]; } // {club:0} : le club sans la glose qui le suit
+function EN_places(cn){ const an=anneeJeu()+1, c3=nomCompet("C3",an); return "Champions → "+nomCompet("C1",an)+" · "+cn+" → "+(an>=1999?c3:nomCompet("C2",an))+" · 2nd-4th → "+c3; } // {places:0} : les places européennes de l'année (plus de Coupe des Coupes après 1999)
 function EN_t(s){ return String(s).replace(/^(?:le|la|les) |^l'/i,""); }
 function EN_i(s){ s=String(s); return s.charAt(0).toLowerCase()+s.slice(1); }
 function EN_m(s){ s=String(s); return s.charAt(0).toUpperCase()+s.slice(1); }
@@ -24,7 +26,10 @@ function EN_m(s){ s=String(s); return s.charAt(0).toUpperCase()+s.slice(1); }
 /* ===== SURCOUCHE ANGLAISE, pied : ces fonctions remplacent celles du jeu qui accordent le français ===== */
 function accorde(t){ return String(t); }                       // « de Le Havre » → « du Havre » : sans objet
 function deClub(nom){ return nom; }                            // l'anglais écrit « {club} manager » ou « of {club} » dans la phrase
-function aStade(s){ s=String(s||"the ground"); return "at "+s.replace(/^(?:le|la|les) |^l'/i,"").replace(/^the /i,"the "); }
+function aStade(s){ s=String(s||"the ground").replace(/^(?:le|la|les) |^l'|^Le /,"").replace(/^The /,"the ");
+  if(/^stade /.test(s)) return "at the "+(s==="stade olympique"?"Olympic Stadium":s==="stade de l'Armée"?"Army Stadium":s.slice(6).replace("Loujniki","Luzhniki")+" Stadium");
+  const art=/^(?:Parc |Stade |Stadi[ou]m? |Stadion |Estádio |Nou Estadi|Camp Nou|Vélodrome|Roudourou|Moustoir|Betzenberg|Hardturm|Tivoli|Tardini|Olimpico|Friuli|Comunale|Partenio|(?:Stadio )?[Dd]elle Alpi|Santiago.Bernab|Vicente Calder|Philips |\S*stadion\b)|(?: Ground| Stadium| Arena|[ -]Stadion|Kampfbahn)$/;
+  return "at "+(art.test(s)?"the ":"")+s; }
 function ordinal(r){ return EN_o(r); }
 function ordinalF(r){ return EN_o(r); }
 function multTxt(m){ return String(m); }
@@ -33,7 +38,7 @@ function fenetreCompte(){}                                      // le compte est
 function fenetreParrainage(){}
 function invitationASignaler(){ return false; }                // le parrainage suit le compte en ligne : éteint en anglais
 function fmtC(t,j,opp){
-  const an=/^[AEIOU]/i.test(opp.nom);
+  const an=/^(?:[AEIOÉÈÎÔ]|U(?!S|C|ni)|(?:F|H|L|M|N|R|S|X)[A-Z]{1,3}\b)/.test(opp.nom); // an Arsenal, an FC Metz, an RC Lens, mais a US Créteil
   const f=(x,G,g)=>(an?x.replace(/\b([Aa]) (?=\{D\})/g,"$1n "):x).replace("{A}",j.nom).replace(/(^|[^.][.!?] )\{G\}/,"$1"+G).replace("{G}",g).replace("{D}",opp.nom);
   return EN_lie(f(t,"The keeper","the keeper"), f(EN_fr(t),"Le gardien","le gardien")); }
 if(typeof document!=="undefined"&&document.createElement&&document.head&&document.head.appendChild){ const s=document.createElement("style"); // le compte en ligne reste français pour l'instant (cf. docs/chantier-anglais.md)
