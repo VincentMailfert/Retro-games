@@ -116,7 +116,7 @@ function construit(sortie){
     if(!u.trous.length) return "EN_c("+en+","+fr+")";
     return "EN_ch(["+u.trous.map(src).join(",")+"],h=>"+en+",h=>"+fr+")";
   }
-  let sjs=zoneSrc(0,js.length);
+  let sjs=zoneSrc(0,js.length).replace(/“ (?=["`])/g,"“"); // un guillemet ouvert en bout de phrase, dont la suite est collée par le code
   const prelude=fs.readFileSync(path.join(ICI,"surcouche.cjs"),"utf8");
   sjs=sjs.replace(/\s*$/,"\n")+"\n";
   // la surcouche passe en tête (stockage à part) ; ses fonctions de langue passent en fin de script : la dernière déclaration gagne

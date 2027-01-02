@@ -28,7 +28,7 @@ function accorde(t){ return String(t); }                       // « de Le Havre
 function deClub(nom){ return nom; }                            // l'anglais écrit « {club} manager » ou « of {club} » dans la phrase
 function aStade(s){ s=String(s||"the ground").replace(/^(?:le|la|les) |^l'|^Le /,"").replace(/^The /,"the ");
   if(/^stade /.test(s)) return "at the "+(s==="stade olympique"?"Olympic Stadium":s==="stade de l'Armée"?"Army Stadium":s.slice(6).replace("Loujniki","Luzhniki")+" Stadium");
-  const art=/^(?:Parc |Stade |Stadi[ou]m? |Stadion |Estádio |Nou Estadi|Camp Nou|Vélodrome|Roudourou|Moustoir|Betzenberg|Hardturm|Tivoli|Tardini|Olimpico|Friuli|Comunale|Partenio|(?:Stadio )?[Dd]elle Alpi|Santiago.Bernab|Vicente Calder|Philips |\S*stadion\b)|(?: Ground| Stadium| Arena|[ -]Stadion|Kampfbahn)$/;
+  const art=/^(?:Parc |Stade |Stadi[ou]m? |Stadion |Estádio |Nou Estadi|Camp Nou|Vélodrome|Roudourou|Moustoir|Betzenberg|Hardturm|Tivoli|Tardini|Olimpico|Friuli|Comunale|Partenio|(?:Stadio )?[Dd]elle Alpi|Santiago.Bernab|Vicente Calder|Philips |Via del Mare|Vallée du Cher|Costières|\S*stadion\b)|(?: Ground| Stadium| Arena|[ -]Stadion|Kampfbahn)$/;
   return "at "+(art.test(s)?"the ":"")+s; }
 function ordinal(r){ return EN_o(r); }
 function ordinalF(r){ return EN_o(r); }

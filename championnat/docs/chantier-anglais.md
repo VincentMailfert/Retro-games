@@ -2,7 +2,7 @@
 
 Demandé par Vincent le 23 décembre 2026. Tout vit sur la branche `chantier/anglais`. Rien n'est en ligne, et le jeu français n'a pas bougé d'une lettre.
 
-## Où on en est (1er janvier 2027)
+## Où on en est (2 janvier 2027)
 
 Le jeu entier se joue en anglais, du choix du club à la fin de la carrière. Il reste 58 textes sans traduction, et c'est voulu pour presque tous : ils concernent le compte en ligne et le parrainage, éteints dans la version anglaise (voir les décisions plus bas).
 
@@ -50,6 +50,17 @@ Pour ajouter des traductions : `manquants "motif" lot.json` numérote les textes
 - `node anglais/fantome-anglais.cjs --toutes` lâche le joueur fantôme sur la version anglaise et liste les phrases françaises qui restent. Ses contrôles qui lisent des mots français sonnent à tort (« tableau des buteurs », « article ») : c'est noté en tête du fichier.
 
 Pour relire les phrases remplies, avec de vrais noms et de vrais nombres : `TEXTES=releve.txt node anglais/fantome-anglais.cjs --toutes`. Le fichier contient une phrase par tournure, dépêches, presse, écrans et direct compris. C'est là que se cachent les fautes, pas dans le dictionnaire.
+
+Passage du 2 janvier : toujours aucun texte nouveau dans le jeu français. J'ai relu environ un millier de phrases des écrans, des dépêches et de la presse, et un échantillon du direct, puis corrigé une quarantaine de textes :
+
+- Après une victoire dans le Classique ou dans un derby entre deux villes, la presse écrivait « The city is yours ». Elle écrit maintenant « The bragging rights are yours ».
+- Une vingtaine de présentations de clubs mettaient le club au singulier (« Lazio is counting its pennies »). Elles suivent maintenant l'usage anglais, le pluriel.
+- L'alerte « coup à faire » renvoyait à un écran « FIXTURES » qui n'existe pas. Elle renvoie à « MATCH ».
+- Trois phrases de gaffe du gardien commençaient par une minuscule après un point d'exclamation.
+- « 3-3 agg. (pens)) », « F. Bououden…. » et l'espace en trop après un guillemet ouvrant ont disparu. « The Champions League 1993-94 » devient « The 1993-94 Champions League ».
+- Le Via del Mare, la Vallée du Cher et les Costières prennent leur article.
+
+Contrôles du 2 janvier : 69 carrières rejouées après la dernière correction, sans plantage ni phrase française. Manchester United 1998-99, Roma 1999-00, Leeds 1995-96, Paris 1995-96 et Lyon 2001-02 joués au navigateur dans les deux tailles, sans faute. `index.html` est celui de main et dix harnais sont verts (principal, sauvegardes, textes d'Angleterre et d'Italie, Angleterre, moments, banc, mesure, répétitions, match 3D).
 
 Passage du 1er janvier : le jeu français n'avait toujours pas de texte nouveau. J'ai donc relu une bonne partie des phrases produites par 69 carrières et corrigé une douzaine de défauts :
 
@@ -150,6 +161,7 @@ La version anglaise se refabriquera alors toute seule à chaque publication. Un 
 - Les textes français ajoutés à `index.html` après ce chantier sortiront en français jusqu'à leur traduction. `manquants` les donne.
 - Si le joueur recharge la page au milieu d'une partie, le stade en 3D peut jouer une action passe-partout pour les phrases déjà écrites.
 - Sur téléphone, un nom très long du mercato se coupe par « … », comme en français.
+- Sur un téléphone de 390 points de large, le dernier bouton sous le direct (« Teams », « Compos » en français) touche le bord du cadre. C'est pareil dans les deux langues, je n'y ai pas touché.
 - Les pays pas encore ouverts (Allemagne, Espagne, Portugal) ont leurs étés traduits, mais n'ont pas été relus à l'écran.
 
 ## Prochaine étape
