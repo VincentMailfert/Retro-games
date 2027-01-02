@@ -6,8 +6,8 @@ Demande de Vincent du 23 décembre 2026 : « avoir plus de stades, plein de stad
 ## Où on en est
 
 - **Au départ : 16 fiches.** Les saisons ouvertes (France, Angleterre, Italie) comptent 249 stades différents. 233 n'avaient pas de fiche.
-- **Au 1er janvier : 33 fiches pour 35 noms de stades.** Il en reste 214 sans fiche.
-- Les planches : `2026-12-30.jpg`, `2026-12-31.jpg` et `2027-01-01.jpg`, dans `docs/planches-stades/` (nos propres rendus, deux vues par stade).
+- **Au 2 janvier : 39 fiches pour 42 noms de stades.** Il en reste 207 sans fiche.
+- Les planches : `2026-12-30.jpg`, `2026-12-31.jpg`, `2027-01-01.jpg` et `2027-01-02.jpg`, dans `docs/planches-stades/` (nos propres rendus, deux vues par stade).
 - Les passages du 24 au 29 décembre n'avaient rien laissé sur GitHub. Celui du 30 a pu pousser normalement.
 - **À rapprocher** : le passage du 27 décembre a laissé son travail dans un fichier, `chantier-vrais-stades-2026-12-27.bundle`, joint à sa conversation. Ce fichier n'était pas accessible le 30. Ses fiches ne sont donc pas ici, et certaines peuvent faire double emploi avec celles du 30.
 
@@ -122,6 +122,48 @@ contraire. Le toit couvre souvent un peu moins qu'en vrai pour laisser voir la p
 - **Doutes** : les pylônes, les toits blancs et la brique rouge ne viennent que de la description d'une affiche vendue en ligne, une source faible. Les coins ouverts sont de mémoire. De 1990 à 1994, le stade était plus ancien et plus petit.
 - **Sources** : [Wikipédia](https://en.wikipedia.org/wiki/Ewood_Park), [Football Tripper](https://footballtripper.com/?p=1821), [Football Ground Guide](https://footballgroundguide.com/clubs/ewood-park-blackburn-rovers), [To The 92](https://tothe92.co.uk/groundguide/blackburn.html), [l'affiche](https://www.fab-art.co/products/ewood-park-blackburn-aerial-painting-art-print-49585-1793721241790).
 
+## Faits le 2 janvier 2027
+
+Aucune photo n'a pu être ouverte ce jour-là non plus. **Les couleurs des murs et des toits sont de mémoire ou choisies au
+plus simple.** Les toits couvrent nettement moins qu'en vrai, pour laisser voir les buts et la touche pendant le match.
+
+### Furiani, Bastia (`Furiani`, `Armand-Cesari`)
+- **Vérifié** : état de 2011 ; tribunes nord (1997, 5 500 places) et sud (2011, 6 000 places) à deux étages et couvertes, le long du terrain ; tribunes est et ouest bien plus petites (2 490 et 2 990 places). À l'est, le deuxième étage et le toit prévus n'ont jamais été construits.
+- **Doutes** : la tribune ouest sans toit est déduite des travaux récents, qui créent une couverture « au-dessus des tribunes Est et Ouest ». Les pylônes, les coins ouverts et les couleurs ne sont pas vérifiés. Avant 1997, le stade était beaucoup plus modeste ; le jeu montre pourtant la version de 2011 dès 1990.
+- **Sources** : [The Stadium Guide](https://stadiumguide.com/?p=10491), [StadiumDB](https://stadiumdb.com/stadiums/fra/stade_armand_cesari), [Wikipédia](https://en.wikipedia.org/wiki/Stade_Armand-Cesari), [Batiweb](https://www.batiweb.com/actualites/architecture/renovation-stade-armand-cesari-furiani-bois-acier-49763).
+
+### Le Moustoir, Lorient (`Le Moustoir`)
+- **Vérifié** : état de 2010 ; tribune présidentielle à l'est (1998, plus de 6 000 places, la plus grande) ; tribune nord des supporters (5 000 places) ; tribune sud de 2010 (4 500 places, dont 2 700 en bas et 1 800 en haut, 19 mètres de haut) ; tribune d'honneur de 1959 à l'ouest, la plus petite (un peu plus de 2 500 places). Le coin des visiteurs, entre le nord et l'honneur, n'est pas couvert.
+- **Doutes** : les deux étages de la présidentielle sont une supposition, à cause de ses loges. Les pylônes sont de mémoire. Le coin des visiteurs est laissé vide. Le bois de la tribune sud n'est pas dessiné : le moteur ne sait pas donner une couleur à un seul mur. Avant 1998, le stade était plus petit.
+- **Sources** : [Wikipédia](https://fr.wikipedia.org/wiki/Stade_Yves_Allainmat), [PSS](https://www.pss-archi.eu/immeubles/FR-56121-13401.html), [Football Tripper](https://footballtripper.com/?p=276), [livret d'accueil du FC Lorient](https://entreprises.fcmetz.com/sites/default/files/images/livret_daccueil_fcl-1-9.pdf).
+
+### Elland Road, Leeds (`Elland Road`)
+- **Vérifié** : état de 1993 ; East Stand à deux étages, de loin la plus haute (environ 15 000 places aujourd'hui, 17 000 à l'ouverture), avec un toit sans poteaux ; West Stand de 1957 et South Stand de 1974, à deux étages ; Revie Stand, le Kop, au nord ; les quatre coins ont des places, et le bas des gradins fait le tour du stade.
+- **Doutes** : les quatre coins sont couverts ici, sans preuve. Le coin sud-est aux sièges jaunes, la « part de fromage », n'est pas dessiné : il faudrait une couleur par coin. L'éclairage sous le toit n'est pas vérifié : les grands pylônes de 1974 ont peut-être tenu quelques années de plus. De 1990 à 1992, l'ancienne Lowfields Stand était encore là.
+- **Sources** : [Wikipédia](https://en.wikipedia.org/wiki/Elland_Road), [Around the Grounds](https://www.aroundthegrounds.org/grounds-hub/premier-league/elland-road/), [Football Tripper](https://footballtripper.com/?p=1819), [The Stadium Guide](https://stadiumguide.com/?p=2345).
+
+### Hillsborough, Sheffield Wednesday (`Hillsborough`)
+- **Vérifié** : état de 1996 ; South Stand à deux étages, la plus grande (11 352 places) ; North Stand de 1961 à un seul étage, toit sans poteaux (9 255 places) ; le Kop, à l'est, couvert depuis 1986 (11 210 places) ; West Stand, côté Leppings Lane, à deux étages (6 658 places).
+- **Doutes** : le coin nord-ouest, qui avait des gradins sans toit, est laissé vide. L'horloge de la South Stand n'est pas dessinée. Les projecteurs sur les toits sont attestés pour 2022, pas pour les années 90. Le bleu des murs est de mémoire. Avant 1996, la South Stand n'avait pas son étage du haut.
+- **Sources** : [Wikipédia](https://en.wikipedia.org/wiki/Hillsborough_Stadium), [Football Ground Guide](https://footballgroundguide.com/clubs/hillsborough-sheffield-wednesday), [The Stadium Guide](https://www.stadiumguide.com/hillsborough/).
+
+### Maine Road, Manchester City (`Maine Road`)
+- **Vérifié** : état de 1995 ; quatre tribunes dépareillées ; Kippax à trois étages, alors la plus haute du pays ; Main Stand en face, avec un toit de couleur crème ; Platt Lane (1993, 4 548 places), la plus basse ; North Stand des années 1970, toit sans poteaux ; grands pylônes démontés en 1990 et remplacés par des projecteurs sur les toits.
+- **Doutes** : la Kippax n'a que deux étages ici, le moteur ne va pas plus loin. Le toit de la Main Stand était en tonneau : il est plat ici. La couleur crème n'est attestée que pour lui, mais elle habille les quatre toits. Les coins sont laissés ouverts : un angle couvert touchait la Main Stand, et de petites tribunes provisoires s'y sont ajoutées dès 1997. La brique rouge est de mémoire. De 1990 à 1994, la Kippax était une immense tribune debout.
+- **Sources** : [Blue Moon](https://www.bluemoon-mcfc.co.uk/History/Stadia/Stadium.aspx?id=7), [Wikipédia](https://en.wikipedia.org/wiki/Maine_Road), [MCIVTA](https://mcivta.com/?p=10353), [Gary James, les pylônes](https://gjfootballarchive.com/2023/06/15/maine-road-100-day-29/), [Football Ground Guide](https://footballgroundguide.com/clubs/manchester-city-maine-road).
+
+### San Paolo, Naples (`San Paolo`)
+- **Vérifié** : état de 1990 ; cuvette ovale avec piste d'athlétisme ; 28 grands portiques d'acier en L tout autour, qui portent le toit ; toit en panneaux translucides ; parement en travertin.
+- **Doutes** : le troisième anneau de 1990 se fond ici dans l'étage du haut. Le vide entre le haut des gradins et le toit est réduit. Les 56 nervures de béton de la façade ne sont pas dessinées. Le toit, qui couvre presque tout en vrai, ne couvre ici que la moitié des gradins. Le gris de l'acier est un choix. **Les sièges étaient rouges en vrai** ; le jeu les peint en bleu, la couleur du club.
+- **Sources** : [Wikipédia](https://en.wikipedia.org/wiki/Stadio_San_Paolo), [We Build Value](https://www.webuildvalue.com/it/curiosita-infrastrutture/stadio-san-paolo-napoli.html), [Geopop](https://www.geopop.it/perche-il-terzo-anello-dello-stadio-maradona-di-napoli-e-inaccessibile-al-pubblico/), [FAI](https://fondoambiente.it/luoghi/stadio-san-paolo-a-fuorigrotta).
+
+## Contrôles du 2 janvier
+
+- Rendu regardé dans le jeu pour les six clubs : écran Club et match, au téléphone (390 px) et sur ordinateur (1366 px), et la vue en grand des deux côtés. Rien ne flotte et les deux buts se voient. Personne n'a comparé ces rendus à une photo.
+- Corrigé en route : les toits cachaient la touche, et le but le plus proche à Lorient, Leeds, Sheffield et Naples. Ils ont été reculés.
+- Petit défaut accepté : à Leeds, le toit fait une marche entre les coins et les tribunes.
+- `harness-stade.cjs`, `harness-match3d.cjs`, `harness-accueil.cjs` et `harness.cjs` : tous verts.
+
 ## Contrôles du 1er janvier
 
 - Rendu regardé dans le jeu pour les six clubs : écran Club et match, au téléphone (390 px) et sur ordinateur (1366 px), et la vue en grand des deux côtés. Rien ne flotte et la pelouse reste visible. Personne n'a comparé ces rendus à une photo.
@@ -143,8 +185,8 @@ contraire. Le toit couvre souvent un peu moins qu'en vrai pour laisser voir la p
 
 ## À trancher par Vincent
 
-- **Un stade reconstruit sans changer de nom** (Rennes, Toulouse, La Mosson, le Vélodrome) n'a qu'une fiche, donc qu'un seul visage de 1990 à 2018. Une fiche par époque demanderait une petite retouche du jeu. Elle n'a pas été faite. Villa Park, le Roudourou et les six stades du 1er janvier sont dans le même cas. C'est à Stamford Bridge et à St James' Park que l'écart se voit le plus.
-- **L'extérieur des virages** prend la couleur des sièges, pas celle de la façade. Cela se voit à Nice (rouge), à Caen (bleu nuit), à Nancy (rouge), à Sochaux (bleu) et à Newcastle (noir), comme déjà à Strasbourg. La correction est petite, mais elle touche le moteur 3D et changerait aussi des stades déjà validés : elle attend un accord.
+- **Un stade reconstruit sans changer de nom** (Rennes, Toulouse, La Mosson, le Vélodrome) n'a qu'une fiche, donc qu'un seul visage de 1990 à 2018. Une fiche par époque demanderait une petite retouche du jeu. Elle n'a pas été faite. Villa Park, le Roudourou, les six stades du 1er janvier et ceux du 2 janvier sont dans le même cas. C'est à Stamford Bridge et à St James' Park que l'écart se voit le plus.
+- **L'extérieur des virages** prend la couleur des sièges, pas celle de la façade. Cela se voit à Nice (rouge), à Caen (bleu nuit), à Nancy (rouge), à Sochaux (bleu), à Newcastle (noir) et sur les côtés des tribunes à Lorient (orange), comme déjà à Strasbourg. La correction est petite, mais elle touche le moteur 3D et changerait aussi des stades déjà validés : elle attend un accord.
 
 ## Prochaine étape
 
@@ -152,16 +194,18 @@ contraire. Le toit couvre souvent un peu moins qu'en vrai pour laisser voir la p
 2. **Matmut Atlantique, Bordeaux** : sa forêt de fines colonnes blanches demande aussi une nouvelle pièce.
 3. **Stade du Ray, Nice** : tribune d'honneur de 1952 à l'est, démolie en 1992 et remplacée par une tribune tubulaire provisoire ; grande tribune de 1979 en face ; environ 20 mètres de haut ([PSS](https://www.pss-archi.eu/immeubles/FR-06088-8659.html)). Il manque les toits, les pylônes et les tribunes derrière les buts.
 4. **Boleyn Ground, West Ham** : bien documenté. Tribune ouest de 2001, 15 000 places, deux étages et deux rangées de loges, avec deux tourelles en façade ; Bobby Moore Stand (1993) et Centenary Stand (1995) à deux étages ; East Stand de 1969, la plus petite ([copie de l'article Wikipédia](https://dic.academic.ru/dic.nsf/enwiki/707213), [Around the Grounds](https://www.aroundthegrounds.org/grounds-hub/other-grounds/boleyn-ground/), [StadiumDB](https://stadiumdb.com/stadiums/eng/upton_park)). Les deux tourelles, sa signature, demandent une nouvelle pièce : le moteur ne sait en poser que quatre, une par coin.
-5. Ensuite : Furiani, Le Moustoir, puis l'Angleterre (Elland Road, Hillsborough, Maine Road, Selhurst Park), puis l'Italie (San Paolo, Artemio Franchi).
+5. **San Nicola, Bari** : bien documenté ([Renzo Piano](https://www.rpbw.com/project/san-nicola-football-stadium), [The Stadium Guide](https://stadiumguide.com/?p=1916), [Structurae](https://structurae.net/en/structures/san-nicola-stadium)). Son étage du haut est coupé en 26 pétales séparés : cela demande une nouvelle pièce.
+6. Ensuite, sans nouvelle pièce : Jules-Deschaseaux, Grimonprez-Jooris, stade de l'Aube, puis l'Angleterre (Selhurst Park, Riverside Stadium, Highfield Road, The Dell), puis l'Italie (Artemio Franchi, Ennio Tardini, Friuli).
+
+La tâche automatique s'arrête après le 3 janvier 2027. La suite dépend de Vincent : relire les planches, dire quels stades
+garder, puis décider de la mise en ligne.
 
 ## Liste restante
 
 Les noms sont ceux du jeu. Les années vont de la première à la dernière saison de départ où le club y joue, première et deuxième divisions confondues.
 
 ### France, stades vus en première division
-- Furiani : SC Bastia 1990-2016 (16 saisons d'élite, 10500/16500 places)
 - Stade du Ray : OGC Nice 1990-2012 (15 saisons d'élite, 17000 places)
-- Le Moustoir : FC Lorient 1995-2018 (14 saisons d'élite, 15000/18500 places)
 - Jules-Deschaseaux : Le Havre AC 1990-2011 (12 saisons d'élite, 12500 places)
 - Grimonprez-Jooris : LOSC Lille 1990-2003 (11 saisons d'élite, 17000 places)
 - Stade de l'Aube : Troyes AC 1996-2018 (9 saisons d'élite, 13000/20400 places)
@@ -198,13 +242,10 @@ Les noms sont ceux du jeu. Les années vont de la première à la dernière sais
 ### Angleterre, stades vus en première division
 - Boleyn Ground : West Ham United 1990-2009 (15 saisons d'élite, 26000/35300 places)
 - Selhurst Park : Wimbledon 1991-2002, Crystal Palace 1990-2008, Charlton Athletic 1990-1990 (15 saisons d'élite, 26300 places)
-- Elland Road : Leeds United 1990-2005 (14 saisons d'élite, 40200 places)
 - Riverside Stadium : Middlesbrough 1995-2009 (13 saisons d'élite, 34900 places)
 - Highfield Road : Coventry City 1990-2004 (11 saisons d'élite, 23500 places)
 - The Dell : Southampton 1990-2000 (11 saisons d'élite, 15200 places)
 - Reebok Stadium : Bolton Wanderers 1997-2009 (10 saisons d'élite, 25000 places)
-- Hillsborough : Sheffield Wednesday 1990-2008 (9 saisons d'élite, 39800 places)
-- Maine Road : Manchester City 1990-2002 (8 saisons d'élite, 35000 places)
 - Loftus Road : Queens Park Rangers 1990-2009, Fulham 2002-2003 (8 saisons d'élite, 18400 places)
 - The Valley : Charlton Athletic 1992-2007 (8 saisons d'élite, 15000/20000/26500 places)
 - Stadium of Light : Sunderland 1997-2009 (8 saisons d'élite, 42000/48300 places)
@@ -245,7 +286,6 @@ Les noms sont ceux du jeu. Les années vont de la première à la dernière sais
 - Atleti Azzurri d'Italia : Atalanta 1990-2009, Alzano Virescit 1999-1999, AlbinoLeffe 2003-2009 (15 saisons d'élite, 23439 places)
 - Sant'Elia : Cagliari 1990-2009 (15 saisons d'élite, 40919 places)
 - Marcantonio Bentegodi : Hellas Verona 1990-2006, Chievo Verona 1994-2009 (13 saisons d'élite, 39211 places)
-- San Paolo : Napoli 1990-2009 (12 saisons d'élite, 54732 places)
 - Renato Dall'Ara : Bologna 1990-2009 (12 saisons d'élite, 36532 places)
 - Via del Mare : Lecce 1990-2009 (10 saisons d'élite, 30534 places)
 - San Nicola : Bari 1990-2009 (9 saisons d'élite, 58270 places)
@@ -277,7 +317,7 @@ Les noms sont ceux du jeu. Les années vont de la première à la dernière sais
 - Omobono Tenni : Treviso 1997-2007 (1 saisons d'élite, 10000 places)
 
 ### Stades vus seulement en deuxième division (les trois pays)
-Pierre-Pibarot ; Paul-Lignon ; Stade de l'Ill ; Francis-Le-Basser ; Robert-Diochon ; Pierre-Brisson ; Vallée du Cher ; Bauer ; Bram ; Jacques-Rimbault ; Marcel-Tribut ; Aimé-Giral ; Georges-Pompidou ; Bayard ; René-Gaillard ; Fred-Aubert ; Moulonguet ; La Colombière ; Rébeilleau ; Dominique-Duvauchelle ; Lesdiguières ; Gabriel-Montpied ; Léo-Lagrange ; Louis-Michel ; Jean-Antoine-Moueix ; Stade de la Rabine ; MMArena ; Stade Océane ; Armand-Cesari ; Stade de la Source ; Marcel-Verchère ; Charléty ; Stade de la Méditerranée ; Victoria Ground ; Alfred McAlpine Stadium ; Vale Park ; Prenton Park ; Roots Hall ; Blundell Park ; Elm Park ; Manor Ground ; County Ground ; Edgeley Park ; Gresty Road ; Gigg Lane ; Deepdale ; Priestfield ; The New Den ; Bescot Stadium ; Millmoor ; Ninian Park ; Home Park ; Withdean ; Ricoh Arena ; Layer Road ; Ashton Gate ; Bloomfield Road ; Liberty Stadium ; Keepmoat Stadium ; Cardiff City Stadium ; Glanford Park ; Meadow Lane ; The Den ; Ayresome Park ; Boothferry Park ; Abbey Stadium ; Upton Park ; Twerton Park ; Goldstone Ground ; London Road ; Griffin Park ; Silvio Appiani ; Porta Elisa ; Dorico ; Erasmo Iacovone ; Giovanni Celeste ; Partenio ; San Vito ; Comunale ; Giuseppe Grezar ; Cosimo Puttilli ; Alberto Pinto ; La Favorita ; Brianteo ; Degli Ulivi ; Paolo Mazza ; Libero Liberati ; Aci e Galatea ; Bruno Benelli ; Marcello Melani ; Teofilo Patini ; Alfredo Giraud ; Bruno Recchioni ; Ezio Scida ; Nereo Rocco ; Città di Arezzo ; Danilo Martelli ; Romeo Neri ; Matusa ; Alberto Picco ; Carlo Zecchini ; Pier Cesare Tombolato.
+Pierre-Pibarot ; Paul-Lignon ; Stade de l'Ill ; Francis-Le-Basser ; Robert-Diochon ; Pierre-Brisson ; Vallée du Cher ; Bauer ; Bram ; Jacques-Rimbault ; Marcel-Tribut ; Aimé-Giral ; Georges-Pompidou ; Bayard ; René-Gaillard ; Fred-Aubert ; Moulonguet ; La Colombière ; Rébeilleau ; Dominique-Duvauchelle ; Lesdiguières ; Gabriel-Montpied ; Léo-Lagrange ; Louis-Michel ; Jean-Antoine-Moueix ; Stade de la Rabine ; MMArena ; Stade Océane ; Stade de la Source ; Marcel-Verchère ; Charléty ; Stade de la Méditerranée ; Victoria Ground ; Alfred McAlpine Stadium ; Vale Park ; Prenton Park ; Roots Hall ; Blundell Park ; Elm Park ; Manor Ground ; County Ground ; Edgeley Park ; Gresty Road ; Gigg Lane ; Deepdale ; Priestfield ; The New Den ; Bescot Stadium ; Millmoor ; Ninian Park ; Home Park ; Withdean ; Ricoh Arena ; Layer Road ; Ashton Gate ; Bloomfield Road ; Liberty Stadium ; Keepmoat Stadium ; Cardiff City Stadium ; Glanford Park ; Meadow Lane ; The Den ; Ayresome Park ; Boothferry Park ; Abbey Stadium ; Upton Park ; Twerton Park ; Goldstone Ground ; London Road ; Griffin Park ; Silvio Appiani ; Porta Elisa ; Dorico ; Erasmo Iacovone ; Giovanni Celeste ; Partenio ; San Vito ; Comunale ; Giuseppe Grezar ; Cosimo Puttilli ; Alberto Pinto ; La Favorita ; Brianteo ; Degli Ulivi ; Paolo Mazza ; Libero Liberati ; Aci e Galatea ; Bruno Benelli ; Marcello Melani ; Teofilo Patini ; Alfredo Giraud ; Bruno Recchioni ; Ezio Scida ; Nereo Rocco ; Città di Arezzo ; Danilo Martelli ; Romeo Neri ; Matusa ; Alberto Picco ; Carlo Zecchini ; Pier Cesare Tombolato.
 
 ### Allemagne (saisons pas encore ouvertes)
 - Tivoli (Alemannia Aachen ; puis Neuer Tivoli 2009, prestige 2)
